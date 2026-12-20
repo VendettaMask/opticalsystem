@@ -14,7 +14,7 @@ public sealed partial class CameraImagingWindow
     private Control? _nscCard;
     private readonly ComboBox _nscDetector = Choice("camera-nsc-detector");
     private readonly TextBox _nscFilter = new() { Name = "camera-nsc-filter", PlaceholderText = "留空读取全部已保存路径" };
-    private readonly Button _nscRead = new() { Name = "camera-nsc-read", Content = "读取 NSC 结果" };
+    private readonly Button _nscRead = new() { ContentTemplate = LocalIconLabel.Template("detector-view"), Name = "camera-nsc-read", Content = "读取 NSC 结果" };
     private readonly TextBlock _nscInfo = UiLocalization.Preserve(new TextBlock { Name = "camera-nsc-info", TextWrapping = TextWrapping.Wrap });
     private NonSequentialObjectRowDto[] _nscChoices = [];
     private bool IsNsc => _source.SelectedIndex == (int)CameraSource.NonSequentialDetector;

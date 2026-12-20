@@ -44,6 +44,13 @@ internal sealed record ScientificIconPalette(Color Structure, Color Signal, Colo
     internal static ScientificIconPalette Light { get; } = new(
         Color.Parse("#8298A8"), Color.Parse("#398FF0"), Color.Parse("#28ADAF"));
 
+    // Retain separate frame, action and reference inks when the normal blue loses contrast.
+    internal static ScientificIconPalette LightOnTint { get; } = new(
+        Color.Parse("#4C6279"), Color.Parse("#005BC7"), Color.Parse("#006F76"));
+
+    internal bool IsReadableOn(Color background) =>
+        Contrast(Signal, background) >= 3 && Contrast(Structure, background) >= 3 && Contrast(Secondary, background) >= 3;
+
     internal static ScientificIconPalette LumenHud { get; } = new(
         Color.Parse("#6C8D9D"), Color.Parse("#78DCFF"), Color.Parse("#C4F5FF"))
     { Finish = ScientificIconFinish.SteelHud };
@@ -51,6 +58,10 @@ internal sealed record ScientificIconPalette(Color Structure, Color Signal, Colo
         Color.Parse("#A18B5F"), Color.Parse("#EACC8B"), Color.Parse("#A6B48B"));
 
     private static readonly ConcurrentDictionary<Color, ScientificIconPalette> MonochromeCache = new();
+    private static readonly ConcurrentDictionary<(Color Structure, Color Signal), ScientificIconPalette> TwoToneCache = new();
+    internal static ScientificIconPalette TwoTone(Color structure, Color signal) =>
+        TwoToneCache.GetOrAdd((structure, signal), static inks => new(inks.Structure, inks.Signal, inks.Signal));
+
     internal static ScientificIconPalette Monochrome(Color colour) =>
         MonochromeCache.GetOrAdd(colour, static value => new(value, value, value));
 

@@ -1,6 +1,5 @@
 using Avalonia.Automation;
 using Avalonia.Controls;
-using Avalonia.Layout;
 using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.Application.Contracts;
@@ -14,15 +13,16 @@ public sealed partial class AnalysisPanel
     internal static DropDownButton CreateCurveWidthButton(Control resultHost)
     {
         var menu = new MenuFlyout();
-        foreach (var (width, label) in new[]
+        foreach (var (width, label, scale) in new[]
         {
-            (AnalysisCurveWidth.Thin, "细"),
-            (AnalysisCurveWidth.Standard, "标准"),
-            (AnalysisCurveWidth.Thick, "粗")
+            (AnalysisCurveWidth.Thin, "细", 1d),
+            (AnalysisCurveWidth.Standard, "标准", 1.5),
+            (AnalysisCurveWidth.Thick, "粗", 2d)
         })
         {
             var item = UiLocalization.BindMenuItem(new MenuItem
             {
+                Icon = DropDownIcons.LineWidth(scale),
                 ToggleType = MenuItemToggleType.Radio,
                 IsChecked = width == AnalysisCurveWidth.Standard,
                 Tag = width
@@ -44,7 +44,7 @@ public sealed partial class AnalysisPanel
             Name = "AnalysisCurveWidth",
             Flyout = menu,
             IsVisible = false,
-            Content = new TextBlock { Text = "线宽", VerticalAlignment = VerticalAlignment.Center }
+            Content = new LocalIconLabel("chart-line", "线宽")
         };
         StyleToolbarButton(button, iconOnly: false);
         AutomationProperties.SetName(button, "线宽");

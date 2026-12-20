@@ -277,6 +277,7 @@ public sealed partial class NonSequentialObjectEditorPanel
             UseStrokePalette = true
         };
         icon.BindThemeResource(LocalIcon.StrokeProperty, color);
+        icon.BindThemeResource(LocalIcon.AccentStrokeProperty, ThemeResourceBindings.TextPrimary);
         return new Grid
         {
             Width = 24,

@@ -237,14 +237,11 @@ public sealed class AccessibilityAndResponsiveLayoutTests
             {
                 Assert.Equal(12, settingsHost.Bounds.X);
                 Assert.InRange(settingsHost.Bounds.Width, 1, 899);
-                var twoColumnParameterGrids = parameterPanel.GetVisualDescendants()
-                    .OfType<Grid>()
-                    .Where(grid => grid.ColumnDefinitions.Count == 5)
-                    .ToArray();
-                Assert.NotEmpty(twoColumnParameterGrids);
-                Assert.All(
-                    twoColumnParameterGrids,
-                    grid => Assert.Equal(HorizontalAlignment.Left, grid.HorizontalAlignment));
+                var columns = parameterPanel.GetVisualDescendants().OfType<WrapPanel>()
+                    .Single(w => w.Children.Count == 2 && w.Children.All(c => c is Grid));
+                Assert.Equal(HorizontalAlignment.Left, columns.HorizontalAlignment);
+                Assert.Equal(columns.Children[0].Bounds.Top, columns.Children[1].Bounds.Top);
+                Assert.True(columns.Children[0].Bounds.Right < columns.Children[1].Bounds.Left);
             }
             finally
             {

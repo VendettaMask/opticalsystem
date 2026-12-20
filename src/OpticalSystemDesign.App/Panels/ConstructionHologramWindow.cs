@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.Application.Contracts;
@@ -22,7 +23,7 @@ public sealed class ConstructionHologramWindow : Window
     private readonly TextBlock _saved = new() { TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _unbound = new() { Text = "尚未绑定构建光路。", TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap };
-    private readonly Button _apply = new() { Name = "HologramConstructionApply", Content = "应用", MinWidth = 80, Margin = new(0, 0, 8, 0) };
+    private readonly Button _apply = new() { ContentTemplate = LocalIconLabel.Template("action-accept"), Name = "HologramConstructionApply", Content = "应用", MinWidth = 80, Margin = new(0, 0, 8, 0) };
     private bool _saving;
     private readonly CancellationTokenSource _closed = new();
     public ConstructionHologramWindow(IOptimizationService optimization, IWorkspaceEventStream events)
@@ -34,9 +35,9 @@ public sealed class ConstructionHologramWindow : Window
         _surface.ItemsSource = _surfaces.Select(s => $"{s.SurfaceNumber}: {s.SurfaceLabel}").ToArray(); UiLocalization.Preserve(_surface);
         UiLocalization.Preserve(_first); UiLocalization.Preserve(_second); UiLocalization.Preserve(_saved);
         _surface.SelectionChanged += (_, _) => Selected();
-        var chooseFirst = new Button() { Content = "选择构建光路 1" }; chooseFirst.Click += async (_, _) => await ChooseAsync(_first);
-        var chooseSecond = new Button() { Content = "选择构建光路 2" }; chooseSecond.Click += async (_, _) => await ChooseAsync(_second);
-        var close = new Button() { Content = "关闭", MinWidth = 80 }; close.Click += (_, _) => Close();
+        var chooseFirst = new Button() { ContentTemplate = LocalIconLabel.Template("file-open"), Content = "选择构建光路 1" }; chooseFirst.Click += async (_, _) => await ChooseAsync(_first);
+        var chooseSecond = new Button() { ContentTemplate = LocalIconLabel.Template("file-open"), Content = "选择构建光路 2" }; chooseSecond.Click += async (_, _) => await ChooseAsync(_second);
+        var close = new Button() { ContentTemplate = LocalIconLabel.Template("x"), Content = "关闭", MinWidth = 80 }; close.Click += (_, _) => Close();
         _apply.Classes.Add("accent"); _apply.Click += async (_, _) => await ApplyAsync();
         var body = new StackPanel()
         {

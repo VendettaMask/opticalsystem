@@ -106,12 +106,7 @@ public sealed partial class AnalysisPanel : UserControl, IDisposable, IDisplaySe
             VerticalAlignment = VerticalAlignment.Top,
             Margin = new Thickness(12, 0, 12, 0),
             Padding = new Thickness(12, 10),
-            Child = new ScrollViewer
-            {
-                HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,
-                VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
-                Content = _parameterPanel
-            }
+            Child = BuildSettingsContent()
         };
         SettingsPanelChrome.ApplyCardStyle(_settingsHost);
         settingsButton.Click += (_, _) =>

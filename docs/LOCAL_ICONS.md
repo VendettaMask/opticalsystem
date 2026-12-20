@@ -1,12 +1,16 @@
 # 本地矢量图标库
 
-全项目设计与评审方法见[UI规范](UI_DESIGN_SPEC.md#全项目设计语言与工作方法)，功能造型仍以[图标语义规范](ICON_SEMANTIC_DESIGN.md)为准。光域后续纯投影HUD目标与当前已交付1.3材质分开记录；本轮方法同步没有重画图形或重新导出Word/网页、图库、SVG包，不改变资源版本及历史验证结论。
+全项目设计与评审方法见[UI规范](UI_DESIGN_SPEC.md#全项目设计语言与工作方法)，功能造型以[图标语义规范](ICON_SEMANTIC_DESIGN.md)为准。光域后续纯投影 HUD 目标与已交付的 1.3 材质分开记录。
 
-2026-11-03 起，全程序功能图标统一使用 **Optical Scientific Outline 1.3**：32×32 源网格、1.65 线宽、圆端点和圆连接，以及 `structure`、`signal`、`secondary` 三种信息角色。普通、黑洞及像素保持基础图形；光域采用科技HUD，异世界属于剑与魔法，使用魔导书、卷轴、法阵与炼金器具，各有225款独立主题SVG。工具栏、菜单、页面操作、命令搜索和内置实验室共用原生矢量渲染；主题切换时按当前主题重新取色，主题图形按独立资源身份缓存，几何按绘制线程缓存。
+2026-11-03 起，全程序功能图标统一使用 **Optical Scientific Outline 1.3**：32×32 源网格、1.65 线宽、圆端点和圆连接，以及 `structure`、`signal`、`secondary` 三种信息角色。普通、黑洞及像素保持基础图形；光域采用科技HUD，异世界属于剑与魔法，使用魔导书、卷轴、法阵与炼金器具，各有236款独立主题SVG。工具栏、菜单、页面操作、命令搜索和内置实验室共用原生矢量渲染；主题切换时按当前主题重新取色，主题图形按独立资源身份缓存，几何按绘制线程缓存。
 
-实际 336 处入口及切换状态使用 225 款语义图形，其中 200 款依据名称及对象/动作新绘，25 款保留已确认的公差 6、帮助 4、窗口管理 6 和分析分类 9 原稿。同义操作共享图形，不同分析和对象拆分专用设计。另保留 1,748 个固定 `lucide-static 1.25.0` 规范化通用 SVG 为备用，合计 1,973 个资源名；其 ISC 来源保持，不冒称本轮原创。运行时无需图标字体、JavaScript、额外 SVG 包或网络。
+236 款专用图形包括 211 款新绘稿和 25 款确认稿。另有 1,748 款来自 `lucide-static 1.25.0` 的规范化通用 SVG，保留原始 ISC 许可。共 1,984 个可解析名称。
 
-本轮交付为[按功能语义重绘的完整图库](assets/icons/index.html)、[HUD与魔法主题SVG包](assets/icons/scientific-outline-1.3.zip)和[完整黑洞主题总图](assets/icons/overview/semantic-icons-Dark.svg)：225 款、五主题 1,125 份透明 SVG，附每项设计含义及全部功能对应表。7 个视角方向也已由对应新 SVG 绘制，保留原方向命令与强调状态。干涉图、几何图像分析、帮助的旧缺失名称均已更正为专用图形。系统/控件模板符号及品牌标志不计作业务 SVG。前轮 142 种图形清点（重绘前本机基线）是重绘前的引用基线，已由本套替代。
+子窗口工具栏的功能按钮沿用分析区的双色图标，保留原有文字。分页、缩放等原有符号按钮保留紧凑尺寸。通过 `LocalIconLabel.Template` 为字符串按钮指定语义图标，保留 `Button.Content`、本地化及状态更新。暂停切换为继续时同步换图。已有图文内容只绘制一次。
+
+下拉菜单和子菜单中的功能项配双色图标。右键菜单保留已有图标，原有纯文字项保持原样。普通参数列表、分隔线、单选标记、快捷键及子菜单箭头保持原样。原生菜单命令优先使用 `MenuItem.Icon`，已有图文标题只显示一个图标。共享命令根据入口决定是否创建图标。
+
+[离线图库](assets/icons/index.html)和[五主题 SVG 包](assets/icons/scientific-outline-1.3.zip)收录 236 款专用图形和功能区、菜单及子窗口使用的 25 款通用图形。可切换五主题与普通主题的浅蓝底预览。包内含 1,305 份普通状态 SVG、261 份浅蓝底导出及 472 份主题母版。命令和物理数据颜色不随图标调整。
 
 九项 MTF 曲线分别采用 `mtf-{fourier|huygens|geometric}-{frequency|focus|field}`。下降响应表示频率传递，穿焦峰表示离焦扫描，场点扇与场边响应表示随视场；频谱采样、次波圆弧和几何光线区分方法。三维 FFT MTF 与二维惠更斯 MTF 分别用频率曲面和频率等值图标识。二维视场 FFT 与几何 MTF 使用视场矩阵及不同的方法标记。详见[语义设计规范](ICON_SEMANTIC_DESIGN.md)和[本轮验证](../validation/rechecks/2026-11-03/semantic-icon-redraw/README.md)。
 
@@ -16,9 +20,9 @@
 - `scripts/data/lucide-package.json`：固定上游元数据；
 - `Assets/Icons/LUCIDE-LICENSE.txt`：ISC 许可和 Feather 署名；
 - `Assets/Icons/Scientific/Approved/*.svg`：25 个确认的原创稿；
-- `Assets/Icons/Scientific/Designed/*.svg`：200 个按实际功能新绘的专用稿；
-- `Assets/Icons/Scientific/Designed/manifest.json`：实际 225 款及 76 个分析命令的设计元数据；
-- `Assets/Icons/Scientific/Themes/{Lumen,Isekai}/*.svg`：各225款独立主题造型；
+- `Assets/Icons/Scientific/Designed/*.svg`：211 个按实际功能新绘的专用稿；
+- `Assets/Icons/Scientific/Designed/manifest.json`：236 款专用图形与分析命令的设计元数据；
+- `Assets/Icons/Scientific/Themes/{Lumen,Isekai}/*.svg`：各236款独立主题造型；
 - `Assets/Icons/Scientific/Themes/manifest.json`：批准试稿、语法及材质；
 - `Assets/Icons/Scientific/Glyphs/*.svg`：1,748 个规范化备用图标；
 - `Assets/Icons/Scientific/catalog.json`：版本和来源元数据；
@@ -47,7 +51,7 @@ var saveButton = new Button
 };
 ```
 
-新增图标名前先调用 `LocalIconLibrary.Contains`。该入口识别专用语义名和备用目录；`LocalIconLibrary.Names` 保留原始 Lucide 目录，完整可解析资源目录使用 `ScientificIconLibrary.Names`，实际使用集以专用 manifest 和图库为准。未知名称显示同风格的 `circle-question-mark`，不会回退到旧像素图。业务代码不得按主题替换 `IconName`，也不得直接读取某个主题包。
+新增图标名前先调用 `LocalIconLibrary.Contains`。该入口识别专用语义名和备用目录；`LocalIconLibrary.Names` 与 `ScientificIconLibrary.Names` 返回同一完整可解析目录，实际使用集以专用 manifest 和图库为准。未知名称显示同风格的 `circle-question-mark`，不会回退到旧像素图。业务代码不得按主题替换 `IconName`，也不得直接读取某个主题包。
 
 ## 主题配色
 
@@ -63,7 +67,7 @@ var saveButton = new Button
 
 源图标为透明背景，不烘焙下拉箭头、控件选中背景或标签。禁用图标使用主题禁用色；白色或主题强调按钮前景、错误/警告/成功前景仍遵循宿主的可读性和状态语义。三维视角立方体沿用实际面的含义，轮廓和选中面按同一主题角色取色。光学曲线的波长、系列、材料标记和物面/光阑/像面角色色不属于功能图标配色。
 
-背景对比度判断包含实际祖先控件、边框和面板。对不透明的Pad线性渐变，将图标中心转换到该背景坐标中取色，避免浅蓝窗口渐变被误判成普通白底；对比不足时仍沿用宿主可读前景回退，不改变SVG几何或其他主题图标包。
+背景对比度判断包含控件、内容呈现器、边框和面板。对不透明的 Pad 线性渐变，在该背景坐标中取色。普通主题先按图标中心的实际背景检查主信息色。对比度不足 3∶1 时，优先改用深灰蓝轮廓 `#4C6279`、蓝色动作 `#005BC7` 和青色参考 `#006F76`。浅蓝底与强调底都要求备选色各自达到 3∶1，仍无法达标时保留可读的宿主前景。菜单、右键菜单与子窗口使用相同规则。禁用与状态色优先，场景树和对象属性保留类别色。 见[五主题检查](../validation/rechecks/2026-12-20/icon-contrast/README.md)。
 
 ## 确认的专用语义与分析分类
 
@@ -75,7 +79,7 @@ var saveButton = new Button
 
 SVG 随标准 App 内嵌发布。解析器保留角色、组透明度和虚线，原生几何延迟到绘制环境初始化后建立并缓存，避免命令目录查询依赖图形平台。实际五主题、运行时切换、禁用状态及工作台验证见[本轮接入记录](../validation/rechecks/2026-11-03/theme-scientific-icons/README.md)。原九类接入的历史范围见[2026-11-02 记录](../validation/rechecks/2026-11-02/analysis-toolbar-svg/README.md)。
 
-原主题1989组图标/尺寸像素基线保持；独立主题及完整图库验证见[主题身份接入](../validation/rechecks/2026-11-03/icon-theme-identity/README.md)。旧1.2图包保留当时资源，持续更新的图库以当前版本为准。
+历史图形验证见[主题身份接入](../validation/rechecks/2026-11-03/icon-theme-identity/README.md)。本次单列两批共 15 款专用图形的分色像素及改动前就存在的 Apple Silicon 栅格差异，保留历史基准。
 
 ## 制作和来源保留
 

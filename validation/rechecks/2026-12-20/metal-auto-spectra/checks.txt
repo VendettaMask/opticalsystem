@@ -1,0 +1,162 @@
+final71
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase7Relay [15 s]
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase7Small [20 s]
+ Device: Apple M4 (Metal)
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase7Large [26 s]
+ Device: Apple M4 (Metal)
+测试运行成功。
+测试总数: 3
+     通过数: 3
+总时间: 1.1377 分钟
+
+final72
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase7Relay [15 s]
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase7Small [21 s]
+ Device: Apple M4 (Metal)
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase7Large [27 s]
+ Device: Apple M4 (Metal)
+测试运行成功。
+测试总数: 3
+     通过数: 3
+总时间: 1.1507 分钟
+
+final73
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase7Relay [16 s]
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase7Small [20 s]
+ Device: Apple M4 (Metal)
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase7Large [26 s]
+ Device: Apple M4 (Metal)
+测试运行成功。
+测试总数: 3
+     通过数: 3
+总时间: 1.1313 分钟
+
+extra7
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase7Extended [1 m 29 s]
+ Device: Apple M4 (Metal)
+测试运行成功。
+测试总数: 1
+     通过数: 1
+总时间: 1.5615 分钟
+
+rows71
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase7ImageRows [14 s]
+测试运行成功。
+测试总数: 1
+     通过数: 1
+总时间: 19.5881 秒
+
+rows72
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase7ImageRows [14 s]
+测试运行成功。
+测试总数: 1
+     通过数: 1
+总时间: 19.3015 秒
+
+rows73
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase7ImageRows [15 s]
+测试运行成功。
+测试总数: 1
+     通过数: 1
+总时间: 19.9401 秒
+
+cold7
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase5ColdStart [498 ms]
+ Cold device: True
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase5ExactSmallWavefronts [558 ms]
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase5BusyQueue [1 s]
+测试运行成功。
+测试总数: 3
+     通过数: 3
+总时间: 8.1594 秒
+
+verify7
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase7InterruptedAndChangedSpectrum [1 s]
+ MTF 调制 bands=3 aim=False commands=1 reused=6 max 3.33066907388E-16
+ MTF 调制 bands=3 aim=False commands=1 reused=6 max 4.71844785466E-16
+ Reordered per-band PSF host=False max 7.24753590475E-13
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase7ParallelRejection [3 ms]
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase6UnequalWeightsAndFieldOrder [2 s]
+ Reordered per-band PSF host=False max 4.35207425653E-14
+ MTF 实部 bands=3 aim=False commands=1 reused=6 max 3.33066907388E-16
+ MTF 虚部 bands=3 aim=False commands=1 reused=6 max 2.53269627493E-16
+ MTF 调制 bands=3 aim=True commands=1 reused=0 max 3.33066907388E-16
+ MTF 调制 bands=5 aim=False commands=2 reused=12 max 3.33066907388E-16
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase6RejectedBatchDoesNotPublishHardware [2 ms]
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase6BusyQueueAndCancellation [413 ms]
+ Reordered per-band PSF host=True max 0
+ MTF 调制 bands=3 aim=False commands=0 reused=0 max 0
+ MTF 调制 bands=3 aim=False commands=1 reused=6 max 3.33066907388E-16
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase7GroupsAndLongSpectra [829 ms]
+ Reordered per-band PSF host=False max 4.35207425653E-14
+ MTF 调制 bands=13 aim=False commands=4 reused=36 max 3.33066907388E-16
+测试运行成功。
+测试总数: 6
+     通过数: 6
+总时间: 9.5761 秒
+
+serial7
+ Pupil 256, field (0, 0), 480 nm: 12782 distinct Metal rays, 38.681 ms
+ Exact samples 50617, vignetted 0
+ Pupil 129, field (0.1, 0.65), 550 nm: 13084 distinct Metal rays, 8.533 ms
+ Exact samples 13085, vignetted 0
+ Pupil 256, field (0, 1), 480 nm: 25435 distinct Metal rays, 32.834 ms
+ Exact samples 50617, vignetted 0
+ Pupil 256, field (0, 1), 550 nm: 25435 distinct Metal rays, 31.511 ms
+ Exact samples 50617, vignetted 0
+ Pupil 256, field (0, 1), 650 nm: 25435 distinct Metal rays, 31.754 ms
+ Exact samples 50617, vignetted 0
+ Pupil 128, field (0, 0.5), 656.2725 nm: 6289 distinct Metal rays, 10.357 ms
+ Exact samples 12453, vignetted 0
+ Pupil 256, field (0, 0), 480 nm: 12782 distinct Metal rays, 19.910 ms
+ Exact samples 50617, vignetted 25800
+ Pupil 256, field (0, 0), 480 nm: 12782 distinct Metal rays, 25.691 ms
+ Exact samples 50617, vignetted 0
+ Pupil 128, field (0, 0), 480 nm: 3177 distinct Metal rays, 8.052 ms
+ Exact samples 12453, vignetted 0
+ Exact samples 12453, vignetted 0
+ Exact samples 12453, vignetted 0
+ Exact samples 12453, vignetted 0
+  已通过 OpticalSystemDesign.Tests.FourierResultValidationTests.AutomaticRecoveryKeepsPhaseGeometryAndAggregateWorkGuards [5 ms]
+  已通过 OpticalSystemDesign.Tests.FourierResultValidationTests.EqualAliasedFiniteSumsDoNotBypassThePhaseCheck [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.PsfWorkingFNumberRegressionTests.PreparedStopAimedPupilIsPreservedIncludingItsPhase [25 ms]
+  已通过 OpticalSystemDesign.Tests.FftPsfIntensityScaleTests.CorrectWindowDoesNotAuthorizeAnUnresolvedPhase [3 ms]
+  已通过 OpticalSystemDesign.Tests.WavefrontTraceBatchTests.IndependentTraceBatchesRetainLaunchRaysOrderingAcceptanceAndPhase(polarized: True) [3 ms]
+  已通过 OpticalSystemDesign.Tests.WavefrontTraceBatchTests.IndependentTraceBatchesRetainLaunchRaysOrderingAcceptanceAndPhase(polarized: False) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.PreparedPupilProvenanceTests.CallerPhaseRemainsAuthoritativeAndUnmodified [2 ms]
+  已通过 OpticalSystemDesign.Tests.VignettedWavefrontPhaseTests.TiltedPlaneWaveRemainsFlatInCompressedShiftedRotatedAfocalPupil(aiming: True, angle: 90) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.VignettedWavefrontPhaseTests.TiltedPlaneWaveRemainsFlatInCompressedShiftedRotatedAfocalPupil(aiming: False, angle: 90) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.VignettedWavefrontPhaseTests.TiltedPlaneWaveRemainsFlatInCompressedShiftedRotatedAfocalPupil(aiming: True, angle: 30) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.VignettedWavefrontPhaseTests.TiltedPlaneWaveRemainsFlatInCompressedShiftedRotatedAfocalPupil(aiming: True, angle: 0) [2 ms]
+  已通过 OpticalSystemDesign.Tests.VignettedWavefrontPhaseTests.TiltedPlaneWaveRemainsFlatInCompressedShiftedRotatedAfocalPupil(aiming: False, angle: 30) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.VignettedWavefrontPhaseTests.TiltedPlaneWaveRemainsFlatInCompressedShiftedRotatedAfocalPupil(aiming: False, angle: 0) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.VignettedWavefrontPhaseTests.RotatedCompressedPupilPreservesReferenceSphereForTheSamePhysicalRays(strategy: CentroidSphere, angle: 180) [4 ms]
+  已通过 OpticalSystemDesign.Tests.VignettedWavefrontPhaseTests.RotatedCompressedPupilPreservesReferenceSphereForTheSamePhysicalRays(strategy: BestFitSphere, angle: 60) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.VignettedWavefrontPhaseTests.RotatedCompressedPupilPreservesReferenceSphereForTheSamePhysicalRays(strategy: CentroidSphere, angle: 60) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.VignettedWavefrontPhaseTests.RotatedCompressedPupilPreservesReferenceSphereForTheSamePhysicalRays(strategy: BestFitSphere, angle: 180) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.VignettedWavefrontPhaseTests.RemappedPupilTracesHaveTheSameRelativePhaseAsPhysicalSamples(aiming: False, angle: 30) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.VignettedWavefrontPhaseTests.RemappedPupilTracesHaveTheSameRelativePhaseAsPhysicalSamples(aiming: False, angle: 0) [2 ms]
+  已通过 OpticalSystemDesign.Tests.VignettedWavefrontPhaseTests.RemappedPupilTracesHaveTheSameRelativePhaseAsPhysicalSamples(aiming: True, angle: 30) [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.VignettedWavefrontPhaseTests.RemappedPupilTracesHaveTheSameRelativePhaseAsPhysicalSamples(aiming: True, angle: 0) [3 ms]
+  已通过 OpticalSystemDesign.Tests.FftPupilPhaseParityTests.FourierBoundarySamplingStillRejectsCoordinatesOutsideTheGrid [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.FftPupilPhaseParityTests.FourierBoundarySamplingRetainsRoundoffAtEitherNyquistEdge [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.FftMtfProjectionTests.ShiftedPointPreservesComplexPhaseAndUnitModulation [< 1 ms]
+  已通过 OpticalSystemDesign.Tests.AnalysisGpuTests.WorkbenchReportsOnlyExecutedGpuWork(analysis: "MTF") [223 ms]
+ Workbench MTF: Apple M4 (Metal), max error 3.3307E-16
+  已通过 OpticalSystemDesign.Tests.AnalysisGpuTests.WorkbenchReportsOnlyExecutedGpuWork(analysis: "PSF") [37 ms]
+ Workbench PSF: Apple M4 (Metal), max error 4.3021E-16
+测试运行成功。
+测试总数: 317
+     通过数: 317
+总时间: 25.3816 秒
+
+首次回归，测试集合并发开启
+[xUnit.net 00:00:09.05]     OpticalSystemDesign.Tests.AnalysisGpuTests.WorkbenchReportsOnlyExecutedGpuWork(analysis: "MTF") [FAIL]
+[xUnit.net 00:00:09.05]       Assert.NotNull() Failure: Value is null
+[xUnit.net 00:00:09.28]       Assert.NotNull() Failure: Value is null
+[xUnit.net 00:00:09.28]     OpticalSystemDesign.Tests.AnalysisGpuTests.WorkbenchReportsOnlyExecutedGpuWork(analysis: "PSF") [FAIL]
+   Assert.NotNull() Failure: Value is null
+   Assert.NotNull() Failure: Value is null
+测试总数: 317
+     通过数: 315
+     失败数: 2

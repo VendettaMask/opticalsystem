@@ -83,8 +83,12 @@ public sealed class CameraWorkspaceTests
                     selector.SelectedIndex = i; Tick(window); Assert.Same(a, window.Result);
                     var image = Find<Control>(window, "camera-stage-" + i).GetVisualDescendants().OfType<Image>().Single(); AssertFrame(frames[i], Assert.IsType<WriteableBitmap>(image.Source));
                 }
+                bool HasTitle(string name) => Assert.IsType<Grid>(Find<Border>(window, name).Child)
+                    .Children.OfType<TextBlock>().Single().IsVisible;
                 selector.SelectedIndex = 5; Tick(window); Capture(window, $"result-{theme}");
+                Assert.False(HasTitle("camera-stage-5"));
                 Click(Find<ToggleButton>(window, "camera-stage-overview"), window); Tick(window);
+                Assert.All(Enumerable.Range(0, 6), i => Assert.True(HasTitle("camera-stage-" + i)));
                 Assert.Equal(6, All(window).Count(c => c is Border && c.Name?.StartsWith("camera-stage-", StringComparison.Ordinal) == true && c.IsVisible)); Capture(window, $"overview-{theme}");
                 Click(Find<ToggleButton>(window, "camera-stage-overview"), window); DiagramSheetLayout.SetViewportScale(false); Tick(window);
                 var actual = Find<Control>(window, "camera-stage-5").GetVisualDescendants().OfType<Image>().Single(); Assert.Equal(a.Developed.Width, actual.Bounds.Width); Assert.Equal(a.Developed.Height, actual.Bounds.Height);
@@ -92,7 +96,9 @@ public sealed class CameraWorkspaceTests
                 Find<NumericUpDown>(window, "camera-exposure").Value = 20; Assert.Null(window.Result); Assert.Same(a, window.Comparison);
                 await window.RunAsync(); Tick(window); var b = Assert.IsType<CameraImagingResult>(window.Result); Assert.Equal(a.MeanPhotoElectrons * 2, b.MeanPhotoElectrons, 8);
                 var tabs = Find<TabControl>(window, "CameraResults"); tabs.SelectedIndex = 1; Tick(window); Capture(window, $"ab-{theme}");
+                Assert.All(Enumerable.Range(0, 3), i => Assert.True(HasTitle("camera-comparison-" + i)));
                 window.Width = 760; window.Height = 680; Tick(window); var views = Find<ComboBox>(window, "camera-comparison-selector"); views.SelectedIndex = 3; Tick(window); Capture(window, $"ab-{theme}-narrow");
+                Assert.False(HasTitle("camera-comparison-2"));
                 Assert.Same(a, window.Comparison); Assert.Same(b, window.Result);
                 window.Width = 1440; window.Height = 900; tabs.SelectedIndex = 0; Tick(window);
                 DisplayTypography.Configure(new AppSettings { Theme = theme, FontSize = 22 }); DisplayTypography.ApplyRecursively(window, 13); Tick(window); Capture(window, $"result-{theme}-large");

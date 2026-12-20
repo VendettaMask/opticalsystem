@@ -245,6 +245,7 @@ public sealed partial class CameraImagingWindow : Window
         private readonly TextBlock _empty = LaboratoryPresentation.Hint("运行仿真后显示图像");
         private WriteableBitmap? _bitmap;
         public string Title { get => _title.Text ?? ""; set => _title.Text = value; }
+        public bool ShowTitle { get => _title.IsVisible; set => _title.IsVisible = value; }
         public CameraFrameView(bool categorical = false)
         {
             MinHeight = 220;
@@ -257,7 +258,8 @@ public sealed partial class CameraImagingWindow : Window
             _empty.TextAlignment = TextAlignment.Center;
             var viewport = new Grid { Children = { _image, _empty } };
             var scroll = DiagramSheetLayout.CreateBitmapViewport(_image, viewport);
-            var body = new Grid { RowDefinitions = new("Auto,*"), RowSpacing = 8 };
+            _title.Margin = new Thickness(0, 0, 0, 8);
+            var body = new Grid { RowDefinitions = new("Auto,*") };
             body.Children.Add(_title); Grid.SetRow(scroll, 1); body.Children.Add(scroll); Child = body;
         }
         public void Set(CameraImage? frame)

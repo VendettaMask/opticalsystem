@@ -33,6 +33,9 @@ public static partial class DiffractionEngine
         ValidateCroppedFft(size, transformSize, 2);
         if (transformSize < 2 * size)
             throw new ArgumentOutOfRangeException(nameof(transformSize), "Linear pupil correlation requires at least double padding.");
+        if (transformSize is > 128 and <= AnalysisResourceLimits.MaximumFftGridSize
+            && AnalysisGpuSession.Current?.TryPupilPower(pupil, transformSize) is { } spectra)
+            return (FinishPupilAxis(spectra.Tangential), FinishPupilAxis(spectra.Sagittal));
         return (Axis(true), Axis(false));
 
         Complex[] Axis(bool vertical)
@@ -54,13 +57,16 @@ public static partial class DiffractionEngine
                 for (var i = 0; i < transformSize; i++)
                     power[i] += new Complex(buffer[i].Real * buffer[i].Real + buffer[i].Imaginary * buffer[i].Imaginary, 0);
             }
-            // The FFT of each line's Fourier power is its linear correlation.
-            // Summing independent lines gives the full two-dimensional pupil's
-            // axis correlations, including every illuminated and obscured cell.
-            Fft(power);
-            var dc = power[0].Magnitude <= 1e-30 ? Complex.One : power[0];
-            return power.Take(transformSize / 2).Select(value => value / dc).ToArray();
+            return FinishPupilAxis(power);
         }
+    }
+
+    private static Complex[] FinishPupilAxis(Complex[] power)
+    {
+        // Sum independent lines before taking the linear correlation.
+        Fft(power);
+        var dc = power[0].Magnitude <= 1e-30 ? Complex.One : power[0];
+        return power.Take(power.Length / 2).Select(value => value / dc).ToArray();
     }
 
     internal static void ValidateCroppedFft(int pupilSize, int transformSize, int outputSize)

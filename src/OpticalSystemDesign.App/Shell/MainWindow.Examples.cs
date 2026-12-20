@@ -67,7 +67,10 @@ public sealed partial class MainWindow
     private static MenuItem CreateExampleCategory(string displayName,
         IEnumerable<(string Name, string RelativePath, string ActionId, Func<Task> Open)> examples)
     {
-        var category = UiLocalization.BindMenuItem(new MenuItem { MinWidth = 230, Padding = new Thickness(10, 8) }, displayName);
+        var category = UiLocalization.BindMenuItem(new MenuItem
+        {
+            Icon = DropDownIcons.Create("folder"), MinWidth = 230, Padding = new Thickness(10, 8)
+        }, displayName);
         AutomationProperties.SetName(category, displayName);
         category.Classes.Add("ribbon-menu-item");
         foreach (var example in examples)

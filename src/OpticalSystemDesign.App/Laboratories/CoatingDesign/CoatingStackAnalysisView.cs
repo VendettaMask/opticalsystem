@@ -20,7 +20,7 @@ internal sealed class CoatingStackAnalysisView : UserControl, IDisposable
     private readonly CoatingStackGeometryPlot _plot = new();
     private readonly DataGrid _layers = new() { Name = "CoatingStackData", AutoGenerateColumns = false, IsReadOnly = true };
     private readonly TextBlock _error = new() { Name = "CoatingStackAnalysisStatus", TextWrapping = TextWrapping.Wrap };
-    private readonly Button _png = new() { Content = "PNG", Name = "CoatingStackPng" };
+    private readonly Button _png = new() { ContentTemplate = LocalIconLabel.Template("file-export-image"), Content = "PNG", Name = "CoatingStackPng" };
     private readonly TextBlock _selection = new() { Name = "CoatingStackSelection", TextWrapping = TextWrapping.Wrap };
     private CoatingStackSnapshot? _snapshot;
     private bool _synchronizing;

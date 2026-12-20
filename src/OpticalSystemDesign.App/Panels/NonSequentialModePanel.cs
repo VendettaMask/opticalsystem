@@ -35,9 +35,9 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
     private readonly Dictionary<string, TextBox> _numbers = [];
     private readonly ObservableCollection<WaveRow> _waves = [];
     private readonly DataGrid _waveGrid;
-    private readonly Button _apply = new() { Name = "nsc-scene-apply", Content = "应用设置", Classes = { "accent" }, HorizontalAlignment = HorizontalAlignment.Stretch };
-    private readonly Button _reload = new() { Name = "nsc-scene-reload", Content = "重载" };
-    private readonly Button _remove = new() { Name = "nsc-scene-wave-remove", Content = "删除末行" };
+    private readonly Button _apply = new() { ContentTemplate = LocalIconLabel.Template("action-accept"), Name = "nsc-scene-apply", Content = "应用设置", Classes = { "accent" }, HorizontalAlignment = HorizontalAlignment.Stretch };
+    private readonly Button _reload = new() { ContentTemplate = LocalIconLabel.Template("action-recalculate"), Name = "nsc-scene-reload", Content = "重载" };
+    private readonly Button _remove = new() { ContentTemplate = LocalIconLabel.Template("wavelength-delete"), Name = "nsc-scene-wave-remove", Content = "删除末行" };
     private NonSequentialDocumentDto? _document;
     private string _identity = "";
     private string _baselineDraft = "";
@@ -50,7 +50,7 @@ public sealed class NonSequentialModePanel : UserControl, IDisposable, IDisplayS
         Name = "nsc-scene-settings";
         _waveGrid = CreateWaveGrid();
         var general = new StackPanel { Spacing = 6, Children = { Field("名称", _name), Field("环境介质", _ambient) } };
-        var add = new Button { Name = "nsc-scene-wave-add", Content = "添加波长" };
+        var add = new Button { ContentTemplate = LocalIconLabel.Template("wavelength-add"), Name = "nsc-scene-wave-add", Content = "添加波长" };
         add.Click += (_, _) =>
         {
             if (_waves.Count >= 1024) return;

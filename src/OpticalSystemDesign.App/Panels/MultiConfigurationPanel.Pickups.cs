@@ -29,7 +29,7 @@ public sealed partial class MultiConfigurationPanel
         fields.Children.Add(Label("源配置")); fields.Children.Add(_pickupSourceConfiguration);
         fields.Children.Add(Label("比例")); fields.Children.Add(_pickupScale);
         fields.Children.Add(Label("偏移")); fields.Children.Add(_pickupOffset);
-        var apply = ActionButton("应用拾取", "ApplyMultiConfigurationPickup", () =>
+        var apply = ActionButton("应用拾取", "action-accept", "ApplyMultiConfigurationPickup", () =>
         {
             var (row, configuration) = PickupTarget();
             _configurations.SetOperandPickup(row, configuration, new(
@@ -37,7 +37,7 @@ public sealed partial class MultiConfigurationPanel
                 PickupNumber(_pickupScale.Text, "比例"), PickupNumber(_pickupOffset.Text, "偏移")), _operandRevision);
         });
         apply.Classes.Add("accent"); fields.Children.Add(apply);
-        fields.Children.Add(ActionButton("移除拾取", "ClearMultiConfigurationPickup", () =>
+        fields.Children.Add(ActionButton("移除拾取", "action-remove", "ClearMultiConfigurationPickup", () =>
         {
             var (row, configuration) = PickupTarget();
             _configurations.SetOperandPickup(row, configuration, null, _operandRevision);

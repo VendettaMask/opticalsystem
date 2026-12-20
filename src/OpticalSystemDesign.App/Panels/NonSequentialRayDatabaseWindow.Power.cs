@@ -44,7 +44,7 @@ internal sealed partial class NonSequentialRayDatabaseWindow
     {
         var tab = new TabItem { Name = "nsc-power-tab" };
         var label = new TextBlock { VerticalAlignment = VerticalAlignment.Center };
-        var run = new Button { Name = "nsc-power-run", MinWidth = 88 };
+        var run = new Button { ContentTemplate = LocalIconLabel.Template("ray-path-analysis"), Name = "nsc-power-run", MinWidth = 88 };
         var help = new TextBlock { TextWrapping = TextWrapping.Wrap };
         var controls = new WrapPanel { Children = { label, _powerId, run } };
         foreach (var child in controls.Children) child.Margin = new Thickness(0, 0, 8, 4);

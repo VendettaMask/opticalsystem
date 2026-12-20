@@ -62,7 +62,11 @@ internal static class IsekaiTheme
         SceneLensEdge: Color.FromRgb(136, 103, 58),
         SceneTarget: Color.FromRgb(94, 151, 232),
         SceneOrientationFill: Color.FromArgb(218, 38, 29, 21),
-        SceneOrientationBorder: Color.FromRgb(166, 121, 54));
+        SceneOrientationBorder: Color.FromRgb(166, 121, 54))
+    {
+        TaskSurface = Color.Parse("#382C20"),
+        TaskSignal = ScientificIconPalette.IsekaiArcane.Signal
+    };
 
     public static void ApplyAccentResources(IResourceDictionary resources)
     {

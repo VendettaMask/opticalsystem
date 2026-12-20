@@ -24,7 +24,8 @@ internal sealed record ThemeDefinition(
     public ScientificIconPalette IconPalette { get; init; } = ScientificIconPalette.Light;
     public IThemeDrawingMaterial? DrawingMaterial { get; init; }
     public bool LocksFontFamily { get; init; }
-    public bool UsesAnalysisCategoryArtwork { get; init; }
+    public ScientificIconPalette? TintedSurfaceIconPalette { get; init; }
+    public ScientificIconPalette? OnAccentIconPalette { get; init; }
     public string? FixedLanguage { get; init; }
 
     public ResourceDictionary BuildResources()
@@ -63,7 +64,11 @@ internal static class ThemeRegistry
         ThemeChromeProfile.CreateStandard(ThemePalette.Light.Border, shadows: false, cardRadius: 6),
         NoThemeDecorationRenderer.Instance,
         LightTheme.ApplyResources,
-        IsDarkLike: false);
+        IsDarkLike: false)
+    {
+        TintedSurfaceIconPalette = ScientificIconPalette.LightOnTint,
+        OnAccentIconPalette = new(BlueThemeTokens.PrimaryButtonText, Color.Parse("#92EDFF"), Color.Parse("#BBF9D6"))
+    };
 
     private static readonly ThemeDefinition Dark = new(
         "Dark",
@@ -78,6 +83,7 @@ internal static class ThemeRegistry
         BlackHoleDarkTheme.ApplyResources,
         IsDarkLike: true)
     {
+        OnAccentIconPalette = new(BlackHoleDarkTheme.Palette.TextOnAccent, Color.Parse("#5C2915"), Color.Parse("#333D2B")),
         IconPalette = new(BlackHoleDarkTheme.Palette.TextMuted, BlackHoleDarkTheme.Accent,
             BlackHoleDarkTheme.Palette.PlotZeroLine)
     };
@@ -96,7 +102,7 @@ internal static class ThemeRegistry
         IsDarkLike: true)
     {
         IconPalette = ScientificIconPalette.IsekaiArcane,
-        UsesAnalysisCategoryArtwork = true,
+        OnAccentIconPalette = new(IsekaiTheme.Palette.TextOnAccent, Color.Parse("#4B1306"), Color.Parse("#15270D")),
         DrawingMaterial = IsekaiDrawingMaterial.Instance,
         LocksFontFamily = true,
         FixedLanguage = UiLocalization.English
@@ -115,6 +121,7 @@ internal static class ThemeRegistry
         PixelTheme.ApplyAccentResources,
         IsDarkLike: false)
     {
+        OnAccentIconPalette = new(PixelTheme.Palette.TextOnAccent, Color.Parse("#47081A"), Color.Parse("#071F23")),
         IconPalette = new(PixelTheme.Palette.TextSecondary, PixelTheme.Palette.TextAccent,
             PixelTheme.Palette.TextSuccess)
     };
@@ -133,7 +140,7 @@ internal static class ThemeRegistry
         IsDarkLike: true)
     {
         IconPalette = ScientificIconPalette.LumenHud,
-        UsesAnalysisCategoryArtwork = true
+        OnAccentIconPalette = new(LumenTheme.Palette.TextOnAccent, Color.Parse("#074555"), Color.Parse("#56370D"))
     };
 
     private static readonly ThemeDefinition System = new(

@@ -1,7 +1,6 @@
 using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Media;
 using Avalonia.Threading;
 
 namespace OpticalSystemDesign.App.Theming;
@@ -52,19 +51,7 @@ internal static class ThemeApplicationService
         // variant change so controls never observe a new theme with old accents.
         var next = new ResourceDictionary();
         visual.AccentApplicator(next);
-        // A high-contrast surface over both white drawings and dark workspaces.
-        next[Services.ThemeResourceBindings.TaskSurface] = new SolidColorBrush(Color.Parse(visual.SettingsValue switch
-        {
-            "Dark" => "#302923",
-            "Isekai" => "#382C20",
-            "Lumen" => "#0C303A",
-            _ => "#112D4B"
-        }));
-        next[Services.ThemeResourceBindings.TaskSignal] = new SolidColorBrush(visual.SettingsValue switch
-        {
-            "Light" => Color.Parse("#54E0F4"),
-            _ => visual.IconPalette.Signal
-        });
+        visual.Palette?.AddTaskBrushes(next);
         var originals = state.Originals;
         foreach (var key in originals.Keys.Where(key => !next.ContainsKey(key)).ToArray())
         {

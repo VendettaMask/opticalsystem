@@ -4,6 +4,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Data;
+using Avalonia.Data.Converters;
 using Avalonia.Input.Platform;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -684,6 +685,15 @@ public sealed partial class AnalysisPanel
             || double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out value);
     }
 
+    // Collection expressions can implement the indexer explicitly. Read the
+    // table contract directly so display and clipboard work for every row type.
+    private static Binding TableCellBinding(int column) => new()
+    {
+        Mode = BindingMode.OneWay,
+        Converter = new FuncValueConverter<IReadOnlyList<string>?, string>(row =>
+            row is not null && column < row.Count ? row[column] : string.Empty)
+    };
+
     private static DataGrid BuildResultsGrid(AnalysisViewDto view)
     {
         var grid = new DataGrid
@@ -741,7 +751,7 @@ public sealed partial class AnalysisPanel
                 grid.Columns.Add(new DataGridTextColumn
                 {
                     Header = view.Table.Columns[index],
-                    Binding = new Binding($"[{index}]"),
+                    Binding = TableCellBinding(index),
                     Width = DataGridLength.Auto
                 });
             }

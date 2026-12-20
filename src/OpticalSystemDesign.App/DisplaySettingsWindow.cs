@@ -69,7 +69,7 @@ public sealed class DisplaySettingsWindow : Window
         Padding = new Thickness(10, 5),
         Child = new TextBlock { Text = "强调状态" }
     };
-    private readonly Button _save = new() { Content = "应用并保存", MinWidth = 108 };
+    private readonly Button _save = new() { ContentTemplate = LocalIconLabel.Template("file-save"), Content = "应用并保存", MinWidth = 108 };
 
     public DisplaySettingsWindow(AppSettings settings)
     {
@@ -194,8 +194,8 @@ public sealed class DisplaySettingsWindow : Window
         _fontShape.ItemsSource = shapes;
         _fontShape.SelectedItem = shapes.First(shape => shape.Value == settings.FontShape);
 
-        var cancel = new Button { Content = "取消", MinWidth = 82 };
-        var reset = new Button { Content = "恢复默认", MinWidth = 92 };
+        var cancel = new Button { ContentTemplate = LocalIconLabel.Template("x"), Content = "取消", MinWidth = 82 };
+        var reset = new Button { ContentTemplate = LocalIconLabel.Template("action-reset-view"), Content = "恢复默认", MinWidth = 92 };
         _save.Classes.Add("accent");
         cancel.Click += (_, _) => Close(false);
         reset.Click += (_, _) => ResetControls();

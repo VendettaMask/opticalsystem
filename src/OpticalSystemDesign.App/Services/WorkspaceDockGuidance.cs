@@ -26,6 +26,7 @@ internal static class WorkspaceDockGuidance
     {
         if (_installed) return;
         _installed = true;
+        ToolDockControl.TemplateAppliedEvent.AddClassHandler<ToolDockControl>(DockPresentationBindings.BindToolHeader);
         Control.PointerPressedEvent.AddClassHandler<DockControl>((dock, args) =>
         {
             DragPointers.GetOrCreateValue(dock).Pointer = args.Pointer;

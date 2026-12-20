@@ -3,7 +3,6 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
-using Avalonia.Data;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
@@ -123,7 +122,7 @@ public sealed partial class AnalysisPanel
                 }),
                 Width = index == 0 ? new DataGridLength(DisplayTypography.Scale(63)) : new DataGridLength(1, DataGridLengthUnitType.Star),
                 MinWidth = DisplayTypography.Scale(index == 0 ? 56 : Math.Max(68, longest * 8 + 14) + trailingInset),
-                ClipboardContentBinding = new Binding($"[{index}]"),
+                ClipboardContentBinding = TableCellBinding(index),
                 CellTemplate = new FuncDataTemplate<IReadOnlyList<string>>((row, _) =>
                 {
                     var total = row?[0] == "累计";

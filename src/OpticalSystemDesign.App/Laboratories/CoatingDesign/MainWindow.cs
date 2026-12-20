@@ -235,7 +235,7 @@ public sealed partial class MainWindow : Window
         _distribution.SelectionChanged += (_, _) => Changed(); _correlation.SelectionChanged += (_, _) => Changed();
         _varyStructure.IsCheckedChanged += (_, _) => Changed();
         _narrowProtocol.SelectionChanged += (_, _) => Changed();
-        AddCompute("公差复验", () => RunAsync("tolerance"), tolerances);
+        AddCompute("公差复验", "coating-tolerance-metrics", () => RunAsync("tolerance"), tolerances);
         Page("优化与采样", advanced); Page("公差", tolerances);
         Page("表面与评价", BuildDuplexControls());
         Watch(_name, TextBox.TextProperty); Watch(_stopBands, TextBox.TextProperty);
@@ -285,9 +285,10 @@ public sealed partial class MainWindow : Window
         button.Click += (_, _) => TrackOperation(action);
         return button;
     }
-    private void AddCompute(string label, Func<Task> action, Panel panel)
+    private void AddCompute(string label, string icon, Func<Task> action, Panel panel)
     {
         var button = ActionButton(label, action);
+        button.ContentTemplate = LocalIconLabel.Template(icon);
         if (label is "1 生成膜系" or "2 优化" or "结构搜索" or "计算 / 复验" or "公差复验") button.Classes.Add("accent");
         _computeControls.Add(button); panel.Children.Add(button);
     }

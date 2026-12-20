@@ -153,17 +153,17 @@ public sealed partial class MultiConfigurationPanel
             paste: indices => ExecuteOperandAction("PasteMultiConfigurationOperand",
                 () => _configurations.PasteOperandValues(PasteTargets(indices), _operandRevision)),
             pasteCount: indices => PasteTargets(indices).Length, pasteValues: true);
-        toolbar.Children.Add(ActionButton("新增行", "AddMultiConfigurationOperand", () => InsertOperand(null)));
-        toolbar.Children.Add(ActionButton("上移", "MoveMultiConfigurationOperandUp", () => MoveOperand(-1)));
-        toolbar.Children.Add(ActionButton("下移", "MoveMultiConfigurationOperandDown", () => MoveOperand(1)));
-        toolbar.Children.Add(ActionButton("删除行", "RemoveMultiConfigurationOperand", () => RemoveOperands(
+        toolbar.Children.Add(ActionButton("新增行", "action-add", "AddMultiConfigurationOperand", () => InsertOperand(null)));
+        toolbar.Children.Add(ActionButton("上移", "action-move-up", "MoveMultiConfigurationOperandUp", () => MoveOperand(-1)));
+        toolbar.Children.Add(ActionButton("下移", "action-move-down", "MoveMultiConfigurationOperandDown", () => MoveOperand(1)));
+        toolbar.Children.Add(ActionButton("删除行", "action-delete", "RemoveMultiConfigurationOperand", () => RemoveOperands(
             _operandGrid.SelectedItems.OfType<OperandDisplay>().Where(item => item.Row is not null)
                 .Select(item => item.Row!.Number - 1).Order().ToArray())));
         _operandBindingControls.AddRange(toolbar.Children.OfType<Button>().Where(b => b.Name != "AddMultiConfigurationOperand"));
         var editor = new WrapPanel { Orientation = Orientation.Horizontal };
         editor.Children.Add(Label("配置号")); editor.Children.Add(_operandConfiguration);
         editor.Children.Add(_operandValueLabel); editor.Children.Add(_operandValue);
-        var apply = ActionButton("应用数值", "ApplyMultiConfigurationValue", () =>
+        var apply = ActionButton("应用数值", "action-accept", "ApplyMultiConfigurationValue", () =>
         {
             var selected = _operandGrid.SelectedItem as OperandDisplay ?? throw new InvalidOperationException("请先选择多配置操作数行。");
             var configuration = PositiveInteger(_operandConfiguration.Text, "配置号");
@@ -182,10 +182,10 @@ public sealed partial class MultiConfigurationPanel
         });
         _applyOperandValue = apply;
         apply.Classes.Add("accent"); editor.Children.Add(apply);
-        editor.Children.Add(ActionButton("还原输入", "ReloadMultiConfigurationValue", () => { _operandDraft = false; _pickupDraft = false; LoadOperandValue(); }));
+        editor.Children.Add(ActionButton("还原输入", "action-undo", "ReloadMultiConfigurationValue", () => { _operandDraft = false; _pickupDraft = false; LoadOperandValue(); }));
         var variableBar = new WrapPanel { Orientation = Orientation.Horizontal };
-        variableBar.Children.Add(ActionButton("设为变量", "SetMultiConfigurationVariable", () => SetCellVariable(true)));
-        variableBar.Children.Add(ActionButton("取消变量", "ClearMultiConfigurationVariable", () => SetCellVariable(false)));
+        variableBar.Children.Add(ActionButton("设为变量", "optimization-adjust", "SetMultiConfigurationVariable", () => SetCellVariable(true)));
+        variableBar.Children.Add(ActionButton("取消变量", "optimization-variables-clear", "ClearMultiConfigurationVariable", () => SetCellVariable(false)));
         variableBar.Children.Add(new TextBlock { Text = "V = 联合变量；P = 拾取；其他配置无需先激活", VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap });
         _operandEditControls.AddRange(new Control[] { _operandConfiguration, _operandValue, apply });
         _operandNumericControls.AddRange(variableBar.Children.OfType<Button>());
@@ -215,9 +215,10 @@ public sealed partial class MultiConfigurationPanel
         return root;
     }
 
-    private Button ActionButton(string text, string name, Action action)
+    private Button ActionButton(string text, string? icon, string name, Action action)
     {
         var button = new Button { Content = text, Name = name, Margin = new Thickness(4, 2), MinWidth = 72 };
+        if (icon is not null) button.ContentTemplate = LocalIconLabel.Template(icon);
         button.Click += (_, _) => ExecuteOperandAction(name, action);
         return button;
     }

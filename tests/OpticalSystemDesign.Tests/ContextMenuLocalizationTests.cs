@@ -206,6 +206,8 @@ public sealed class ContextMenuLocalizationTests
                     UiLocalization.Apply(initial); Tick(window);
                     button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick(window);
                     Assert.NotNull(opened);
+                    Assert.All(opened.Items.OfType<MenuItem>(), item => Assert.IsType<LocalIcon>(item.Icon));
+                    ScientificIconTests.CheckPopup(opened, $"guide-export-{initial}");
                     var enabled = opened.Items.OfType<MenuItem>().Select(item => item.IsEnabled).ToArray();
                     foreach (var language in new[] { UiLocalization.Chinese, UiLocalization.English, UiLocalization.Japanese })
                     {

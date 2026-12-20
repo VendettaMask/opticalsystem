@@ -282,7 +282,7 @@ public sealed class MeritOperandRowThemeTests
                 Render(window);
                 var wizard = Assert.Single(window.OwnedWindows.OfType<ToleranceWizardWindow>());
                 Render(wizard);
-                Assert.Single(wizard.GetVisualDescendants().OfType<Button>(), button => Equals(button.Content, "确定"))
+                Assert.Single(wizard.GetVisualDescendants().OfType<Button>(), button => button.Name == "GenerateTolerances")
                     .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Render(window);
                 var panel = Assert.Single(window.GetVisualDescendants().OfType<TolerancingPanel>());

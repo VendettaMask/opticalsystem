@@ -35,10 +35,10 @@ public sealed partial class AutonomousTopologyWindow
     {
         var root = new Grid { RowDefinitions = new("Auto,Auto,Auto,*,Auto"), RowSpacing = 6, Margin = new Thickness(8), MinHeight = 380 };
         var bar = new WrapPanel { Orientation = Orientation.Horizontal };
-        _structureRefresh = Command("AutonomousStructureRefresh", "刷新结构", () => StructurePendingLoad = RequestStructureDisplayAsync(true));
-        Command("AutonomousStructureFit", "重置视图", _structurePlot.Fit, navigation: true);
-        Command("AutonomousStructureMinus", "−", () => _structurePlot.ZoomBy(.8), navigation: true);
-        Command("AutonomousStructurePlus", "+", () => _structurePlot.ZoomBy(1.25), navigation: true);
+        _structureRefresh = Command("AutonomousStructureRefresh", "刷新结构", "action-recalculate", () => StructurePendingLoad = RequestStructureDisplayAsync(true));
+        Command("AutonomousStructureFit", "重置视图", "action-fit-view", _structurePlot.Fit, navigation: true);
+        Command("AutonomousStructureMinus", "−", "action-zoom-out", () => _structurePlot.ZoomBy(.8), navigation: true);
+        Command("AutonomousStructurePlus", "+", "action-zoom-in", () => _structurePlot.ZoomBy(1.25), navigation: true);
         root.Children.Add(bar); Grid.SetRow(_structureTitle, 1); root.Children.Add(_structureTitle);
         var legend = new ScrollViewer { Content = _structureLegend, MaxHeight = 64, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled };
         Grid.SetRow(legend, 2); root.Children.Add(legend);
@@ -59,9 +59,12 @@ public sealed partial class AutonomousTopologyWindow
         Grid.SetRow(_structureHint, 4); root.Children.Add(_structureHint);
         return root;
 
-        Button Command(string id, string label, Action action, bool navigation = false)
+        Button Command(string id, string label, string icon, Action action, bool navigation = false)
         {
-            var button = Named(new Button { Content = label, Margin = new Thickness(0, 0, 6, 4) }, id);
+            var button = Named(new Button { Margin = new Thickness(0, 0, 6, 4) }, id);
+            button.Content = id is "AutonomousStructurePlus" or "AutonomousStructureMinus"
+                ? new LocalIcon { IconName = icon, Width = 16, Height = 16 }
+                : new LocalIconLabel(icon, label);
             AutomationProperties.SetName(button, UiLocalization.Text(id.EndsWith("Plus", StringComparison.Ordinal) ? "放大"
                 : id.EndsWith("Minus", StringComparison.Ordinal) ? "缩小" : label));
             button.Click += (_, _) => action(); bar.Children.Add(button);

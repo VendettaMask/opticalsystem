@@ -18,6 +18,8 @@ internal static class LumenTheme
 
     public static ThemePalette Palette { get; } = ThemePalette.DarkOpticStudio with
     {
+        TaskSurface = C("#0C303A"),
+        TaskSignal = ScientificIconPalette.LumenHud.Signal,
         Surface = C("#0A1419"),
         SubtleSurface = C("#0D1C22"),
         SettingsSurface = C("#0C181D"),

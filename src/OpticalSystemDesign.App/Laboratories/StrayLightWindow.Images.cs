@@ -8,6 +8,7 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Platform.Storage;
+using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.Application.Services;
 using OpticalSystemDesign.Core.Serialization;
@@ -28,8 +29,8 @@ internal sealed partial class StrayLightWindow
 
     private Control BuildImages()
     {
-        var import = new Button { Content = "导入像面参考图", Name = "stray-import" };
-        var reset = new Button { Content = "使用测试图" };
+        var import = new Button { ContentTemplate = LocalIconLabel.Template("file-import-image"), Content = "导入像面参考图", Name = "stray-import" };
+        var reset = new Button { ContentTemplate = LocalIconLabel.Template("optical-examples"), Content = "使用测试图" };
         var bar = new WrapPanel();
         foreach (var c in new Control[] { import, reset, new TextBlock { Text = "白点 (W/m²)", VerticalAlignment = VerticalAlignment.Center }, _white, _all })
         {

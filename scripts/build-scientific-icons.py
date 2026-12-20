@@ -80,8 +80,27 @@ ACTION_PREFIXES=('arrow','chevron','check','x','plus','minus','play','pause','sk
 FRAME_PREFIXES=('file','folder','book','notebook','clipboard','calendar','panel','table','layout','monitor','screen','app-window','rectangle','square','circle','badge','mail','message','ticket','database','hard-drive','save','printer','image','camera')
 DATA_PREFIXES=('chart','axis','grid','rows','columns','list','network','workflow','git-','route','scan','focus','target','telescope','microscope','aperture')
 
+# The source paths join the two legs or halves. Keep the original 24-grid
+# coordinates so the split strokes meet at the existing vertices.
+SPLIT_PATHS = {
+    'chevron-down': ('M6 9l6 6', 'M12 15l6-6'),
+    'chevron-right': ('M9 6l6 6', 'M15 12l-6 6'),
+    'activity': ('M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L12 12',
+                 'M12 12L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2'),
+    'folder': ('M4 3a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2',
+               'M20 6h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4'),
+    'zap': ('M11 14H4a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10',
+            'M13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14')
+}
+
 def roles(name,nodes):
     """Assign frames to structure, actions/data to signal, and small landmarks to secondary."""
+    # Keep axes, slider rails and outlines distinct from their moving parts.
+    if name in SPLIT_PATHS: return ['structure', 'signal']
+    frames = {'gauge': (1,), 'scaling': (0,), 'box': (0,), 'blend': (0,), 'x': (0,),
+              'layers': (1, 2), 'move': (0, 3), 'ruler': (0,), 'sliders-horizontal': (0, 1, 4, 5, 6, 8)}
+    if name in frames:
+        return ['structure' if i in frames[name] else 'signal' for i in range(len(nodes))]
     if name.startswith(ACTION_PREFIXES):return ['signal']*len(nodes)
     if name.startswith(FRAME_PREFIXES):
         # The pinned catalog stores the enclosing outline first; remaining nodes are the named feature.
@@ -102,6 +121,8 @@ def roles(name,nodes):
     return result
 
 for name,nodes in sorted(catalog.items()):
+    if name in SPLIT_PATHS:
+        nodes = [('path', {'d': path}) for path in SPLIT_PATHS[name]]
     root=ET.Element(N+'svg',{'width':'32','height':'32','viewBox':'0 0 32 32','role':'img','aria-label':name})
     ET.SubElement(root,N+'title').text=name
     ET.SubElement(root,N+'style').text=CSS

@@ -90,7 +90,7 @@ internal sealed partial class NonSequentialDetectorViewerPanel
             UpdateDatabaseTip();
             InvalidateSelection();
         };
-        var open = AnalysisPanel.CreateSettingsFooterButton("打开");
+        var open = AnalysisPanel.CreateSettingsFooterButton("打开", "file-open");
         open.Margin = new Thickness(6, 0, 0, 0);
         open.Click += async (_, _) =>
         {
@@ -171,25 +171,25 @@ internal sealed partial class NonSequentialDetectorViewerPanel
         };
         var footer = new WrapPanel { Orientation = Orientation.Horizontal, Children = { _automatic } };
         _automatic.Margin = new Thickness(0, 4, 12, 4);
-        Button ActionButton(string text, string name, Func<Task> action)
+        Button ActionButton(string text, string icon, string name, Func<Task> action)
         {
-            var button = AnalysisPanel.CreateSettingsFooterButton(text);
+            var button = AnalysisPanel.CreateSettingsFooterButton(text, icon);
             button.Name = "Detector" + name;
             button.Click += async (_, _) => await action();
             footer.Children.Add(button);
             return button;
         }
-        var apply = ActionButton("应用", "Apply", RefreshViewAsync);
+        var apply = ActionButton("应用", "action-accept", "Apply", RefreshViewAsync);
         apply.IsEnabled = false;
-        ActionButton("确定", "Ok", async () =>
+        ActionButton("确定", "action-accept", "Ok", async () =>
         {
             if (ReadSettings() != _applied || _applyTimer.IsEnabled) await RefreshViewAsync();
             if (!_disposed) _settingsHost.IsVisible = false;
         });
-        ActionButton("取消", "Cancel", CloseSettingsAsync);
-        ActionButton("保存", "Save", () => PresetAsync(save: true));
-        ActionButton("载入", "Load", () => PresetAsync(save: false));
-        ActionButton("重置", "Reset", () => SetDraftAsync(_defaults with { Detector = (_detector.SelectedItem as DetectorChoice)?.Id }));
+        ActionButton("取消", "x", "Cancel", CloseSettingsAsync);
+        ActionButton("保存", "file-save", "Save", () => PresetAsync(save: true));
+        ActionButton("载入", "file-open", "Load", () => PresetAsync(save: false));
+        ActionButton("重置", "action-reset-view", "Reset", () => SetDraftAsync(_defaults with { Detector = (_detector.SelectedItem as DetectorChoice)?.Id }));
         _automatic.IsCheckedChanged += async (_, _) =>
         {
             apply.IsEnabled = _automatic.IsChecked != true;

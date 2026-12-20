@@ -79,14 +79,14 @@ public sealed partial class TolerancingRunWindow : Window
             UpdateCompensationControls();
         UpdateModeControls();
 
-        var run = Button("运行");
+        var run = Button("运行", "action-run");
         run.Classes.Add("accent");
         run.Click += (_, _) => SubmitOptions();
-        var cancel = Button("取消");
+        var cancel = Button("取消", "x");
         cancel.Click += (_, _) => Close(null);
-        var apply = Button("应用设置");
+        var apply = Button("应用设置", "action-accept");
         apply.Click += (_, _) => SubmitOptions(applyOnly: true);
-        var reset = Button("重置");
+        var reset = Button("重置", "action-reset-view");
         reset.Click += (_, _) => Apply(DefaultOptions());
 
         var tabs = new TabControl
@@ -324,9 +324,10 @@ public sealed partial class TolerancingRunWindow : Window
         IsChecked = value
     };
 
-    private static Button Button(string text) => new()
+    private static Button Button(string text, string icon) => new()
     {
         Content = text,
+        ContentTemplate = LocalIconLabel.Template(icon),
         MinWidth = 96
     };
 

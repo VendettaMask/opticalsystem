@@ -1,13 +1,15 @@
 # 科学图标与风格规范 1.3
 
-当前[完整图库](index.html)展示全部225款语义图形及336处功能与状态；普通、黑洞、像素保留基础图形，光域与异世界各有225款独立造型。
+[离线图库](index.html)可切换五个主题。选择“普通 · 浅蓝底”可查看加深后的轮廓、动作与参考色。查看[实际功能区与验证结果](../../../validation/rechecks/2026-12-20/icon-contrast/README.md)。
 
-- [1.3 基础风格规范 Word](图标风格规范.docx)
-- [1.3 基础风格规范网页](图标风格规范.html)
-- [逐项设计说明](设计说明.html)
-- [当前完整离线图库与五主题 SVG 包](scientific-outline-1.3.zip)
-- [历史基础重绘包 1.2](scientific-outline-1.2.zip)
+[五主题 SVG 包](scientific-outline-1.3.zip)含 236 款专用图形和 25 款用于功能区、菜单和子窗口的 Lucide 图形，附原始许可。每个主题有 261 份常态 SVG。普通主题另有 261 份浅蓝底导出，放在 `tinted/` 下。光域和异世界各有 236 份专用主题母版。原有 PNG 为历史截图。
 
-光域采用钢铁侠式科技 HUD；异世界保持剑与魔法世界观，包含魔导书、卷轴、法阵、符文与古典炼金器具。后续修改须同步功能图形、五主题适配、规范、图库、SVG包和记录，现行仓库契约见[语义规范](../../ICON_SEMANTIC_DESIGN.md)。
+子窗口工具栏的功能按钮沿用分析区的双色图标，保留原有文字。分页、缩放等原有符号按钮保留紧凑尺寸。[子窗口工具栏实测](../../../validation/rechecks/2026-12-20/child-toolbars/README.md)
 
-2026-11-08 图库新增三维 FFT MTF、二维视场 FFT MTF、二维惠更斯 MTF、二维视场几何 MTF。当前 ZIP 包含 1,125 份五主题普通状态 SVG、基础与主题母版和总图。Word 与网页基础规范、历史截图记录 2026-11-03 基线。当前入口清单见[功能与图标对应表](功能与图标对应表.csv)，新增分析及其验证见[本轮回执](../../../validation/rechecks/2026-11-08/analysis-pages-workbench/README.md)。
+下拉菜单和子菜单中的功能项配双色图标。右键菜单保留已有图标，原有纯文字项保持原样。普通参数列表、分隔线、单选标记、快捷键及子菜单箭头保持原样。[下拉菜单实测](../../../validation/rechecks/2026-12-20/dropdown-icons/README.md)
+
+- [Word 规范](图标风格规范.docx)和[网页规范](图标风格规范.html)
+- [逐项设计说明](设计说明.html)和[功能与图标对应表](功能与图标对应表.csv)
+- [主题配色](theme-colors.json)与[图标语义规范](../../ICON_SEMANTIC_DESIGN.md)
+
+[1.2 图包](scientific-outline-1.2.zip)保留首次批量重绘结果。1.3 随后加入[四款 MTF 图形](../../../validation/rechecks/2026-11-08/analysis-pages-workbench/README.md)和[十一款表面分析图形](surface-analysis.html)。本次统一分色后的图包已合并这些增补。

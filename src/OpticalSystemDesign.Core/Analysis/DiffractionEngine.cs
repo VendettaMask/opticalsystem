@@ -171,6 +171,14 @@ public static partial class DiffractionEngine
         if (wavelengths.Count == 0) throw new ArgumentException("No selected wavelengths.", nameof(wavelengths));
         var reference = referenceWavelength ?? wavelengths.FirstOrDefault(w => w.IsPrimary) ?? wavelengths[0];
         var shortestIndex = Enumerable.Range(0, wavelengths.Count).MinBy(i => wavelengths[i].Nanometers);
+#if OPTICAL_APPLE_METAL
+        if (wavelengths.Count > 1 && !usePolarization && !optic.ImageSpaceAfocal && croppedOutputSize is null
+            && zemaxFftSampling && cellCenteredPupil && ignoreScalarTransmission && interpolateScalarPupilAmplitude
+            && MetalAnalysisDevice.SpectrumCapacity(pupilSampling, gridSize, axes: false) is >= 2 and var capacity
+            && (wavelengths.Count <= capacity || wavelengths.Count <= 64 && !MetalAnalysisDevice.PreviousSchedule.Value))
+            return PsfSpectrumBatch(optic, field, wavelengths, shortestIndex, reference, pupilSampling, gridSize,
+                imageDelta, ignoreOpd, aimAtStop, capacity);
+#endif
         var shortest = Compute(wavelengths[shortestIndex], imageDelta);
         // Negative delta explicitly requests an unstretched pupil at every wavelength.
         // Otherwise choose the shortest selected wavelength's default pitch before
@@ -244,6 +252,9 @@ public static partial class DiffractionEngine
         int? croppedOutputSize = null,
         Action<WavefrontResult>? observeWavefront = null,
         bool separatedWindow = false,
+#if OPTICAL_APPLE_METAL
+        List<MetalAnalysisDevice.SpectrumPlane>? spectrum = null,
+#endif
         bool interpolateNativePupil = true)
     {
         if (croppedOutputSize is { } crop)
@@ -377,98 +388,145 @@ public static partial class DiffractionEngine
                     || sample.Py != grid.YCoordinate(index / pupilSampling)).Any())
                 throw new InvalidOperationException("FFT PSF prepared polarization nodes, coating or bulk-absorption model do not match the computation request.");
         }
+#if OPTICAL_APPLE_METAL
+        MetalAnalysisDevice.PsfObserver.Value?.Invoke(MetalAnalysisDevice.PsfStep.Pupil);
+#endif
         var wavefront = preparedWavefront ?? WavefrontEngine.GenerateChiefRayGrid(
             optic, field, wavelength, grid, pupilAimAtStop, referenceWavelength, referenceSphere,
+#if OPTICAL_APPLE_METAL
+            transientSpectrum: spectrum is not null && observeWavefront is null && !MetalAnalysisDevice.PreviousSchedule.Value,
+#endif
             allowGeometricReference: !usePolarization, useSystemFocalReference: false);
-        if (ignoreScalarTransmission && !usePolarization && preparedWavefront is null)
-        {
-            // The frozen native scalar FFT captures exclude transmission when
-            // polarization is off. Keep launch apodization and traced acceptance;
-            // preserve prepared amplitudes and rays absent from the final trace.
-            wavefront = wavefront with
-            {
-                Samples = wavefront.Samples.Select(sample => sample.Intensity > 0
-                    && sample.LaunchIntensity is { } launch
-                    ? sample with { Intensity = launch }
-                    : sample).ToArray()
-            };
-        }
-        var interpolationSampling = grid.SourceGrid?.SampleCount ?? pupilSampling;
-        if (interpolateNativePupil && zemaxFftSampling && interpolationSampling >= 32
-            && (interpolationSampling & (interpolationSampling - 1)) == 0)
-        {
-            if (interpolateScalarPupilAmplitude)
-                wavefront = InterpolateFftPupilAmplitude(wavefront, grid);
-            if (!ignoreOpd)
-                wavefront = InterpolateFftPupilPhase(wavefront, grid);
-        }
-        observeWavefront?.Invoke(wavefront);
-        var polarization = usePolarization
-            ? preparedPolarization ?? JonesPupilEngine.Generate(
-                    optic,
-                    field,
-                    wavelength,
-                    pupilSampling,
-                    useFresnelCoatings: true,
-                    cellCentered: cellCenteredPupil,
-                    aimAtStop: pupilAimAtStop,
-                    pupilGridStretch: pupilGridStretch,
-                    zemaxCentered: zemaxFftSampling)
-            : null;
         var (tangentialFNumber, sagittalFNumber) = directionalAxes;
-        var pupil = BuildComplexPupilCore(
-            wavefront,
-            polarization,
-            pupilSampling,
-            wavelength,
-            tangentialFNumber,
-            sagittalFNumber,
-            cellCenteredPupil,
-            defocusMillimeters,
-            pupilGridStretch,
-            ignoreOpd,
-            zemaxCentered: zemaxFftSampling);
+        Complex[,] pupil;
+        FftPupilSampling phaseSampling;
+        int nonzeroCount;
+        double idealAmplitude;
+#if OPTICAL_APPLE_METAL
+        // Small focal PSFs still benefit from ordered assembly when
+        // the launches themselves are too few to submit to Metal.
+        if (pupilSampling is < 32 or > 1024 || preparedWavefront is not null || usePolarization
+            || optic.ImageSpaceAfocal || observeWavefront is not null || defocusMillimeters != 0
+            || AnalysisGpuSession.Current?.UseOrderedPupil(pupilSampling) != true
+            || !TryAssembleMetalPupil(wavefront, grid, ignoreScalarTransmission, ignoreOpd,
+                interpolateNativePupil && zemaxFftSampling, interpolateScalarPupilAmplitude,
+                out pupil, out phaseSampling, out nonzeroCount, out idealAmplitude))
+#endif
+        {
+            if (ignoreScalarTransmission && !usePolarization && preparedWavefront is null)
+            {
+                // The frozen native scalar FFT captures exclude transmission when
+                // polarization is off. Keep launch apodization and traced acceptance;
+                // preserve prepared amplitudes and rays absent from the final trace.
+                wavefront = wavefront with
+                {
+                    Samples = wavefront.Samples.Select(sample => sample.Intensity > 0
+                        && sample.LaunchIntensity is { } launch
+                        ? sample with { Intensity = launch }
+                        : sample).ToArray()
+                };
+            }
+            var interpolationSampling = grid.SourceGrid?.SampleCount ?? pupilSampling;
+            if (interpolateNativePupil && zemaxFftSampling && interpolationSampling >= 32
+                && (interpolationSampling & (interpolationSampling - 1)) == 0)
+            {
+                if (interpolateScalarPupilAmplitude)
+                    wavefront = InterpolateFftPupilAmplitude(wavefront, grid);
+                if (!ignoreOpd)
+                    wavefront = InterpolateFftPupilPhase(wavefront, grid);
+            }
+            observeWavefront?.Invoke(wavefront);
+            var polarization = usePolarization
+                ? preparedPolarization ?? JonesPupilEngine.Generate(
+                        optic,
+                        field,
+                        wavelength,
+                        pupilSampling,
+                        useFresnelCoatings: true,
+                        cellCentered: cellCenteredPupil,
+                        aimAtStop: pupilAimAtStop,
+                        pupilGridStretch: pupilGridStretch,
+                        zemaxCentered: zemaxFftSampling)
+                : null;
+            pupil = BuildComplexPupilCore(
+                wavefront,
+                polarization,
+                pupilSampling,
+                wavelength,
+                tangentialFNumber,
+                sagittalFNumber,
+                cellCenteredPupil,
+                defocusMillimeters,
+                pupilGridStretch,
+                ignoreOpd,
+                zemaxCentered: zemaxFftSampling);
+            phaseSampling = FftPupilSampling.Assess(wavefront, grid, pupil, sample =>
+                (ignoreOpd ? 0 : sample.OpdWaves) + DefocusOpdWaves(sample, wavelength, defocusMillimeters, wavefront));
+            nonzeroCount = pupil.Cast<Complex>().Count(value => value.Magnitude > 0);
+            idealAmplitude = pupil.Cast<Complex>().Sum(value => value.Magnitude);
+        }
         complexPupil = pupil;
-        var phaseSampling = FftPupilSampling.Assess(wavefront, grid, pupil, sample =>
-            (ignoreOpd ? 0 : sample.OpdWaves) + DefocusOpdWaves(sample, wavelength, defocusMillimeters, wavefront));
-
-        var nonzeroCount = pupil.Cast<Complex>().Count(value => value.Magnitude > 0);
         if (nonzeroCount == 0)
         {
             throw new AnalysisDataUnavailableException("FFT PSF", "no illuminated pupil samples reached the image surface");
         }
         var normalization = (double)nonzeroCount * nonzeroCount;
         // The zero-phase coherent sum preserves the actual illuminated mask and
-        // amplitudes. A Gaussian pupil's ideal peak differs from a uniform pupil's;
-        // callers displaying Strehl need this reference, not the measured PSF peak.
-        var idealAmplitude = pupil.Cast<Complex>().Sum(value => value.Magnitude);
+        // amplitudes. A Gaussian pupil's ideal peak differs from a uniform pupil's.
         var unaberratedPeakRatio = idealAmplitude * idealAmplitude / normalization;
-        Complex[,] shifted;
-        if (croppedOutputSize is { } readout)
+        var outputSize = croppedOutputSize ?? gridSize;
+#if OPTICAL_APPLE_METAL
+        MetalAnalysisDevice.PsfObserver.Value?.Invoke(MetalAnalysisDevice.PsfStep.Fourier);
+#endif
+        double[,]? psf;
+#if OPTICAL_APPLE_METAL
+        if (spectrum is not null)
         {
-            var first = -(readout - 1) / 2;
-            shifted = separatedWindow ? FourierTransformWindow(pupil, gridSize, first, first, readout, readout)
-                : FourierTransformCropped(pupil, gridSize, readout, zemaxFftSampling);
+            // Retain the pupil and its exact scale. PSF writes the image
+            // before publication. MTF consumes metadata and both axes only.
+            var plane = new MetalAnalysisDevice.SpectrumPlane(pupil, normalization, croppedOutputSize is null ? gridSize : 0);
+            spectrum.Add(plane);
+            psf = plane.Image;
         }
         else
+#endif
+            psf = croppedOutputSize is null && gridSize >= 128 && IsPowerOfTwo(gridSize)
+                ? AnalysisGpuSession.Current?.TryPsf(pupil, gridSize, normalization) : null;
+        if (psf is null)
         {
-            var padded = new Complex[gridSize, gridSize];
-            var offset = (gridSize - pupilSampling) / 2;
-            for (var row = 0; row < pupilSampling; row++)
+            Complex[,] shifted;
+            if (croppedOutputSize is { } readout)
             {
-                for (var column = 0; column < pupilSampling; column++)
-                    padded[row + offset, column + offset] = pupil[row, column];
+                var first = -(readout - 1) / 2;
+                shifted = separatedWindow ? FourierTransformWindow(pupil, gridSize, first, first, readout, readout)
+                    : FourierTransformCropped(pupil, gridSize, readout, zemaxFftSampling);
             }
-            Fft2D(padded);
-            shifted = FftShift(padded);
-        }
-        var outputSize = croppedOutputSize ?? gridSize;
-        var psf = new double[outputSize, outputSize];
-        for (var row = 0; row < outputSize; row++)
-        {
-            for (var column = 0; column < outputSize; column++)
+            else
             {
-                psf[row, column] = shifted[row, column].Magnitude * shifted[row, column].Magnitude / normalization * 100;
+                var padded = new Complex[gridSize, gridSize];
+                var offset = (gridSize - pupilSampling) / 2;
+                for (var row = 0; row < pupilSampling; row++)
+                {
+                    for (var column = 0; column < pupilSampling; column++)
+                        padded[row + offset, column + offset] = pupil[row, column];
+                }
+#if OPTICAL_APPLE_METAL
+                // TryPsf already had its opportunity. Don't enqueue a second
+                // generic FFT after the small request declined a busy device.
+                if (gridSize <= 256 && AnalysisGpuSession.Current is { } && AnalysisGpuSession.IsAppleSilicon)
+                    Fft2DManaged(padded);
+                else
+#endif
+                    Fft2D(padded);
+                shifted = FftShift(padded);
+            }
+            psf = new double[outputSize, outputSize];
+            for (var row = 0; row < outputSize; row++)
+            {
+                for (var column = 0; column < outputSize; column++)
+                {
+                    psf[row, column] = shifted[row, column].Magnitude * shifted[row, column].Magnitude / normalization * 100;
+                }
             }
         }
 
@@ -2316,6 +2374,14 @@ public static partial class DiffractionEngine
         if (size >= 128 && IsPowerOfTwo(size) && AnalysisGpuSession.Current is { } gpu
             && gpu.TryExecute(32L * data.Length + 16L * size, device => device.Fourier(data, ComputationCancellation.Current)))
             return;
+#if OPTICAL_APPLE_METAL
+        Fft2DManaged(data);
+    }
+
+    private static void Fft2DManaged(Complex[,] data)
+    {
+        var size = data.GetLength(0);
+#endif
         var buffer = new Complex[size];
         for (var row = 0; row < size; row++)
         {

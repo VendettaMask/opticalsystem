@@ -9,6 +9,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.CoatingDesign.Engine;
 
@@ -44,13 +45,15 @@ public sealed partial class MainWindow
         var reverse = ActionButton("反转层序", () => EditLayer("reverseAll")); reverse.Content = ToolContent("coating-layer-reverse", "反转"); tools.Children.Add(reverse);
         tools.Children.Add(CommandDivider());
         _lockAllLayers = ActionButton("全部锁定", LockAllLayersAsync); tools.Children.Add(_lockAllLayers);
-        _copyToOtherSide = ActionButton("复制到另一面", CopyToOtherSideAsync); tools.Children.Add(_copyToOtherSide);
+        _copyToOtherSide = ActionButton("复制到另一面", CopyToOtherSideAsync);
+        _copyToOtherSide.ContentTemplate = LocalIconLabel.Template("copy");
+        tools.Children.Add(_copyToOtherSide);
         tools.Children.Add(CommandDivider());
         _materialFlyout = BuildMaterialFlyout(); _thicknessFlyout = BuildThicknessFlyout();
-        var menu = new MenuFlyout(); foreach (var item in EditorMenuItems()) menu.Items.Add(item);
-        _layerToolsMenu = new DropDownButton { Content = "工具…", Flyout = menu, Margin = new(0, 0, 0, 4) };
+        var menu = new MenuFlyout(); foreach (var item in EditorMenuItems(showIcons: true)) menu.Items.Add(item);
+        _layerToolsMenu = new DropDownButton { Content = ToolContent("settings-general", "工具…"), Flyout = menu, Margin = new(0, 0, 0, 4) };
         AutomationProperties.SetName(_layerToolsMenu, "膜层工具"); tools.Children.Add(_layerToolsMenu);
-        var context = new ContextMenu(); foreach (var item in EditorMenuItems()) context.Items.Add(item);
+        var context = new ContextMenu(); foreach (var item in EditorMenuItems(showIcons: false)) context.Items.Add(item);
         _table.ContextMenu = context;
         _table.PointerPressed += (_, e) =>
         {
@@ -191,24 +194,41 @@ public sealed partial class MainWindow
         flyout.Opening += (_, _) => { TextElement.SetFontFamily(content, FontFamily); TextElement.SetFontSize(content, FontSize); };
         return flyout;
     }
-    private IEnumerable<Control> EditorMenuItems()
+    private IEnumerable<Control> EditorMenuItems(bool showIcons)
     {
-        MenuItem Item(string name, Func<Task> action)
-        { var item = UiLocalization.BindMenuItem(new MenuItem(), name); AutomationProperties.SetName(item, name); item.Click += (_, _) => TrackOperation(action); return item; }
-        var undo = Item("撤销", () => { RestoreEditorHistory(false); return Task.CompletedTask; }); _undoCommands.Add(undo); yield return undo;
-        var redo = Item("重做", () => { RestoreEditorHistory(true); return Task.CompletedTask; }); _redoCommands.Add(redo); yield return redo;
+        MenuItem Item(string name, string icon, Func<Task> action)
+        {
+            var item = UiLocalization.BindMenuItem(new MenuItem(), name);
+            if (showIcons) item.Icon = DropDownIcons.Create(icon);
+            AutomationProperties.SetName(item, name);
+            item.Click += (_, _) => TrackOperation(action);
+            return item;
+        }
+
+        var undo = Item("撤销", "action-undo", () => { RestoreEditorHistory(false); return Task.CompletedTask; });
+        _undoCommands.Add(undo);
+        yield return undo;
+        var redo = Item("重做", "action-redo", () => { RestoreEditorHistory(true); return Task.CompletedTask; });
+        _redoCommands.Add(redo);
+        yield return redo;
         yield return new Separator();
-        yield return Item("复制", () => EditLayer("copy")); yield return Item("删除", () => EditLayer("remove"));
-        // Menu commands keep the existing multi-selection move operation available.
-        // The projection reverses physical order, so map directions to the screen.
-        yield return Item("所选上移", () => EditLayer("down")); yield return Item("所选下移", () => EditLayer("up"));
-        yield return Item("复制到剪贴板", () => CopyLayersAsync()); yield return Item("剪切膜层", () => CopyLayersAsync(true)); yield return Item("粘贴膜层", PasteLayersAsync);
+        yield return Item("复制", "copy", () => EditLayer("copy"));
+        yield return Item("删除", "action-delete", () => EditLayer("remove"));
+        // The projection reverses physical order. The icons follow the visible row movement.
+        yield return Item("所选上移", "action-move-up", () => EditLayer("down"));
+        yield return Item("所选下移", "action-move-down", () => EditLayer("up"));
+        yield return Item("复制到剪贴板", "clipboard-copy-text", () => CopyLayersAsync());
+        yield return Item("剪切膜层", "scissors", () => CopyLayersAsync(true));
+        yield return Item("粘贴膜层", "clipboard-paste", PasteLayersAsync);
         yield return new Separator();
-        foreach (var (name, action) in new[] { ("全选", "selectAll"), ("反转层序", "reverse"), ("固定所选", "fix"), ("释放所选", "vary") }) yield return Item(name, () => EditLayer(action));
-        yield return Item("批量厚度", () => { Dispatcher.UIThread.Post(() => _thicknessFlyout!.ShowAt(_layerToolsMenu!)); return Task.CompletedTask; });
-        yield return Item("批量替换材料", () => { Dispatcher.UIThread.Post(() => _materialFlyout!.ShowAt(_layerToolsMenu!)); return Task.CompletedTask; });
-        yield return Item("堆栈公式", ShowStackFormulaAsync);
+        yield return Item("全选", "list-checks", () => EditLayer("selectAll"));
+        yield return Item("反转层序", "coating-layer-reverse", () => EditLayer("reverse"));
+        yield return Item("固定所选", "coating-layer-lock", () => EditLayer("fix"));
+        yield return Item("释放所选", "coating-layer-unlock", () => EditLayer("vary"));
+        yield return Item("批量厚度", "thickness-variables", () => { Dispatcher.UIThread.Post(() => _thicknessFlyout!.ShowAt(_layerToolsMenu!)); return Task.CompletedTask; });
+        yield return Item("批量替换材料", "coating-materials", () => { Dispatcher.UIThread.Post(() => _materialFlyout!.ShowAt(_layerToolsMenu!)); return Task.CompletedTask; });
+        yield return Item("堆栈公式", "calculator", ShowStackFormulaAsync);
         yield return new Separator();
-        yield return Item("表面与评价设置", () => ShowSettingsAsync(4));
+        yield return Item("表面与评价设置", "coating-spectrum", () => ShowSettingsAsync(4));
     }
 }

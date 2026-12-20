@@ -36,10 +36,18 @@ internal sealed class IsekaiThemeStyles : Styles
         Add(new Style(s => Command(s))
         { Setters = { new Setter(Button.ForegroundProperty, paperInk) } });
         CommandTextStyles(paperInk, disabled: false);
-        Add(new Style(s => Command(s).Child().OfType<LocalIcon>())
-        { Setters = { new Setter(LocalIcon.StrokeProperty, new SolidColorBrush(IsekaiTheme.Palette.TextOnAccent)) } });
-        Add(new Style(s => Command(s).Child().OfType<LocalIconLabel>().Child().OfType<LocalIcon>())
-        { Setters = { new Setter(LocalIcon.StrokeProperty, new SolidColorBrush(IsekaiTheme.Palette.TextOnAccent)) } });
+        // Only the command itself is on parchment. Its flyout opens on the dark menu surface.
+        var paperPalette = new ScientificIconPalette(IsekaiTheme.Palette.TextOnAccent, Color.Parse("#76391C"), Color.Parse("#3D502F"));
+        void PaperIcon(Func<Selector?, Selector> selector) => Add(new Style(selector)
+        {
+            Setters =
+            {
+                new Setter(LocalIcon.StrokeProperty, new SolidColorBrush(IsekaiTheme.Palette.TextOnAccent)),
+                new Setter(LocalIcon.SurfacePaletteProperty, paperPalette)
+            }
+        });
+        PaperIcon(s => Command(s).Child().OfType<LocalIcon>());
+        PaperIcon(s => Command(s).Child().OfType<LocalIconLabel>().Child().OfType<LocalIcon>());
         DocumentTextStyles(new SolidColorBrush(Color.Parse("#F4ECE5")), selected: false);
         DocumentTextStyles(paperInk, selected: true);
         DocumentTextStyles(new SolidColorBrush(IsekaiTheme.Palette.TextDisabled), selected: null);

@@ -102,6 +102,6 @@ for theme in ('Lumen','Isekai'):
         (folder/(id_+'.svg')).write_text(ET.tostring(root,encoding='unicode')+'\n',encoding='utf-8',newline='\n')
     profiles.append(dict(theme=theme,count=len(META['usedDrawings']),directStudyDrawings=overrides,palette=PALS[theme],
         grammar='Segmented instrument rings, chamfered panels, exposed steel and cyan signal traces.' if theme=='Lumen' else 'Sword-and-magic world: grimoires, scrolls, runic calibration and alchemical instruments; simple actions retain legible silhouettes.'))
-manifest=dict(version='1.3',usedIcons=221,themeVariants=442,profiles=profiles,unchangedThemes=['Light','Dark','Pixel'],baseMasterCombinedSha256=BASE_HASH.hexdigest())
+manifest=dict(version='1.3',usedIcons=len(META["usedDrawings"]),themeVariants=sum(p["count"] for p in profiles),profiles=profiles,unchangedThemes=['Light','Dark','Pixel'],baseMasterCombinedSha256=BASE_HASH.hexdigest())
 (ASSETS/'Themes/manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
-print(json.dumps(dict(usedIcons=221,variants=442,profiles=['Lumen HUD','Isekai sword-and-magic']),ensure_ascii=False))
+print(json.dumps(dict(usedIcons=manifest["usedIcons"],variants=manifest["themeVariants"],profiles=['Lumen HUD','Isekai sword-and-magic']),ensure_ascii=False))

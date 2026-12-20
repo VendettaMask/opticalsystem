@@ -26,7 +26,7 @@ public sealed partial class MainWindow
         var examples = new MenuFlyout();
         foreach (var preset in ReferenceExamples.Presets)
         {
-            var item = UiLocalization.BindMenuItem(new MenuItem { Tag = preset.MenuLabel }, preset.MenuLabel);
+            var item = UiLocalization.BindMenuItem(new MenuItem { Tag = preset.MenuLabel, Icon = DropDownIcons.Create("coating-stack") }, preset.MenuLabel);
             AutomationProperties.SetName(item, "示例：" + preset.Id);
             item.Click += (_, _) => TrackOperation(() => LoadReferenceExampleAsync(preset.Id));
             examples.Items.Add(item);
@@ -39,7 +39,7 @@ public sealed partial class MainWindow
                      ("窄带滤光片", "示例：窄带", DesignKind.NarrowBand)
                  })
         {
-            var item = UiLocalization.BindMenuItem(new MenuItem { Tag = name }, name);
+            var item = UiLocalization.BindMenuItem(new MenuItem { Tag = name, Icon = DropDownIcons.Create("coating-design") }, name);
             AutomationProperties.SetName(item, automation);
             item.Click += (_, _) => TrackOperation(async () =>
             {
@@ -52,10 +52,12 @@ public sealed partial class MainWindow
         AutomationProperties.SetName(exampleButton, "镀膜示例");
         CommandTip(exampleButton, "选择镀膜示例");
         commands.Children.Add(exampleButton);
-        commands.Children.Add(SettingsMenu("设计", "设计选项", "settings-general", [("设计目标设置", 0), ("介质与膜料设置", 1)],
-            [("生成膜系", "generate"), ("计算 / 复验", "evaluate")]));
-        commands.Children.Add(SettingsMenu("优化", "优化选项", "optimization-wizard", [("优化设置", 2), ("公差设置", 3)],
-            [("优化", "optimize"), ("结构搜索", "search")]));
+        commands.Children.Add(SettingsMenu("设计", "设计选项", "settings-general",
+            [("设计目标设置", 0, "coating-target"), ("介质与膜料设置", 1, "coating-materials")],
+            [("生成膜系", "generate", "coating-stack"), ("计算 / 复验", "evaluate", "action-recalculate")]));
+        commands.Children.Add(SettingsMenu("优化", "优化选项", "optimization-wizard",
+            [("优化设置", 2, "optimization-wizard"), ("公差设置", 3, "coating-tolerance-metrics")],
+            [("优化", "optimize", "optimization-adjust"), ("结构搜索", "search", "search-strategy")]));
         commands.Children.Add(CommandDivider());
         commands.Children.Add(ToolCommand("材料", "材料管理", "materials-library", ManageMaterialsAsync));
         commands.Children.Add(ToolCommand("堆栈几何", "堆栈几何分析", "coating-stack", ShowStackGeometryAsync));
@@ -103,15 +105,16 @@ public sealed partial class MainWindow
         return button;
     }
 
-    private DropDownButton SettingsMenu(string text, string name, string icon, (string Label, int Page)[] pages,
-        (string Label, string Action)[] computations)
+    private DropDownButton SettingsMenu(string text, string name, string icon, (string Label, int Page, string Icon)[] pages,
+        (string Label, string Action, string Icon)[] computations)
     {
         var menu = new MenuFlyout();
-        foreach (var (label, action) in computations)
+        foreach (var (label, action, glyph) in computations)
         {
             var item = UiLocalization.BindMenuItem(new MenuItem
             {
                 Name = "CoatingCompute_" + action,
+                Icon = DropDownIcons.Create(glyph),
                 Tag = label
             }, label);
             AutomationProperties.SetName(item, label);
@@ -120,9 +123,9 @@ public sealed partial class MainWindow
             menu.Items.Add(item);
         }
         menu.Items.Add(new Separator());
-        foreach (var (label, page) in pages)
+        foreach (var (label, page, glyph) in pages)
         {
-            var item = UiLocalization.BindMenuItem(new MenuItem { Tag = label }, label);
+            var item = UiLocalization.BindMenuItem(new MenuItem { Tag = label, Icon = DropDownIcons.Create(glyph) }, label);
             AutomationProperties.SetName(item, label);
             item.Click += async (_, _) => await Guard(() => ShowSettingsAsync(page));
             menu.Items.Add(item);

@@ -97,7 +97,7 @@
   "rules": [
     "先确定功能对象、动作、自变量和方法，再选择图形；不同含义不能只靠颜色区分。",
     "基础语义与网格共享；光域与异世界分别设计主题造型，不能仅换色或机械套同一徽章。",
-    "普通、黑洞及像素保持已确认基础图形；各主题角色色及禁用/强调状态由宿主适配。",
+    "子窗口工具栏和下拉菜单补齐双色功能图标，保留原有文字，右键菜单保持原有图文配置。功能区、菜单和子窗口以轮廓和动作分色，参考点可用辅助色。浅蓝底对比不足时优先加深角色色。强调底可用各主题专属配色，禁用与指定状态保持原义。",
     "18、24、32尺寸检查五主题；只有光域允许本地图标材质，不作用于文字、布局或物理数据。",
     "同步原Word/网页规范、仓库规范、图库、SVG包、功能对应表、记录和长期偏好；直接修正冲突正文。"
   ],
@@ -163,9 +163,52 @@
         "muted": "#2F5169",
         "border": "#17324D"
       }
-    ]
+    ],
+    "tintedSurface": {
+      "key": "LightOnTint",
+      "name": "普通 · 浅蓝底",
+      "structure": "#4C6279",
+      "signal": "#005BC7",
+      "secondary": "#006F76",
+      "surface": "#B4D9FC",
+      "text": "#14324F",
+      "muted": "#334E68",
+      "border": "#90B4D3"
+    },
+    "isekaiPaper": {
+      "structure": "#23180E",
+      "signal": "#76391C",
+      "secondary": "#3D502F"
+    },
+    "onAccent": {
+      "Light": {
+        "structure": "#FFFFFF",
+        "signal": "#92EDFF",
+        "secondary": "#BBF9D6"
+      },
+      "Dark": {
+        "structure": "#160D08",
+        "signal": "#5C2915",
+        "secondary": "#333D2B"
+      },
+      "Isekai": {
+        "structure": "#23180E",
+        "signal": "#4B1306",
+        "secondary": "#15270D"
+      },
+      "Pixel": {
+        "structure": "#0B2239",
+        "signal": "#47081A",
+        "secondary": "#071F23"
+      },
+      "Lumen": {
+        "structure": "#081216",
+        "signal": "#074555",
+        "secondary": "#56370D"
+      }
+    }
   },
-  "currentGallery": "../../../../归档/图标素材/redesigned-icons-20261103/index.html",
+  "currentGallery": "index.html",
   "exampleScope": "Six original tolerance designs. Original svg/ and preview/ are v1.0 references; current five-theme production SVGs are in currentGallery.",
   "independentProfiles": {
     "Lumen": {
@@ -176,7 +219,7 @@
         "chamfered panels",
         "segmented instruments"
       ],
-      "count": 221,
+      "count": 236,
       "materials": "Local fixed-coordinate steel gradient and bounded signal glow; readable monochrome on disabled/emphasis"
     },
     "Isekai": {
@@ -188,7 +231,7 @@
         "runic calibration",
         "classical alchemical instruments"
       ],
-      "count": 221,
+      "count": 236,
       "materials": "Flat role colours; each feature explains the actual function"
     }
   }

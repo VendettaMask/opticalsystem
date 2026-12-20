@@ -57,7 +57,7 @@ internal sealed partial class AnalysisGpuDevice
         data[second] = new GpuFourierValue(even.Real - real, even.Imaginary - imaginary);
     }
 
-    internal void Fourier(Complex[,] data, CancellationToken token = default)
+    public void Fourier(Complex[,] data, CancellationToken token = default)
     {
         var size = data.GetLength(0);
         // Use the scalar FFT's per-stage twiddle recurrence and the same row/column order.

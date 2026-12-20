@@ -129,7 +129,8 @@ internal sealed class TaskProgressHost : Grid
     private void ApplyPresentation(bool compact)
     {
         var signal = compact ? ThemeResourceBindings.TaskSignal : ThemeResourceBindings.TextAccent;
-        _signal.BindThemeResource(LocalIcon.StrokeProperty, signal);
+        if (compact) _signal.Stroke = Brushes.White;
+        else _signal.BindThemeResource(LocalIcon.StrokeProperty, ThemeResourceBindings.TextPrimary);
         _signal.BindThemeResource(LocalIcon.AccentStrokeProperty, signal);
         _indicator.BindThemeResource(TemplatedControl.ForegroundProperty, signal);
         Message.Opacity = compact ? .88 : 1;

@@ -272,11 +272,39 @@ internal static partial class WorkbenchMapper
         };
     }
 
+#if OPTICAL_APPLE_METAL
+    // Materialize every final point before returning. Do not defer per-pixel
+    // allocation to paint, hover, report generation or repeated enumeration.
+    private static AnalysisPointDto[] PsfPoints(PsfIntensityRaster raster)
+    {
+        var points = new AnalysisPointDto[raster.Count];
+        raster.CopyRowRanges((first, end) =>
+        {
+            var axis = raster.Axis;
+            var pixels = raster.Pixels;
+            int i = first * axis.Length;
+            foreach (double y in axis[first..end])
+            {
+                ComputationCancellation.ThrowIfCancellationRequested();
+                foreach (double x in axis)
+                {
+                    points[i] = new(x, y, Value: pixels[i]);
+                    i++;
+                }
+            }
+        });
+        return points;
+    }
+#endif
+
     internal static AnalysisSeriesDto ToSeriesDto(AnalysisSeries series)
     {
         return new AnalysisSeriesDto(
             series.XAxisLabel,
             series.YAxisLabel,
+#if OPTICAL_APPLE_METAL
+            series.Points is PsfIntensityRaster raster ? PsfPoints(raster) :
+#endif
             series.Points.Select(point => new AnalysisPointDto(
                 point.X,
                 point.Y,

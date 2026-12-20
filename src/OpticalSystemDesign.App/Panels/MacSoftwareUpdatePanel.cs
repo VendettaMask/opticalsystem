@@ -2,6 +2,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Services.Updates;
 
@@ -13,10 +14,10 @@ internal sealed class MacSoftwareUpdatePanel : StackPanel, IDisposable
     private readonly Func<Task<bool>> _prepare;
     private readonly Action _closePrepared;
     private readonly Action? _cancelPreparation;
-    private readonly Button _check = new() { Name = "CheckForUpdates", Content = "检查更新" };
-    private readonly Button _download = new() { Name = "DownloadUpdate", Content = "下载更新", IsVisible = false };
-    private readonly Button _install = new() { Name = "InstallUpdate", Content = "安装更新并重启", IsVisible = false };
-    private readonly Button _cancel = new() { Name = "CancelUpdateDownload", Content = "取消更新", IsVisible = false };
+    private readonly Button _check = new() { ContentTemplate = LocalIconLabel.Template("action-search"), Name = "CheckForUpdates", Content = "检查更新" };
+    private readonly Button _download = new() { ContentTemplate = LocalIconLabel.Template("file-import"), Name = "DownloadUpdate", Content = "下载更新", IsVisible = false };
+    private readonly Button _install = new() { ContentTemplate = LocalIconLabel.Template("action-recalculate"), Name = "InstallUpdate", Content = "安装更新并重启", IsVisible = false };
+    private readonly Button _cancel = new() { ContentTemplate = LocalIconLabel.Template("action-stop"), Name = "CancelUpdateDownload", Content = "取消更新", IsVisible = false };
     private readonly CheckBox _tests = new() { Name = "IncludeTestUpdates", Content = "包含测试版", IsChecked = true, VerticalAlignment = VerticalAlignment.Center };
     private readonly TextBlock _version = new() { Name = "LatestVersion", TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _status = new() { Name = "OtaUpdateStatus", TextWrapping = TextWrapping.Wrap };
@@ -38,7 +39,7 @@ internal sealed class MacSoftwareUpdatePanel : StackPanel, IDisposable
         _tests.IsCheckedChanged += (_, _) => { if (!_preparing) _updater.Cancel(); };
         var buttons = new WrapPanel { ItemSpacing = 10, LineSpacing = 10 };
         foreach (var button in new[] { _check, _download, _install, _cancel }) buttons.Children.Add(button);
-        var releases = new Button { Name = "UpdateReleasePage", Content = "打开发布页" };
+        var releases = new Button { ContentTemplate = LocalIconLabel.Template("action-open-link"), Name = "UpdateReleasePage", Content = "打开发布页" };
         releases.Click += async (_, _) =>
         {
             try

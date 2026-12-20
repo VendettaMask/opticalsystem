@@ -246,6 +246,7 @@ public sealed partial class MainWindow
         var ribbonLayer = new Grid();
         ribbonLayer.Children.Add(new ThemeChromeOverlay { Role = ThemeChromeRole.Ribbon, RibbonTabs = tabs });
         ribbonLayer.Children.Add(tabs);
+        _ = new RibbonNavigation(tabs, ribbonLayer);
         ribbonLayer.Children.Add(new ThemeChromeOverlay
         { Role = ThemeChromeRole.Ribbon, RibbonTabs = tabs, ForegroundDecoration = true });
         var ribbon = new Border
@@ -543,6 +544,7 @@ public sealed partial class MainWindow
             var item = new MenuItem
             {
                 Header = displayName,
+                Icon = DropDownIcons.Create("settings-language"),
                 ToggleType = MenuItemToggleType.Radio,
                 IsChecked = string.Equals(UiLocalization.CurrentLanguage, code, StringComparison.Ordinal),
                 MinWidth = 150,

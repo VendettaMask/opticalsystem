@@ -20,8 +20,8 @@ public sealed partial class CameraImagingWindow
 
     private Control BuildSceneSpectraCard()
     {
-        var light = new Button { Name = "camera-import-illuminant", Content = "导入光源光谱" };
-        var material = new Button { Name = "camera-import-reflectance", Content = "导入场景反射率" };
+        var light = new Button { ContentTemplate = LocalIconLabel.Template("file-import"), Name = "camera-import-illuminant", Content = "导入光源光谱" };
+        var material = new Button { ContentTemplate = LocalIconLabel.Template("file-import"), Name = "camera-import-reflectance", Content = "导入场景反射率" };
         light.Click += async (_, _) => { var path = await PickSensorFileAsync("导入光源光谱 CSV", "*.csv"); if (path is not null) await ImportSceneSpectrumFromPathAsync(path, true); };
         material.Click += async (_, _) => { var path = await PickSensorFileAsync("导入场景反射率 CSV", "*.csv"); if (path is not null) await ImportSceneSpectrumFromPathAsync(path, false); };
         return Group("光源与反射率", new Control[]

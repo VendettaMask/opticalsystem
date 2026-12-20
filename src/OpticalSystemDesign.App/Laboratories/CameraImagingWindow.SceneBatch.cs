@@ -31,10 +31,10 @@ public sealed partial class CameraImagingWindow
         ItemsSource = new[] { "高斯同心环 · 旧实验", "面积分层圆盘" },
         SelectedIndex = 1
     };
-    private readonly Button _sceneBatchRun = new() { Name = "camera-scene-batch-run", Content = "生成全幅线性实验" };
-    private readonly Button _sceneBatchReplay = new() { Content = "按冻结条件另存复算" };
-    private readonly Button _sceneBatchOpen = new() { Content = "打开全幅线性实验" };
-    private readonly Button _sceneBatchCancel = new() { Content = "取消" };
+    private readonly Button _sceneBatchRun = new() { ContentTemplate = LocalIconLabel.Template("image-simulation"), Name = "camera-scene-batch-run", Content = "生成全幅线性实验" };
+    private readonly Button _sceneBatchReplay = new() { ContentTemplate = LocalIconLabel.Template("action-recalculate"), Content = "按冻结条件另存复算" };
+    private readonly Button _sceneBatchOpen = new() { ContentTemplate = LocalIconLabel.Template("file-open"), Content = "打开全幅线性实验" };
+    private readonly Button _sceneBatchCancel = new() { ContentTemplate = LocalIconLabel.Template("action-stop"), Content = "取消" };
     private readonly TextBlock _sceneBatchBudget = new() { Name = "camera-scene-batch-budget", TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _sceneBatchInfo = new() { Name = "camera-scene-batch-info", TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _sceneBatchProgress = new() { Name = "camera-scene-batch-progress", TextWrapping = TextWrapping.Wrap };

@@ -3,6 +3,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Services.Updates;
 
@@ -18,9 +19,9 @@ internal sealed class SoftwareUpdatePanel : StackPanel, IDisposable
     private readonly IOtaDownloader _downloader;
     private readonly Func<PreparedOtaUpdate, Task<bool>>? _handoff;
     private readonly Func<string?> _unavailableReason;
-    private readonly Button _download = new() { Name = "DownloadUpdate", Content = "下载更新" };
-    private readonly Button _install = new() { Name = "InstallUpdate", Content = "安装更新并重启", IsVisible = false };
-    private readonly Button _cancel = new() { Name = "CancelUpdateDownload", Content = "取消下载", IsVisible = false };
+    private readonly Button _download = new() { ContentTemplate = LocalIconLabel.Template("file-import"), Name = "DownloadUpdate", Content = "下载更新" };
+    private readonly Button _install = new() { ContentTemplate = LocalIconLabel.Template("action-recalculate"), Name = "InstallUpdate", Content = "安装更新并重启", IsVisible = false };
+    private readonly Button _cancel = new() { ContentTemplate = LocalIconLabel.Template("action-stop"), Name = "CancelUpdateDownload", Content = "取消下载", IsVisible = false };
     private readonly ProgressBar _progress = new() { Name = "UpdateDownloadProgress", Minimum = 0, Maximum = 100, Height = 6, IsVisible = false };
     private readonly TextBlock _otaStatus = new() { Name = "OtaUpdateStatus", TextWrapping = TextWrapping.Wrap, IsVisible = false };
     private CancellationTokenSource? _downloadCancellation;
@@ -29,7 +30,7 @@ internal sealed class SoftwareUpdatePanel : StackPanel, IDisposable
     private string? _checkDownloadReason = "请先检查更新；仅接受具有可信签名的更新包。";
     private bool _downloading;
     private bool _installing;
-    private readonly Button _check = new() { Name = "CheckForUpdates", Content = "检查更新", MinWidth = 100 };
+    private readonly Button _check = new() { ContentTemplate = LocalIconLabel.Template("action-search"), Name = "CheckForUpdates", Content = "检查更新", MinWidth = 100 };
     private readonly TextBlock _latest = new() { Name = "LatestVersion", Text = "—", TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _latestBuild = new() { Name = "LatestUpdateBuild", TextWrapping = TextWrapping.Wrap, IsVisible = false };
     private readonly TextBlock _installer = new() { Name = "ReleaseInstaller", Text = string.Empty, TextWrapping = TextWrapping.Wrap, IsVisible = false };
@@ -78,7 +79,7 @@ internal sealed class SoftwareUpdatePanel : StackPanel, IDisposable
             SetStatus(_checkDownloadReason);
             RefreshOtaActions();
         };
-        var releases = new Button { Name = "UpdateReleasePage", Content = "打开发布页" };
+        var releases = new Button { ContentTemplate = LocalIconLabel.Template("action-open-link"), Name = "UpdateReleasePage", Content = "打开发布页" };
         releases.Click += async (_, _) =>
         {
             try

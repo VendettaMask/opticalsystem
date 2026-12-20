@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.LogicalTree;
 using Avalonia.Platform.Storage;
+using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.Application.Contracts;
 using OpticalSystemDesign.Core.NonSequential;
@@ -29,7 +30,7 @@ internal sealed class NonSequentialDesignWindow : Window
         _compensation = Box("8"), _truncated = Box("0.001");
     private readonly TextBox _results = new() { IsReadOnly = true, AcceptsReturn = true, TextWrapping = Avalonia.Media.TextWrapping.Wrap };
     private readonly TextBlock _status = new() { TextWrapping = Avalonia.Media.TextWrapping.Wrap };
-    private readonly Button _apply = new() { Name = "nsc-design-apply-candidate", Content = "应用通过验证的候选", IsEnabled = false };
+    private readonly Button _apply = new() { ContentTemplate = LocalIconLabel.Template("action-accept"), Name = "nsc-design-apply-candidate", Content = "应用通过验证的候选", IsEnabled = false };
     private readonly List<Control> _editable = [];
     private CancellationTokenSource? _cancellation;
     private NonSequentialDesignResult? _candidate;
@@ -42,12 +43,12 @@ internal sealed class NonSequentialDesignWindow : Window
         _service = service; _document = service.GetDocument(); _identity = service.GetDesignSceneIdentity();
         Title = "非序列优化与公差"; Width = 1220; Height = 820; MinWidth = 800; MinHeight = 600;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        var optimize = Command("运行优化", () => RunAsync(false)); var tolerance = Command("运行公差", () => RunAsync(true));
-        var save = Command("保存方案", SavePlanAsync); var open = Command("读取方案", OpenPlanAsync);
-        var export = Command("导出结果", ExportAsync);
-        var archive = Command("保存完整实验", SaveExperimentAsync);
-        var replay = Command("重放实验", ReplayExperimentAsync);
-        var cancel = new Button { Content = "取消" }; cancel.Click += (_, _) => _cancellation?.Cancel();
+        var optimize = Command("运行优化", "optimization-adjust", () => RunAsync(false)); var tolerance = Command("运行公差", "tolerance-analysis", () => RunAsync(true));
+        var save = Command("保存方案", "file-save", SavePlanAsync); var open = Command("读取方案", "file-open", OpenPlanAsync);
+        var export = Command("导出结果", "file-export", ExportAsync);
+        var archive = Command("保存完整实验", "file-save", SaveExperimentAsync);
+        var replay = Command("重放实验", "action-run", ReplayExperimentAsync);
+        var cancel = new Button { ContentTemplate = LocalIconLabel.Template("action-stop"), Content = "取消", Margin = new Thickness(0, 0, 6, 4) }; cancel.Click += (_, _) => _cancellation?.Cancel();
         _apply.Click += (_, _) =>
         {
             try
@@ -63,8 +64,8 @@ internal sealed class NonSequentialDesignWindow : Window
             catch (Exception e) { _status.Text = e.Message; }
         };
         var bar = new WrapPanel { Orientation = Orientation.Horizontal, Children = { optimize, tolerance, cancel, save, open, export, archive, replay, _apply } };
-        var addVariable = Command("添加变量", () => { AddVariable(); return Task.CompletedTask; });
-        var addTarget = Command("添加目标", () => { AddTarget(); return Task.CompletedTask; });
+        var addVariable = Command("添加变量", "action-add", () => { AddVariable(); return Task.CompletedTask; });
+        var addTarget = Command("添加目标", "edit-target", () => { AddTarget(); return Task.CompletedTask; });
         var settings = new WrapPanel { Orientation = Orientation.Horizontal };
         foreach (var pair in new (string, Control)[] { ("算法", _optimizer), ("最大迭代", _iterations), ("总追迹次数", _evaluations),
             ("总源光线预算", _budget), ("每源射线数", _rays), ("训练种子", _training), ("验证种子", _validation),
@@ -218,9 +219,9 @@ internal sealed class NonSequentialDesignWindow : Window
     }
     private async Task<string?> SaveAsync(string title, string name) => (await StorageProvider.SaveFilePickerAsync(new()
     { Title = title, SuggestedFileName = name, DefaultExtension = "json" }))?.Path.LocalPath;
-    private Button Command(string text, Func<Task> action)
+    private Button Command(string text, string icon, Func<Task> action)
     {
-        var b = new Button { Content = text, Margin = new Thickness(0, 0, 6, 4) };
+        var b = new Button { Content = text, ContentTemplate = LocalIconLabel.Template(icon), Margin = new Thickness(0, 0, 6, 4) };
         b.Click += async (_, _) => { try { await action(); } catch (Exception e) { _status.Text = e.Message; } }; return b;
     }
     private static TextBox Box(string text) => new() { Text = text, Width = 104 };

@@ -361,8 +361,10 @@ public sealed class WorkspaceDockLayoutSerializer
 
     internal static bool HasFloatingContent(IDockWindow window)
     {
+        // A restored dock may still point at a moved page through its default
+        // or focused selection. Only pages in the window's own tree keep it open.
         return window.Layout is not null
-            && WorkspaceDockFactory.EnumerateDockables(window.Layout)
+            && EnumerateStructuralDockables(window.Layout)
                 .Any(dockable => dockable is Document or Tool);
     }
 
@@ -551,7 +553,7 @@ public sealed class WorkspaceDockLayoutSerializer
             : null;
     }
 
-    private static IEnumerable<IDockable> EnumerateStructuralDockables(IRootDock root)
+    internal static IEnumerable<IDockable> EnumerateStructuralDockables(IRootDock root)
     {
         return EnumerateStructuralDockables(root, new HashSet<IDockable>(ReferenceEqualityComparer.Instance));
     }

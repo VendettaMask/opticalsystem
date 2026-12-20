@@ -6,6 +6,21 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <!-- SDK project references can drop the app RID. The Windows packager's
+       global WindowsPackage property also reaches RID-neutral libraries. -->
+  <PropertyGroup Condition="'$(WindowsPackage)' != 'true' And ('$(RuntimeIdentifier)' == 'osx-arm64' Or ('$(RuntimeIdentifier)' == '' And $([MSBuild]::IsOSPlatform('OSX'))))">
+    <IncludeAppleMetal>true</IncludeAppleMetal>
+    <DefineConstants>$(DefineConstants);OPTICAL_APPLE_METAL</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(IncludeAppleMetal)' != 'true'">
+    <Compile Remove="Analysis/Metal/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(IncludeAppleMetal)' == 'true'">
+    <EmbeddedResource Include="Analysis/Metal/Analysis.metal" LogicalName="OpticalSystemDesign.Core.Analysis.metal" />
+    <EmbeddedResource Include="Analysis/Metal/PupilTrace.metal" LogicalName="OpticalSystemDesign.Core.PupilTrace.metal" />
+  </ItemGroup>
+
   <ItemGroup>
     <EmbeddedResource Include="../../third_party/colorimetry/CIE_xyz_1931_2deg.csv" LogicalName="OpticalSystemDesign.Core.Colorimetry.CIE1931.csv" />
     <EmbeddedResource Include="Materials/Data/gradium-catalog.json" LogicalName="OpticalSystemDesign.Core.Materials.Data.gradium-catalog.json" />

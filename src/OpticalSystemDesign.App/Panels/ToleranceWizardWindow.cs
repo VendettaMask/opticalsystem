@@ -58,7 +58,7 @@ public sealed class ToleranceWizardWindow : Window
     public ToleranceWizardWindow(IPrescriptionService prescription)
     {
         _prescription = prescription;
-        Title = "公差数据编辑器";
+        Title = "公差分析向导";
         Width = 960;
         Height = 720;
         MinWidth = 560;
@@ -73,34 +73,28 @@ public sealed class ToleranceWizardWindow : Window
         _startSurface.Value = Math.Min(1, Math.Max(0, surfaces.Count - 1));
         _endSurface.Value = Math.Max(0, surfaces.Count - 2);
 
-        var ok = EditorButton("确定");
-        ok.Classes.Add("accent");
-        ok.Click += (_, _) => Generate();
-        var apply = EditorButton("应用");
-        apply.Click += (_, _) => Generate();
-        var cancel = EditorButton("取消");
+        var generate = EditorButton("生成公差", "tolerance-wizard");
+        generate.Name = "GenerateTolerances";
+        generate.Classes.Add("accent");
+        generate.Click += (_, _) => Generate();
+        var cancel = EditorButton("取消", "x");
+        cancel.IsCancel = true;
         cancel.Click += (_, _) => Close(null);
-        var reset = EditorButton("重置");
+        var reset = EditorButton("重置", "action-reset-view");
         reset.Click += (_, _) =>
         {
             _preset.SelectedIndex = 1;
             ApplyPreset(1);
         };
 
-        var save = EditorButton("保存");
-        save.IsEnabled = false;
-        ControlAvailability.Explain(save, "预设保存由公差数据编辑器统一处理。");
-        var load = EditorButton("载入");
-        load.IsEnabled = false;
-        ControlAvailability.Explain(load, "预设载入由公差数据编辑器统一处理。");
-
         var vendorLabel = Label("供应商");
         var precisionLabel = Label("精度等级");
-        var choosePreset = EditorButton("选择预设");
+        var choosePreset = EditorButton("选择预设", "optical-examples");
+        choosePreset.Click += (_, _) => _preset.IsDropDownOpen = true;
         var presetGrid = new Grid
         {
-            ColumnDefinitions = new ColumnDefinitions("Auto,*,16,Auto,*,16,Auto"),
-            RowDefinitions = new RowDefinitions("Auto"),
+            ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto,Auto,*,Auto,Auto"),
+            ColumnSpacing = 6,
             Children = { vendorLabel, _vendor, precisionLabel, _preset, choosePreset }
         };
         Grid.SetColumn(_vendor, 1);
@@ -130,171 +124,93 @@ public sealed class ToleranceWizardWindow : Window
         _zernikeInputs.Children.Add(_zernikeMaximumTerm);
         Avalonia.Automation.AutomationProperties.SetName(_zernikeMinimumTerm, "Zernike 起始项");
         Avalonia.Automation.AutomationProperties.SetName(_zernikeMaximumTerm, "Zernike 终止项");
-        var surfaceGrid = new Grid
+        var geometry = new StackPanel
         {
-            ColumnDefinitions = new ColumnDefinitions("*,34,*"),
-            RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto"),
-            ColumnSpacing = 18,
-            RowSpacing = 7,
+            Spacing = 7,
             Children =
             {
                 radiusRow,
                 ToleranceRow(_thicknessEnabled, UnitLabel("毫米"), _thickness),
                 ToleranceRow(_conicEnabled, UnitLabel("系数"), _conic),
-                ToleranceRow(_asphereEnabled, UnitLabel("系数"), _asphere),
+                ToleranceRow(_asphereEnabled, UnitLabel("系数"), _asphere)
+            }
+        };
+        var irregularity = new StackPanel
+        {
+            Spacing = 7,
+            Children =
+            {
                 ToleranceRow(_irregularityEnabled, UnitLabel("条纹数"), _irregularity),
-                new StackPanel { Spacing = 4, Children = { _zernikeEnabled, _zernikeInputs } },
-                new StackPanel
-                {
-                    Spacing = 4,
-                    Children = { new TextBlock { Text = "条纹检测波长 (µm)", TextWrapping = TextWrapping.Wrap }, _testWavelength }
-                }
+                _zernikeEnabled, _zernikeInputs,
+                new TextBlock { Text = "条纹检测波长 (µm)", TextWrapping = TextWrapping.Wrap },
+                _testWavelength
             }
         };
-        Grid.SetRow(surfaceGrid.Children[1], 1);
-        Grid.SetRow(surfaceGrid.Children[2], 2);
-        Grid.SetRow(surfaceGrid.Children[3], 3);
-        Grid.SetColumn(surfaceGrid.Children[4], 2);
-        Grid.SetColumn(surfaceGrid.Children[5], 2);
-        Grid.SetRow(surfaceGrid.Children[5], 1);
-        Grid.SetColumn(surfaceGrid.Children[6], 2);
-        Grid.SetRow(surfaceGrid.Children[6], 2);
         Avalonia.Automation.AutomationProperties.SetName(_testWavelength, "条纹检测波长 (µm)");
-        var surfaceToleranceGroup = Group("表面公差", surfaceGrid);
+        var surfaceToleranceGroup = Group("表面公差",
+            new ResponsiveSettingsGrid([geometry, irregularity], 600) { RowSpacing = 7 });
 
-        var lower = new Grid
+        var elements = Group("元件公差", new StackPanel
         {
-            ColumnDefinitions = new ColumnDefinitions("*,*,1.1*"),
-            ColumnSpacing = 8,
+            Spacing = 7,
             Children =
             {
-                Group("元件公差", new StackPanel
-                {
-                    Spacing = 7,
-                    Children =
-                    {
-                        ToleranceRow(_decenterEnabled, UnitLabel("毫米"), _decenter),
-                        ToleranceRow(_tiltEnabled, UnitLabel("度"), _tilt)
-                    }
-                }),
-                Group("折射率公差", new StackPanel
-                {
-                    Spacing = 7,
-                    Children =
-                    {
-                        ToleranceRow(_indexEnabled, UnitLabel(""), _index),
-                        ToleranceRow(_abbeEnabled, UnitLabel("%"), _abbe)
-                    }
-                }),
-                Group("选项", new StackPanel
-                {
-                    Spacing = 7,
-                    Children =
-                    {
-                        FormRow("起始面", _startSurface),
-                        FormRow("终止面", _endSurface),
-                        FormRow("统计分布", _distribution),
-                        FormRow("补偿最小", _compensatorMinimum),
-                        FormRow("补偿最大", _compensatorMaximum),
-                        _compensatorEnabled,
-                        _replaceExisting
-                    }
-                })
+                ToleranceRow(_decenterEnabled, UnitLabel("毫米"), _decenter),
+                ToleranceRow(_tiltEnabled, UnitLabel("度"), _tilt)
             }
-        };
-        Grid.SetColumn(lower.Children[1], 1);
-        Grid.SetColumn(lower.Children[2], 2);
-
-        var buttons = new StackPanel
+        });
+        var materials = Group("折射率公差", new StackPanel
         {
-            Orientation = Orientation.Horizontal,
-            HorizontalAlignment = HorizontalAlignment.Right,
-            Spacing = 6,
-            Children = { ok, apply, cancel, save, load, reset, HelpButton() }
-        };
-
-        var rightContent = new StackPanel
-        {
-            Margin = new Thickness(14, 12, 18, 8),
-            Spacing = 10,
+            Spacing = 7,
             Children =
             {
-                presetGroup,
-                surfaceToleranceGroup,
-                lower,
-                new Border { Height = 1 },
-                buttons
+                ToleranceRow(_indexEnabled, UnitLabel(""), _index),
+                ToleranceRow(_abbeEnabled, UnitLabel("%"), _abbe)
             }
-        };
-        rightContent.Children[3].BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Border);
-
-        var editorContent = new ResponsiveTwoPaneGrid(
-            Navigation(),
-            new ScrollViewer
-            {
-                HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,
-                VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
-                Content = rightContent
-            },
-            "170,0,*",
-            "Auto,0,*",
-            breakpoint: 760);
-
-        var editorGrid = new Grid
+        });
+        var options = Group("选项", new StackPanel
         {
-            RowDefinitions = new RowDefinitions("Auto,*"),
+            Spacing = 7,
             Children =
             {
-                EditorHeader(),
-                editorContent
+                FormRow("起始面", _startSurface),
+                FormRow("终止面", _endSurface),
+                FormRow("统计分布", _distribution),
+                FormRow("补偿最小", _compensatorMinimum),
+                FormRow("补偿最大", _compensatorMaximum),
+                _compensatorEnabled,
+                _replaceExisting
             }
-        };
-        Grid.SetRow(editorGrid.Children[1], 1);
-
-        var operandInner = new Grid
+        });
+        var lower = new ResponsiveSettingsGrid(
+            [new StackPanel { Spacing = 10, Children = { elements, materials } }, options], 620) { RowSpacing = 10 };
+        var form = new ScrollViewer
         {
-            ColumnDefinitions = new ColumnDefinitions("36,130,*"),
-            RowDefinitions = new RowDefinitions("28,32"),
-            Children =
+            Name = "ToleranceWizardParameters",
+            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,
+            VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
+            Content = new StackPanel
             {
-                GridCell("", true),
-                GridCell("类型", true),
-                GridCell("标注", true),
-                GridCell("1", false),
-                GridCell("TOFF ▾", false),
-                GridCell("", false)
+                Margin = new Thickness(14, 8, 18, 8),
+                Spacing = 8,
+                Children = { presetGroup, surfaceToleranceGroup, lower }
             }
         };
-        Grid.SetColumn(operandInner.Children[1], 1);
-        Grid.SetColumn(operandInner.Children[2], 2);
-        Grid.SetRow(operandInner.Children[3], 1);
-        Grid.SetRow(operandInner.Children[4], 1);
-        Grid.SetColumn(operandInner.Children[4], 1);
-        Grid.SetRow(operandInner.Children[5], 1);
-        Grid.SetColumn(operandInner.Children[5], 2);
-
-        var operandGrid = new Border
+        var footer = new Border
         {
-            Margin = new Thickness(0, 0, 14, 14),
-            MinHeight = 72,
-            Child = operandInner
+            Padding = new Thickness(14, 10),
+            BorderThickness = new Thickness(0, 1, 0, 0),
+            Child = new WrapPanel
+            {
+                HorizontalAlignment = HorizontalAlignment.Right,
+                ItemSpacing = 6, LineSpacing = 6,
+                Children = { reset, cancel, generate }
+            }
         };
-        operandGrid.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
-
-        var page = new Grid
-        {
-            RowDefinitions = new RowDefinitions("Auto,*"),
-            Children = { Toolbar(), editorGrid }
-        };
-        Grid.SetRow(editorGrid, 1);
-
-        var root = new Grid
-        {
-            RowDefinitions = new RowDefinitions("*,Auto"),
-            Children = { page, operandGrid }
-        };
-        Grid.SetRow(operandGrid, 1);
-        Content = root;
+        footer.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Surface);
+        footer.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
+        Grid.SetRow(footer, 1);
+        Content = new Grid { RowDefinitions = new("*,Auto"), Children = { form, footer } };
         ThemeChrome.ApplyDialogDecoration(this);
 
         _preset.SelectionChanged += (_, _) => ApplyPreset(_preset.SelectedIndex);
@@ -436,125 +352,6 @@ public sealed class ToleranceWizardWindow : Window
             + $"统计分布：{(_distribution.SelectedIndex == 1 ? "均匀" : "正态，公差极限为 ±2σ")}。";
     }
 
-    private static Border Toolbar()
-    {
-        var toolbar = new Border
-        {
-            Padding = new Thickness(8, 6),
-            BorderThickness = new Thickness(0, 0, 0, 1),
-            Child = new WrapPanel
-            {
-                Orientation = Orientation.Horizontal,
-                ItemSpacing = 6,
-                LineSpacing = 6,
-                Children =
-                {
-                    ToolButton("file-save", "保存", enabled: false),
-                    ToolButton("file-open", "载入", enabled: false),
-                    ToolButton("action-accept", "验证", enabled: false),
-                    ToolButton("tolerance-wizard", "公差分析向导"),
-                    ToolButton("action-reset-view", "重置", enabled: false),
-                    ToolButton("help-topic", "帮助", enabled: false)
-                }
-            }
-        };
-        toolbar.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Surface);
-        toolbar.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
-        return toolbar;
-    }
-
-    private static Button ToolButton(string icon, string text, bool enabled = true)
-    {
-        var button = new Button
-        {
-            Content = new LocalIconLabel(icon, text),
-            MinHeight = 30,
-            Padding = new Thickness(8, 4)
-        };
-        ControlAvailability.Set(button, enabled, text switch
-        {
-            "保存" or "载入" or "验证" => "请在公差数据编辑器中执行此操作。",
-            "重置" => "请使用向导底部的“重置”按钮。",
-            _ => "此向导暂不提供独立帮助窗口。"
-        });
-        return button;
-    }
-
-    private static Border EditorHeader()
-    {
-        var header = new Border
-        {
-            Padding = new Thickness(8, 6),
-            BorderThickness = new Thickness(0, 0, 0, 1),
-            Child = new StackPanel
-            {
-                Orientation = Orientation.Horizontal,
-                Spacing = 8,
-                Children =
-                {
-                    DisabledHeaderButton("⌃"),
-                    new TextBlock
-                    {
-                        Text = "操作数: 1  属性",
-                        FontSize = DisplayTypography.Body,
-                        FontWeight = FontWeight.SemiBold,
-                        VerticalAlignment = VerticalAlignment.Center
-                    },
-                    DisabledHeaderButton("‹"),
-                    DisabledHeaderButton("›")
-                }
-            }
-        };
-        header.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.SubtleSurface);
-        header.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
-        return header;
-    }
-
-    private static Button DisabledHeaderButton(string text)
-    {
-        var button = new Button { Content = text, Width = 34, Height = 30 };
-        ControlAvailability.Set(button, false, "向导中不切换单条公差操作数；请返回公差数据编辑器操作。");
-        return button;
-    }
-
-    private static Border Navigation()
-    {
-        var selected = new Border
-        {
-            Padding = new Thickness(10, 7),
-            Child = new TextBlock
-            {
-                Text = "公差分析向导",
-                FontSize = DisplayTypography.Body,
-                FontWeight = FontWeight.SemiBold
-            }
-        };
-        selected.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.RibbonHover);
-        selected.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.RibbonHoverBorder);
-
-        var nav = new Border
-        {
-            BorderThickness = new Thickness(0, 0, 1, 0),
-            Child = new StackPanel
-            {
-                Margin = new Thickness(0, 6, 0, 0),
-                Children =
-                {
-                    new TextBlock
-                    {
-                        Text = "操作数: 1",
-                        FontSize = DisplayTypography.Body,
-                        Margin = new Thickness(10, 7)
-                    },
-                    selected
-                }
-            }
-        };
-        nav.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Surface);
-        nav.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
-        return nav;
-    }
-
     private static Border Group(string title, Control content)
     {
         var group = new Border
@@ -585,7 +382,7 @@ public sealed class ToleranceWizardWindow : Window
     {
         var row = new Grid
         {
-            ColumnDefinitions = new ColumnDefinitions("76,*"),
+            ColumnDefinitions = new ColumnDefinitions("100,*"),
             ColumnSpacing = 6,
             Children = { Label(label), input }
         };
@@ -597,7 +394,7 @@ public sealed class ToleranceWizardWindow : Window
     {
         var row = new Grid
         {
-            ColumnDefinitions = new ColumnDefinitions("1.45*,0.65*,*"),
+            ColumnDefinitions = new ColumnDefinitions("1.45*,Auto,*"),
             ColumnSpacing = 7,
             Children = { enabled, unit, value }
         };
@@ -613,6 +410,7 @@ public sealed class ToleranceWizardWindow : Window
         {
             Text = text,
             FontSize = DisplayTypography.Body,
+            TextWrapping = TextWrapping.Wrap,
             VerticalAlignment = VerticalAlignment.Center
         };
         label.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextPrimary);
@@ -625,54 +423,21 @@ public sealed class ToleranceWizardWindow : Window
         {
             Text = text,
             FontSize = DisplayTypography.Body,
+            TextWrapping = TextWrapping.Wrap,
             VerticalAlignment = VerticalAlignment.Center
         };
         label.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextSecondary);
         return label;
     }
 
-    private static Button EditorButton(string text) => new()
+    private static Button EditorButton(string text, string icon) => new()
     {
         Content = text,
+        ContentTemplate = LocalIconLabel.Template(icon),
         MinWidth = 88,
         MinHeight = 28,
         Padding = new Thickness(10, 3)
     };
-
-    private static Button HelpButton()
-    {
-        var button = new Button
-        {
-            Content = new OpticalSystemDesign.App.Controls.LocalIcon
-            { IconName = "help-topic", Width = 18, Height = 18 },
-            Width = 30,
-            Height = 28
-        };
-        ControlAvailability.Set(button, false, "此向导暂不提供独立帮助窗口。");
-        return button;
-    }
-
-    private static Border GridCell(string text, bool isHeader)
-    {
-        var cell = new Border
-        {
-            BorderThickness = new Thickness(1),
-            Padding = new Thickness(6, 3),
-            Child = new TextBlock
-            {
-                Text = text,
-                FontSize = DisplayTypography.Body,
-                FontWeight = isHeader ? FontWeight.SemiBold : FontWeight.Normal,
-                TextAlignment = isHeader ? TextAlignment.Center : TextAlignment.Left,
-                VerticalAlignment = VerticalAlignment.Center
-            }
-        };
-        cell.BindThemeResource(
-            Border.BackgroundProperty,
-            isHeader ? ThemeResourceBindings.SubtleSurface : ThemeResourceBindings.Surface);
-        cell.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
-        return cell;
-    }
 
     private static CheckBox Check(string text, bool value)
     {

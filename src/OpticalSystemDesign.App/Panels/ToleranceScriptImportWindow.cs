@@ -19,8 +19,8 @@ internal sealed class ToleranceScriptImportWindow : Window
     private readonly NumericUpDown _travel = new() { Minimum = 0, Maximum = 1_000_000, Increment = .01m, Width = 130 };
     private readonly TextBox _preview = new() { IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap };
-    private readonly Button _apply = new() { Content = "应用脚本映射" };
-    private readonly Button _pick = new() { Content = "选择评价表 ZMX" };
+    private readonly Button _apply = new() { ContentTemplate = LocalIconLabel.Template("action-accept"), Content = "应用脚本映射" };
+    private readonly Button _pick = new() { ContentTemplate = LocalIconLabel.Template("file-open"), Content = "选择评价表 ZMX" };
     private readonly string _script;
     private readonly int _surfaceCount;
     private readonly IReadOnlyList<MultiConfigurationOperandRowDto> _configurationRows;
@@ -54,7 +54,7 @@ internal sealed class ToleranceScriptImportWindow : Window
         _pick.Click += async (_, _) => await PickTablesAsync();
         _travel.ValueChanged += (_, _) => RefreshPreview();
         Avalonia.Automation.AutomationProperties.SetName(_travel, "补偿行程 ± (mm)");
-        var cancel = new Button { Content = "取消" };
+        var cancel = new Button { ContentTemplate = LocalIconLabel.Template("x"), Content = "取消" };
         cancel.Click += (_, _) => Close(null);
         var header = new StackPanel
         {

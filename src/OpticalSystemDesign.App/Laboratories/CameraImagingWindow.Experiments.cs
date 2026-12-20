@@ -21,6 +21,9 @@ public sealed partial class CameraImagingWindow
     private Control BuildExperimentCard()
     {
         var open = new Button { Name = "camera-open-experiment", Content = "打开实验" };
+        DropDownIcons.Decorate(open, "file-open");
+        DropDownIcons.Decorate(_saveExperiment, "file-save");
+        DropDownIcons.Decorate(_recomputeExperiment, "action-recalculate");
         open.Click += async (_, _) =>
         {
             var path = await PickSensorFileAsync("打开相机实验", "*.camera-experiment.zip");

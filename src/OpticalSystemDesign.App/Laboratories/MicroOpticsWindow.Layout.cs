@@ -13,10 +13,11 @@ namespace OpticalSystemDesign.App.Laboratories;
 
 internal sealed partial class MicroOpticsWindow
 {
-    private static Button Command(string id, string title) => new()
+    private static Button Command(string id, string title, string icon) => new()
     {
         Name = "grating-" + id,
         Content = Text(title),
+        ContentTemplate = LocalIconLabel.Template(icon),
         VerticalAlignment = VerticalAlignment.Center,
         HorizontalContentAlignment = HorizontalAlignment.Center
     };
@@ -151,13 +152,13 @@ internal sealed partial class MicroOpticsWindow
     {
         var title = Heading("光栅设计与仿真");
         title.Margin = new Thickness(3, 0, 12, 0);
-        var load = Command("open", "打开设计");
+        var load = Command("open", "打开设计", "file-open");
         load.Click += async (_, _) => await PickFileAsync("open");
-        var examples = Command("examples", "设计示例");
+        var examples = Command("examples", "设计示例", "optical-examples");
         var menu = new MenuFlyout();
         foreach (var (name, design) in MicroOptics.MicroOpticsExamples.Gratings())
         {
-            var item = new MenuItem { Header = Text(name) };
+            var item = new MenuItem { Header = Text(name), Icon = DropDownIcons.Create("optical-examples") };
             BindLanguage(item, () => item.Header = Text(name));
             item.Click += (_, _) =>
             {

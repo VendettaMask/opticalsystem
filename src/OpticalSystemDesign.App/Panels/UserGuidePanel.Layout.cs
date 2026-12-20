@@ -6,6 +6,7 @@ using Avalonia.Layout;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.Styling;
+using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
 
@@ -22,9 +23,9 @@ public sealed partial class UserGuidePanel
     private readonly TextBlock _guideSubtitle = new() { FontSize = DisplayTypography.RibbonText, TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _tocHeading = new() { FontSize = DisplayTypography.RibbonText, FontWeight = FontWeight.SemiBold };
     private readonly Expander _inlineContents = new() { Name = "UserGuideInlineContents", IsExpanded = false, HorizontalAlignment = HorizontalAlignment.Stretch };
-    private readonly Button _navigationToggle = new() { Name = "UserGuideNavigationToggle" };
-    private readonly Button _previousChapter = new() { Name = "UserGuidePrevious" };
-    private readonly Button _nextChapter = new() { Name = "UserGuideNext" };
+    private readonly Button _navigationToggle = new() { ContentTemplate = LocalIconLabel.Template("user-guide"), Name = "UserGuideNavigationToggle" };
+    private readonly Button _previousChapter = new() { ContentTemplate = LocalIconLabel.Template("action-previous"), Name = "UserGuidePrevious" };
+    private readonly Button _nextChapter = new() { ContentTemplate = LocalIconLabel.Template("action-next"), Name = "UserGuideNext" };
     private Grid _readerRoot = null!;
     private Border _navigationBorder = null!;
     private Border _tocBorder = null!;
@@ -219,8 +220,8 @@ public sealed partial class UserGuidePanel
     {
         var chapters = _chapters.Where(c => _chapterItems.ContainsKey(c.Id)).ToArray();
         var index = Array.IndexOf(chapters, chapter);
-        _previousChapter.Content = Current(T("← 上一章", "← Previous", "← 前の章"));
-        _nextChapter.Content = Current(T("下一章 →", "Next →", "次の章 →"));
+        _previousChapter.Content = Current(T("上一章", "Previous", "前の章"));
+        _nextChapter.Content = Current(T("下一章", "Next", "次の章"));
         _previousChapter.IsEnabled = index > 0;
         _nextChapter.IsEnabled = index >= 0 && index < chapters.Length - 1;
         ToolTip.SetTip(_previousChapter, _previousChapter.IsEnabled ? null : Current(T("当前筛选中没有上一章", "No previous chapter in this selection", "現在の絞り込みに前の章はありません")));

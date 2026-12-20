@@ -36,13 +36,13 @@ internal sealed partial class NonSequentialRayLibraryWindow : Window
     private readonly AnalysisResultTabs _tabs = new() { Name = "ray-library-tabs", TabStripPlacement = Avalonia.Controls.Dock.Bottom };
     private readonly DataGrid _rays = Table("ray-library-rays");
     private readonly DataGrid _bands = Table("ray-library-bands");
-    private readonly Button _previous = new() { Content = "上一页", Name = "ray-library-previous" };
-    private readonly Button _next = new() { Content = "下一页", Name = "ray-library-next" };
+    private readonly Button _previous = new() { ContentTemplate = LocalIconLabel.Template("action-previous"), Content = "上一页", Name = "ray-library-previous" };
+    private readonly Button _next = new() { ContentTemplate = LocalIconLabel.Template("action-next"), Content = "下一页", Name = "ray-library-next" };
     private readonly TextBlock _pageLabel = DataLabel("ray-library-page");
     private readonly Button _load = Command("coating-spectrum", "载入光谱", "ray-library-load-spectrum");
     private readonly Button _restore = Command("action-undo", "还原光谱", "ray-library-reset");
     private readonly Button _open = Command("file-open", "打开光线文件", "ray-library-open");
-    private readonly Button _closeFile = new() { Content = "关闭光线文件", Name = "ray-library-close-file" };
+    private readonly Button _closeFile = new() { ContentTemplate = LocalIconLabel.Template("x"), Content = "关闭光线文件", Name = "ray-library-close-file" };
     private readonly TextBlock _empty = new()
     {
         Name = "ray-library-empty",

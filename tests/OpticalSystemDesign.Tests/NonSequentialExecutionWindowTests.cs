@@ -6,6 +6,7 @@ using Avalonia.LogicalTree;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Panels;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
@@ -201,6 +202,8 @@ public sealed class NonSequentialExecutionWindowTests
                     Assert.Equal(progress.IsVisible ? 2 : 4, visible.Length);
                     Assert.All(visible, button =>
                     {
+                        var icon = Assert.Single(button.GetVisualDescendants().OfType<LocalIcon>());
+                        if (button == pause) Assert.Equal(variant == "paused" ? "action-run" : "circle-pause", icon.IconName);
                         var point = button.TranslatePoint(default, trace)!.Value;
                         Assert.True(button.Bounds.Width > 0);
                         Assert.InRange(point.X, 0, trace.Bounds.Width - button.Bounds.Width + 0.01);

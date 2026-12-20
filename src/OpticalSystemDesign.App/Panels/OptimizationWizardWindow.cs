@@ -58,9 +58,9 @@ public sealed class OptimizationWizardWindow : Window
 
         _generate.Classes.Add("accent");
         _generate.Click += (_, _) => Generate();
-        var cancel = new Button { Content = "取消", MinWidth = 90 };
+        var cancel = new Button { ContentTemplate = LocalIconLabel.Template("x"), Content = "取消", MinWidth = 90 };
         cancel.Click += (_, _) => Close(false);
-        var reset = new Button { Content = "重置", MinWidth = 90 };
+        var reset = new Button { ContentTemplate = LocalIconLabel.Template("action-reset-view"), Content = "重置", MinWidth = 90 };
         reset.Click += (_, _) => Reset();
 
         var functionCard = Card("优化函数", new StackPanel

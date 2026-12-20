@@ -53,6 +53,7 @@ public sealed class NonSequentialWorkspacePresentationTests
             Window Inspect(ContextMenu menu)
             {
                 Assert.True(menu.IsOpen);
+                ScientificIconTests.CheckPopup(menu, ReferenceEquals(menu, panel.ObjectMenu) ? "table-menu" : "tree-menu");
                 var edit = menu.Items.OfType<MenuItem>().Single(i => i.Name == "nsc-edit-properties");
                 edit.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent)); menu.Close(); Tick();
                 return Assert.Single(window.OwnedWindows);
@@ -70,7 +71,20 @@ public sealed class NonSequentialWorkspacePresentationTests
                 Capture(panel, "empty");
                 first.Flyout!.ShowAt(first); Tick();
                 Assert.True(first.Flyout.IsOpen);
+                ScientificIconTests.CheckActionFlyout(first, 1, "nsc-add");
+                var options = Assert.IsType<StackPanel>(Assert.IsType<Flyout>(first.Flyout).Content);
+                var kind = Assert.Single(options.Children.OfType<ComboBox>());
+                var choice = kind.GetVisualDescendants().OfType<TextBlock>().First(t => !string.IsNullOrEmpty(t.Text));
+                Assert.NotEqual(Colors.White, Assert.IsAssignableFrom<ISolidColorBrush>(choice.Foreground).Color);
                 first.Flyout.Hide(); Tick();
+                var addMenu = Field<Button>("add-menu");
+                addMenu.Flyout!.ShowAt(addMenu); Tick();
+                ScientificIconTests.CheckActionFlyout(addMenu, 1, "nsc-add-toolbar");
+                addMenu.Flyout.Hide(); Tick();
+                var moreMenu = Field<Button>("more-menu");
+                moreMenu.Flyout!.ShowAt(moreMenu); Tick();
+                ScientificIconTests.CheckActionFlyout(moreMenu, 5, "nsc-more");
+                moreMenu.Flyout.Hide(); Tick();
                 panel.ShowObjectTable(true); Tick();
                 Assert.False(Field<Border>("empty-scene").IsVisible);
                 panel.ShowObjectTable(false); Tick();
@@ -87,9 +101,11 @@ public sealed class NonSequentialWorkspacePresentationTests
                 var icons = Field<TreeView>("tree").GetVisualDescendants().OfType<LocalIcon>().Where(i => i.Name == "nsc-category-icon").ToArray();
                 Assert.Equal(4, icons.Select(i => i.IconName).Distinct().Count());
                 Assert.Equal(4, icons.Select(i => Assert.IsAssignableFrom<ISolidColorBrush>(i.Stroke).Color).Distinct().Count());
+                foreach (var icon in icons) ScientificIconTests.AssertVisibleInks(icon, icon.IconName);
                 Capture(panel, "categories");
                 ThemeApplicationService.Apply(Avalonia.Application.Current!, "Dark"); Tick();
                 Assert.Equal(4, icons.Select(i => Assert.IsAssignableFrom<ISolidColorBrush>(i.Stroke).Color).Distinct().Count());
+                foreach (var icon in icons) ScientificIconTests.AssertVisibleInks(icon, icon.IconName);
                 Capture(panel, "categories-dark");
                 ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light"); Tick();
                 var header = Bounds(Field<Border>("navigation-header"));
@@ -119,6 +135,7 @@ public sealed class NonSequentialWorkspacePresentationTests
                 Assert.Equal(model, Bounds(Field<OpticSceneControl>("model")));
                 Assert.Same(floating, panel.OpenObjectProperties());
                 var original = Field<TextBox>("field-objectName").Text;
+                ScientificIconTests.CheckPopup(floating, "properties");
                 Capture(floating, "properties");
                 Click("copy"); Assert.True(Field<Button>("paste").IsEnabled);
                 Field<TextBox>("field-objectName").Text = "draft";
@@ -251,8 +268,10 @@ public sealed class NonSequentialWorkspacePresentationTests
                 var point = cell.TranslatePoint(new Point(5, 6), owner)!.Value;
                 owner.MouseMove(point); owner.MouseDown(point, MouseButton.Right); owner.MouseUp(point, MouseButton.Right); Tick();
                 var command = panel.ObjectMenu.Items.OfType<MenuItem>().Single(m => m.Name == "nsc-move");
+                ScientificIconTests.CheckPopup(panel.ObjectMenu, "selection-menu");
                 command.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent)); panel.ObjectMenu.Close(); Tick();
                 var move = Assert.Single(owner.OwnedWindows);
+                ScientificIconTests.CheckPopup(move, "move-window");
                 move.GetVisualDescendants().OfType<TextBox>().Single(t => t.Name == "nsc-transform-delta-x").Text = "0.125";
                 move.GetVisualDescendants().OfType<Button>().Single(t => t.Name == "nsc-transform-apply")
                     .RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick();

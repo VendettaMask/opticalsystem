@@ -14,7 +14,7 @@ namespace OpticalSystemDesign.App.Laboratories;
 public sealed partial class CameraImagingWindow
 {
     private readonly ComboBox _stageSelector = new() { Name = "camera-stage-selector", MinWidth = 100, HorizontalAlignment = HorizontalAlignment.Stretch, SelectedIndex = 5 };
-    private readonly ToggleButton _stageOverview = new() { Name = "camera-stage-overview", Content = "阶段总览" };
+    private readonly ToggleButton _stageOverview = new() { ContentTemplate = LocalIconLabel.Template("configuration-matrix"), Name = "camera-stage-overview", Content = "阶段总览" };
     private readonly ComboBox _comparisonSelector = Choice("camera-comparison-selector", "并排对照", "固定结果 A", "当前结果 B", "显示 RGB 绝对差 ×4");
     private readonly ComboBox _viewSelector = new() { Name = "camera-view-selector", HorizontalAlignment = HorizontalAlignment.Stretch };
     private readonly OperationStatusBar _activity = new(null, indicatorOnly: true) { Width = 70, IsVisible = false };
@@ -29,6 +29,7 @@ public sealed partial class CameraImagingWindow
     private Control BuildCameraCommandBar(Button import, Control experimentActions)
     {
         _fileActionsContent = new StackPanel { Spacing = 8, MinWidth = 300, MaxWidth = 480, Children = { import, new Separator(), experimentActions } };
+        DropDownIcons.Decorate(import, "file-import-image");
         var fileFlyout = new Flyout { Content = _fileActionsContent };
         fileFlyout.Opening += (_, _) =>
         {
@@ -36,6 +37,7 @@ public sealed partial class CameraImagingWindow
             TextElement.SetFontSize(_fileActionsContent, FontSize); TextElement.SetFontFamily(_fileActionsContent, FontFamily);
         };
         var file = new DropDownButton { Name = "camera-file-menu", Content = "文件", Flyout = fileFlyout, Padding = new(10, 5) };
+        DropDownIcons.Decorate(file, "file-open");
         var actions = new WrapPanel { Orientation = Orientation.Horizontal, Children = { file } };
         file.Margin = new(0, 0, 6, 4);
         foreach (var (button, icon) in new[] { (_run, "action-run"), (_cancel, "action-stop"), (_pin, "action-pin"), (_export, "file-export") })
@@ -143,7 +145,9 @@ public sealed partial class CameraImagingWindow
         _stageScroll.VerticalScrollBarVisibility = overview ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled;
         for (var i = 0; i < _stageViews.Length; i++)
         {
-            var view = _stageViews[i]; view.IsVisible = overview || i == _stageSelector.SelectedIndex; view.MinHeight = overview ? Math.Max(220, FontSize * 12) : 0;
+            var view = _stageViews[i];
+            view.ShowTitle = overview;
+            view.IsVisible = overview || i == _stageSelector.SelectedIndex; view.MinHeight = overview ? Math.Max(220, FontSize * 12) : 0;
             Grid.SetColumn(view, overview ? i % columns : 0); Grid.SetRow(view, overview ? i / columns : 0);
         }
     }
@@ -171,7 +175,15 @@ public sealed partial class CameraImagingWindow
         _comparisons.RowDefinitions = new(string.Join(",", Enumerable.Repeat(stacked ? "Auto" : "*", together ? (3 + columns - 1) / columns : 1)));
         _comparisons.Height = stacked ? double.NaN : Math.Max(1, _comparisonScroll.Bounds.Height);
         _comparisonScroll.VerticalScrollBarVisibility = stacked ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled;
-        for (var i = 0; i < 3; i++) { var view = _comparisonViews[i]; view.IsVisible = together || i == _comparisonSelector.SelectedIndex - 1; view.MinHeight = stacked ? 220 : 0; Grid.SetColumn(view, together ? i % columns : 0); Grid.SetRow(view, together ? i / columns : 0); }
+        for (var i = 0; i < _comparisonViews.Length; i++)
+        {
+            var view = _comparisonViews[i];
+            view.ShowTitle = together;
+            view.IsVisible = together || i == _comparisonSelector.SelectedIndex - 1;
+            view.MinHeight = stacked ? 220 : 0;
+            Grid.SetColumn(view, together ? i % columns : 0);
+            Grid.SetRow(view, together ? i / columns : 0);
+        }
     }
     private static Control Group(string title, Control[] controls)
     {

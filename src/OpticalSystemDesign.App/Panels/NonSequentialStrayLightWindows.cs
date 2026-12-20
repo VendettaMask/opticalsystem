@@ -74,7 +74,9 @@ internal sealed class NonSequentialTraceControlWindow : Window
 {
     private readonly INonSequentialAnalysisService _service;
     private readonly INonSequentialDocumentService _documentService;
-    private readonly Button _pause = new() { Content = "暂停", IsEnabled = false, Name = "nsc-trace-pause" };
+    private static readonly Avalonia.Controls.Templates.FuncDataTemplate<string> PauseIcon = LocalIconLabel.Template("circle-pause");
+    private static readonly Avalonia.Controls.Templates.FuncDataTemplate<string> ResumeIcon = LocalIconLabel.Template("action-run");
+    private readonly Button _pause = new() { ContentTemplate = PauseIcon, Content = "暂停", IsEnabled = false, Name = "nsc-trace-pause" };
     private readonly OperationStatusBar _progress = new("nsc-trace-progress", indicatorOnly: true) { IsVisible = false };
     private readonly DispatcherTimer _progressTimer = new() { Interval = TimeSpan.FromMilliseconds(100) };
     private readonly CheckBox _polarization = new() { Name = "nsc-trace-polarization", Content = "偏振追迹" };
@@ -91,11 +93,11 @@ internal sealed class NonSequentialTraceControlWindow : Window
     private readonly TextBox _path = new() { Name = "nsc-trace-path", PlaceholderText = "自动保存到光线数据库文件夹" };
     private readonly TextBox _filter = new() { Name = "nsc-trace-filter", PlaceholderText = "例如 SEQ(Q1,H3,R3,D8)" };
     private readonly TextBlock _status = new() { TextWrapping = Avalonia.Media.TextWrapping.Wrap, Name = "nsc-trace-status" };
-    private readonly Button _clear = new() { Content = "清空", Name = "nsc-trace-clear" };
-    private readonly Button _append = new() { Content = "追加追迹", Name = "nsc-trace-append" };
-    private readonly Button _start = new() { Content = "清空并追迹", Name = "nsc-trace-start", Classes = { "accent" } };
-    private readonly Button _close = new() { Content = "关闭" };
-    private readonly Button _cancel = new() { Content = "取消", Name = "nsc-trace-cancel" };
+    private readonly Button _clear = new() { ContentTemplate = LocalIconLabel.Template("detector-clear"), Content = "清空", Name = "nsc-trace-clear" };
+    private readonly Button _append = new() { ContentTemplate = LocalIconLabel.Template("ray-path-analysis"), Content = "追加追迹", Name = "nsc-trace-append" };
+    private readonly Button _start = new() { ContentTemplate = LocalIconLabel.Template("action-run"), Content = "清空并追迹", Name = "nsc-trace-start", Classes = { "accent" } };
+    private readonly Button _close = new() { ContentTemplate = LocalIconLabel.Template("x"), Content = "关闭" };
+    private readonly Button _cancel = new() { ContentTemplate = LocalIconLabel.Template("action-stop"), Content = "取消", Name = "nsc-trace-cancel" };
     private readonly StackPanel _fields = new() { Spacing = 8 };
     private readonly Grid _pathGrid = new() { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8 };
     private CancellationTokenSource? _cancellation;
@@ -139,7 +141,7 @@ internal sealed class NonSequentialTraceControlWindow : Window
         ToolTip.SetTip(_polarization, "偏振追迹（Jones / Stokes）");
         ToolTip.SetTip(_coherent, "相干探测（同波长、同相干组）");
         ToolTip.SetTip(_saveDatabase, "取消勾选只保留探测器结果。追加追迹、路径分析和相机分析需要光线数据库。");
-        var browse = new Button { Content = "浏览…" };
+        var browse = new Button { ContentTemplate = LocalIconLabel.Template("folder"), Content = "浏览…" };
         browse.Click += async (_, _) => await BrowseAsync();
         Grid.SetColumn(browse, 1);
         _pathGrid.Children.Add(_path);
@@ -296,6 +298,7 @@ internal sealed class NonSequentialTraceControlWindow : Window
         finally
         {
             _progressTimer.Stop();
+            _pause.ContentTemplate = PauseIcon;
             _pause.Content = UiLocalization.Text("暂停");
             _cancellation = null;
             cancellation.Dispose();
@@ -338,6 +341,7 @@ internal sealed class NonSequentialTraceControlWindow : Window
     private void UpdateTraceProgress()
     {
         if (_service.GetTraceProgress() is not { } progress) return;
+        _pause.ContentTemplate = progress.IsPaused ? ResumeIcon : PauseIcon;
         _pause.Content = UiLocalization.Text(progress.IsPaused ? "继续" : "暂停");
         _progress.ReportProgress(progress.LaunchedRays, progress.TotalSourceRays, "");
         _status.Text = UiLocalization.Text(progress.IsPaused ? "已暂停" : "正在追迹")
@@ -391,7 +395,7 @@ internal sealed partial class NonSequentialRayDatabaseWindow : Window
     private readonly DataGrid _branchGrid = new() { AutoGenerateColumns = false, IsReadOnly = true, Name = "nsc-branch-grid" };
     private readonly TextBox _page = new() { Text = "1", Width = 64 };
     private readonly TextBox _branchId = new() { PlaceholderText = "分支 ID", Width = 100, Name = "nsc-branch-id" };
-    private readonly StackPanel _pageBar;
+    private readonly WrapPanel _pageBar;
     private CancellationTokenSource? _loadCancellation;
     private CancellationTokenSource? _pageCancellation;
     private bool _closed;
@@ -422,7 +426,7 @@ internal sealed partial class NonSequentialRayDatabaseWindow : Window
         {
             if (_grid.SelectedItem is PathRow row) _filter.Text = row.Filter;
         };
-        var apply = new Button { Content = "应用筛选" };
+        var apply = new Button { ContentTemplate = LocalIconLabel.Template("action-search"), Content = "应用筛选" };
         apply.Click += async (_, _) => await LoadAsync(_path);
         var top = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { _filter, apply } };
         Grid.SetColumn(apply, 1);
@@ -433,13 +437,13 @@ internal sealed partial class NonSequentialRayDatabaseWindow : Window
         _branchGrid.Columns.Add(Column("波长 (nm)", nameof(BranchRow.Wavelength), 100));
         _branchGrid.Columns.Add(Column("功率 (W)", nameof(BranchRow.Power), 100));
         _branchGrid.Columns.Add(Column("逐段对象/交互", nameof(BranchRow.Segments), 600));
-        var previous = new Button { Content = "上一页" };
+        var previous = new Button { ContentTemplate = LocalIconLabel.Template("action-previous"), Content = "上一页" };
         previous.Click += (_, _) => ChangePage(-1);
-        var next = new Button { Content = "下一页" };
+        var next = new Button { ContentTemplate = LocalIconLabel.Template("action-next"), Content = "下一页" };
         next.Click += (_, _) => ChangePage(1);
-        var locate = new Button { Content = "定位分支", Name = "nsc-branch-locate" };
+        var locate = new Button { ContentTemplate = LocalIconLabel.Template("action-search"), Content = "定位分支", Name = "nsc-branch-locate" };
         locate.Click += async (_, _) => await LocateBranchAsync();
-        var parent = new Button { Content = "父分支", Name = "nsc-branch-parent" };
+        var parent = new Button { ContentTemplate = LocalIconLabel.Template("action-move-up"), Content = "父分支", Name = "nsc-branch-parent" };
         parent.Click += async (_, _) =>
         {
             if (_branchGrid.SelectedItem is BranchRow row && long.TryParse(row.ParentId, out var id))
@@ -454,10 +458,10 @@ internal sealed partial class NonSequentialRayDatabaseWindow : Window
                 _branchId.Text = row.Id.ToString(CultureInfo.InvariantCulture);
         };
         _branchGrid.DoubleTapped += async (_, _) => await LocateBranchAsync();
-        var pageBar = _pageBar = new StackPanel
+        var pageBar = _pageBar = new WrapPanel
         {
             Orientation = Orientation.Horizontal,
-            Spacing = 8,
+            ItemSpacing = 8, LineSpacing = 4,
             Margin = new Avalonia.Thickness(0, 0, 0, 8),
             Children = { previous, new TextBlock { Text = "页码", VerticalAlignment = VerticalAlignment.Center }, _page, next,
                 _branchId, locate, parent }
@@ -472,7 +476,7 @@ internal sealed partial class NonSequentialRayDatabaseWindow : Window
             },
             SelectedIndex = showPathAnalysis ? 1 : 0
         };
-        var open = new Button { Name = "nsc-database-open", Content = "打开其他文件…" };
+        var open = new Button { ContentTemplate = LocalIconLabel.Template("file-open"), Name = "nsc-database-open", Content = "打开其他文件…" };
         open.Click += async (_, _) =>
         {
             var selected = await _files.OpenAsync(StorageProvider);
@@ -499,7 +503,7 @@ internal sealed partial class NonSequentialRayDatabaseWindow : Window
         };
         if (documentService is not null)
         {
-            var trace = new Button { Name = "nsc-database-trace", Content = "追迹控制", Classes = { "accent" } };
+            var trace = new Button { ContentTemplate = LocalIconLabel.Template("trace-control"), Name = "nsc-database-trace", Content = "追迹控制", Classes = { "accent" } };
             trace.Click += async (_, _) =>
             {
                 await new NonSequentialTraceControlWindow(documentService, _service, _files).ShowDialog(this);

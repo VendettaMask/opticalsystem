@@ -55,7 +55,7 @@ public sealed partial class TolerancingRunWindow
 
     private Control CompensationTab()
     {
-        var add = Button("添加补偿器");
+        var add = Button("添加补偿器", "action-add");
         add.Click += (_, _) => AddCompensator(new(
             _contextSurfaces.FirstOrDefault(surface => surface.Number > 0 && surface.Number < _contextSurfaces.Count - 1 && string.IsNullOrEmpty(surface.Material))?.Number ?? 1,
             ToleranceCompensatorKind.Thickness, -0.1, 0.1));
@@ -82,7 +82,7 @@ public sealed partial class TolerancingRunWindow
         var configurationRow = Row("补偿配置（0=共用）", configuration);
         configurationRow.IsVisible = IsJointScope;
         Avalonia.Automation.AutomationProperties.SetName(stage, "补偿阶段");
-        var remove = Button("删除");
+        var remove = Button("删除", "action-delete");
         var endRow = Row("镜组终止面", end);
         var pivotX = Number(ToDecimal(definition.Pivot?.X ?? 0), -1_000_000, 1_000_000, 0.1m);
         var pivotY = Number(ToDecimal(definition.Pivot?.Y ?? 0), -1_000_000, 1_000_000, 0.1m);

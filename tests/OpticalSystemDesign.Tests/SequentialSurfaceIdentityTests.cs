@@ -21,6 +21,53 @@ public sealed class SequentialSurfaceIdentityTests
 {
     public static Avalonia.AppBuilder BuildAvaloniaApp() => DiagramViewportFitTests.BuildAvaloniaApp();
 
+    [Theory]
+    [InlineData(13)]
+    [InlineData(18)]
+    public async Task LabelColumnFitsDistinctNamesAndKeepsAnExplicitWidthWithKeyboardHints(int fontSize)
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(SequentialSurfaceIdentityTests));
+        await session.Dispatch(() =>
+        {
+            DisplayTypography.Configure(new AppSettings { FontSize = fontSize });
+            using var app = WorkbenchApplication.Create("cooke");
+            using var panel = new LensEditorPanel(app.Prescription, app.Events, new SurfaceSelectionService());
+            var window = new Window { Width = 1024, Height = 620, Content = panel };
+            try
+            {
+                DisplayTypography.Apply(window);
+                window.Show();
+                Dispatcher.UIThread.RunJobs();
+                window.UpdateLayout();
+                var grid = panel.GetVisualDescendants().OfType<DataGrid>().Single(g => g.Name == "LensSurfaceGrid");
+                var column = grid.Columns[2];
+                Assert.True(column.ActualWidth > 88);
+                foreach (var row in grid.ItemsSource.Cast<SurfaceEditorRow>().Where(r => r.Number is 5 or 6))
+                {
+                    var text = Assert.IsType<TextBlock>(column.GetCellContent(row));
+                    Assert.False(text.TextLayout.TextLines.Any(line => line.HasCollapsed),
+                        $"{text.Text} at {text.FontSize} in {text.Bounds}, column {column.ActualWidth}");
+                }
+                column.Width = new DataGridLength(77);
+                window.Width = 790;
+                panel.RefreshDisplaySettings();
+                Dispatcher.UIThread.RunJobs();
+                Assert.Equal(77, column.ActualWidth);
+                grid.SelectedIndex = 5;
+                grid.CurrentColumn = column;
+                grid.Focus();
+                Dispatcher.UIThread.RunJobs();
+                var cell = column.GetCellContent(grid.SelectedItem!)!.FindAncestorOfType<DataGridCell>()!;
+                Assert.Equal("Rear crown front", ToolTip.GetTip(cell));
+                Assert.Equal(Avalonia.Controls.PlacementMode.BottomEdgeAlignedLeft, ToolTip.GetPlacement(cell));
+                Assert.True(ToolTip.GetIsOpen(cell));
+                grid.CurrentColumn = grid.Columns[1];
+                Assert.False(ToolTip.GetIsOpen(cell));
+            }
+            finally { window.Close(); DisplayTypography.Configure(new AppSettings()); }
+        }, CancellationToken.None);
+    }
+
     private static string AchromaticSinglet => SequentialExampleCatalog.Examples.Single(e =>
         e.RelativePath == "Diffractive components/Achromatic singlet.zmx").FilePath;
 

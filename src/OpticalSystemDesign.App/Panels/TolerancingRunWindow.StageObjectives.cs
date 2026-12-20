@@ -10,7 +10,7 @@ public sealed partial class TolerancingRunWindow
 
     private Control StageObjectivesSection()
     {
-        var add = Button("添加阶段评价");
+        var add = Button("添加阶段评价", "action-add");
         add.Click += (_, _) =>
         {
             var stage = Enumerable.Range(1, 9).FirstOrDefault(number =>
@@ -52,7 +52,7 @@ public sealed partial class TolerancingRunWindow
         criterion.SelectionChanged += (_, _) => UpdateCriterion();
         UpdateCriterion();
         Avalonia.Automation.AutomationProperties.SetName(frequency, "阶段 MTF 空间频率");
-        var remove = Button("删除");
+        var remove = Button("删除", "action-delete");
         var card = Section("阶段评价", Row("阶段编号", stage), Row("阶段准则", criterion), mtf, merit.View, remove);
         var controls = new StageObjectiveControls(stage, criterion, method, direction, frequency, sampling, wave, includeZeroWeight, merit);
         _stageObjectiveControls.Add(controls);

@@ -632,6 +632,7 @@ public sealed class Viewer3DGeometryTests
                 Assert.Equal(settingsButton.Bounds.Height, dropdown.Bounds.Height, 6);
                 Assert.Equal(settingsButton.Padding, dropdown.Padding);
                 var viewIcon = dropdown.GetVisualDescendants().OfType<ViewCubeIcon>().Single();
+                ScientificIconTests.AssertVisibleInks(viewIcon, "view-isometric");
                 Assert.Equal(16, viewIcon.Width); Assert.Equal(16, viewIcon.Height);
                 var commands = Assert.IsAssignableFrom<Panel>(settingsButton.Parent);
                 Assert.Equal(commands.Children.IndexOf(settingsButton) + 1, commands.Children.IndexOf(dropdown));
@@ -674,6 +675,8 @@ public sealed class Viewer3DGeometryTests
                     window.MouseMove(point); window.MouseDown(point, MouseButton.Left); window.MouseUp(point, MouseButton.Left); Tick(window);
                     Assert.True(flyout.IsOpen);
                     var item = directions.Single(item => item.Name == namePrefix + "ViewMenu" + preset);
+                    ScientificIconTests.AssertVisibleInks(Assert.IsType<ViewCubeIcon>(item.Icon), item.Name!);
+                    if (preset == OpticSceneViewPreset.Front) ScientificIconTests.CaptureSecondary(item, "view-menu");
                     Assert.Equal(fontSize, item.FontSize);
                     Assert.False(string.IsNullOrWhiteSpace(item.Header?.ToString()));
                     if (preset == OpticSceneViewPreset.Front

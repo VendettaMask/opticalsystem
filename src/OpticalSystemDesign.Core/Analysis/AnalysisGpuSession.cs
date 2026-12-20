@@ -1,3 +1,5 @@
+using System.Numerics;
+using System.Runtime.InteropServices;
 using ILGPU;
 using ILGPU.Runtime;
 using ILGPU.Runtime.Cuda;
@@ -10,7 +12,16 @@ namespace OpticalSystemDesign.Core.Analysis;
 public sealed class AnalysisGpuSession : IDisposable
 {
     private static readonly AsyncLocal<AnalysisGpuSession?> Active = new();
-    private static readonly Lazy<AnalysisGpuDevice?> Hardware = new(AnalysisGpuDevice.Detect);
+    private static readonly Lazy<IAnalysisDevice?> Hardware = new(Detect);
+    private static IAnalysisDevice? Detect()
+    {
+#if OPTICAL_APPLE_METAL
+        if (OperatingSystem.IsMacOS() && RuntimeInformation.ProcessArchitecture == Architecture.Arm64
+            && MetalAnalysisDevice.Detect() is { } metal) return metal;
+#endif
+        return AnalysisGpuDevice.Detect();
+    }
+
     private readonly AnalysisGpuSession? _previous = Active.Value;
     private string? _usedDevice;
     private int _reportedMemoryLimit;
@@ -18,10 +29,76 @@ public sealed class AnalysisGpuSession : IDisposable
     public static string? AvailableDevice => Hardware.Value?.AvailableName;
     internal static AnalysisGpuSession? Current => Active.Value;
 
+    // Optional, request-scoped measurement. A Fourier pass alone does not
+    // establish that the pupil rays were traced by the accelerator.
+    internal static readonly AsyncLocal<Action<int, TimeSpan>?> PupilTraceObserver = new();
+
     public AnalysisGpuSession(bool automatic) => Active.Value = automatic ? this : null;
     public void Dispose() => Active.Value = _previous;
 
-    internal bool TryExecute(long bytes, Action<AnalysisGpuDevice> calculate)
+    internal bool SupportsPupilTransforms => OperatingSystem.IsMacOS()
+        && Hardware.Value is IPupilTransformDevice { AvailableName: not null };
+
+#if OPTICAL_APPLE_METAL
+    // Ordered assembly and raster composition run in binary64 on the host.
+    // A small CPU-only analysis must not create the Metal device to use them.
+    internal bool UseOrderedPupil(int width) => width <= 128 && IsAppleSilicon || SupportsPupilTransforms;
+    internal bool UseRaster(int size) => size <= 256 && IsAppleSilicon || UsedDevice != null && SupportsPupilTransforms;
+    internal static bool IsAppleSilicon => OperatingSystem.IsMacOS() && RuntimeInformation.ProcessArchitecture == Architecture.Arm64;
+    internal static bool DeviceInitialized => Hardware.IsValueCreated;
+    internal bool CanStartSmallBatch => Hardware.Value is MetalAnalysisDevice { Idle: true };
+
+    internal bool TryReadCompleted(Action<IAnalysisDevice> read)
+    {
+        ComputationCancellation.ThrowIfCancellationRequested();
+        // The first verified row already established hardware use for this request.
+        return UsedDevice != null && Hardware.Value is MetalAnalysisDevice device && device.TryReadCompleted(read);
+    }
+
+    // Do not queue short work behind e.g. a large convolution. The gate is
+    // acquired atomically by TryExecute. A decline publishes no device name.
+    internal bool TrySmallPupilWork(long bytes, Action<IAnalysisDevice> calculate)
+    {
+        ComputationCancellation.ThrowIfCancellationRequested();
+        if (Hardware.Value is not MetalAnalysisDevice device || bytes > device.MaximumWorkBytes
+            || !device.TryExecute(calculate, wait: false)) return false;
+        Volatile.Write(ref _usedDevice, device.Name);
+        return true;
+    }
+#endif
+
+    internal double[,]? TryPsf(Complex[,] pupil, int size, double normalization)
+    {
+#if OPTICAL_APPLE_METAL
+        if (size <= 128 && IsAppleSilicon && !DeviceInitialized) return null;
+#endif
+        if (!SupportsPupilTransforms) return null;
+        double[,]? result = null;
+        long bytes = 16L * (pupil.Length + size + (long)pupil.GetLength(0) * size) + 8L * size * size;
+#if OPTICAL_APPLE_METAL
+        if (size <= 256)
+            return TrySmallPupilWork(bytes, device => result = ((IPupilTransformDevice)device).Psf(pupil, size, normalization))
+                ? result : null;
+#endif
+        return TryExecute(bytes, device => result = ((IPupilTransformDevice)device).Psf(pupil, size, normalization))
+            ? result : null;
+    }
+
+    internal (Complex[] Tangential, Complex[] Sagittal)? TryPupilPower(Complex[,] pupil, int size)
+    {
+        if (!SupportsPupilTransforms) return null;
+        (Complex[], Complex[]) result = default;
+        long bytes = 16L * (pupil.Length + size + 2L * size * pupil.GetLength(0));
+#if OPTICAL_APPLE_METAL
+        if (size <= 256)
+            return TrySmallPupilWork(bytes, device => result = ((IPupilTransformDevice)device).PupilPower(pupil, size))
+                ? result : null;
+#endif
+        return TryExecute(bytes, device => result = ((IPupilTransformDevice)device).PupilPower(pupil, size))
+            ? result : null;
+    }
+
+    internal bool TryExecute(long bytes, Action<IAnalysisDevice> calculate)
     {
         ComputationCancellation.ThrowIfCancellationRequested();
         if (Hardware.Value is not { } device) return false;
@@ -37,7 +114,26 @@ public sealed class AnalysisGpuSession : IDisposable
     }
 }
 
-internal sealed partial class AnalysisGpuDevice
+internal interface IAnalysisDevice
+{
+    string Name { get; }
+    string? AvailableName { get; }
+    long MaximumWorkBytes { get; }
+    bool TryExecute(Action<IAnalysisDevice> calculate);
+    void Fourier(Complex[,] data, CancellationToken token);
+    PsfIntensityConvolutionResult Convolve(double[,] source, IReadOnlyList<double[,]> eigen,
+        double[,,] coefficients, double[,] mean, int anchorX);
+    PsfIntensityConvolutionResult ConvolveSampledGrid(double[,] source, double[,] samples, double[] masses,
+        int rows, int columns, int size, int padding, int anchorX, bool fieldsAtEdges);
+}
+
+internal interface IPupilTransformDevice : IAnalysisDevice
+{
+    double[,] Psf(Complex[,] pupil, int size, double normalization);
+    (Complex[], Complex[]) PupilPower(Complex[,] pupil, int size);
+}
+
+internal sealed partial class AnalysisGpuDevice : IAnalysisDevice
 {
     private readonly Context _context;
     private readonly Accelerator _accelerator;
@@ -119,9 +215,9 @@ internal sealed partial class AnalysisGpuDevice
         finally { _gate.Release(); }
     }
 
-    internal long MaximumWorkBytes => Math.Min(256L << 20, _accelerator.MemorySize / 4);
+    public long MaximumWorkBytes => Math.Min(256L << 20, _accelerator.MemorySize / 4);
 
-    internal bool TryExecute(Action<AnalysisGpuDevice> calculate)
+    public bool TryExecute(Action<IAnalysisDevice> calculate)
     {
         if (_failed) return false;
         _gate.Wait(ComputationCancellation.Current);

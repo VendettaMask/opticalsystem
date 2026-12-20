@@ -81,9 +81,9 @@ public sealed partial class MainWindow
         panel.Children.Add(new Separator());
         var message = new TextBlock { TextWrapping = TextWrapping.Wrap }; message.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextError); panel.Children.Add(message);
         var buttons = new WrapPanel();
-        var apply = new Button { Content = UiLocalization.Text("应用"), Margin = new Thickness(0, 0, 6, 0) };
-        var save = new Button { Content = UiLocalization.Text("另存为默认"), Margin = new Thickness(0, 0, 6, 0) };
-        var restore = new Button { Content = UiLocalization.Text("恢复默认") };
+        var apply = new Button { ContentTemplate = LocalIconLabel.Template("action-accept"), Content = UiLocalization.Text("应用"), Margin = new Thickness(0, 0, 6, 0) };
+        var save = new Button { ContentTemplate = LocalIconLabel.Template("file-save"), Content = UiLocalization.Text("另存为默认"), Margin = new Thickness(0, 0, 6, 0) };
+        var restore = new Button { ContentTemplate = LocalIconLabel.Template("action-reset-view"), Content = UiLocalization.Text("恢复默认") };
         resetToFactory = restore;
         foreach (var (button, name) in new[] { (apply, "应用评估设置"), (save, "另存为评估默认"), (restore, "恢复评估默认") })
         { AutomationProperties.SetName(button, name); buttons.Children.Add(button); }

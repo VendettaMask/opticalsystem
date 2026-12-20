@@ -132,7 +132,11 @@ internal sealed partial class MicroOpticsWindow
             foreach (var model in MicroOpticsExamples.Structures())
             {
                 if (model.Id is "pillars" or "plate") menu.Items.Add(new Separator());
-                var item = new MenuItem { Name = "nano-example-" + model.Id, Header = Text(model.Scene.Name) };
+                var item = new MenuItem
+                {
+                    Name = "nano-example-" + model.Id, Header = Text(model.Scene.Name),
+                    Icon = DropDownIcons.Create("optical-examples")
+                };
                 BindLanguage(item, () => item.Header = Text(model.Scene.Name));
                 item.Click += (_, _) =>
                 {

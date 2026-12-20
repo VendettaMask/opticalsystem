@@ -34,17 +34,17 @@ public sealed partial class MainWindow : Window
     private Border _candidateEmpty = null!;
     private Border _previewEmpty = null!;
     private readonly OperationStatusBar _operationStatus = new();
-    private readonly Button _validateButton = Command("预检查", "Validate");
-    private readonly Button _runButton = Command("开始形式搜索", "Generate");
-    private readonly Button _resumeButton = Command("恢复上次", "Resume");
-    private readonly Button _openButton = Command("打开记录", "OpenRun");
-    private readonly Button _cancelButton = Command("停止并保存", "Cancel");
-    private readonly Button _refineButton = Command("细化选中方案", "Refine");
-    private readonly Button _exportButton = Command("导出结构", "Export");
-    private readonly Button _compareAButton = Command("设为 A", "CompareA");
-    private readonly Button _compareBButton = Command("设为 B", "CompareB");
-    private readonly Button _clearComparisonButton = Command("清除比较", "ClearComparison");
-    private readonly Button _autonomousButton = Command("自主拓扑设计", "OpenAutonomousTopology");
+    private readonly Button _validateButton = Command("预检查", "action-search", "Validate");
+    private readonly Button _runButton = Command("开始形式搜索", "search-strategy", "Generate");
+    private readonly Button _resumeButton = Command("恢复上次", "action-run", "Resume");
+    private readonly Button _openButton = Command("打开记录", "file-open", "OpenRun");
+    private readonly Button _cancelButton = Command("停止并保存", "action-stop", "Cancel");
+    private readonly Button _refineButton = Command("细化选中方案", "optimization-adjust", "Refine");
+    private readonly Button _exportButton = Command("导出结构", "file-export", "Export");
+    private readonly Button _compareAButton = Command("设为 A", "action-pin", "CompareA");
+    private readonly Button _compareBButton = Command("设为 B", "action-pin", "CompareB");
+    private readonly Button _clearComparisonButton = Command("清除比较", "action-remove", "ClearComparison");
+    private readonly Button _autonomousButton = Command("自主拓扑设计", "initial-structure-design", "OpenAutonomousTopology");
     private AutonomousTopologyWindow? _autonomousWindow;
     private bool _autonomousClosePending;
     private readonly DataGrid _candidateGrid;
@@ -217,7 +217,11 @@ public sealed partial class MainWindow : Window
         control.SetValue(AutomationProperties.NameProperty, name);
         return control;
     }
-    private static Button Command(string label, string id) => Named(new Button { Content = label, FontSize = DisplayTypography.BodySmall, MinHeight = 34, Padding = new Thickness(12, 6), Margin = new Thickness(0, 0, 6, 4) }, id, label);
+    private static Button Command(string label, string icon, string id) => Named(new Button
+    {
+        Content = label, ContentTemplate = LocalIconLabel.Template(icon),
+        FontSize = DisplayTypography.BodySmall, MinHeight = 34, Padding = new Thickness(12, 6), Margin = new Thickness(0, 0, 6, 4)
+    }, id, label);
     private static WrapPanel Buttons(params Button[] buttons)
     {
         var panel = new WrapPanel();

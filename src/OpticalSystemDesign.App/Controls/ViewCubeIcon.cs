@@ -1,7 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
-using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
 
 namespace OpticalSystemDesign.App.Controls;
@@ -19,6 +18,8 @@ public enum ViewCubeFace
 
 public sealed class ViewCubeIcon : Control
 {
+    static ViewCubeIcon() => AffectsRender<ViewCubeIcon>(IsEffectivelyEnabledProperty);
+
     public ViewCubeIcon(ViewCubeFace face)
     {
         Face = face;
@@ -40,7 +41,9 @@ public sealed class ViewCubeIcon : Control
         }
 
         var theme = ThemeRegistry.FromActualVariant(ActualThemeVariant);
-        var palette = theme.IconPalette;
+        var palette = IsEffectivelyEnabled
+            ? LocalIcon.OnSurfacePalette(this, theme, null)
+            : ScientificIconPalette.Monochrome(theme.Palette!.TextDisabled);
         if (!EmphasizeFace)
             palette = new ScientificIconPalette(palette.Structure, palette.Secondary, palette.Secondary) { Finish = palette.Finish };
         ScientificIconLibrary.Resolve($"view-{Face.ToString().ToLowerInvariant()}", theme.SettingsValue).Artwork!

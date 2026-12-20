@@ -9,6 +9,7 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Panels;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
@@ -33,8 +34,9 @@ public sealed class MultiConfigurationMatrixTests
         await session.Dispatch(async () =>
         {
             var previousLanguage = UiLocalization.CurrentLanguage;
-            UiLocalization.Apply(language);
+            var previousTheme = ThemeRegistry.FromActualVariant(Avalonia.Application.Current!.ActualThemeVariant);
             ThemeApplicationService.Apply(Avalonia.Application.Current!, theme);
+            UiLocalization.Apply(language);
             using var app = WorkbenchApplication.Create();
             await app.Documents.OpenAsync(ZoomPath());
             Assert.Equal(new[] { 8, 15 }, app.MultiConfiguration.GetOperandRows().Select(row => row.SurfaceNumber));
@@ -123,7 +125,9 @@ public sealed class MultiConfigurationMatrixTests
                 Assert.Equal(UiLocalization.Text("结构 2/3"), Find<TextBlock>(panel, "MultiConfigurationPosition").Text);
                 Assert.Equal(revision, app.Events.Revision);
                 Input(panel, UiLocalization.Text("多配置行表面号")).Text = "8";
-                Find<Button>(panel, "AddMultiConfigurationOperand").RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick(window);
+                var add = Find<Button>(panel, "AddMultiConfigurationOperand");
+                Assert.Equal("action-add", Assert.Single(add.GetVisualDescendants().OfType<LocalIcon>()).IconName);
+                add.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick(window);
                 Assert.Equal(8, Assert.Single(app.MultiConfiguration.GetOperandRows()).SurfaceNumber);
                 Assert.Equal(3, grid.ItemsSource!.Cast<object>().Count());
                 Assert.True(Find<Button>(panel, "SetMultiConfigurationVariable").IsEnabled);
@@ -138,7 +142,12 @@ public sealed class MultiConfigurationMatrixTests
                 Assert.Equal(1, app.MultiConfiguration.GetNavigationState().Count);
                 Assert.Equal(4, grid.Columns.Count);
             }
-            finally { window.Close(); UiLocalization.Apply(previousLanguage); }
+            finally
+            {
+                window.Close();
+                ThemeApplicationService.Apply(Avalonia.Application.Current!, previousTheme.SettingsValue);
+                UiLocalization.Apply(previousLanguage);
+            }
             return true;
         }, CancellationToken.None);
     }

@@ -68,6 +68,7 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
     private readonly CheckBox _autoApply = new() { Content = "自动应用", IsChecked = true };
     private readonly Button _prepareLayoutRays = new()
     {
+        ContentTemplate = LocalIconLabel.Template("layout-3d"),
         Content = "准备布局光线",
         MinWidth = 112,
         VerticalAlignment = VerticalAlignment.Center
@@ -583,13 +584,13 @@ public sealed partial class ViewerPanel : UserControl, IDisposable
             check.Margin = new Thickness(0, 4);
         }
 
-        var apply = new Button { Content = "应用", MinWidth = 72 };
+        var apply = new Button { ContentTemplate = LocalIconLabel.Template("action-accept"), Content = "应用", MinWidth = 72 };
         apply.Click += (_, _) =>
         {
             ApplyDisplaySettings();
             QueueRefresh(TimeSpan.Zero);
         };
-        var reset = new Button { Content = "重置", MinWidth = 72 };
+        var reset = new Button { ContentTemplate = LocalIconLabel.Template("action-reset-view"), Content = "重置", MinWidth = 72 };
         reset.Click += (_, _) => ResetSettings();
         var footer = new WrapPanel
         {

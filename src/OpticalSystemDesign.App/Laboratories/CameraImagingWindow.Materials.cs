@@ -11,9 +11,9 @@ public sealed partial class CameraImagingWindow
     private readonly ComboBox _sceneMode = Choice("camera-scene-mode", "单材质曲线", "材质标签分区");
     private readonly ComboBox _materialChoice = new() { Name = "camera-material-choice", HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch };
     private readonly TextBlock _materialInfo = new() { Name = "camera-material-info", TextWrapping = Avalonia.Media.TextWrapping.Wrap };
-    private readonly Button _saveMaterials = new() { Name = "camera-save-materials", Content = "保存材质场景" };
-    private readonly Button _replaceMaterial = new() { Name = "camera-replace-material", Content = "指定反射率 CSV" };
-    private readonly Button _clearMaterials = new() { Name = "camera-clear-materials", Content = "移除材质分区" };
+    private readonly Button _saveMaterials = new() { ContentTemplate = LocalIconLabel.Template("file-save"), Name = "camera-save-materials", Content = "保存材质场景" };
+    private readonly Button _replaceMaterial = new() { ContentTemplate = LocalIconLabel.Template("file-import"), Name = "camera-replace-material", Content = "指定反射率 CSV" };
+    private readonly Button _clearMaterials = new() { ContentTemplate = LocalIconLabel.Template("action-remove"), Name = "camera-clear-materials", Content = "移除材质分区" };
     private readonly CameraFrameView _materialMapView = new(categorical: true) { Name = "camera-material-preview", IsVisible = false };
     private CameraMaterialScene? _materialScene, _plottedMaterialScene, _previewedMaterialScene;
     private bool _applyingMaterialScene;
@@ -23,8 +23,8 @@ public sealed partial class CameraImagingWindow
 
     private Control BuildMaterialSceneCard()
     {
-        var import = new Button { Name = "camera-import-materials", Content = "导入材质分区" };
-        var example = new Button { Name = "camera-material-example", Content = "三材质样例" };
+        var import = new Button { ContentTemplate = LocalIconLabel.Template("file-import"), Name = "camera-import-materials", Content = "导入材质分区" };
+        var example = new Button { ContentTemplate = LocalIconLabel.Template("optical-examples"), Name = "camera-material-example", Content = "三材质样例" };
         import.Click += async (_, _) =>
         {
             var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions

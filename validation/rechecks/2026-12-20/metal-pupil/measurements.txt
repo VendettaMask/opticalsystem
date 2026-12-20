@@ -1,0 +1,105 @@
+Optical System Design   2026-12-20   Apple M4   Release   macOS arm64
+Workbench wall clock in ms. 2 warm-up + 7 alternating CPU / Metal pairs per run.
+Spectrum PSF uses field 2 and all 3 wavelengths. Spectrum MTF uses all 3 fields and all 3 wavelengths.
+Other PSF / MTF rows use field 1 and wavelength 1. Distinct GPU rays are actual dispatches before any CPU replay.
+
+Run A
+ Device: Apple M4 (Metal)
+ Cooke PSF 256 spectrum CPU 173.328 ms Metal 88.109 ms ratio 1.967 max 1.94289029E-16
+ CPU   171.698 205.369 183.926 173.328 165.160 173.952 106.089
+ Metal 123.010 88.109 120.650 92.458 81.639 86.521 84.213
+ Distinct GPU rays 7113 7113 7113 7113 7113 7113 7113
+ Pupil trace ms 12.939 12.928 14.234 16.159 11.751 12.738 9.800
+ Cooke MTF 256 spectrum CPU 740.465 ms Metal 215.790 ms ratio 3.431 max 4.4408921E-16
+ CPU   681.173 683.659 752.902 740.465 766.235 710.869 790.997
+ Metal 253.528 198.034 215.790 206.195 222.184 227.173 197.824
+ Distinct GPU rays 190956 190956 190956 190956 190956 190956 190956
+ Pupil trace ms 104.324 94.889 99.636 90.967 109.830 119.839 82.007
+ Cooke PSF 256 CPU 104.209 ms Metal 61.373 ms ratio 1.698 max 9.15933995E-16
+ CPU   77.793 115.293 115.386 106.222 74.168 66.377 104.209
+ Metal 74.025 44.727 59.655 57.639 61.373 79.356 75.380
+ Distinct GPU rays 1624 1624 1624 1624 1624 1624 1624
+ Pupil trace ms 2.885 2.987 3.117 2.951 2.839 2.913 4.036
+ Cooke MTF 256 CPU 104.663 ms Metal 23.470 ms ratio 4.459 max 5.17222035E-16
+ CPU   104.663 110.231 51.515 48.004 111.855 46.946 115.253
+ Metal 25.813 19.491 41.061 45.986 23.470 14.138 20.873
+ Distinct GPU rays 12782 12782 12782 12782 12782 12782 12782
+ Pupil trace ms 12.951 9.110 19.573 13.030 13.385 7.021 13.101
+
+Run B
+ Device: Apple M4 (Metal)
+ Cooke PSF 256 spectrum CPU 207.310 ms Metal 115.490 ms ratio 1.795 max 1.94289029E-16
+ CPU   190.906 211.490 211.832 221.888 207.310 125.136 110.313
+ Metal 91.118 115.490 120.348 116.756 120.655 82.311 60.182
+ Distinct GPU rays 7113 7113 7113 7113 7113 7113 7113
+ Pupil trace ms 12.511 12.381 13.540 12.910 11.613 9.925 10.918
+ Cooke MTF 256 spectrum CPU 735.009 ms Metal 229.913 ms ratio 3.197 max 4.4408921E-16
+ CPU   685.561 693.117 753.170 739.691 765.136 735.009 731.904
+ Metal 247.634 198.762 242.140 197.963 229.965 214.653 229.913
+ Distinct GPU rays 190956 190956 190956 190956 190956 190956 190956
+ Pupil trace ms 97.853 91.682 115.797 88.873 105.893 100.068 104.484
+ Cooke PSF 256 CPU 121.839 ms Metal 59.898 ms ratio 2.034 max 9.15933995E-16
+ CPU   84.190 78.443 121.839 103.563 126.023 122.504 133.590
+ Metal 59.898 62.381 28.812 106.692 79.150 58.967 35.696
+ Distinct GPU rays 1624 1624 1624 1624 1624 1624 1624
+ Pupil trace ms 2.845 2.938 3.234 2.953 3.166 2.943 2.861
+ Cooke MTF 256 CPU 75.501 ms Metal 27.050 ms ratio 2.791 max 5.17222035E-16
+ CPU   43.672 46.047 78.485 44.758 137.379 75.501 117.522
+ Metal 27.050 18.772 44.358 40.156 29.930 16.205 20.982
+ Distinct GPU rays 12782 12782 12782 12782 12782 12782 12782
+ Pupil trace ms 13.144 7.708 13.213 13.392 13.681 9.047 13.377
+
+Run C
+ Device: Apple M4 (Metal)
+ Cooke PSF 256 spectrum CPU 172.497 ms Metal 110.720 ms ratio 1.558 max 1.94289029E-16
+ CPU   158.163 172.497 153.036 219.614 200.587 188.673 102.006
+ Metal 81.351 101.895 116.250 110.720 118.138 114.517 86.977
+ Distinct GPU rays 7113 7113 7113 7113 7113 7113 7113
+ Pupil trace ms 12.356 13.025 12.721 12.335 12.936 13.841 10.617
+ Cooke MTF 256 spectrum CPU 666.089 ms Metal 218.200 ms ratio 3.053 max 4.4408921E-16
+ CPU   621.128 650.264 659.211 666.089 730.706 672.362 691.414
+ Metal 218.200 192.405 238.766 241.424 197.538 213.920 218.939
+ Distinct GPU rays 190956 190956 190956 190956 190956 190956 190956
+ Pupil trace ms 103.701 91.025 125.761 105.359 84.441 101.203 107.134
+ Cooke PSF 256 CPU 73.997 ms Metal 61.407 ms ratio 1.205 max 9.15933995E-16
+ CPU   102.365 73.997 68.512 117.545 72.847 67.297 110.247
+ Metal 35.023 100.788 61.407 61.387 63.076 71.979 35.404
+ Distinct GPU rays 1624 1624 1624 1624 1624 1624 1624
+ Pupil trace ms 5.442 3.060 3.014 2.712 3.059 3.104 3.405
+ Cooke MTF 256 CPU 69.621 ms Metal 25.456 ms ratio 2.735 max 5.17222035E-16
+ CPU   41.312 43.001 110.620 113.413 46.860 71.883 69.621
+ Metal 25.456 21.020 22.032 15.590 34.827 44.494 43.480
+ Distinct GPU rays 12782 12782 12782 12782 12782 12782 12782
+ Pupil trace ms 13.118 9.489 13.012 7.065 13.127 14.410 13.208
+
+Focused regressions, selected hardware messages (concurrent tests, not timed comparisons)
+ GPU: Apple M4 (Metal), convolution max error 6.2172E-15, CPU 7.44 ms, GPU 25.15 ms
+ GPU: Apple M4 (Metal), convolution max error 6.2172E-15, CPU 1.07 ms, GPU 5.16 ms
+ Workbench MTF: Apple M4 (Metal), max error 3.3307E-16
+ Workbench PSF: Apple M4 (Metal), max error 4.3021E-16
+ GPU: Apple M4 (Metal), FFT peak absolute error 3.9619E-10, round-trip 4.2182E-14
+ Pupil 256, field (0, 0), 480 nm: 12782 distinct Metal rays, 70.547 ms
+ Exact samples 50617, vignetted 0
+ Pupil 129, field (0.1, 0.65), 550 nm: 13084 distinct Metal rays, 17.450 ms
+ Exact samples 13085, vignetted 0
+ Pupil 256, field (0, 1), 480 nm: 25435 distinct Metal rays, 65.351 ms
+ Exact samples 50617, vignetted 0
+ Pupil 256, field (0, 1), 550 nm: 25435 distinct Metal rays, 59.648 ms
+ Exact samples 50617, vignetted 0
+ Pupil 256, field (0, 1), 650 nm: 25435 distinct Metal rays, 66.414 ms
+ Exact samples 50617, vignetted 0
+ Pupil 128, field (0, 0.5), 656.2725 nm: 6289 distinct Metal rays, 13.723 ms
+ Exact samples 12453, vignetted 0
+ Pupil 256, field (0, 0), 480 nm: 12782 distinct Metal rays, 76.978 ms
+ Exact samples 50617, vignetted 25800
+ Pupil 256, field (0, 0), 480 nm: 12782 distinct Metal rays, 49.217 ms
+ Exact samples 50617, vignetted 0
+ Exact samples 12453, vignetted 0
+ Exact samples 12453, vignetted 0
+ Exact samples 12453, vignetted 0
+ Off-axis PSF max 3.19744231E-14
+ Off-axis complex OTF max 3.3313918E-16
+ Off-axis 8 surfaces PSF 5.37347944E-14, complex OTF 5.15272076E-16
+ Off-axis 10 surfaces PSF 5.96855898E-13, complex OTF 7.46044549E-16
+测试总数: 166
+     通过数: 166

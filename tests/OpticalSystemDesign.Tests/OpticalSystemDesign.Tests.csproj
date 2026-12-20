@@ -7,6 +7,13 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 
+  <!-- Keep direct hardware probes under the same target condition as Core. -->
+  <ItemGroup Condition="'$(WindowsPackage)' == 'true' Or ('$(RuntimeIdentifier)' != 'osx-arm64' And ('$(RuntimeIdentifier)' != '' Or !$([MSBuild]::IsOSPlatform('OSX'))))">
+    <Compile Remove="MetalPupilTests.cs" />
+    <Compile Remove="MetalSchedulingTests.cs" />
+    <Compile Remove="MetalSpectrumTests.cs" />
+  </ItemGroup>
+
   <ItemGroup>
     <Compile Include="../../tools/OpticalSystemDesign.Localization/LocalizationExtractor.cs" Link="Localization/LocalizationExtractor.cs" />
     <Compile Include="../../tools/OpticalSystemDesign.Localization/TranslationValidation.cs" Link="Localization/TranslationValidation.cs" />

@@ -21,8 +21,8 @@ public sealed partial class TolerancingRunWindow
         var name = new TextBox { MaxLength = 80 };
         Avalonia.Automation.AutomationProperties.SetName(name, "评价表名称");
         var status = Note("");
-        var bind = Button("绑定当前评价表");
-        var clear = Button("改用活动评价表");
+        var bind = Button("绑定当前评价表", "merit-function-editor");
+        var clear = Button("改用活动评价表", "action-undo");
         var content = new StackPanel
         {
             Spacing = 6,

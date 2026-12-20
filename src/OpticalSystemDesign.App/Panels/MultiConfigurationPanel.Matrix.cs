@@ -45,13 +45,13 @@ public sealed partial class MultiConfigurationPanel
             Name = "MultiConfigurationMatrixHeader",
             Orientation = Orientation.Horizontal,
             Margin = new Thickness(0, 2, 0, 6),
-            Children = { properties, configurations, ActionButton("新增配置", "AddMatrixConfiguration", () => _configurations.Add()) }
+            Children = { properties, configurations, ActionButton("新增配置", "action-add", "AddMatrixConfiguration", () => _configurations.Add()) }
         };
     }
 
     private Button MatrixButton(string name, string icon, string caption, Action action)
     {
-        var button = ActionButton(caption, name, action);
+        var button = ActionButton(caption, null, name, action);
         button.Content = new LocalIcon { IconName = icon, Width = 14, Height = 14 };
         button.Width = button.Height = 28;
         button.MinWidth = button.MinHeight = 0;

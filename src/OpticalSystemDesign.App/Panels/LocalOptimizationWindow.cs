@@ -30,10 +30,10 @@ internal sealed class LocalOptimizationWindow : Window
     private readonly TextBlock _time = Value("LocalElapsed");
     private readonly TextBlock _note = new() { TextWrapping = TextWrapping.Wrap, IsVisible = false };
     private readonly CheckBox _update = new() { Name = "LocalAutoUpdate", Content = Text("自动更新") };
-    private readonly Button _start = Command("LocalStart", "开始");
-    private readonly Button _stop = Command("LocalStop", "停止");
-    private readonly Button _load = Command("LocalLoad", "载入");
-    private readonly Button _reset = Command("LocalReset", "重置");
+    private readonly Button _start = Command("LocalStart", "开始", "action-run");
+    private readonly Button _stop = Command("LocalStop", "停止", "action-stop");
+    private readonly Button _load = Command("LocalLoad", "载入", "file-open");
+    private readonly Button _reset = Command("LocalReset", "重置", "action-reset-view");
     private readonly DispatcherTimer _clock = new() { Interval = TimeSpan.FromMilliseconds(150) };
     private readonly Stopwatch _elapsed = new();
     private readonly OperationStatusBar _operationStatus = new();
@@ -72,9 +72,9 @@ internal sealed class LocalOptimizationWindow : Window
         _stop.Click += (_, _) => _operationStatus.RequestCancellation();
         _reset.Click += (_, _) => ApplySettings(OptimizationArchiveInput.Default);
         _load.Click += async (_, _) => await SettingsFileAsync(false);
-        var save = Command("LocalSave", "保存");
+        var save = Command("LocalSave", "保存", "file-save");
         save.Click += async (_, _) => await SettingsFileAsync(true);
-        var exit = Command("LocalExit", "退出");
+        var exit = Command("LocalExit", "退出", "x");
         exit.Click += (_, _) => Close();
         var help = new Button { Content = new LocalIcon { IconName = "help-topic", Width = 18, Height = 18 },
             MinWidth = 32, Padding = new Thickness(6), VerticalContentAlignment = VerticalAlignment.Center };
@@ -302,7 +302,7 @@ internal sealed class LocalOptimizationWindow : Window
         VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
     private static ComboBox Picker(string name) => new() { Name = name,
         HorizontalAlignment = HorizontalAlignment.Stretch, MaxDropDownHeight = 300 };
-    private static Button Command(string name, string caption) => new() { Name = name,
+    private static Button Command(string name, string caption, string icon) => new() { Name = name, ContentTemplate = LocalIconLabel.Template(icon),
         Content = Text(caption), MinWidth = 66, HorizontalContentAlignment = HorizontalAlignment.Center };
     private static string AlgorithmName(string name) => name switch
     {

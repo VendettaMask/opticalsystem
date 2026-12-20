@@ -18,11 +18,11 @@ namespace OpticalSystemDesign.App.Laboratories;
 public sealed partial class CameraImagingWindow
 {
     private readonly Dictionary<string, CameraNumberInput> _sceneEdgeNumbers = [];
-    private readonly Button _sceneEdgeRun = new() { Name = "camera-scene-edge-run", Content = "生成物方棋盘像" };
-    private readonly Button _sceneEdgeReplay = new() { Content = "按冻结镜头复算" };
-    private readonly Button _sceneEdgeCancel = new() { Content = "取消" };
-    private readonly Button _sceneEdgeSave = new() { Content = "保存线性实验" };
-    private readonly Button _sceneEdgeOpen = new() { Content = "打开线性实验" };
+    private readonly Button _sceneEdgeRun = new() { ContentTemplate = LocalIconLabel.Template("image-geometric-bitmap"), Name = "camera-scene-edge-run", Content = "生成物方棋盘像" };
+    private readonly Button _sceneEdgeReplay = new() { ContentTemplate = LocalIconLabel.Template("action-recalculate"), Content = "按冻结镜头复算" };
+    private readonly Button _sceneEdgeCancel = new() { ContentTemplate = LocalIconLabel.Template("action-stop"), Content = "取消" };
+    private readonly Button _sceneEdgeSave = new() { ContentTemplate = LocalIconLabel.Template("file-save"), Content = "保存线性实验" };
+    private readonly Button _sceneEdgeOpen = new() { ContentTemplate = LocalIconLabel.Template("file-open"), Content = "打开线性实验" };
     private readonly TextBlock _sceneEdgeInfo = new() { Name = "camera-scene-edge-info", TextWrapping = TextWrapping.Wrap };
     private readonly CameraFrameView _sceneEdgeTarget = new() { Title = "物方棋盘 · 靶面局部坐标预览" };
     private readonly CameraFrameView _sceneEdgeImage = new() { Title = "几何场景像 · 线性预览" };
@@ -108,7 +108,7 @@ public sealed partial class CameraImagingWindow
             });
             if (files.Count > 0) await OpenSceneEdgeFromPathAsync(files[0].Path.LocalPath);
         };
-        var png = new Button { Content = "PNG", Name = "camera-scene-edge-png" };
+        var png = new Button { ContentTemplate = LocalIconLabel.Template("file-export-image"), Content = "PNG", Name = "camera-scene-edge-png" };
         png.Click += async (_, _) =>
         {
             if (_sceneEdgeGraph.Content is not ResponsiveAnalysisPlotHost) return;

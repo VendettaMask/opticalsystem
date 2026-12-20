@@ -76,7 +76,7 @@ public sealed class GeometricImageWindowTests
                         foreach (var size in new[] { (1000, 850), (460, 560) })
                         {
                             window.Width = size.Item1; window.Height = size.Item2; Tick(window);
-                            var scroll = Assert.IsType<ScrollViewer>(host.Child);
+                            var scroll = host.GetVisualDescendants().OfType<ScrollViewer>().Single(v => v.Name == "AnalysisParameterScroll");
                             Assert.True(scroll.Extent.Width <= scroll.Viewport.Width + 1,
                                 $"{theme} {size.Item1}: settings extent {scroll.Extent.Width} exceeds viewport {scroll.Viewport.Width}");
                             foreach (var key in new[] { "SourceFile", "NA", "Reference", "RotationDegrees" })

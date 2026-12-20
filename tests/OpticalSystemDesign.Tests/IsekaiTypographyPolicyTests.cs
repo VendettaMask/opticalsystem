@@ -293,6 +293,8 @@ public sealed class IsekaiTypographyPolicyTests
                     TopLevel.GetTopLevel(category)!.SetRenderScaling(scaling);
                     TopLevel.GetTopLevel(example)!.SetRenderScaling(scaling);
                     Tick(window);
+                    ScientificIconTests.CheckPopup(category, $"example-groups-{scaling * 100}");
+                    ScientificIconTests.CheckPopup(example, $"examples-{scaling * 100}");
                 }
                 string FontSnapshot() => string.Join("|", new[] { category, example }.SelectMany(Labels)
                     .Select(label => $"{label.Text}:{label.FontFamily}:{string.Join(',', GlyphFaces(label).Select(face => face.FamilyName))}"));

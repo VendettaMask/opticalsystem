@@ -606,6 +606,16 @@ public sealed class MtfTolerancingPanelTests
                 Assert.InRange(mode.Bounds.Width, 120, 640);
                 Assert.InRange(wavelength.TranslatePoint(default, wizard)!.Value.X + wavelength.Bounds.Width, 0, wizard.Bounds.Width);
                 CaptureFrame(wizard, "fringe-wizard-light-640.png");
+                var form = wizard.GetVisualDescendants().OfType<ScrollViewer>().Single(s => s.Name == "ToleranceWizardParameters");
+                var generate = wizard.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "GenerateTolerances");
+                wizard.Height = 480;
+                wizard.UpdateLayout();
+                var position = generate.TranslatePoint(default, wizard)!.Value;
+                Assert.InRange(position.Y, form.Bounds.Bottom, wizard.ClientSize.Height - generate.Bounds.Height);
+                form.Offset = new Vector(0, form.Extent.Height);
+                wizard.UpdateLayout();
+                Assert.True(form.Offset.Y > 0);
+                Assert.Equal(position, generate.TranslatePoint(default, wizard)!.Value);
                 try
                 {
                     UiLocalization.Apply(UiLocalization.English);
@@ -618,7 +628,7 @@ public sealed class MtfTolerancingPanelTests
                 }
                 finally { UiLocalization.Apply(UiLocalization.Chinese); }
 
-                var confirm = wizard.GetVisualDescendants().OfType<Button>().Single(button => Equals(button.Content, "确定"));
+                var confirm = wizard.GetVisualDescendants().OfType<Button>().Single(button => button.Name == "GenerateTolerances");
                 confirm.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Dispatcher.UIThread.RunJobs();
                 Assert.True(settings.IsCompletedSuccessfully);
@@ -661,7 +671,7 @@ public sealed class MtfTolerancingPanelTests
                 Field<NumericUpDown>(wizard, "_teziMagnitude").Value = .002m;
                 Field<NumericUpDown>(wizard, "_zernikeMaximumTerm").Value = 85;
                 Field<NumericUpDown>(wizard, "_zernikeMinimumTerm").Value = 21;
-                var confirm = wizard.GetVisualDescendants().OfType<Button>().Single(button => Equals(button.Content, "确定"));
+                var confirm = wizard.GetVisualDescendants().OfType<Button>().Single(button => button.Name == "GenerateTolerances");
                 confirm.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Dispatcher.UIThread.RunJobs();
                 Assert.True(settings.IsCompletedSuccessfully);

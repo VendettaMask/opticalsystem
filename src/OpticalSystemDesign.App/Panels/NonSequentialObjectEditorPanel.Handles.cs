@@ -11,8 +11,8 @@ namespace OpticalSystemDesign.App.Panels;
 
 public sealed partial class NonSequentialObjectEditorPanel
 {
-    private readonly ToggleButton _moveTool = new() { Name = "nsc-handle-move" };
-    private readonly ToggleButton _rotateTool = new() { Name = "nsc-handle-rotate" };
+    private readonly ToggleButton _moveTool = new() { ContentTemplate = LocalIconLabel.Template("move"), Name = "nsc-handle-move" };
+    private readonly ToggleButton _rotateTool = new() { ContentTemplate = LocalIconLabel.Template("action-reset-view"), Name = "nsc-handle-rotate" };
     private readonly CheckBox _localAxes = new() { Name = "nsc-handle-local", Margin = new Thickness(6, 0) };
     private Guid? _handleAnchor;
 

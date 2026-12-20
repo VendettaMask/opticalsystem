@@ -40,8 +40,8 @@ public sealed partial class TolerancingRunWindow
 
     private Control JointSection()
     {
-        var addTolerance = Button("添加 TMCO");
-        var addCompensator = Button("添加 CMCO");
+        var addTolerance = Button("添加 TMCO", "action-add");
+        var addCompensator = Button("添加 CMCO", "action-add");
         addTolerance.Click += (_, _) => AddDefaultMce(false);
         addCompensator.Click += (_, _) => AddDefaultMce(true);
         ControlAvailability.Set(addTolerance, _thicknessRows.Count > 0, "请先在多配置编辑器添加厚度行。");
@@ -78,7 +78,7 @@ public sealed partial class TolerancingRunWindow
         var maximum = Number(ToDecimal(row.Maximum), -1_000_000, 1_000_000, .01m);
         var stage = Number(row.Stage, 1, 8, 1);
         var distribution = Picker((int)row.Distribution, "正态", "均匀");
-        var remove = Button("删除");
+        var remove = Button("删除", "action-delete");
         var extra = row.Compensator ? Row("补偿阶段", stage) : Row("统计模型", distribution);
         var card = Section(row.Compensator ? "CMCO" : "TMCO", Row("配置编号", configuration),
             Row("多配置厚度行", target), Row("最小偏差", minimum), Row("最大偏差", maximum), extra, remove);

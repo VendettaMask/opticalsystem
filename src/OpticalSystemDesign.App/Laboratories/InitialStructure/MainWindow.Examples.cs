@@ -8,7 +8,7 @@ public sealed partial class MainWindow
     private readonly IReadOnlyList<AutoLensExamplePreset> _officialExamples = new[] { AutoLensReferenceExamples.Mobile() }.Concat(AutoLensOfficialExamples.Create()).ToArray();
     private readonly ComboBox _officialExample = Named(new ComboBox { HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch },
         "OfficialExample", "AutoLens 官方目标预设");
-    private readonly Button _loadOfficialExample = Command("载入预设", "LoadOfficialExample");
+    private readonly Button _loadOfficialExample = Command("载入预设", "optical-examples", "LoadOfficialExample");
     private readonly TextBlock _officialExampleNotes = Named(Text("选择官方目标预设；载入不会自动开始搜索。"), "OfficialExampleNotes", "预设来源与适配说明");
 
     private Control BuildOfficialExamples()

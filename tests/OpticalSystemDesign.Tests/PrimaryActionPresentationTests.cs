@@ -31,7 +31,7 @@ public sealed class PrimaryActionPresentationTests
     [InlineData("wizard", "生成评价函数")]
     [InlineData("optimization", "开始")]
     [InlineData("tolerance-run", "运行")]
-    [InlineData("tolerance-wizard", "确定")]
+    [InlineData("tolerance-wizard", "生成公差")]
     [InlineData("slider", "应用")]
     [InlineData("matching", "开始匹配")]
     [InlineData("catalog", "搜索")]

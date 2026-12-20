@@ -25,12 +25,12 @@ public sealed partial class CameraImagingWindow
         ItemsSource = new[] { "单色", "当前镜头波长与权重" },
         SelectedIndex = 1
     };
-    private readonly Button _sfrRun = new() { Name = "camera-sfr-run", Content = "生成斜边并计算", Classes = { "accent" } };
-    private readonly Button _sfrCancel = new() { Name = "camera-sfr-cancel", Content = "取消" };
-    private readonly Button _sfrSave = new() { Name = "camera-sfr-save", Content = "保存实验" };
-    private readonly Button _sfrOpen = new() { Name = "camera-sfr-open", Content = "打开实验" };
-    private readonly Button _sfrReplay = new() { Name = "camera-sfr-replay", Content = "按快照复算" };
-    private readonly Button _sfrPng = new() { Name = "camera-sfr-png", Content = "PNG" };
+    private readonly Button _sfrRun = new() { ContentTemplate = LocalIconLabel.Template("mtf-fourier-frequency"), Name = "camera-sfr-run", Content = "生成斜边并计算", Classes = { "accent" } };
+    private readonly Button _sfrCancel = new() { ContentTemplate = LocalIconLabel.Template("action-stop"), Name = "camera-sfr-cancel", Content = "取消" };
+    private readonly Button _sfrSave = new() { ContentTemplate = LocalIconLabel.Template("file-save"), Name = "camera-sfr-save", Content = "保存实验" };
+    private readonly Button _sfrOpen = new() { ContentTemplate = LocalIconLabel.Template("file-open"), Name = "camera-sfr-open", Content = "打开实验" };
+    private readonly Button _sfrReplay = new() { ContentTemplate = LocalIconLabel.Template("action-recalculate"), Name = "camera-sfr-replay", Content = "按快照复算" };
+    private readonly Button _sfrPng = new() { ContentTemplate = LocalIconLabel.Template("file-export-image"), Name = "camera-sfr-png", Content = "PNG" };
     private readonly TextBlock _sfrInfo = new() { Name = "camera-sfr-info", TextWrapping = TextWrapping.Wrap };
     private readonly ContentControl _sfrGraph = new() { Name = "camera-sfr-graph", MinHeight = 500 };
     private readonly CameraFrameView _sfrSource = new() { Title = "理想斜边 · 线性预览" };

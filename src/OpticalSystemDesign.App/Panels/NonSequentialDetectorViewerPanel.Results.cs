@@ -60,8 +60,8 @@ internal sealed partial class NonSequentialDetectorViewerPanel
     private readonly Button _csv = AnalysisPanel.IconButton("file-export-text", "导出 CSV");
     private readonly Button _png = AnalysisPanel.IconButton("file-export-image", "导出 PNG");
     private readonly TextBlock _pageLabel = new() { VerticalAlignment = VerticalAlignment.Center };
-    private readonly Button _previous = new() { Content = "‹", MinWidth = 34 };
-    private readonly Button _next = new() { Content = "›", MinWidth = 34 };
+    private readonly Button _previous = new() { Content = new LocalIcon { IconName = "action-previous", Width = 16, Height = 16 }, MinWidth = 34 };
+    private readonly Button _next = new() { Content = new LocalIcon { IconName = "action-next", Width = 16, Height = 16 }, MinWidth = 34 };
     private const int PixelsPerPage = 512;
     private int _pageIndex;
     private UniformDiagramPage? CurrentSheet => (_tabs.SelectedItem as TabItem)?.Content is ResponsiveAnalysisPlotHost host

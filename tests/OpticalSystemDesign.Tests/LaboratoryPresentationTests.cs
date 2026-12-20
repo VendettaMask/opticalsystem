@@ -57,6 +57,11 @@ public sealed class LaboratoryPresentationTests
                 Assert.NotEmpty(commandButtons);
                 foreach (var button in commandButtons)
                 {
+                    // Coating keeps its toolbar on one scrollable line at large font sizes.
+                    if (window is CoatingWindow)
+                    {
+                        button.BringIntoView(); Tick(window);
+                    }
                     var bounds = InWindow(button);
                     Assert.InRange(bounds.Left, 0, window.ClientSize.Width);
                     Assert.InRange(bounds.Right, 0, window.ClientSize.Width + .1);

@@ -20,9 +20,9 @@ internal sealed partial class MicroOpticsWindow : Window
     private readonly Dictionary<string, double> _exactValues = [];
     private readonly ComboBox _mode = Choices("mode", "透射光栅", "反射光栅");
     private readonly ComboBox _axis = Choices("axis", "波长扫描", "槽深扫描");
-    private readonly Button _save = Command("save", "保存设计");
-    private readonly Button _export = Command("export", "导出 CSV");
-    private readonly Button _solve = Command("solve", "反算周期");
+    private readonly Button _save = Command("save", "保存设计", "file-save");
+    private readonly Button _export = Command("export", "导出 CSV", "file-export-text");
+    private readonly Button _solve = Command("solve", "反算周期", "calculator");
     private readonly TextBlock _summary = Label("");
     private readonly TextBlock _limit = Label("");
     private readonly TextBlock _notice = Label("");

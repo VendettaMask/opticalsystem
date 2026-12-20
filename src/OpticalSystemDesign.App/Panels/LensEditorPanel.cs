@@ -8,6 +8,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
@@ -24,6 +25,9 @@ public sealed partial class LensEditorPanel : UserControl, IDisposable, IDisplay
     private readonly IWorkspaceEventStream _events;
     private readonly SurfaceSelectionService _surfaceSelection;
     private readonly DataGrid _grid;
+    private readonly DataGridTextColumn _labelColumn = Column("标注", nameof(SurfaceEditorRow.Label), 88);
+    private double _autoLabelWidth = 88;
+    private double _preferredLabelWidth = 88;
     private readonly ComboBox _geometryPicker = new() { MinWidth = 130 };
     private readonly ComboBox _aperturePicker = new() { MinWidth = 110 };
     private readonly NumericUpDown _gratingOrder = Number(72, -100, 100, 1, 1);
@@ -202,7 +206,7 @@ public sealed partial class LensEditorPanel : UserControl, IDisposable, IDisplay
         numberColumn.CanUserReorder = false;
         grid.Columns.Add(numberColumn);
         grid.Columns.Add(SurfaceTypeColumn());
-        grid.Columns.Add(Column("标注", nameof(SurfaceEditorRow.Label), 88));
+        ConfigureLabelColumn(grid);
         grid.Columns.Add(RadiusColumn());
         grid.Columns.Add(ThicknessColumn());
         var materialColumn = Column("材料", nameof(SurfaceEditorRow.MaterialDisplay), 122,
@@ -299,6 +303,7 @@ public sealed partial class LensEditorPanel : UserControl, IDisposable, IDisplay
             .Select(surface => new SurfaceEditorRow(surface, surface.Number == lastSurfaceNumber))
             .ToArray();
         _grid.ItemsSource = rows;
+        MeasureSurfaceLabels(rows);
         _grid.SelectedItem = rows.FirstOrDefault(row => row.Number == selectedNumber)
             ?? rows.ElementAtOrDefault(Math.Min(1, Math.Max(0, rows.Length - 1)));
         if (selectedRows is not null)
@@ -408,6 +413,71 @@ public sealed partial class LensEditorPanel : UserControl, IDisposable, IDisplay
         {
             _componentSummary.Text = UiLocalization.Format("未应用：{0}", UiLocalization.Text(exception.Message));
         }
+    }
+
+    private void ConfigureLabelColumn(DataGrid grid)
+    {
+        var theme = CellAlignmentTheme(HorizontalAlignment.Left);
+        theme.Setters.Add(new Setter(ToolTip.TipProperty, new Binding(nameof(SurfaceEditorRow.Label))));
+        theme.Setters.Add(new Setter(ToolTip.PlacementProperty, PlacementMode.BottomEdgeAlignedLeft));
+        theme.Setters.Add(new Setter(AutomationProperties.HelpTextProperty, new Binding(nameof(SurfaceEditorRow.Label))));
+        _labelColumn.CellTheme = theme;
+        grid.Columns.Add(_labelColumn);
+        grid.SizeChanged += (_, _) => FitLabelColumn();
+
+        DataGridCell? hint = null;
+        void HideHint()
+        {
+            if (hint is not null) ToolTip.SetIsOpen(hint, false);
+            hint = null;
+        }
+        void ShowCurrentLabel()
+        {
+            HideHint();
+            if (!grid.IsKeyboardFocusWithin || grid.CurrentColumn != _labelColumn ||
+                grid.SelectedItem is not SurfaceEditorRow row ||
+                _labelColumn.GetCellContent(row) is not TextBlock text ||
+                !text.TextLayout.TextLines.Any(line => line.HasCollapsed) ||
+                text.FindAncestorOfType<DataGridCell>() is not { } cell) return;
+            hint = cell;
+            ToolTip.SetIsOpen(cell, true);
+        }
+        grid.CurrentCellChanged += (_, _) => ShowCurrentLabel();
+        grid.GotFocus += (_, _) => ShowCurrentLabel();
+        grid.LostFocus += (_, _) => HideHint();
+        grid.BeginningEdit += (_, _) => HideHint();
+        grid.UnloadingRow += (_, args) =>
+        {
+            if (hint?.FindAncestorOfType<DataGridRow>() == args.Row) HideHint();
+        };
+    }
+
+    private void MeasureSurfaceLabels(IEnumerable<SurfaceEditorRow> rows)
+    {
+        if (_labelColumn.Width.Value != _autoLabelWidth) return;
+        _preferredLabelWidth = 88;
+        var typeface = DisplayTypography.Typeface();
+        foreach (var label in rows.Select(row => row.Label).Distinct(StringComparer.Ordinal))
+        {
+            if (string.IsNullOrEmpty(label)) continue;
+            var text = new FormattedText(label, System.Globalization.CultureInfo.CurrentCulture,
+                FlowDirection.LeftToRight, typeface, DisplayTypography.Body, _grid.Foreground);
+            // Account for cell padding and the vertical grid line.
+            _preferredLabelWidth = Math.Max(_preferredLabelWidth, Math.Ceiling(text.Width) + 26);
+            if (_preferredLabelWidth >= 260) break;
+        }
+        FitLabelColumn();
+    }
+
+    private void FitLabelColumn()
+    {
+        // Stop sizing once the user has dragged the column boundary.
+        if (_labelColumn.Width.Value != _autoLabelWidth || _grid.Bounds.Width <= 0) return;
+        var limit = Math.Clamp(Math.Floor(_grid.Bounds.Width * .22), 88, 260);
+        var width = Math.Min(_preferredLabelWidth, limit);
+        if (width == _autoLabelWidth) return;
+        _autoLabelWidth = width;
+        _labelColumn.Width = new DataGridLength(width);
     }
 
     private static DataGridTextColumn Column(string header, string property, double width, bool readOnly = false,

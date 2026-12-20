@@ -129,6 +129,7 @@ public sealed class AnalysisProgressTests
                 var cancel = overlay.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "CancelAnalysis");
                 var toggle = overlay.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "ToggleTaskProgress");
                 var card = Named<Border>(window, "AnalysisProgressCard");
+                var signal = card.GetVisualDescendants().OfType<LocalIcon>().Single(i => i.IconName == "action-run");
                 object? Resource(string key)
                 {
                     Assert.True(card.TryFindResource(key, card.ActualThemeVariant, out var value));
@@ -136,6 +137,7 @@ public sealed class AnalysisProgressTests
                 }
                 void CheckExpandedTheme()
                 {
+                    ScientificIconTests.AssertVisibleInks(signal, signal.IconName);
                     Assert.Equal(Resource(ThemeResourceBindings.Surface), card.Background);
                     Assert.Equal(Resource(ThemeChromeResources.CornerRadius(ThemeChromeRole.SurfaceCard)), card.CornerRadius);
                     Assert.Equal(Resource(ThemeChromeResources.BorderThickness(ThemeChromeRole.SurfaceCard)), card.BorderThickness);
@@ -150,6 +152,7 @@ public sealed class AnalysisProgressTests
                 Assert.True(overlay.Bounds.Height < expanded.Height);
                 Assert.Equal(Resource(ThemeResourceBindings.TaskSurface), card.Background);
                 Assert.Equal(Resource(ThemeResourceBindings.TaskSignal), progress.Foreground);
+                ScientificIconTests.AssertVisibleInks(signal, signal.IconName);
                 Assert.Equal(UiLocalization.Text("展开"), toggle.Content);
                 Assert.Equal(2, progress.Value);
                 Assert.Equal(4, progress.Maximum);

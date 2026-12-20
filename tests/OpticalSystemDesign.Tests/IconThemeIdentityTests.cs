@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using Avalonia;
 using Avalonia.Controls;
@@ -19,7 +20,7 @@ public sealed class IconThemeIdentityTests
     }
 
     [Fact]
-    public async Task LightDarkAndPixelKeepEveryUsedIconPixelIdentical()
+    public async Task LightDarkAndPixelMatchTheRecordedArtworkAtEverySize()
     {
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(HeadlessTestApplication));
         await session.Dispatch(() =>
@@ -45,8 +46,26 @@ public sealed class IconThemeIdentityTests
             }
             else
             {
-                var baselinePath = Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_ICON_BASELINE_FILE") ?? path;
-                var expected = JsonSerializer.Deserialize<SortedDictionary<string, string>>(File.ReadAllText(baselinePath))!;
+                var customBaseline = Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_ICON_BASELINE_FILE");
+                var expected = JsonSerializer.Deserialize<SortedDictionary<string, string>>(File.ReadAllText(customBaseline ?? path))!;
+                if (customBaseline is null)
+                {
+                    // Preserve the original evidence. Apply the pre-edit platform differences
+                    // first, then the intentional artwork changes (including the isometric cube).
+                    if (OperatingSystem.IsMacOS() && RuntimeInformation.ProcessArchitecture == Architecture.Arm64)
+                        ApplyRecordedPixels("macos-arm64-original.json");
+                    ApplyRecordedPixels("action-colours.json");
+                    ApplyRecordedPixels("popup-colours.json");
+                }
+                void ApplyRecordedPixels(string file)
+                {
+                    var changes = Path.Combine(root.FullName, "validation/rechecks/2026-12-20/icon-contrast", file);
+                    foreach (var (key, hash) in JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(changes))!)
+                    {
+                        Assert.Contains(key, expected.Keys);
+                        expected[key] = hash;
+                    }
+                }
                 var added = new[] { "mtf-fourier-map", "mtf-fourier-surface", "mtf-geometric-map", "mtf-huygens-surface" };
                 Assert.Equal(expected, actual.Where(sample => expected.ContainsKey(sample.Key)));
                 var surfaceAdded = new[] { "surface-sag-table", "surface-sag", "surface-curvature", "surface-slope",

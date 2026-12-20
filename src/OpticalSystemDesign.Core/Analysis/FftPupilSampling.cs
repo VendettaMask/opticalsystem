@@ -80,6 +80,29 @@ public sealed record FftPupilSampling(FftPhaseSamplingStatus Status, int Connect
         { var old = Observations.Value; Observations.Value = value; return old; }
     }
 
+#if OPTICAL_APPLE_METAL
+    // Strict row and column order was verified while filling this exact
+    // raster. Holes and zero-amplitude samples cannot contribute edges.
+    internal static FftPupilSampling AssessOrdered(Complex[,] pupil, double[] phase)
+    {
+        int n = pupil.GetLength(0), edges = 0;
+        double maximum = 0;
+        for (int y = 0; y < n; y++)
+        {
+            if ((y & 15) == 0) Services.ComputationCancellation.ThrowIfCancellationRequested();
+            for (int x = 0, j = y * n; x < n; x++, j++)
+            {
+                if (pupil[y, x] == Complex.Zero) continue;
+                double value = phase[j];
+                if (!double.IsFinite(value)) return new(FftPhaseSamplingStatus.UndersampledPhase, edges, double.PositiveInfinity);
+                if (x > 0 && pupil[y, x - 1] != Complex.Zero) { maximum = Math.Max(maximum, Math.Abs(value - phase[j - 1])); edges++; }
+                if (y > 0 && pupil[y - 1, x] != Complex.Zero) { maximum = Math.Max(maximum, Math.Abs(value - phase[j - n])); edges++; }
+            }
+        }
+        return Classify(edges, maximum);
+    }
+#endif
+
     internal static FftPupilSampling Assess(WavefrontResult wavefront, PupilGridSpecification grid,
         Complex[,] pupil, Func<WavefrontSample, double> phaseWaves)
     {
@@ -102,6 +125,13 @@ public sealed record FftPupilSampling(FftPhaseSamplingStatus Status, int Connect
             if (previousRow[column] == row - 1) { maximum = Math.Max(maximum, Math.Abs(phase - previousPhase[column])); edges++; }
             leftColumn = column; leftPhase = phase; previousRow[column] = row; previousPhase[column] = phase;
         }
+#if OPTICAL_APPLE_METAL
+        return Classify(edges, maximum);
+    }
+
+    private static FftPupilSampling Classify(int edges, double maximum)
+    {
+#endif
         return new(edges == 0 ? FftPhaseSamplingStatus.NoConnectedSamples
             : maximum > MaximumAdjacentStepWaves * (1 + 1e-12) ? FftPhaseSamplingStatus.UndersampledPhase : FftPhaseSamplingStatus.ResolvedAtNodes, edges, maximum);
     }

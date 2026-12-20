@@ -28,15 +28,15 @@ public sealed partial class CameraImagingWindow
         VerticalAlignment = VerticalAlignment.Top,
         Margin = new Avalonia.Thickness(ResponsivePlotLegendGrid.LegendInset)
     };
-    private readonly Button _clearResponse = new() { Name = "camera-clear-response", Content = "移除响应曲线" };
+    private readonly Button _clearResponse = new() { ContentTemplate = LocalIconLabel.Template("action-remove"), Name = "camera-clear-response", Content = "移除响应曲线" };
     internal CameraResponseCurve? SpectralResponse => _spectralResponse;
 
     private Control BuildSensorFilesCard()
     {
-        var importSensor = new Button { Name = "camera-import-sensor", Content = "导入传感器" };
-        var saveSensor = new Button { Name = "camera-save-sensor", Content = "保存参数/模板" };
-        var importResponse = new Button { Name = "camera-import-response", Content = "导入 QE 曲线" };
-        var calibrate = new Button { Name = "camera-calibrate-sensor", Content = "暗场／平场标定" };
+        var importSensor = new Button { ContentTemplate = LocalIconLabel.Template("file-import"), Name = "camera-import-sensor", Content = "导入传感器" };
+        var saveSensor = new Button { ContentTemplate = LocalIconLabel.Template("file-save"), Name = "camera-save-sensor", Content = "保存参数/模板" };
+        var importResponse = new Button { ContentTemplate = LocalIconLabel.Template("file-import"), Name = "camera-import-response", Content = "导入 QE 曲线" };
+        var calibrate = new Button { ContentTemplate = LocalIconLabel.Template("camera-imaging"), Name = "camera-calibrate-sensor", Content = "暗场／平场标定" };
         importSensor.Click += async (_, _) =>
         {
             var path = await PickSensorFileAsync("导入传感器参数", "*.json");

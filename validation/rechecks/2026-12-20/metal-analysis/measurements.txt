@@ -1,0 +1,93 @@
+Optical System Design   2026-12-20   Apple M4   Release   macOS arm64
+MatchedInputTimingAndPrecision   ms   paired CPU / Metal   2 warm-up + 7 measured per backend
+
+Run A
+ Device: Apple M4 (Metal)
+ FFT 512 CPU 12.704 ms Metal 3.258 ms ratio 3.899 max 1.98094544E-10
+ CPU   12.692 12.714 12.612 12.880 12.704 12.611 12.932
+ Metal 3.947 3.456 3.466 3.258 3.134 3.191 3.120
+ FFT 1024 CPU 45.420 ms Metal 11.924 ms ratio 3.809 max 1.03349337E-09
+ CPU   45.420 43.998 45.763 45.684 45.100 95.478 29.112
+ Metal 10.566 11.924 11.563 12.108 14.802 25.697 10.642
+ Cooke PSF 256 CPU 144.929 ms Metal 139.940 ms ratio 1.036 max 9.15933995E-16
+ CPU   114.474 80.406 68.589 161.753 195.498 240.480 144.929
+ Metal 78.347 67.526 73.706 139.940 166.354 183.326 165.688
+ Cooke MTF 256 CPU 155.197 ms Metal 369.617 ms ratio 0.420 max 5.17222035E-16
+ CPU   152.265 248.955 202.868 149.607 75.960 155.197 461.081
+ Metal 369.617 380.522 131.887 121.739 430.943 356.896 502.950
+ Complete grid + halo CPU 67.671 ms Metal 12.618 ms ratio 5.363 max 3.05311332E-14
+ CPU   193.797 59.268 61.592 85.495 51.596 76.064 67.671
+ Metal 12.618 14.470 16.456 12.438 11.224 10.432 44.907
+ Signed basis CPU 71.545 ms Metal 14.912 ms ratio 4.798 max 2.93098879E-14
+ CPU   60.794 58.740 408.904 199.726 135.412 71.545 71.087
+ Metal 14.527 15.290 26.025 14.912 20.720 14.305 12.187
+
+Run B
+ Device: Apple M4 (Metal)
+ FFT 512 CPU 15.262 ms Metal 3.650 ms ratio 4.181 max 1.98094544E-10
+ CPU   14.988 15.066 15.032 15.586 15.262 16.114 43.572
+ Metal 3.650 3.207 3.390 3.442 4.363 3.798 9.063
+ FFT 1024 CPU 65.019 ms Metal 14.162 ms ratio 4.591 max 1.03349337E-09
+ CPU   70.816 68.763 67.237 64.546 65.019 60.912 58.517
+ Metal 14.162 14.665 15.004 15.201 12.760 13.163 12.849
+ MTF two complex axes 256 CPU 7.864 ms Metal 1.808 ms ratio 4.349 max 5.52716333E-16
+ CPU   8.981 7.864 7.899 7.875 7.827 7.861 7.854
+ Metal 1.780 1.710 1.808 1.746 1.837 1.810 1.812
+ Cooke PSF 256 CPU 106.966 ms Metal 99.627 ms ratio 1.074 max 9.15933995E-16
+ CPU   111.872 113.141 166.672 106.966 98.529 83.234 89.715
+ Metal 141.646 78.242 137.830 146.556 99.627 87.481 84.270
+ Cooke MTF 256 CPU 104.350 ms Metal 93.243 ms ratio 1.119 max 5.17222035E-16
+ CPU   146.193 104.350 63.791 119.066 70.841 72.483 122.029
+ Metal 87.549 103.956 132.299 52.825 57.682 144.081 93.243
+ Complete grid + halo CPU 48.018 ms Metal 10.607 ms ratio 4.527 max 3.05311332E-14
+ CPU   48.129 48.092 48.129 48.018 47.979 45.062 45.304
+ Metal 10.639 10.787 14.547 10.241 10.607 10.150 10.461
+ Signed basis CPU 49.421 ms Metal 13.410 ms ratio 3.685 max 2.93098879E-14
+ CPU   49.421 50.027 49.370 50.567 50.446 48.827 48.773
+ Metal 12.687 15.965 19.898 12.072 13.648 13.410 12.451
+
+Run C
+ Device: Apple M4 (Metal)
+ FFT 512 CPU 12.439 ms Metal 3.768 ms ratio 3.301 max 1.98094544E-10
+ CPU   12.522 12.333 12.269 12.336 12.445 12.439 12.624
+ Metal 4.304 3.768 3.744 3.785 3.757 4.487 3.241
+ FFT 1024 CPU 43.537 ms Metal 11.176 ms ratio 3.895 max 1.03349337E-09
+ CPU   40.990 42.487 44.926 43.537 44.851 43.656 42.005
+ Metal 11.077 8.804 11.715 12.111 11.176 11.432 9.852
+ MTF two complex axes 256 CPU 5.644 ms Metal 1.716 ms ratio 3.289 max 5.52716333E-16
+ CPU   6.371 5.577 5.562 5.538 5.680 5.644 5.723
+ Metal 1.697 1.716 1.770 1.564 1.734 1.645 1.769
+ Cooke PSF 256 CPU 84.190 ms Metal 94.260 ms ratio 0.893 max 9.15933995E-16
+ CPU   76.111 82.434 106.257 83.414 90.560 84.190 109.393
+ Metal 101.019 57.740 97.124 94.260 86.906 75.399 95.117
+ Cooke MTF 256 CPU 73.615 ms Metal 74.845 ms ratio 0.984 max 5.17222035E-16
+ CPU   145.762 68.649 89.282 109.376 73.615 51.441 52.900
+ Metal 124.188 128.828 74.845 70.365 104.978 49.158 64.210
+ Complete grid + halo CPU 37.324 ms Metal 12.330 ms ratio 3.027 max 3.05311332E-14
+ CPU   37.840 37.117 37.072 38.142 38.226 37.324 37.231
+ Metal 13.188 13.563 12.987 10.397 12.244 11.825 12.330
+ Signed basis CPU 39.857 ms Metal 15.577 ms ratio 2.559 max 2.93098879E-14
+ CPU   40.343 40.157 41.664 39.857 39.555 39.317 39.446
+ Metal 15.577 13.921 19.314 9.066 16.083 6.217 15.679
+
+Hardware output from the final focused regressions
+ Apple M4 (Metal): complete PSF grid maximum absolute difference 9.4368957093138306E-15
+ GPU: Apple M4 (Metal), convolution max error 6.2172E-15, CPU 8.90 ms, GPU 20.17 ms
+ GPU: Apple M4 (Metal), convolution max error 6.2172E-15, CPU 1.50 ms, GPU 2.45 ms
+ Apple M4 (Metal): complete PSF grid maximum absolute difference 3.4972025275692431E-14
+ Apple M4 (Metal): complete PSF grid maximum absolute difference 2.8754776337791554E-14
+ Off-axis PSF max 3.19744231E-14
+ Off-axis complex OTF max 3.3313918E-16
+ Apple M4 (Metal): complete PSF grid maximum absolute difference 3.4861002973229915E-14
+ Independent inverse on Apple M4 (Metal) max 4.49231422E-17
+ 64 x 64 PSF grid max 6.30051566E-14
+ Workbench MTF: Apple M4 (Metal), max error 3.3307E-16
+ Workbench PSF: Apple M4 (Metal), max error 4.3021E-16
+ Executed on Apple M4 (Metal)
+ GPU: Apple M4 (Metal), FFT peak absolute error 3.9619E-10, round-trip 4.2182E-14
+测试总数: 112
+     通过数: 112
+
+Earlier sparse convolution observations in concurrent tests
+ GPU: Apple M4 (Metal), convolution max error 6.2172E-15, CPU 6.68 ms, GPU 15.97 ms
+ GPU: Apple M4 (Metal), convolution max error 6.2172E-15, CPU 0.62 ms, GPU 2.35 ms

@@ -1,0 +1,233 @@
+2026-12-20 至 2026-12-21 · Apple M4 · macOS 27.2.1 · 16 GiB · .NET SDK 10.0.300
+仓库基线 7491eb801ddd81b573cb54337009968c6f569a69 加本地更改
+
+定时项目和回归测试摘录。命令的筛选条件见 filters.txt。quick8c/d/e 为三轮重点复验，full8 与 rechecked8 是构建目录变化前后的定向回归。
+
+[small8c]
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8Small [46 s]
+ Device: Apple M4 (Metal)
+测试运行成功。
+测试总数: 1
+     通过数: 1
+总时间: 51.4430 秒
+
+[medium8c]
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8Medium [2 m 38 s]
+ Device: Apple M4 (Metal)
+测试运行成功。
+测试总数: 1
+     通过数: 1
+总时间: 2.7189 分钟
+
+[allLarge8]
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8Large [9 m 20 s]
+ Device: Apple M4 (Metal)
+测试运行成功。
+测试总数: 1
+     通过数: 1
+总时间: 9.4916 分钟
+
+[quick8c]
+ MTF 调制 bands=3 aim=False commands=1 reused=6 max 3.33066907388E-16
+ MTF 调制 bands=3 aim=False commands=1 reused=6 max 4.71844785466E-16
+ Reordered per-band PSF host=False max 7.24753590475E-13
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8SimultaneousPsfAndMtfKeepTheirOwnResults [1 s]
+ Concurrent PSF max=4.10782519111E-15, MTF max=3.33066907388E-16
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8PhaseEdgesAndSpectralRows [20 ms]
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8CompletedRowsSurviveCompetingSubmission [335 ms]
+ Contended 128 commands=1 completed=2 CPU retraces=0 max=3.05311331772E-16
+ Contended 256 commands=1 completed=2 CPU retraces=0 max=3.33066907388E-16
+ Reordered per-band PSF host=True max 0
+ MTF 调制 bands=3 aim=False commands=0 reused=0 max 0
+ MTF 调制 bands=3 aim=False commands=1 reused=6 max 3.33066907388E-16
+ Reordered per-band PSF host=False max 4.35207425653E-14
+ MTF 调制 bands=13 aim=False commands=4 reused=36 max 3.33066907388E-16
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8ChangedBandInvalidatesPendingTrace [36 ms]
+ Workbench MTF: Apple M4 (Metal), max error 3.3307E-16
+ Workbench PSF: Apple M4 (Metal), max error 4.3021E-16
+测试运行成功。
+测试总数: 12
+     通过数: 12
+总时间: 12.1285 秒
+
+[quick8d]
+ MTF 调制 bands=3 aim=False commands=1 reused=6 max 3.33066907388E-16
+ MTF 调制 bands=3 aim=False commands=1 reused=6 max 4.71844785466E-16
+ Reordered per-band PSF host=False max 7.24753590475E-13
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8SimultaneousPsfAndMtfKeepTheirOwnResults [1 s]
+ Concurrent PSF max=4.10782519111E-15, MTF max=3.33066907388E-16
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8PhaseEdgesAndSpectralRows [30 ms]
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8CompletedRowsSurviveCompetingSubmission [465 ms]
+ Contended 128 commands=1 completed=2 CPU retraces=0 max=3.05311331772E-16
+ Contended 256 commands=1 completed=2 CPU retraces=0 max=3.33066907388E-16
+ Reordered per-band PSF host=True max 0
+ MTF 调制 bands=3 aim=False commands=0 reused=0 max 0
+ MTF 调制 bands=3 aim=False commands=1 reused=6 max 3.33066907388E-16
+ Reordered per-band PSF host=False max 4.35207425653E-14
+ MTF 调制 bands=13 aim=False commands=4 reused=36 max 3.33066907388E-16
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8ChangedBandInvalidatesPendingTrace [43 ms]
+ Workbench MTF: Apple M4 (Metal), max error 3.3307E-16
+ Workbench PSF: Apple M4 (Metal), max error 4.3021E-16
+测试运行成功。
+测试总数: 12
+     通过数: 12
+总时间: 12.1157 秒
+
+[quick8e]
+ MTF 调制 bands=3 aim=False commands=1 reused=6 max 3.33066907388E-16
+ MTF 调制 bands=3 aim=False commands=1 reused=6 max 4.71844785466E-16
+ Reordered per-band PSF host=False max 7.24753590475E-13
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8SimultaneousPsfAndMtfKeepTheirOwnResults [1 s]
+ Concurrent PSF max=4.10782519111E-15, MTF max=3.33066907388E-16
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8PhaseEdgesAndSpectralRows [24 ms]
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8CompletedRowsSurviveCompetingSubmission [359 ms]
+ Contended 128 commands=1 completed=2 CPU retraces=0 max=3.05311331772E-16
+ Contended 256 commands=1 completed=2 CPU retraces=0 max=3.33066907388E-16
+ Reordered per-band PSF host=True max 0
+ MTF 调制 bands=3 aim=False commands=0 reused=0 max 0
+ MTF 调制 bands=3 aim=False commands=1 reused=6 max 3.33066907388E-16
+ Reordered per-band PSF host=False max 4.35207425653E-14
+ MTF 调制 bands=13 aim=False commands=4 reused=36 max 3.33066907388E-16
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8ChangedBandInvalidatesPendingTrace [44 ms]
+ Workbench MTF: Apple M4 (Metal), max error 3.3307E-16
+ Workbench PSF: Apple M4 (Metal), max error 4.3021E-16
+测试运行成功。
+测试总数: 12
+     通过数: 12
+总时间: 11.9750 秒
+
+[full8]
+ MTF 调制 bands=3 aim=False commands=1 reused=6 max 3.33066907388E-16
+ MTF 调制 bands=3 aim=False commands=1 reused=6 max 4.71844785466E-16
+ Reordered per-band PSF host=False max 7.24753590475E-13
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8SimultaneousPsfAndMtfKeepTheirOwnResults [401 ms]
+ Concurrent PSF max=4.10782519111E-15, MTF max=3.33066907388E-16
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8PhaseEdgesAndSpectralRows [25 ms]
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8CompletedRowsSurviveCompetingSubmission [362 ms]
+ Contended 128 commands=1 completed=2 CPU retraces=0 max=3.05311331772E-16
+ Contended 256 commands=1 completed=2 CPU retraces=0 max=3.33066907388E-16
+ Reordered per-band PSF host=False max 4.35207425653E-14
+ MTF 调制 bands=3 aim=True commands=1 reused=0 max 3.33066907388E-16
+ MTF 调制 bands=5 aim=False commands=2 reused=12 max 3.33066907388E-16
+ Reordered per-band PSF host=True max 0
+ MTF 调制 bands=3 aim=False commands=0 reused=0 max 0
+ MTF 调制 bands=3 aim=False commands=1 reused=6 max 3.33066907388E-16
+ Reordered per-band PSF host=False max 4.35207425653E-14
+ MTF 调制 bands=13 aim=False commands=4 reused=36 max 3.33066907388E-16
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8ChangedBandInvalidatesPendingTrace [46 ms]
+ Workbench MTF: Apple M4 (Metal), max error 3.3307E-16
+ Workbench PSF: Apple M4 (Metal), max error 4.3021E-16
+测试运行成功。
+测试总数: 329
+     通过数: 329
+总时间: 42.8431 秒
+
+[cold8]
+ Cold device: True
+测试运行成功。
+测试总数: 1
+     通过数: 1
+总时间: 5.0969 秒
+
+[rechecked8]
+ MTF 调制 bands=3 aim=False commands=1 reused=6 max 3.33066907388E-16
+ MTF 调制 bands=3 aim=False commands=1 reused=6 max 4.71844785466E-16
+ Reordered per-band PSF host=False max 7.24753590475E-13
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8SimultaneousPsfAndMtfKeepTheirOwnResults [478 ms]
+ Concurrent PSF max=4.10782519111E-15, MTF max=3.33066907388E-16
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8PhaseEdgesAndSpectralRows [59 ms]
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8CompletedRowsSurviveCompetingSubmission [468 ms]
+ Contended 128 commands=1 completed=2 CPU retraces=0 max=3.05311331772E-16
+ Contended 256 commands=1 completed=2 CPU retraces=0 max=3.33066907388E-16
+ Reordered per-band PSF host=False max 4.35207425653E-14
+ MTF 调制 bands=3 aim=True commands=1 reused=0 max 3.33066907388E-16
+ MTF 调制 bands=5 aim=False commands=2 reused=12 max 3.33066907388E-16
+ Reordered per-band PSF host=True max 0
+ MTF 调制 bands=3 aim=False commands=0 reused=0 max 0
+ MTF 调制 bands=3 aim=False commands=1 reused=6 max 3.33066907388E-16
+ Reordered per-band PSF host=False max 4.35207425653E-14
+ MTF 调制 bands=13 aim=False commands=4 reused=36 max 3.33066907388E-16
+  已通过 OpticalSystemDesign.Tests.MetalAnalysisTests.Phase8ChangedBandInvalidatesPendingTrace [40 ms]
+ Workbench MTF: Apple M4 (Metal), max error 3.3307E-16
+ Workbench PSF: Apple M4 (Metal), max error 4.3021E-16
+测试运行成功。
+测试总数: 329
+     通过数: 329
+总时间: 37.6819 秒
+
+[recold8]
+ Cold device: True
+测试运行成功。
+测试总数: 1
+     通过数: 1
+总时间: 5.4064 秒
+
+Release 构建，compile8c 为计时前编译，retestBuild8 为 Mac 本地锁定还原复编。
+
+[compile8c]
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:35.60
+
+[restoreX8]
+PATH="$PWD/.tmp/metal-validation-tools:$PATH" /usr/local/share/dotnet/dotnet build src/OpticalSystemDesign.App/OpticalSystemDesign.App.csproj -c Release -r win-x64 --source https://api.nuget.org/v3/index.json --artifacts-path .tmp/metal-cross-win-x64 -p:SelfContained=true -p:UseAppHost=true -p:WindowsPackage=true -p:RestoreLockedMode=false -p:NuGetLockFilePath=obj/packages.win-x64.lock.json -m:1 -nr:false -v:minimal
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:34.41
+
+[restoreA8]
+PATH="$PWD/.tmp/metal-validation-tools:$PATH" /usr/local/share/dotnet/dotnet build src/OpticalSystemDesign.App/OpticalSystemDesign.App.csproj -c Release -r win-arm64 --source https://api.nuget.org/v3/index.json --artifacts-path .tmp/metal-cross-win-arm64 -p:SelfContained=true -p:UseAppHost=true -p:WindowsPackage=true -p:RestoreLockedMode=false -p:NuGetLockFilePath=obj/packages.win-arm64.lock.json -m:1 -nr:false -v:minimal
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:01:01.43
+
+[retestBuild8]
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:01:11.08
+
+计时前的 Mac SHA-256
+
+2a4f1b7eb089c865f6c6b42a6a9a5c9822368db718546bfcc664425c488befc1  tests/OpticalSystemDesign.Tests/bin/Release/net10.0/OpticalSystemDesign.Core.dll
+dc2a68be700daac4a64e04c9d48c0a6c6e07898e5f1712ba05d93dc909cbff34  tests/OpticalSystemDesign.Tests/bin/Release/net10.0/OpticalSystemDesign.Application.dll
+39cae7e6a92de8f1cfb3304c732410e9f72c29f95f9301a304496f3e30617cd0  tests/OpticalSystemDesign.Tests/bin/Release/net10.0/OpticalSystemDesign.Tests.dll
+2a4f1b7eb089c865f6c6b42a6a9a5c9822368db718546bfcc664425c488befc1  src/OpticalSystemDesign.App/bin/Release/net10.0/OpticalSystemDesign.Core.dll
+dc2a68be700daac4a64e04c9d48c0a6c6e07898e5f1712ba05d93dc909cbff34  src/OpticalSystemDesign.App/bin/Release/net10.0/OpticalSystemDesign.Application.dll
+
+最后复编的 Mac SHA-256
+
+2a4f1b7eb089c865f6c6b42a6a9a5c9822368db718546bfcc664425c488befc1  tests/OpticalSystemDesign.Tests/bin/Release/net10.0/OpticalSystemDesign.Core.dll
+dc2a68be700daac4a64e04c9d48c0a6c6e07898e5f1712ba05d93dc909cbff34  tests/OpticalSystemDesign.Tests/bin/Release/net10.0/OpticalSystemDesign.Application.dll
+ad6c4dec3c1e9aaa83c2cfeeb674cd80daa01b78abf8c373701f272b2f79e9d3  tests/OpticalSystemDesign.Tests/bin/Release/net10.0/OpticalSystemDesign.Tests.dll
+2a4f1b7eb089c865f6c6b42a6a9a5c9822368db718546bfcc664425c488befc1  src/OpticalSystemDesign.App/bin/Release/net10.0/OpticalSystemDesign.Core.dll
+dc2a68be700daac4a64e04c9d48c0a6c6e07898e5f1712ba05d93dc909cbff34  src/OpticalSystemDesign.App/bin/Release/net10.0/OpticalSystemDesign.Application.dll
+
+Windows 第七阶段。file 后为 DLL 的 SHA-256，payload 后为从 CLI 头结束至元数据开始的起始偏移、结束偏移（不含）和 SHA-256。
+
+win-x64 Core file 6710078f234415d3e7e5b0fcb6e284170e6da2c8181be9049660d9afd904823f payload 592 2680740 9f219eea943322974ec0166fb5479ba4f502271efa2abf664ac2cfff14ec8ce2
+win-x64 Application file 203c50fe073f2a0989e3cc08dae86116dc43bb599781c27ace9f844e21738f79 payload 592 1095776 b5190b90c2cf8fa7479babe2875fee53642c1c55e13ede771b084a1d282dc99d
+win-arm64 Core file d4d7c19ad66711a9fdec337b3d5ea380ff138dd60683478ec4b2b9e7ac529904 payload 592 2680740 9f219eea943322974ec0166fb5479ba4f502271efa2abf664ac2cfff14ec8ce2
+win-arm64 Application file 295e0a8cc78a3dd0aa7754904f93b4e7feff86a4bf858389b4dbf5949cbf37ba payload 592 1095776 b5190b90c2cf8fa7479babe2875fee53642c1c55e13ede771b084a1d282dc99d
+
+Windows 第八阶段。两个架构的两份代码区摘要均与前一阶段对应项一致。
+
+win-x64 Core file 79e229361afd5d2665d2fb5af2f45d5c7abb780c1600d8c07b813b1ae96de45c payload 592 2680740 9f219eea943322974ec0166fb5479ba4f502271efa2abf664ac2cfff14ec8ce2
+win-x64 Application file bed6719d779d6e8137c14ff2653a70af0f4f06a4c40a3cd0c4dac0fcaf78dbb6 payload 592 1095776 b5190b90c2cf8fa7479babe2875fee53642c1c55e13ede771b084a1d282dc99d
+win-arm64 Core file e3944d7f6f803996fdfe9e28c0f6c94da71cf41c4ad4723cb52195a2a05c5b69 payload 592 2680740 9f219eea943322974ec0166fb5479ba4f502271efa2abf664ac2cfff14ec8ce2
+win-arm64 Application file 1ee9cefcbd075f1c57a214ee28691e4615666e181b47416f13464b1bbd709fa0 payload 592 1095776 b5190b90c2cf8fa7479babe2875fee53642c1c55e13ede771b084a1d282dc99d
+.tmp/metal-cross-win-x64/bin/OpticalSystemDesign.App/release_win-x64/OpticalSystemDesign.App.exe:     PE32+ executable (GUI) x86-64, for MS Windows
+.tmp/metal-cross-win-arm64/bin/OpticalSystemDesign.App/release_win-arm64/OpticalSystemDesign.App.exe: PE32+ executable (GUI) Aarch64, for MS Windows
+
+Windows Core 二进制字符串核对
+存在 ILGPU, CudaDevice, CLDevice, LoadConvolutionKernels, LoadFourierKernels
+未检出 MetalAnalysisDevice, MTLCreateSystemDefaultDevice, ProjectedPupil, AssessOrdered, PhaseSeven, PupilTrace.metal, TryReadCompleted, MetalNative

@@ -24,8 +24,8 @@ internal sealed class CoatingFormulaWindow : Window
         table.Columns.Add(new DataGridTextColumn { Header = "材料", Binding = new Binding("Material"), Width = new(1, DataGridLengthUnitType.Star) });
         table.Columns.Add(new DataGridTextColumn { Header = "物理厚度 (nm)", Binding = new Binding("ThicknessNm"), Width = new(180) });
         ParsedCoatingFormula? parsed = null;
-        var apply = new Button { Content = "应用到当前面", IsEnabled = false }; AutomationProperties.SetName(apply, "应用膜系公式");
-        var preview = new Button { Content = "预览展开" }; AutomationProperties.SetName(preview, "预览膜系公式");
+        var apply = new Button { ContentTemplate = LocalIconLabel.Template("action-accept"), Content = "应用到当前面", IsEnabled = false }; AutomationProperties.SetName(apply, "应用膜系公式");
+        var preview = new Button { ContentTemplate = LocalIconLabel.Template("coating-stack"), Content = "预览展开" }; AutomationProperties.SetName(preview, "预览膜系公式");
         preview.Click += (_, _) =>
         {
             try
@@ -50,7 +50,7 @@ internal sealed class CoatingFormulaWindow : Window
         formula.TextChanged += (_, _) => { parsed = null; apply.IsEnabled = false; table.ItemsSource = null; summary.Text = "公式已修改，请重新预览。"; };
         aliases.TextChanged += (_, _) => { parsed = null; apply.IsEnabled = false; table.ItemsSource = null; summary.Text = "材料符号已修改，请重新预览。"; };
         apply.Click += (_, _) => { if (parsed is not null) Close(parsed.Layers); };
-        var cancel = new Button { Content = "取消" }; cancel.Click += (_, _) => Close(null);
+        var cancel = new Button { ContentTemplate = LocalIconLabel.Template("x"), Content = "取消" }; cancel.Click += (_, _) => Close(null);
         var header = new StackPanel
         {
             Spacing = 8,

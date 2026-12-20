@@ -99,7 +99,11 @@ internal sealed partial class AnalysisGpuDevice
         output[pixel] = sum;
     }
 
-    internal PsfIntensityConvolutionResult Convolve(double[,] source, IReadOnlyList<double[,]> eigen,
+    public PsfIntensityConvolutionResult Convolve(double[,] source, IReadOnlyList<double[,]> eigen,
+        double[,,] coefficients, double[,] mean, int anchorX) =>
+        ConvolveCore(source, eigen, coefficients, mean, anchorX);
+
+    private PsfIntensityConvolutionResult ConvolveCore(double[,] source, IReadOnlyList<double[,]> eigen,
         double[,,] coefficients, double[,] mean, int anchorX, double[,]? sampledGrid = null,
         double[]? gridMasses = null, int gridRows = 0, int gridColumns = 0, int padding = 0, bool fieldsAtEdges = false)
     {
@@ -173,8 +177,8 @@ internal sealed partial class AnalysisGpuDevice
         return new(result, corrected, maximumNegative);
     }
 
-    internal PsfIntensityConvolutionResult ConvolveSampledGrid(double[,] source, double[,] samples, double[] masses,
+    public PsfIntensityConvolutionResult ConvolveSampledGrid(double[,] source, double[,] samples, double[] masses,
         int rows, int columns, int size, int padding, int anchorX, bool fieldsAtEdges) =>
-        Convolve(source, Array.Empty<double[,]>(), new double[0, 0, 0], new double[size, size], anchorX,
+        ConvolveCore(source, Array.Empty<double[,]>(), new double[0, 0, 0], new double[size, size], anchorX,
             samples, masses, rows, columns, padding, fieldsAtEdges);
 }

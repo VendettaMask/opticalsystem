@@ -1,9 +1,12 @@
 using System.Globalization;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Layout;
+using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using Avalonia.Styling;
 using Avalonia.Threading;
 using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
@@ -210,8 +213,25 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             catch (Exception error) when (error is InvalidOperationException or InvalidDataException or ArgumentException or NotSupportedException)
             { _summary.Text = error.Message; }
         };
+        DropDownIcons.Decorate(add, "action-add");
+        DropDownIcons.Decorate(import, "file-import");
+        DropDownIcons.Decorate(design, "optimization-adjust");
+        DropDownIcons.Decorate(up, "action-move-up");
+        DropDownIcons.Decorate(down, "action-move-down");
+        DropDownIcons.Decorate(convert, "nonsequential-mode");
         var addMenu = new Button { Content = MenuLabel("action-add", "添加对象"), Name = "nsc-add-menu" };
-        _addObjectFlyout.Content = new StackPanel { Spacing = 8, Children = { _addKind, add } };
+        var addOptions = new StackPanel { Spacing = 8, Children = { _addKind, add } };
+        // The empty-scene accent button and the ordinary toolbar share this flyout.
+        // Stop the trigger's foreground from leaking onto the popup's light background.
+        addOptions.Styles.Add(new Style(s => s.OfType<TextBlock>().Not(x => x.Class(":disabled")))
+        {
+            Setters = { new Setter(TextBlock.ForegroundProperty, new DynamicResourceExtension(ThemeResourceBindings.TextPrimary)) }
+        });
+        addOptions.Styles.Add(new Style(s => s.OfType<LocalIcon>().Not(x => x.Class(":disabled")))
+        {
+            Setters = { new Setter(LocalIcon.StrokeProperty, new DynamicResourceExtension(ThemeResourceBindings.TextSecondary)) }
+        });
+        _addObjectFlyout.Content = addOptions;
         addMenu.Flyout = _addObjectFlyout;
         add.Click += (_, _) => _addObjectFlyout.Hide();
         var more = new Button { Content = MenuLabel("action-more", "更多"), Name = "nsc-more-menu" };
@@ -337,6 +357,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         apply.HorizontalContentAlignment = HorizontalAlignment.Center;
         apply.Click += (_, _) => ApplyProperties();
         _revert.Name = "nsc-revert";
+        _revert.ContentTemplate = LocalIconLabel.Template("action-undo");
         _revert.MinHeight = UiDensity.StandardControlHeight;
         _revert.MinWidth = 72;
         _revert.HorizontalContentAlignment = HorizontalAlignment.Center;

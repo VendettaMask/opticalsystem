@@ -31,7 +31,7 @@ internal sealed partial class MarkdownReportWindow : Window
     private readonly CheckBox _pdfDetails = new() { Name = "ReportPdfDetails", Content = "附加详细计算记录（增加页数）", Margin = new Thickness(14, 0, 0, 0) };
     private readonly OperationStatusBar _operationStatus = new("ReportExportProgress");
     private readonly TextBlock _status = new() { Text = "就绪", TextWrapping = TextWrapping.Wrap };
-    private readonly Button _export = new() { Name = "ExportMarkdownReport", Content = "开始导出", MinWidth = 170 };
+    private readonly Button _export = new() { ContentTemplate = LocalIconLabel.Template("file-export-report"), Name = "ExportMarkdownReport", Content = "开始导出", MinWidth = 170 };
     private readonly Border _renderHost = new() { Width = 1200, Height = 900, Opacity = 0, IsHitTestVisible = false };
     private CancellationTokenSource? _cancellation;
     private string? _editingKey;
@@ -59,9 +59,12 @@ internal sealed partial class MarkdownReportWindow : Window
         _allConfigurations.IsChecked = _options.AllConfigurations;
         var selection = new StackPanel { Spacing = 7 };
         var presets = new WrapPanel { Orientation = Orientation.Horizontal };
-        foreach (var (title, mode) in new[] { ("常用分析", 0), ("全选", 1), ("清空", 2) })
+        foreach (var (title, mode, icon) in new[]
         {
-            var button = new Button { Content = title, Margin = new Thickness(0, 0, 6, 6) };
+            ("常用分析", 0, "report-system-summary"), ("全选", 1, "list-checks"), ("清空", 2, "action-remove")
+        })
+        {
+            var button = new Button { Content = title, ContentTemplate = LocalIconLabel.Template(icon), Margin = new Thickness(0, 0, 6, 6) };
             button.Click += (_, _) =>
             {
                 foreach (var (key, check) in _analyses)
@@ -94,7 +97,7 @@ internal sealed partial class MarkdownReportWindow : Window
         columns.Children.Add(new ScrollViewer { Content = selection, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled });
         var parameterScroll = new ScrollViewer { Content = _parameters, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
         Grid.SetColumn(parameterScroll, 1); columns.Children.Add(parameterScroll);
-        var browse = new Button { Content = "选择目录", Margin = new Thickness(8, 0, 0, 0) };
+        var browse = new Button { ContentTemplate = LocalIconLabel.Template("folder"), Content = "选择目录", Margin = new Thickness(8, 0, 0, 0) };
         browse.Click += async (_, _) =>
         {
             var result = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = "选择报告目录", AllowMultiple = false });
@@ -104,7 +107,7 @@ internal sealed partial class MarkdownReportWindow : Window
         directoryRow.Children.Add(_directory); Grid.SetColumn(browse, 1); directoryRow.Children.Add(browse);
         var layout = new WrapPanel { Orientation = Orientation.Horizontal, Children = { _twoD, _threeD, _allConfigurations } };
         foreach (var control in layout.Children) control.Margin = new Thickness(0, 0, 18, 0);
-        var saveSettings = new Button { Content = "保存导出设置" };
+        var saveSettings = new Button { ContentTemplate = LocalIconLabel.Template("file-save"), Content = "保存导出设置" };
         saveSettings.Click += (_, _) =>
         {
             CaptureOptions();

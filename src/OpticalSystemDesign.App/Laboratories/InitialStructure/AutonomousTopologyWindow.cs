@@ -96,22 +96,22 @@ public sealed partial class AutonomousTopologyWindow : Window
         heading.Children.Add(Text("无限远处方 → 设置目标与预算 → 运行并保存 → 检查候选与失败原因"));
         root.Children.Add(heading);
         var bar = new WrapPanel { Orientation = Orientation.Horizontal };
-        Add("AutonomousNew", "新建示例任务", NewDraft);
-        Add("AutonomousImport", "导入起点", ImportAsync);
-        Add("AutonomousLibraryOpen", "打开镜头库", OpenLensLibraryAsync);
-        Add("AutonomousLibraryImport", "镜头库收录文件", ImportLensLibraryEntryAsync);
-        Add("AutonomousLibraryAdd", "镜头库收录当前起点", AddCurrentLensAsync);
-        Add("AutonomousLibrarySave", "保存镜头库", SaveLensLibraryAsync);
-        Add("AutonomousPrepareSeeds", "生成一阶起点", PrepareSeedsAsync);
-        Add("AutonomousOpenPlan", "打开设计计划", OpenPlanAsync);
-        Add("AutonomousSavePlan", "保存设计计划", SavePlanAsync);
-        Add("AutonomousOpenRecord", "打开自主记录", OpenRecordAsync);
-        Add("AutonomousCheck", "检查输入", CheckAsync);
-        Add("AutonomousRun", "开始自主设计", () => RunAsync(false), accent: true);
-        Add("AutonomousResume", "继续自主任务", () => RunAsync(true), accent: true);
-        Add("AutonomousCancel", "停止并保存", () => { Cancel(); return Task.CompletedTask; });
-        Add("AutonomousCopy", "复制运行记录", CopyRecordAsync);
-        Add("AutonomousExport", "导出结构", ExportAsync);
+        Add("AutonomousNew", "新建示例任务", "file-new", NewDraft);
+        Add("AutonomousImport", "导入起点", "file-import", ImportAsync);
+        Add("AutonomousLibraryOpen", "打开镜头库", "lens-library", OpenLensLibraryAsync);
+        Add("AutonomousLibraryImport", "镜头库收录文件", "file-import", ImportLensLibraryEntryAsync);
+        Add("AutonomousLibraryAdd", "镜头库收录当前起点", "catalog-add-active", AddCurrentLensAsync);
+        Add("AutonomousLibrarySave", "保存镜头库", "file-save", SaveLensLibraryAsync);
+        Add("AutonomousPrepareSeeds", "生成一阶起点", "initial-structure-design", PrepareSeedsAsync);
+        Add("AutonomousOpenPlan", "打开设计计划", "file-open", OpenPlanAsync);
+        Add("AutonomousSavePlan", "保存设计计划", "file-save", SavePlanAsync);
+        Add("AutonomousOpenRecord", "打开自主记录", "file-open", OpenRecordAsync);
+        Add("AutonomousCheck", "检查输入", "action-search", CheckAsync);
+        Add("AutonomousRun", "开始自主设计", "action-run", () => RunAsync(false), accent: true);
+        Add("AutonomousResume", "继续自主任务", "action-run", () => RunAsync(true), accent: true);
+        Add("AutonomousCancel", "停止并保存", "action-stop", () => { Cancel(); return Task.CompletedTask; });
+        Add("AutonomousCopy", "复制运行记录", "clipboard-copy-text", CopyRecordAsync);
+        Add("AutonomousExport", "导出结构", "file-export", ExportAsync);
         Grid.SetRow(bar, 1); root.Children.Add(bar);
         _inputs.Children.Add(Text("当前自主流程使用 CPU。起点与记录的载入不会运行。"));
         _inputs.Children.Add(_source);
@@ -258,9 +258,9 @@ public sealed partial class AutonomousTopologyWindow : Window
         Grid.SetRow(footer, 3); root.Children.Add(footer);
         return root;
 
-        void Add(string id, string label, Func<Task> action, bool accent = false)
+        void Add(string id, string label, string icon, Func<Task> action, bool accent = false)
         {
-            var button = Named(new Button { Content = label, Margin = new Thickness(0, 0, 6, 6) }, id);
+            var button = Named(new Button { Content = label, ContentTemplate = LocalIconLabel.Template(icon), Margin = new Thickness(0, 0, 6, 6) }, id);
             AutomationProperties.SetName(button, label);
             if (accent) button.Classes.Add("accent");
             button.Click += (_, _) =>

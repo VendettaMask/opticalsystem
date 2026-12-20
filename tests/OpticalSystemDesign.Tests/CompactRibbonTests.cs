@@ -4,6 +4,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Shapes;
 using Avalonia.Headless;
+using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
@@ -252,6 +253,63 @@ public sealed class CompactRibbonTests
         }
         // The middle remains the command-page fill, not an entirely missing row.
         Assert.NotEqual(image.GetPixel(1, y), image.GetPixel(image.Width / 2, y));
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(1.5)]
+    [InlineData(2)]
+    public async Task OverflowArrowsAndMoreReachCommandsAndRestoreVisibleTabs(double scale)
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(CompactRibbonTests));
+        await session.Dispatch(() =>
+        {
+            var buttons = Enumerable.Range(0, 14).Select(_ => Button("file-open", "打开")).ToArray();
+            var page = MainWindow.BuildRibbonPage(Group("文件", false, buttons));
+            string[] titles = ["文件", "设置", "视图", "分析", "优化", "公差", "加工与图纸", "数据库", "实验室", "窗口", "帮助"];
+            var items = titles.Select((title, i) => MainWindow.RibbonTab(title, i == 0 ? page : new Border())).ToArray();
+            var tabs = new TabControl { ItemsSource = items, SelectedIndex = 0 };
+            var ribbon = MainWindow.BuildRibbonFrame(tabs);
+            var window = new Window { Width = 540, Height = 240, Content = new StackPanel { Children = { ribbon } } };
+            Button Find(string name) => ribbon.GetVisualDescendants().OfType<Button>().Single(b => b.Name == name);
+            try
+            {
+                window.Show();
+                window.SetRenderScaling(scale);
+                Tick(window);
+                var next = Find("RibbonNext");
+                var previous = Find("RibbonPrevious");
+                Assert.True(next.IsVisible);
+                Assert.False(previous.IsVisible);
+                next.RaiseEvent(new RoutedEventArgs(Avalonia.Controls.Button.ClickEvent));
+                Tick(window);
+                Assert.True(page.Offset.X > 0 && previous.IsVisible);
+                previous.RaiseEvent(new RoutedEventArgs(Avalonia.Controls.Button.ClickEvent));
+                Tick(window);
+                Assert.InRange(page.Offset.X, 0, 1);
+
+                var more = Assert.IsType<DropDownButton>(Find("RibbonMoreTabs"));
+                var menu = Assert.IsType<MenuFlyout>(more.Flyout);
+                Assert.True(more.IsVisible);
+                Assert.Equal(0, items[^1].Bounds.Width);
+                menu.ShowAt(more);
+                Tick(window);
+                var links = menu.Items.OfType<MenuItem>().Where(i => i.IsVisible).ToArray();
+                Assert.Equal(items.Count(i => i.Bounds.Width == 0), links.Length);
+                Assert.All(links, i => Assert.True(i.Bounds.Width > 0));
+                links[^1].RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                menu.Hide();
+                Tick(window);
+                Assert.Same(items[^1], tabs.SelectedItem);
+                Assert.True(items[^1].Bounds.Width > 0);
+                Assert.False(next.IsVisible || previous.IsVisible);
+                window.Width = 1800;
+                Tick(window);
+                Assert.False(more.IsVisible);
+                Assert.All(items, i => Assert.True(i.Bounds.Width > 0));
+            }
+            finally { window.Close(); }
+        }, CancellationToken.None);
     }
 
     [Fact]

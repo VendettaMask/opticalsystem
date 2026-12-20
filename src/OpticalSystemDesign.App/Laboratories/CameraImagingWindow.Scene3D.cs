@@ -20,9 +20,9 @@ public sealed partial class CameraImagingWindow
     private Control BuildScene3DCard()
     {
         _scene3D = _application.CameraImaging.CreateExampleScene3D();
-        var example = new Button { Name = "camera-scene3d-example", Content = "载入示例" };
-        var import = new Button { Name = "camera-scene3d-import", Content = "打开三维场景" };
-        var save = new Button { Name = "camera-scene3d-save", Content = "保存三维场景" };
+        var example = new Button { ContentTemplate = LocalIconLabel.Template("optical-examples"), Name = "camera-scene3d-example", Content = "载入示例" };
+        var import = new Button { ContentTemplate = LocalIconLabel.Template("file-open"), Name = "camera-scene3d-import", Content = "打开三维场景" };
+        var save = new Button { ContentTemplate = LocalIconLabel.Template("file-save"), Name = "camera-scene3d-save", Content = "保存三维场景" };
         example.Click += (_, _) => { SetScene3D(_application.CameraImaging.CreateExampleScene3D()); Invalidate("示例三维场景已载入，请运行 B。"); };
         import.Click += async (_, _) => { var path = await PickSensorFileAsync("打开三维相机场景", "*.camera-scene3d.json"); if (path is not null) await ImportScene3DFromPathAsync(path); };
         save.Click += async (_, _) =>

@@ -46,20 +46,20 @@ internal sealed class ProjectArchiveWindow : Window
         var restoring = archive is not null;
         Title = restoring ? "恢复工程归档" : "创建工程归档";
         Width = 880; Height = 650; MinWidth = 500; MinHeight = 460;
-        _execute = new Button { Content = restoring ? "恢复归档" : "创建归档", Name = restoring ? "archive-restore" : "archive-create", Classes = { "accent" } };
+        _execute = new Button { ContentTemplate = LocalIconLabel.Template(restoring ? "recover-unsaved-project" : "file-save"), Content = restoring ? "恢复归档" : "创建归档", Name = restoring ? "archive-restore" : "archive-create", Classes = { "accent" } };
         _execute.Click += async (_, _) => await TrackAsync(ExecuteAsync);
         _commands.Add(_execute);
-        var browse = Command("浏览…", "archive-browse", BrowseTargetAsync);
-        var add = Command("添加文件", "archive-add", AddAsync);
-        var locate = Command("重新定位", "archive-locate", LocateAsync);
-        var refresh = Command("刷新清单", "archive-refresh", RefreshAsync);
-        var inspect = Command("打开所选资料", "archive-open-item", OpenSelectedAsync);
+        var browse = Command("浏览…", "folder", "archive-browse", BrowseTargetAsync);
+        var add = Command("添加文件", "action-add", "archive-add", AddAsync);
+        var locate = Command("重新定位", "action-search", "archive-locate", LocateAsync);
+        var refresh = Command("刷新清单", "action-recalculate", "archive-refresh", RefreshAsync);
+        var inspect = Command("打开所选资料", "file-open", "archive-open-item", OpenSelectedAsync);
         add.IsVisible = locate.IsVisible = refresh.IsVisible = !restoring;
         inspect.IsVisible = restoring;
         _preset.IsVisible = !restoring; _layout.IsVisible = restoring;
         _preset.SelectionChanged += (_, _) => ApplyPreset();
         _commands.Add(_preset); _commands.Add(_target); _commands.Add(_layout);
-        var cancel = new Button { Content = "取消", Name = "archive-cancel" };
+        var cancel = new Button { ContentTemplate = LocalIconLabel.Template("x"), Content = "取消", Name = "archive-cancel" };
         cancel.Click += (_, _) => { if (_busy) _lifetime.Cancel(); else Close(); };
         var targetRow = new Grid { ColumnDefinitions = new("*,Auto"), ColumnSpacing = 8, Children = { _target, browse } };
         Grid.SetColumn(browse, 1);
@@ -99,9 +99,9 @@ internal sealed class ProjectArchiveWindow : Window
         InitialLoad = TrackAsync(RefreshAsync);
     }
 
-    private Button Command(string text, string name, Func<Task> run)
+    private Button Command(string text, string icon, string name, Func<Task> run)
     {
-        var button = new Button { Content = text, Name = name };
+        var button = new Button { Content = text, ContentTemplate = LocalIconLabel.Template(icon), Name = name };
         button.Click += async (_, _) => await TrackAsync(run); _commands.Add(button); return button;
     }
     private async Task TrackAsync(Func<Task> run)

@@ -27,13 +27,13 @@ public sealed partial class CameraImagingWindow
     private readonly LinearRoiImageView _sceneRoiImage = new() { Name = "camera-roi-image" };
     private readonly TextBlock _sceneRoiInfo = new() { Name = "camera-roi-info", TextWrapping = TextWrapping.Wrap, Text = "先在“全幅逐波段”生成或打开完整线性实验。" };
     private readonly TextBlock _sceneRoiDetail = new() { Name = "camera-roi-detail", TextWrapping = TextWrapping.Wrap };
-    private readonly Button _sceneRoiAdd = new() { Name = "camera-roi-add", Content = "添加 ROI" };
-    private readonly Button _sceneRoiUpdate = new() { Name = "camera-roi-update", Content = "更新选中" };
-    private readonly Button _sceneRoiDelete = new() { Name = "camera-roi-delete", Content = "删除选中" };
-    private readonly Button _sceneRoiRun = new() { Name = "camera-roi-run", Content = "计算 SFR" };
-    private readonly Button _sceneRoiCancel = new() { Content = "取消测量" };
-    private readonly Button _sceneRoiSave = new() { Name = "camera-roi-save", Content = "保存 ROI 与结果" };
-    private readonly Button _sceneRoiOpen = new() { Name = "camera-roi-open", Content = "打开并验证 ROI 记录" };
+    private readonly Button _sceneRoiAdd = new() { ContentTemplate = LocalIconLabel.Template("action-add"), Name = "camera-roi-add", Content = "添加 ROI" };
+    private readonly Button _sceneRoiUpdate = new() { ContentTemplate = LocalIconLabel.Template("edit-target"), Name = "camera-roi-update", Content = "更新选中" };
+    private readonly Button _sceneRoiDelete = new() { ContentTemplate = LocalIconLabel.Template("action-delete"), Name = "camera-roi-delete", Content = "删除选中" };
+    private readonly Button _sceneRoiRun = new() { ContentTemplate = LocalIconLabel.Template("mtf-fourier-frequency"), Name = "camera-roi-run", Content = "计算 SFR" };
+    private readonly Button _sceneRoiCancel = new() { ContentTemplate = LocalIconLabel.Template("action-stop"), Content = "取消测量" };
+    private readonly Button _sceneRoiSave = new() { ContentTemplate = LocalIconLabel.Template("file-save"), Name = "camera-roi-save", Content = "保存 ROI 与结果" };
+    private readonly Button _sceneRoiOpen = new() { ContentTemplate = LocalIconLabel.Template("file-open"), Name = "camera-roi-open", Content = "打开并验证 ROI 记录" };
     private readonly ContentControl _sceneRoiGraph = new() { Name = "camera-roi-graph" };
     private CameraSceneRoiSfrReport? _sceneRoiReport;
     private CancellationTokenSource? _sceneRoiOperation;
@@ -109,7 +109,7 @@ public sealed partial class CameraImagingWindow
             });
             if (files.Count > 0) await OpenSceneRoisAsync(files[0].Path.LocalPath);
         };
-        var png = new Button { Content = "PNG", Name = "camera-roi-png" };
+        var png = new Button { ContentTemplate = LocalIconLabel.Template("file-export-image"), Content = "PNG", Name = "camera-roi-png" };
         png.Click += async (_, _) =>
         {
             if (_sceneRoiGraph.Content is not ResponsiveAnalysisPlotHost) return;

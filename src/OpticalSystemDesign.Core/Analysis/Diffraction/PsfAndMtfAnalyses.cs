@@ -189,7 +189,9 @@ public sealed class PsfAnalysis : BaseAnalysis
             : AnalysisAxisUnit.Micrometer;
         var gridSize = croppedReadout ? displaySize : transformSize;
         var displayOffset = (gridSize - displaySize) / 2;
-        var values = new double[gridSize, gridSize];
+#if OPTICAL_APPLE_METAL
+        MetalAnalysisDevice.PsfObserver.Value?.Invoke(MetalAnalysisDevice.PsfStep.Image);
+#endif
         var useConfiguredWeights = results.Any(item => item.Wavelength.Weight > 0);
         var totalWeight = results.Sum(item =>
             useConfiguredWeights ? item.Wavelength.Weight : 1);
@@ -204,55 +206,82 @@ public sealed class PsfAnalysis : BaseAnalysis
         if (!double.IsFinite(idealPeak) || idealPeak <= 0)
             throw new InvalidOperationException("FFT PSF has no finite unaberrated peak reference.");
 
-        for (var row = 0; row < gridSize; row++)
-        {
-            var y = Coordinate(row, gridSize, sampleSpacing);
-            for (var column = 0; column < gridSize; column++)
-            {
-                var x = Coordinate(column, gridSize, sampleSpacing);
-                var sum = 0.0;
-                foreach (var item in results)
-                {
-                    var weight = useConfiguredWeights ? item.Wavelength.Weight : 1;
-                    sum += weight * BilinearSample(item.Result, x, y) / 100.0;
-                }
-
-                values[row, column] = sum / totalWeight / idealPeak;
-            }
-        }
-
-        var peak = values.Cast<double>().DefaultIfEmpty(0).Max();
-        if (_normalize && peak > 0)
-        {
-            for (var row = 0; row < gridSize; row++)
-            {
-                for (var column = 0; column < gridSize; column++)
-                {
-                    values[row, column] /= peak;
-                }
-            }
-        }
-
         var logarithmic = _type.Contains("对数", StringComparison.Ordinal)
             || _type.Contains("log", StringComparison.OrdinalIgnoreCase);
         var xExtent = displaySize * sampleSpacing;
         var yExtent = displaySize * sampleSpacing;
-        var points = new List<AnalysisPoint>(displaySize * displaySize);
-        var displayedWindowPeak = 0d;
-        for (var row = displayOffset; row < displayOffset + displaySize; row++)
+        var centerIndex = _zemaxCompatible ? (gridSize - 1) / 2 : gridSize / 2;
+        IReadOnlyList<AnalysisPoint> points;
+        double centerValue, displayedWindowPeak;
+        object peakStrehl;
+#if OPTICAL_APPLE_METAL
+        if (_zemaxCompatible && !_usePolarization && !afocalImageSpace
+            && !croppedReadout && !physicalPsfWindow && streamed is null
+            && AnalysisGpuSession.Current?.UseRaster(gridSize) == true
+            && results.All(item => item.Result.GridSize == gridSize && item.Result.CroppedImageCenterIndex is null))
         {
-            var y = Coordinate(row, gridSize, sampleSpacing);
-            for (var column = displayOffset; column < displayOffset + displaySize; column++)
-            {
-                var value = values[row, column];
-                displayedWindowPeak = Math.Max(displayedWindowPeak, value);
-                points.Add(new AnalysisPoint(
-                    Coordinate(column, gridSize, sampleSpacing),
-                    y,
-                    Value: logarithmic ? 10 * Math.Log10(Math.Max(1e-12, value)) : value));
-            }
+            points = PsfIntensityRaster.Compose(results, gridSize, displaySize, sampleSpacing, useConfiguredWeights,
+                totalWeight, idealPeak, _normalize, logarithmic, out centerValue, out var fullPeak, out displayedWindowPeak);
+            peakStrehl = fullPeak;
         }
+        else
+#endif
+        {
+            var values = new double[gridSize, gridSize];
+            for (var row = 0; row < gridSize; row++)
+            {
+                var y = Coordinate(row, gridSize, sampleSpacing);
+                for (var column = 0; column < gridSize; column++)
+                {
+                    var x = Coordinate(column, gridSize, sampleSpacing);
+                    var sum = 0.0;
+                    foreach (var item in results)
+                    {
+                        var weight = useConfiguredWeights ? item.Wavelength.Weight : 1;
+                        sum += weight * BilinearSample(item.Result, x, y) / 100.0;
+                    }
 
+                    values[row, column] = sum / totalWeight / idealPeak;
+                }
+            }
+
+            var peak = ImagePeak(values);
+            if (_normalize && peak > 0)
+            {
+                for (var row = 0; row < gridSize; row++)
+                {
+                    for (var column = 0; column < gridSize; column++)
+                    {
+                        values[row, column] /= peak;
+                    }
+                }
+            }
+
+#if OPTICAL_APPLE_METAL
+            MetalAnalysisDevice.PsfObserver.Value?.Invoke(MetalAnalysisDevice.PsfStep.Points);
+#endif
+            var samples = new List<AnalysisPoint>(displaySize * displaySize);
+            displayedWindowPeak = 0d;
+            for (var row = displayOffset; row < displayOffset + displaySize; row++)
+            {
+                var y = Coordinate(row, gridSize, sampleSpacing);
+                for (var column = displayOffset; column < displayOffset + displaySize; column++)
+                {
+                    var value = values[row, column];
+                    displayedWindowPeak = Math.Max(displayedWindowPeak, value);
+                    samples.Add(new AnalysisPoint(
+                        Coordinate(column, gridSize, sampleSpacing),
+                        y,
+                        Value: logarithmic ? 10 * Math.Log10(Math.Max(1e-12, value)) : value));
+                }
+            }
+            points = samples;
+            centerValue = values[centerIndex, centerIndex];
+            peakStrehl = croppedReadout ? (object)"Not evaluated outside the display window" : ImagePeak(values);
+        }
+#if OPTICAL_APPLE_METAL
+        MetalAnalysisDevice.PsfObserver.Value?.Invoke(MetalAnalysisDevice.PsfStep.Ready);
+#endif
         var series = new AnalysisSeries(
             $"X ({imageUnitLabel})",
             $"Y ({imageUnitLabel})",
@@ -265,8 +294,6 @@ public sealed class PsfAnalysis : BaseAnalysis
             YUnit: imageAxisUnit,
             ValueQuantity: AnalysisAxisQuantity.Irradiance,
             ValueUnit: logarithmic ? AnalysisAxisUnit.Decibel : AnalysisAxisUnit.Dimensionless);
-        var centerIndex = _zemaxCompatible ? (gridSize - 1) / 2 : gridSize / 2;
-        var centerValue = values[centerIndex, centerIndex];
         var title = _usePolarization
             ? wavelengths.Length > 1
                 ? "复色光 Polarization-weighted scalar FFT PSF（Experimental）"
@@ -292,8 +319,7 @@ public sealed class PsfAnalysis : BaseAnalysis
             ["ImageCoordinateUnit"] = imageUnitLabel,
             ["WorkingFNumber"] = results.Average(item => item.Result.WorkingFNumber),
             ["StrehlRatio"] = centerValue,
-            ["PeakStrehlRatio"] = croppedReadout ? (object)"Not evaluated outside the display window"
-                : values.Cast<double>().DefaultIfEmpty(0).Max(),
+            ["PeakStrehlRatio"] = peakStrehl,
             ["DisplayedWindowPeakRatio"] = displayedWindowPeak,
             ["WavelengthNumber"] = _wavelengthNumber,
             ["WavelengthRange"] = $"{wavelengths.Min(item => item.Micrometers):0.0000}–{wavelengths.Max(item => item.Micrometers):0.0000} µm",
@@ -323,6 +349,21 @@ public sealed class PsfAnalysis : BaseAnalysis
             XMaximum: xExtent / 2,
             YMinimum: -yExtent / 2,
             YMaximum: yExtent / 2));
+    }
+
+    private static double ImagePeak(double[,] values)
+    {
+#if OPTICAL_APPLE_METAL
+        // The two peak scans otherwise box every full-resolution pixel.
+        if (values.Length > 0 && AnalysisGpuSession.Current?.UseOrderedPupil(values.GetLength(0)) == true)
+        {
+            var peak = double.NaN;
+            foreach (double value in values)
+                if (value > peak || double.IsNaN(peak)) peak = value;
+            return peak;
+        }
+#endif
+        return values.Cast<double>().DefaultIfEmpty(0).Max();
     }
 
     private Optic ResolveAnalysisOptic()
@@ -459,10 +500,20 @@ public sealed class MtfAnalysis : BaseAnalysis
         var frequencyLabel = ImageSpaceAnalysisSupport.SpatialFrequencyLabel(analysisOptic);
         var frequencyUnit = ImageSpaceAnalysisSupport.SpatialFrequencyUnit(analysisOptic);
         var frequencyUnitLabel = ImageSpaceAnalysisSupport.SpatialFrequencyUnitLabel(analysisOptic);
+#if OPTICAL_APPLE_METAL
+        bool scalar = _zemaxCompatible && !_usePolarization && !streamedMaximumTraceNodes.HasValue;
+        using var sharedGrid = scalar ? MetalAnalysisDevice.BeginMtfGrid(analysisOptic, pupilSampling, wavelengths.Count) : null;
+        var batch = scalar
+            ? DiffractionEngine.MtfSpectrumBatch(analysisOptic, fields, wavelengths, pupilSampling, gridSize) : null;
+#endif
         for (var fieldIndex = 0; fieldIndex < fields.Length; fieldIndex++)
         {
             var field = fields[fieldIndex];
-            var wavelengthResults = wavelengths.Select(wavelength =>
+            var wavelengthResults =
+#if OPTICAL_APPLE_METAL
+                batch?[fieldIndex] ??
+#endif
+                wavelengths.Select(wavelength =>
             {
                 if (streamedMaximumTraceNodes.HasValue)
                 {
@@ -475,7 +526,8 @@ public sealed class MtfAnalysis : BaseAnalysis
                 // The two axial OTFs need only row/column pupil correlations.
                 // At 128 padded cells per side or less, both axes are cheaper
                 // on the CPU than initializing and transferring a dense GPU image.
-                var canUseAxialFft = _zemaxCompatible && (gridSize <= 128 || AnalysisGpuSession.Current is null)
+                var canUseAxialFft = _zemaxCompatible
+                    && (gridSize <= 128 || AnalysisGpuSession.Current is null or { SupportsPupilTransforms: true })
                     && gridSize >= 2L * pupilSampling && (gridSize & (gridSize - 1)) == 0;
                 if (canUseAxialFft || gridSize > AnalysisResourceLimits.MaximumFftGridSize)
                     return (wavelength, DiffractionEngine.ComputeFftMtfFromPupil(

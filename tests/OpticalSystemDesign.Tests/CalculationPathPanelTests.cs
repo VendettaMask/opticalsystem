@@ -98,8 +98,8 @@ public sealed class CalculationPathPanelTests
                     Assert.InRange(Position(c).X + c.Bounds.Width, 1, host.Bounds.Width);
                 if (twoColumns)
                 {
-                    var footer = Assert.Single(host.GetVisualDescendants().OfType<WrapPanel>());
-                    var buttons = footer.Children.OfType<Button>().Where(button => button is not CheckBox).ToArray();
+                    var footer = host.GetVisualDescendants().OfType<WrapPanel>().Single(p => p.Name == "AnalysisSettingsFooter");
+                    var buttons = footer.GetVisualDescendants().OfType<Button>().Where(button => button is not CheckBox).ToArray();
                     Assert.Equal(6, buttons.Length);
                     Assert.Single(buttons.Select(b => Position(b).Y).Distinct());
                 }

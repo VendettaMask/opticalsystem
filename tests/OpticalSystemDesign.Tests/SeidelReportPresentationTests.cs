@@ -72,6 +72,13 @@ public sealed class SeidelReportPresentationTests
                     Assert.Equal(1, grid.FrozenColumnCount);
                     Assert.Same(sections[index].Table.Rows, grid.ItemsSource);
                     Assert.Equal(sections[index].Table.Columns, grid.Columns.Select(column => Assert.IsType<string>(column.Header)));
+                    var first = sections[index].Table.Rows[0];
+                    for (var column = 0; column < grid.Columns.Count; column++)
+                    {
+                        var copy = new TextBlock { DataContext = first };
+                        using var binding = copy.Bind(TextBlock.TextProperty, grid.Columns[column].ClipboardContentBinding!);
+                        Assert.Equal(first[column], copy.Text);
+                    }
                     grid.ScrollIntoView(sections[index].Table.Rows[^1], grid.Columns[0]);
                     Tick();
                     Assert.Contains(grid.GetVisualDescendants().OfType<TextBlock>(), block => block.Text == "累计" && block.FontWeight == FontWeight.SemiBold);

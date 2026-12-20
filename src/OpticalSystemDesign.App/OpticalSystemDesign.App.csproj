@@ -74,9 +74,6 @@
              CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <EmbeddedResource Include="Assets/Fonts/NotoSansCJKsc-Regular.otf"
                       LogicalName="OpticalSystemDesign.App.Assets.Fonts.NotoSansCJKsc-Regular.otf" />
-    <EmbeddedResource Include="Assets/Icons/Analysis/*.svg">
-      <LogicalName>OpticalSystemDesign.App.Assets.Icons.Analysis.%(Filename)%(Extension)</LogicalName>
-    </EmbeddedResource>
     <EmbeddedResource Include="Assets/Icons/Scientific/Approved/*.svg;Assets/Icons/Scientific/Glyphs/*.svg;Assets/Icons/Scientific/Designed/*.svg">
       <LogicalName>OpticalSystemDesign.App.Assets.Icons.Scientific.%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>

@@ -4,6 +4,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using Avalonia.Layout;
+using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.InitialStructure.Contracts;
 using OpticalSystemDesign.InitialStructure.Persistence;
@@ -40,15 +41,15 @@ public sealed partial class AutonomousTopologyWindow
         root.Children.Add(_reviewOverview); root.Children.Add(_reviewName);
         var commands = new WrapPanel { Orientation = Orientation.Horizontal };
         root.Children.Add(commands);
-        Add("AutonomousReviewCurrent", "显示当前记录", () => { _viewingPortfolio = false; _portfolioEntries.SelectedIndex = -1; RefreshReview(force: true); return Task.CompletedTask; }, HasCurrent);
-        Add("AutonomousReviewReport", "导出设计报告", ExportReviewReportAsync, () => _review is not null);
-        Add("AutonomousReviewData", "导出记录数据", ExportReviewDataAsync, () => _review is not null);
-        Add("AutonomousReviewOpenData", "打开记录数据", OpenReviewDataAsync, () => true);
-        Add("AutonomousReviewExport", "导出所选方案", ExportReviewCandidateAsync, () => SelectedReviewCandidate?.CanExport == true);
-        Add("AutonomousReviewStructure", "显示所选结构", DisplayReviewStructureAsync, () => SelectedReviewCandidate is not null);
-        Add("AutonomousPortfolioAdd", "方案库收录当前记录", AddCurrentStudyAsync, HasCurrent);
-        Add("AutonomousPortfolioOpen", "打开方案库", OpenPortfolioAsync, () => true);
-        Add("AutonomousPortfolioSave", "保存方案库", SavePortfolioAsync, () => _portfolio.Entries.Length > 0);
+        Add("AutonomousReviewCurrent", "显示当前记录", "report-system-summary", () => { _viewingPortfolio = false; _portfolioEntries.SelectedIndex = -1; RefreshReview(force: true); return Task.CompletedTask; }, HasCurrent);
+        Add("AutonomousReviewReport", "导出设计报告", "file-export-report", ExportReviewReportAsync, () => _review is not null);
+        Add("AutonomousReviewData", "导出记录数据", "file-export-text", ExportReviewDataAsync, () => _review is not null);
+        Add("AutonomousReviewOpenData", "打开记录数据", "file-open", OpenReviewDataAsync, () => true);
+        Add("AutonomousReviewExport", "导出所选方案", "file-export", ExportReviewCandidateAsync, () => SelectedReviewCandidate?.CanExport == true);
+        Add("AutonomousReviewStructure", "显示所选结构", "layout-2d", DisplayReviewStructureAsync, () => SelectedReviewCandidate is not null);
+        Add("AutonomousPortfolioAdd", "方案库收录当前记录", "catalog-add-active", AddCurrentStudyAsync, HasCurrent);
+        Add("AutonomousPortfolioOpen", "打开方案库", "lens-library", OpenPortfolioAsync, () => true);
+        Add("AutonomousPortfolioSave", "保存方案库", "file-save", SavePortfolioAsync, () => _portfolio.Entries.Length > 0);
         _portfolioEntries.ItemTemplate = new FuncDataTemplate<AutonomousDesignStudy>((study, _) => Text(study?.Name ?? ""));
         _portfolioEntries.SelectionChanged += (_, _) =>
         {
@@ -76,9 +77,9 @@ public sealed partial class AutonomousTopologyWindow
         return new ScrollViewer { Content = root, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled };
 
         bool HasCurrent() => _session.Checkpoint is not null || _session.PreparationCheckpoint is not null || _seedResult is not null;
-        void Add(string id, string label, Func<Task> action, Func<bool> enabled)
+        void Add(string id, string label, string icon, Func<Task> action, Func<bool> enabled)
         {
-            var button = Named(new Button { Content = label, Margin = new Thickness(0, 0, 6, 4) }, id);
+            var button = Named(new Button { Content = label, ContentTemplate = LocalIconLabel.Template(icon), Margin = new Thickness(0, 0, 6, 4) }, id);
             AutomationProperties.SetName(button, label);
             button.Click += (_, _) => { if (!IsBusy) PendingOperation = PerformAsync(action); };
             _reviewActions.Add(button, enabled); commands.Children.Add(button);

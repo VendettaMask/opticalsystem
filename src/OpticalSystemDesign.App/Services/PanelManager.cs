@@ -596,6 +596,7 @@ public sealed partial class PanelManager : IDisposable
         Factory.LayoutChanged -= OnLayoutChanged;
         Factory.ViewerParametersChanged -= OnViewerParametersChanged;
         _application.Events.Changed -= OnWorkspaceChanged;
+        Factory.ExitFloatingWindows(Layout);
         Factory.DisposeContent();
     }
 
@@ -741,6 +742,7 @@ public sealed partial class PanelManager : IDisposable
 
     private void ReplaceLayout(IRootDock layout, bool disposePrevious = true)
     {
+        if (!ReferenceEquals(layout, Layout)) Factory.ExitFloatingWindows(Layout);
         if (disposePrevious) Factory.DisposeContent();
         ClampFloatingWindows(layout);
         Layout = layout;
@@ -928,7 +930,7 @@ public sealed partial class PanelManager : IDisposable
     {
         return Layout.Windows?
             .Where(window => window.Layout is not null)
-            .SelectMany(window => WorkspaceDockFactory.EnumerateDockables(window.Layout!))
+            .SelectMany(window => WorkspaceDockLayoutSerializer.EnumerateStructuralDockables(window.Layout!))
             .OfType<Document>()
             ?? Enumerable.Empty<Document>();
     }

@@ -84,9 +84,11 @@ internal sealed class CoatingDockWorkspace : DockControl, IDisposable
         _factory.Resetting = true;
         try
         {
-            Layout = null; _factory.CloseFloatingWindows();
+            _factory.CloseFloatingWindows();
             _factory.Adopt(candidate); _factory.RestoreActive(snapshot);
-            _factory.InitLayout(candidate); Layout = candidate; _factory.RestoreActive(snapshot);
+            _factory.InitializeWorkspace(candidate);
+            Layout = candidate;
+            _factory.RestoreActive(snapshot);
         }
         finally { _factory.Resetting = false; }
         candidate.ShowWindows?.Execute(null);
@@ -112,10 +114,10 @@ internal sealed class CoatingDockWorkspace : DockControl, IDisposable
         _factory.Resetting = true;
         try
         {
-            Layout = null;
             _factory.CloseFloatingWindows();
-            Layout = _factory.BuildLayout(layout, pages);
-            _factory.InitLayout(Layout);
+            var next = _factory.BuildLayout(layout, pages);
+            _factory.InitializeWorkspace(next);
+            Layout = next;
             if (active is not null && _factory.Pages.TryGetValue(active, out var page) && _factory.AllDockables().Contains(page))
             { _factory.SetActiveDockable(page); if (page.Owner is IDock dock) _factory.SetFocusedDockable(dock, page); }
         }
@@ -127,7 +129,10 @@ internal sealed class CoatingDockWorkspace : DockControl, IDisposable
     {
         if (_disposed) return;
         _disposed = true; UiLocalization.LanguageChanged -= OnLanguageChanged;
-        _factory.Resetting = true; _factory.CloseFloatingWindows(); Layout = null;
+        // DockControl detaches with its owner. Its template still reads Layout
+        // during Closed, so leave the final tree intact until then.
+        _factory.Resetting = true;
+        _factory.CloseFloatingWindows();
     }
 }
 
@@ -154,7 +159,7 @@ internal sealed class CoatingDockFactory : Factory
 
     private IHostWindow CreateHost()
     {
-        var host = new HostWindow
+        var host = DockPresentationBindings.Configure(new HostWindow
         {
             Name = "CoatingFloatingWindow",
             ShowInTaskbar = false,
@@ -164,7 +169,7 @@ internal sealed class CoatingDockFactory : Factory
             FontSize = _owner.FontSize,
             FontStyle = _owner.FontStyle,
             FontWeight = _owner.FontWeight
-        };
+        });
         _hostCreated(host);
         host.Bind(Window.FontSizeProperty, new Binding(nameof(Window.FontSize)) { Source = _owner });
         host.Bind(Window.FontFamilyProperty, new Binding(nameof(Window.FontFamily)) { Source = _owner });
@@ -213,6 +218,26 @@ internal sealed class CoatingDockFactory : Factory
         foreach (var (id, page) in Pages) page.Title = UiLocalization.Text(_titles[id]);
     }
 
+    public override void InitDockable(IDockable dockable, IDockable? owner)
+    {
+        DockCapabilityBindings.Initialize(dockable);
+        base.InitDockable(dockable, owner);
+    }
+
+    internal void InitializeWorkspace(IRootDock next)
+    {
+        // Reparent live pages directly. Old tab templates can still be bound to
+        // Owner until the replacement layout is displayed.
+        InitLayout(next);
+        var visible = AllDockables().OfType<IDocument>().ToHashSet();
+        foreach (var page in Pages.Values.Where(p => p.Owner is not null && !visible.Contains(p)).ToArray())
+        {
+            // A reset can omit a page. Keep its editor, not the retired owner tree.
+            Pages.Remove(page.Id);
+            EnsurePage(page.Id);
+        }
+    }
+
     public override IDocumentDock CreateDocumentDock() => new DocumentDock
     {
         Id = "coating:group:" + Guid.NewGuid().ToString("N"),
@@ -227,7 +252,6 @@ internal sealed class CoatingDockFactory : Factory
 
     internal IRootDock BuildLayout(CoatingPaneLayout layout, string[] ids)
     {
-        foreach (var page in Pages.Values) page.Owner = null;
         var editor = Pages[CoatingDockWorkspace.EditorId];
         var first = CreateDocumentDock(); first.IsCollapsable = false;
         first.VisibleDockables = CreateList<IDockable>(editor); first.ActiveDockable = editor;
@@ -403,7 +427,6 @@ internal sealed class CoatingDockFactory : Factory
 
     internal void Adopt(IRootDock root)
     {
-        foreach (var page in Pages.Values) page.Owner = null;
         foreach (var node in Walk(root, includeWindows: true))
         {
             // Dock may temporarily collapse a restored group before its retained content attaches.

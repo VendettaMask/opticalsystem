@@ -5,6 +5,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.CoatingDesign.Engine;
@@ -27,18 +28,18 @@ public sealed class MaterialEditorWindow : Window
         var selector = UiLocalization.Preserve(new ComboBox { ItemsSource = materials.Select(m => m.Name).ToArray(), HorizontalAlignment = HorizontalAlignment.Stretch });
         selector.SelectionChanged += (_, _) => { if (selector.SelectedIndex >= 0) Populate(materials[selector.SelectedIndex]); };
         var tools = new WrapPanel();
-        Button Button(string text, Func<Task> action, bool primary = false)
+        Button Button(string text, string icon, Func<Task> action, bool primary = false)
         {
-            var button = new Button { Content = text, Margin = new Thickness(0, 0, 8, 4) };
+            var button = new Button { Content = text, ContentTemplate = LocalIconLabel.Template(icon), Margin = new Thickness(0, 0, 8, 4) };
             button.Classes.Add("lab-command");
             AutomationProperties.SetName(button, text);
             if (primary) button.Classes.Add("accent");
             button.Click += async (_, _) => { try { await action(); } catch (Exception e) { _status.Text = e.Message; } };
             tools.Children.Add(button); return button;
         }
-        Button("新建 / 示例格式", () => { _editingId = null; _basis = null; _name.Text = "用户材料"; _source.Text = "用户模型示例，非测量数据"; _data.Text = MaterialTable.Example; return Task.CompletedTask; });
-        Button("复制材料", () => { _editingId = null; _name.Text += " 副本"; _status.Text = "保存时创建独立材料，不替换原引用。"; return Task.CompletedTask; });
-        Button("导入 CSV", async () =>
+        Button("新建 / 示例格式", "file-new", () => { _editingId = null; _basis = null; _name.Text = "用户材料"; _source.Text = "用户模型示例，非测量数据"; _data.Text = MaterialTable.Example; return Task.CompletedTask; });
+        Button("复制材料", "material-copy-glass", () => { _editingId = null; _name.Text += " 副本"; _status.Text = "保存时创建独立材料，不替换原引用。"; return Task.CompletedTask; });
+        Button("导入 CSV", "file-import", async () =>
         {
             var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions { Title = "导入 n/k 表（CSV / TSV）", AllowMultiple = false });
             if (files.FirstOrDefault()?.TryGetLocalPath() is { } path)
@@ -49,14 +50,14 @@ public sealed class MaterialEditorWindow : Window
                 _status.Text = "数据已校验；请补充来源和适用条件，再保存到实验。";
             }
         });
-        Button("导出 CSV", async () =>
+        Button("导出 CSV", "file-export-text", async () =>
         {
             var snapshot = Parse();
             var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions { Title = "导出材料表", SuggestedFileName = snapshot.Name + ".csv" });
             if (file?.TryGetLocalPath() is { } path) { await MaterialTable.WriteAsync(snapshot, path); _status.Text = "已导出：" + path; }
         });
-        Button("保存到实验", () => { Close(Parse()); return Task.CompletedTask; }, true);
-        Button("取消", () => { Close(null); return Task.CompletedTask; });
+        Button("保存到实验", "file-save", () => { Close(Parse()); return Task.CompletedTask; }, true);
+        Button("取消", "x", () => { Close(null); return Task.CompletedTask; });
         var form = new StackPanel
         {
             Spacing = 8,

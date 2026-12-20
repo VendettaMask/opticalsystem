@@ -19,6 +19,8 @@ namespace OpticalSystemDesign.App.Services;
 
 public sealed partial class WorkspaceDockFactory : Factory
 {
+    private IRootDock? _retiringLayout;
+
     internal Action? OpenDetectorViewer { get; init; }
     public const string RootId = "workspace:root";
     public const string MainLayoutId = "workspace:main";
@@ -59,7 +61,7 @@ public sealed partial class WorkspaceDockFactory : Factory
         _userGuideActions = userGuideActions ?? (() => Array.Empty<AppAction>());
         HostWindowLocator = new Dictionary<string, Func<IHostWindow?>>
         {
-            [nameof(IDockWindow)] = () => new HostWindow()
+            [nameof(IDockWindow)] = () => DockPresentationBindings.Configure(new HostWindow())
         };
         UiLocalization.BindLanguage(this, RefreshLanguageTitles);
     }
@@ -277,6 +279,12 @@ public sealed partial class WorkspaceDockFactory : Factory
         }
         PrimaryDocumentDock = dock;
         return dock;
+    }
+
+    public override void InitDockable(IDockable dockable, IDockable? owner)
+    {
+        DockCapabilityBindings.Initialize(dockable);
+        base.InitDockable(dockable, owner);
     }
 
     public override void InitLayout(IDockable layout)
@@ -648,6 +656,22 @@ public sealed partial class WorkspaceDockFactory : Factory
     {
         base.OnDockableUndocked(dockable, operation);
         RaiseLayoutChanged();
+    }
+
+    internal void ExitFloatingWindows(IRootDock layout)
+    {
+        if (layout.Windows is not { Count: > 0 } || !layout.ExitWindows.CanExecute(null)) return;
+        _retiringLayout = layout;
+        try { layout.ExitWindows.Execute(null); }
+        finally { _retiringLayout = null; }
+    }
+
+    public override void CloseWindow(IDockWindow window)
+    {
+        // HostWindow also calls CloseWindow during programmatic layout replacement.
+        // Closing the old pages here would delete the new layout's same-ID descriptors
+        // and prevent rollback. User-initiated closes still use Dock's normal path.
+        if (_retiringLayout?.Windows?.Contains(window) != true) base.CloseWindow(window);
     }
 
     public override void OnWindowAdded(IDockWindow? window)

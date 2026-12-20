@@ -66,11 +66,15 @@ public sealed partial class MainWindow
         var widthMenu = new MenuFlyout();
         foreach (var (name, scale) in new[] { ("细", 1d), ("标准", 1.5), ("粗", 2d) })
         {
-            var item = UiLocalization.BindMenuItem(new MenuItem { Tag = name, ToggleType = MenuItemToggleType.Radio, IsChecked = scale == 1.5 }, name);
+            var item = UiLocalization.BindMenuItem(new MenuItem
+            {
+                Icon = DropDownIcons.LineWidth(scale), Tag = name,
+                ToggleType = MenuItemToggleType.Radio, IsChecked = scale == 1.5
+            }, name);
             item.Click += (_, _) => { _plot.SetCurveWidth(scale); foreach (var choice in widthMenu.Items.OfType<MenuItem>()) choice.IsChecked = ReferenceEquals(choice, item); };
             widthMenu.Items.Add(item);
         }
-        var lineWidth = new DropDownButton { Content = "线宽", Flyout = widthMenu };
+        var lineWidth = new DropDownButton { Content = ToolContent("chart-line", "线宽"), Flyout = widthMenu };
         lineWidth.Classes.Add("coating-plot-tool"); AutomationProperties.SetName(lineWidth, "光谱线宽");
         ToolTip.SetTip(lineWidth, "曲线线宽：细、标准、粗");
         tools.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Children = { _plotPng, lineWidth } });

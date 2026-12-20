@@ -9,8 +9,10 @@ using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using OpticalSystemDesign.App;
+using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Panels;
 using OpticalSystemDesign.App.Services;
+using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.Application.Contracts;
 using OpticalSystemDesign.Application.Services;
 using Info = OpticalSystemDesign.Application.Services.NonSequentialRaySourceInfo;
@@ -87,6 +89,8 @@ public sealed class NonSequentialRayLibraryTests
             using var app = WorkbenchApplication.Create("blank");
             app.Modes.SwitchTo(OpticalWorkbenchMode.NonSequential);
             var settings = new AppSettings { Theme = theme, Language = language, WorkbenchMode = "NonSequential", WindowWidth = 1400, WindowHeight = 900 };
+            var previousLanguage = UiLocalization.CurrentLanguage;
+            var previousTheme = ThemeRegistry.FromActualVariant(Avalonia.Application.Current!.ActualThemeVariant);
             var main = new MainWindow(settings, app, new WorkspaceSessionStore(files.Path("workspace")));
             void Tick(Window w) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
             T Field<T>(Window w, string name) where T : Control => w.GetVisualDescendants().OfType<T>().Single(c => c.Name == name);
@@ -188,6 +192,12 @@ public sealed class NonSequentialRayLibraryTests
                 Assert.Null(library.Current!.Chromaticity());
                 Assert.Equal(1, tabs.SelectedIndex);
                 var rays = Field<DataGrid>(library, "ray-library-rays");
+                foreach (var (command, icon) in new[] { ("previous", "action-previous"), ("next", "action-next"), ("close-file", "x") })
+                {
+                    var button = Field<Button>(library, "ray-library-" + command);
+                    Assert.True(button.IsEffectivelyVisible);
+                    Assert.Equal(icon, Assert.Single(button.GetVisualDescendants().OfType<LocalIcon>()).IconName);
+                }
                 Assert.Equal(256, rays.ItemsSource.Cast<object>().Count());
                 Field<Button>(library, "ray-library-next").RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick(library);
                 Assert.Equal(44, rays.ItemsSource.Cast<object>().Count());
@@ -220,7 +230,13 @@ public sealed class NonSequentialRayLibraryTests
                     tabs.SelectedIndex = 1; Tick(library); Capture(library, "project-rays");
                 }
             }
-            finally { foreach (var child in main.OwnedWindows.ToArray()) child.Close(); main.Close(); }
+            finally
+            {
+                foreach (var child in main.OwnedWindows.ToArray()) child.Close();
+                main.Close();
+                ThemeApplicationService.Apply(Avalonia.Application.Current!, previousTheme.SettingsValue);
+                UiLocalization.Apply(previousLanguage);
+            }
         }, CancellationToken.None);
     }
 }

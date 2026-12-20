@@ -9,7 +9,7 @@ using Xunit.Abstractions;
 
 namespace OpticalSystemDesign.Tests;
 
-public sealed class AnalysisGpuTests(ITestOutputHelper log)
+public sealed partial class AnalysisGpuTests(ITestOutputHelper log)
 {
     [Fact]
     public void ExistingSettingsEnableAutomaticHardwareAndCpuChoiceSurvivesReload()
@@ -90,6 +90,9 @@ public sealed class AnalysisGpuTests(ITestOutputHelper log)
     [InlineData("MTF")]
     public async Task WorkbenchReportsOnlyExecutedGpuWork(string analysis)
     {
+        // This test explicitly requires an initialized accelerator. Small
+        // work may otherwise run entirely on the host on a cold Apple GPU.
+        if (OperatingSystem.IsMacOS()) Assert.NotNull(AnalysisGpuSession.AvailableDevice);
         using var app = WorkbenchApplication.Create("cooke");
         var settings = app.Analyses.MergeSettings(analysis, analysis == "MTF"
             ? new Dictionary<string, string> { ["Sampling"] = "128" }

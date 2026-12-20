@@ -30,8 +30,6 @@ public sealed partial class AnalysisPanel
     private void RebuildParameterPanel()
     {
         if (AnalysisKey is "Physical Optics Propagation" or "Geometric Image Analysis") _parameterPanel.HorizontalAlignment = HorizontalAlignment.Stretch;
-        if (_parameterAutoApply.Parent is Panel previousFooter)
-            previousFooter.Children.Remove(_parameterAutoApply);
         _parameterPanel.Children.Clear();
         _parameterControls.Clear();
         _parameterDescriptors = _analyses.GetParameters(AnalysisName, _settings);
@@ -40,7 +38,7 @@ public sealed partial class AnalysisPanel
         {
             var row = new Grid
             {
-                ColumnDefinitions = new ColumnDefinitions("120,210"),
+                ColumnDefinitions = new ColumnDefinitions("120,*"), MaxWidth = 330,
                 RowDefinitions = new RowDefinitions("34"),
                 Margin = new Thickness(0, 0, 0, 6),
                 Name = "AnalysisConfigurationSetting"
@@ -63,7 +61,7 @@ public sealed partial class AnalysisPanel
             _parameterPanel.Children.Add(BuildReferenceStyleSettings(descriptors,
                 ["Sampling", "MaximumFrequency", "Type", "UsePolarization"],
                 ["WavelengthNumber", "FieldNumber", "SurfaceNumber", "ShowDiffractionLimit"],
-                stackColumnsWhenNarrow: true));
+                useEqualColumns: true));
             return;
         }
         if (string.Equals(AnalysisKey, "Full Field Spot Diagram", StringComparison.Ordinal))
@@ -316,7 +314,7 @@ public sealed partial class AnalysisPanel
             descriptors,
             keys.Take(split).ToArray(),
             keys.Skip(split).ToArray(),
-            stackColumnsWhenNarrow: AnalysisKey is "Fourier MTF vs Field" or "Physical Optics Propagation" or "Geometric Image Analysis"
+            useEqualColumns: AnalysisKey is "Fourier MTF vs Field" or "Physical Optics Propagation" or "Geometric Image Analysis"
                 || _parameterControls.ContainsKey("UseSystemPolarization") || keys.Contains("UseSystemPolarization")
                 || WorkbenchAnalysisCatalog.PresentationKind(AnalysisKey) == AnalysisPresentationKind.MtfGrid);
     }
@@ -342,14 +340,6 @@ public sealed partial class AnalysisPanel
             new string?[] { "DisplayAs", "Reference", "ImageFlip", "CompressFrame", "OutputFile" },
             new string?[] { "PixelSize", "DetectorXPixels", "DetectorYPixels", null, null });
 
-        var separator = new Border
-        {
-            Height = 1,
-            Margin = new Thickness(4, 8, 4, 2)
-        };
-        separator.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Border);
-        panel.Children.Add(separator);
-        panel.Children.Add(BuildImageSimulationFooter());
         return panel;
 
         void AddSection(
@@ -365,52 +355,52 @@ public sealed partial class AnalysisPanel
                 HorizontalAlignment = HorizontalAlignment.Center,
                 Margin = new Thickness(0, 8, 0, 3)
             });
-            var rows = Math.Max(leftKeys.Count, rightKeys.Count);
-            var grid = new Grid
-            {
-                ColumnDefinitions = new ColumnDefinitions("Auto,Auto,16,Auto,Auto"),
-                HorizontalAlignment = HorizontalAlignment.Left,
-                RowDefinitions = new RowDefinitions(
-                    string.Join(',', Enumerable.Repeat("34", rows)))
-            };
-            for (var row = 0; row < rows; row++)
-            {
-                if (row < leftKeys.Count && leftKeys[row] is { } leftKey)
-                {
-                    AddSpotSetting(grid, byKey[leftKey], row, 0, 1);
-                }
-
-                if (row < rightKeys.Count && rightKeys[row] is { } rightKey)
-                {
-                    AddSpotSetting(grid, byKey[rightKey], row, 3, 4);
-                }
-            }
-
-            panel.Children.Add(grid);
+            panel.Children.Add(BuildFieldColumns(byKey, leftKeys, rightKeys, false));
         }
     }
 
-    private Control BuildImageSimulationFooter()
+    private Control BuildSettingsContent()
     {
-        var applyButton = CreateSettingsFooterButton("应用");
+        var scroll = new ScrollViewer
+        {
+            Name = "AnalysisParameterScroll",
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+            Content = _parameterPanel
+        };
+        var footer = new Border
+        {
+            Margin = new Thickness(4, 8, 4, 0),
+            Padding = new Thickness(0, 6, 0, 0),
+            BorderThickness = new Thickness(0, 1, 0, 0),
+            Child = BuildSettingsFooter()
+        };
+        footer.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
+        Grid.SetRow(footer, 1);
+        return new Grid { RowDefinitions = new("*,Auto"), Children = { scroll, footer } };
+    }
+
+    private Control BuildSettingsFooter()
+    {
+        var applyButton = CreateSettingsFooterButton("应用", "action-accept");
         applyButton.Click += async (_, _) => await RunAsync();
-        var okButton = CreateSettingsFooterButton("确定");
+        var okButton = CreateSettingsFooterButton("确定", "action-accept");
         okButton.Click += async (_, _) =>
         {
             await RunAsync();
             _settingsHost.IsVisible = false;
         };
-        var cancelButton = CreateSettingsFooterButton("取消");
+        var cancelButton = CreateSettingsFooterButton("取消", "x");
         cancelButton.Click += (_, _) =>
         {
             RebuildParameterPanel();
             _settingsHost.IsVisible = false;
         };
-        var saveButton = CreateSettingsFooterButton("保存");
+        var saveButton = CreateSettingsFooterButton("保存", "file-save");
         saveButton.Click += async (_, _) => await SaveSettingsPresetAsync();
-        var loadButton = CreateSettingsFooterButton("载入");
+        var loadButton = CreateSettingsFooterButton("载入", "file-open");
         loadButton.Click += async (_, _) => await LoadSettingsPresetAsync();
-        var resetButton = CreateSettingsFooterButton("重置");
+        var resetButton = CreateSettingsFooterButton("重置", "action-reset-view");
         resetButton.Click += async (_, _) =>
         {
             _settings = _analyses.MergeSettings(AnalysisName, null);
@@ -420,29 +410,35 @@ public sealed partial class AnalysisPanel
                 await RunAsync();
             }
         };
-        var footer = new WrapPanel
+        if (AnalysisKey == "MTF")
+            foreach (var button in new[] { applyButton, okButton, cancelButton, saveButton, loadButton, resetButton })
+            {
+                button.MinWidth = 48;
+                button.Padding = new Thickness(2, 3);
+                button.Margin = new Thickness(1, 4);
+            }
+
+        _parameterAutoApply.Margin = new Thickness(3, 8, 8, 4);
+        // Wrap a whole command group first. At exceptionally small widths each group
+        // can still wrap internally without cutting off its last button.
+        return new WrapPanel
         {
-            Orientation = Orientation.Horizontal,
+            Name = "AnalysisSettingsFooter",
             Children =
             {
                 _parameterAutoApply,
-                applyButton,
-                okButton,
-                cancelButton,
-                saveButton,
-                loadButton,
-                resetButton
+                new WrapPanel { Children = { applyButton, okButton, cancelButton } },
+                new WrapPanel { Children = { saveButton, loadButton, resetButton } }
             }
         };
-        _parameterAutoApply.Margin = new Thickness(3, 8, 8, 4);
-        return footer;
     }
 
-    internal static Button CreateSettingsFooterButton(string text) => new()
+    internal static Button CreateSettingsFooterButton(string text, string icon) => new()
     {
         Content = text,
+        ContentTemplate = LocalIconLabel.Template(icon),
         MinWidth = 64,
-        Padding = new Thickness(10, 3),
+        Padding = new Thickness(6, 3),
         Margin = new Thickness(2, 4),
         HorizontalContentAlignment = HorizontalAlignment.Center,
         VerticalContentAlignment = VerticalAlignment.Center
@@ -579,8 +575,7 @@ public sealed partial class AnalysisPanel
             descriptors,
             leftKeys,
             rightKeys,
-            additionalRows: 1,
-            addAdditionalRows: (grid, row) =>
+            additionalFields: () =>
             {
                 var pupilGrid = new WrapPanel
                 {
@@ -596,9 +591,7 @@ public sealed partial class AnalysisPanel
                 AddPupilSetting("PupilSx", "Sx:");
                 AddPupilSetting("PupilSy", "Sy:");
                 AddPupilSetting("PupilSr", "Sr:");
-                Grid.SetRow(pupilGrid, row);
-                Grid.SetColumnSpan(pupilGrid, 5);
-                grid.Children.Add(pupilGrid);
+                return pupilGrid;
 
                 void AddPupilSetting(string key, string labelText)
                 {
@@ -616,8 +609,11 @@ public sealed partial class AnalysisPanel
                     control.Margin = new Thickness(2, 0, 10, 0);
                     _parameterControls[key] = control;
                     WireSpotAutoApply(control);
-                    pupilGrid.Children.Add(label);
-                    pupilGrid.Children.Add(control);
+                    pupilGrid.Children.Add(new StackPanel
+                    {
+                        Orientation = Orientation.Horizontal,
+                        Children = { label, control }
+                    });
                 }
             });
     }
@@ -626,122 +622,52 @@ public sealed partial class AnalysisPanel
         IReadOnlyList<AnalysisParameterDescriptor> descriptors,
         IReadOnlyList<string?> leftKeys,
         IReadOnlyList<string?> rightKeys,
-        int additionalRows = 0,
-        Action<Grid, int>? addAdditionalRows = null,
-        bool stackColumnsWhenNarrow = false)
+        Func<Control>? additionalFields = null,
+        bool useEqualColumns = false)
     {
         var byKey = descriptors.ToDictionary(descriptor => descriptor.Key);
-        var settingRowCount = Math.Max(leftKeys.Count, rightKeys.Count);
-        var rowCount = settingRowCount + Math.Max(0, additionalRows);
-        var grid = new Grid
-        {
-            ColumnDefinitions = new ColumnDefinitions("Auto,Auto,16,Auto,Auto"),
-            HorizontalAlignment = HorizontalAlignment.Left
-        };
-        for (var row = 0; row < rowCount; row++)
-        {
-            grid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(34) });
-        }
+        var fields = BuildFieldColumns(byKey, leftKeys, rightKeys, useEqualColumns);
+        return additionalFields is null
+            ? fields
+            : new StackPanel { Children = { fields, additionalFields() } };
+    }
 
-        for (var row = 0; row < settingRowCount; row++)
-        {
-            if (row < leftKeys.Count && leftKeys[row] is { } leftKey)
-            {
-                AddSpotSetting(grid, byKey[leftKey], row, 0, 1);
-            }
+    private Control BuildFieldColumns(
+        IReadOnlyDictionary<string, AnalysisParameterDescriptor> byKey,
+        IReadOnlyList<string?> leftKeys,
+        IReadOnlyList<string?> rightKeys,
+        bool useEqualColumns)
+    {
+        var columns = new[] { BuildColumn(leftKeys), BuildColumn(rightKeys) };
 
-            if (row < rightKeys.Count && rightKeys[row] is { } rightKey)
-            {
-                AddSpotSetting(grid, byKey[rightKey], row, 3, 4);
-            }
-        }
-        addAdditionalRows?.Invoke(grid, settingRowCount);
-        Control fields = grid;
-        if (stackColumnsWhenNarrow)
+        if (useEqualColumns)
         {
-            var columns = new[] { new Grid(), new Grid() };
-            foreach (var column in columns)
-            {
-                column.ColumnDefinitions = new ColumnDefinitions(AnalysisKey == "Geometric Image Analysis" ? "150,*" : "*,Auto");
-                for (var row = 0; row < settingRowCount; row++)
-                    column.RowDefinitions.Add(AnalysisKey == "Geometric Image Analysis"
-                        ? new RowDefinition(GridLength.Auto) { MinHeight = 34 } : new RowDefinition(34, GridUnitType.Pixel));
-            }
-            foreach (var child in grid.Children.ToArray())
-            {
-                var column = Grid.GetColumn(child);
-                grid.Children.Remove(child);
-                Grid.SetColumn(child, column < 3 ? column : column - 3);
-                columns[column < 3 ? 0 : 1].Children.Add(child);
-            }
             var breakpoint = AnalysisKey == "Physical Optics Propagation" ? 1000
                 : AnalysisKey == "MTF" && UiLocalization.CurrentLanguage == UiLocalization.Chinese ? 418 : 530;
-            fields = new ResponsiveSettingsGrid(columns, breakpoint);
+            return new ResponsiveSettingsGrid(columns, breakpoint);
         }
-
-        var separator = new Border
+        // Wrap at the actual width of both translated columns without recreating inputs.
+        return new WrapPanel
         {
-            Height = 1,
-            Margin = new Thickness(4, 8),
-            VerticalAlignment = VerticalAlignment.Center
-        };
-        separator.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Border);
-
-        var applyButton = CreateSettingsFooterButton("应用");
-        applyButton.Click += async (_, _) => await RunAsync();
-        var okButton = CreateSettingsFooterButton("确定");
-        okButton.Click += async (_, _) =>
-        {
-            await RunAsync();
-            _settingsHost.IsVisible = false;
-        };
-        var cancelButton = CreateSettingsFooterButton("取消");
-        cancelButton.Click += (_, _) =>
-        {
-            RebuildParameterPanel();
-            _settingsHost.IsVisible = false;
-        };
-        var saveButton = CreateSettingsFooterButton("保存");
-        saveButton.Click += async (_, _) => await SaveSettingsPresetAsync();
-        var loadButton = CreateSettingsFooterButton("载入");
-        loadButton.Click += async (_, _) => await LoadSettingsPresetAsync();
-        var resetButton = CreateSettingsFooterButton("重置");
-        resetButton.Click += async (_, _) =>
-        {
-            _settings = _analyses.MergeSettings(AnalysisName, null);
-            RebuildParameterPanel();
-            if (_parameterAutoApply.IsChecked == true)
-            {
-                await RunAsync();
-            }
+            HorizontalAlignment = HorizontalAlignment.Left,
+            ItemSpacing = 16,
+            Children = { columns[0], columns[1] }
         };
 
-        var footer = new WrapPanel
+        Grid BuildColumn(IReadOnlyList<string?> keys)
         {
-            Orientation = Orientation.Horizontal,
-            Children =
+            var column = new Grid
             {
-                _parameterAutoApply,
-                applyButton,
-                okButton,
-                cancelButton,
-                saveButton,
-                loadButton,
-                resetButton
-            }
-        };
-        if (AnalysisKey == "MTF")
-            foreach (var button in new[] { applyButton, okButton, cancelButton, saveButton, loadButton, resetButton })
+                ColumnDefinitions = new ColumnDefinitions(AnalysisKey == "Geometric Image Analysis" ? "150,*" : "*,Auto")
+            };
+            for (var row = 0; row < keys.Count; row++)
             {
-                button.MinWidth = 48;
-                button.Padding = new Thickness(6, 3);
+                column.RowDefinitions.Add(new RowDefinition(GridLength.Auto) { MinHeight = 34 });
+                if (keys[row] is { } key)
+                    AddSpotSetting(column, byKey[key], row, 0, 1);
             }
-        _parameterAutoApply.Margin = new Thickness(3, 8, 8, 4);
-        return new StackPanel
-        {
-            HorizontalAlignment = AnalysisKey is "Physical Optics Propagation" or "Geometric Image Analysis" ? HorizontalAlignment.Stretch : HorizontalAlignment.Left,
-            Children = { fields, separator, footer }
-        };
+            return column;
+        }
     }
 
     private void AddSpotSetting(
@@ -758,7 +684,7 @@ public sealed partial class AnalysisPanel
             _ => descriptor.DisplayName
         };
         var label = Label(title + "：");
-        if (AnalysisKey == "Geometric Image Analysis") label.TextWrapping = TextWrapping.Wrap;
+        label.TextWrapping = TextWrapping.Wrap;
         label.Margin = new Thickness(8, 0, 8, 0);
         var value = _settings.TryGetValue(descriptor.Key, out var saved)
             ? saved

@@ -68,8 +68,11 @@ public sealed class IsekaiCraftedWorkbenchTests
                         Assert.True(ScientificIconPalette.Contrast(Assert.IsAssignableFrom<ISolidColorBrush>(text.Foreground).Color,
                             Color.Parse("#E4C295")) >= 4.5, "Command text must remain readable on aged paper: " + text.Text);
                 foreach (var icon in commands.GetVisualDescendants().OfType<LocalIcon>().Where(i => i.IsEffectivelyVisible && i.IsEffectivelyEnabled))
+                {
+                    ScientificIconTests.AssertVisibleInks(icon, icon.IconName);
                     Assert.True(ScientificIconPalette.Contrast(Assert.IsAssignableFrom<ISolidColorBrush>(icon.Stroke).Color,
                         Color.Parse("#E4C295")) >= 4.5);
+                }
                 foreach (var (iconName, label) in new[] { ("clipboard-copy-text", "复制文本"), ("file-export-text", "导出文本") })
                 {
                     var button = commands.Children.OfType<Button>().Single(b => b.Content is LocalIcon icon && icon.IconName == iconName);

@@ -8,6 +8,7 @@ using Avalonia.Input.Platform;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.Core.FileIO;
@@ -28,6 +29,7 @@ public sealed partial class MainWindow
         AutomationProperties.SetName(_candidates, "候选");
         candidates.Children.Add(_candidates);
         var apply = ActionButton("采用候选", SelectCandidateAsync);
+        apply.ContentTemplate = LocalIconLabel.Template("action-accept");
         Grid.SetColumn(apply, 1); candidates.Children.Add(apply);
         var content = new Grid { RowDefinitions = new("Auto,Auto,Auto,*"), RowSpacing = 10, Margin = new Thickness(16) };
         content.Children.Add(LaboratoryPresentation.Heading("候选", "design-candidates"));
@@ -77,10 +79,10 @@ public sealed partial class MainWindow
         var menu = new MenuFlyout();
         foreach (var (label, delimiter) in new[] { ("CSV", ','), ("TSV", '\t') })
         {
-            var item = new MenuItem { Header = label }; AutomationProperties.SetName(item, "导出光谱 " + label);
+            var item = new MenuItem { Header = label, Icon = DropDownIcons.Create("file-export-text") }; AutomationProperties.SetName(item, "导出光谱 " + label);
             item.Click += (_, _) => TrackOperation(() => ExportResultDataAsync(delimiter)); menu.Items.Add(item);
         }
-        var copy = UiLocalization.BindMenuItem(new MenuItem(), "复制全部");
+        var copy = UiLocalization.BindMenuItem(new MenuItem { Icon = DropDownIcons.Create("clipboard-copy-text") }, "复制全部");
         copy.Click += (_, _) => TrackOperation(async () =>
         {
             var text = _plot.ResultsSnapshot().Delimited('\t');

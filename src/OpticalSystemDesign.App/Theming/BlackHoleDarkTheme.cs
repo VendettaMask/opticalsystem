@@ -18,6 +18,8 @@ internal static class BlackHoleDarkTheme
     // Keep the shared historical base intact: Lumen inherits its physical colour roles.
     internal static ThemePalette Palette { get; } = ThemePalette.DarkOpticStudio with
     {
+        TaskSurface = C("#302923"),
+        TaskSignal = Accent,
         Workspace = C("#080808"),
         Surface = C("#151311"),
         SubtleSurface = C("#1D1916"),

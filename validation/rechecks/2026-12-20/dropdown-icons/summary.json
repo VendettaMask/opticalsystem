@@ -1,0 +1,243 @@
+{
+  "date": "2026-12-20",
+  "platform": "macOS arm64",
+  "build": {
+    "app": "dotnet build src/OpticalSystemDesign.App/OpticalSystemDesign.App.csproj -c Release --no-restore /m:1 /nr:false",
+    "warnings": 0,
+    "errors": 0,
+    "tests": "dotnet build tests/OpticalSystemDesign.Tests/OpticalSystemDesign.Tests.csproj -c Release --no-restore /m:1 /nr:false -p:DesignTimeBuild=true -p:BuildProjectReferences=false -p:SkipCompilerExecution=false",
+    "run": "dotnet test tests/OpticalSystemDesign.Tests/OpticalSystemDesign.Tests.csproj -c Release --no-build --no-restore /m:1 /nr:false --filter 'FullyQualifiedName~.AnalysisCurveWidthTests.|FullyQualifiedName~.CoatingCommandBarTests.|FullyQualifiedName~.CoatingLayerEditorTests.|FullyQualifiedName~.SettingsRibbonTests.|FullyQualifiedName~.IsekaiTypographyPolicyTests.|FullyQualifiedName~.NonSequentialWorkspacePresentationTests.|FullyQualifiedName~.LaboratoryPresentationTests.|FullyQualifiedName~.UserGuidePanelTests.|FullyQualifiedName~.CameraImagingWindowTests.|FullyQualifiedName~.MicroOpticsExamplesTests.|FullyQualifiedName~.ScientificIconTests.|FullyQualifiedName~.AnalysisToolbarArtworkTests.|FullyQualifiedName~.IsekaiCraftedWorkbenchTests.|FullyQualifiedName~.ContextMenuLocalizationTests.|FullyQualifiedName~.LensSurfaceContextMenuTests.|FullyQualifiedName~.IconThemeIdentityTests.|FullyQualifiedName~.SemanticIconTests.|FullyQualifiedName~.BlueThemeInteractionTests.|FullyQualifiedName~.DockMenuLocalizationTests.'",
+    "appDllSha256": "1784682e14ffe7e100c80f55519b0a3a58ac0a4bebbaf86e3318f33179645839",
+    "captureEnvironment": {
+      "OPTICAL_SECONDARY_ICON_CAPTURE": "headless screenshot directory",
+      "OPTICAL_SYSTEM_DESIGN_SETTINGS_DIRECTORY": "isolated preferences directory"
+    }
+  },
+  "testResults": {
+    "total": 150,
+    "outcomes": {
+      "Passed": 150
+    },
+    "byClass": {
+      "AnalysisCurveWidthTests": 4,
+      "AnalysisToolbarArtworkTests": 8,
+      "BlueThemeInteractionTests": 13,
+      "CameraImagingWindowTests": 13,
+      "CoatingCommandBarTests": 6,
+      "CoatingLayerEditorTests": 2,
+      "ContextMenuLocalizationTests": 9,
+      "DockMenuLocalizationTests": 2,
+      "IconThemeIdentityTests": 4,
+      "IsekaiCraftedWorkbenchTests": 2,
+      "IsekaiTypographyPolicyTests": 11,
+      "LaboratoryPresentationTests": 9,
+      "LensSurfaceContextMenuTests": 10,
+      "MicroOpticsExamplesTests": 9,
+      "NonSequentialWorkspacePresentationTests": 2,
+      "ScientificIconTests": 23,
+      "SemanticIconTests": 7,
+      "SettingsRibbonTests": 6,
+      "UserGuidePanelTests": 10
+    }
+  },
+  "gallery": {
+    "counts": {
+      "total": 260,
+      "sites": 434,
+      "approved": 25,
+      "variants": 1300
+    },
+    "addedUsageRecords": 69,
+    "svgFiles": 2298,
+    "sha256": {
+      "scientific-outline-1.3.zip": "2d9077d8ed3f161c2525716871b0a82adec0da631eec3ee10ddc7bc9849d62b3",
+      "index.html": "eea0c9f1fa2ae615a2851c7c0e1ccc8bd9c2a725eb46d315235c995d62199507",
+      "图标风格规范.docx": "a20504c6772015d6c76d7439c4d0a4b896b646d3bcd2fc5c33bfadf3beb745c4",
+      "图标风格规范.html": "0981f3357e5b1804c4def5fcc8ad4d0b6519c086c22dbb2af414e7a5c8ec15fa",
+      "功能与图标对应表.csv": "ce556e97b808185a131bc7bcbc6c94e0ee96ba01c1c0eceb9326b64103ffd0d3"
+    }
+  },
+  "screenshots": {
+    "coating-layers.png": {
+      "source": "Light-膜层工具.png",
+      "pixels": [
+        174,
+        581
+      ],
+      "sha256": "433b52bed156533bdeb64cfe4c12723602c8e80cbb61b6f8378e13951b2fd17e"
+    },
+    "coating-design.png": {
+      "source": "Light-设计选项.png",
+      "pixels": [
+        174,
+        147
+      ],
+      "sha256": "79c3cfd2f481826dd9f18aee05b7eab9605b4955a431ba5db6f3a580469e7742"
+    },
+    "coating-optimization.png": {
+      "source": "Light-优化选项.png",
+      "pixels": [
+        132,
+        147
+      ],
+      "sha256": "361243b4ad04ace78b1d23f46cf2cda4626a8079ebeffdb778661acb13eb1e98"
+    },
+    "coating-window.png": {
+      "source": "Light-镀膜窗口.png",
+      "pixels": [
+        160,
+        421
+      ],
+      "sha256": "7f47378b3023b3707fb16d17dc63571be564e558f831c8758c257c6715e41adc"
+    },
+    "coating-examples.png": {
+      "source": "Light-镀膜示例.png",
+      "pixels": [
+        311,
+        287
+      ],
+      "sha256": "a0fddf6db0da46ac4f68cd8c45f27ab0eb99d1c71ed24e7208c6621395f82c0a"
+    },
+    "nano-examples.png": {
+      "source": "Light-nano-tool-examples.png",
+      "pixels": [
+        261,
+        316
+      ],
+      "sha256": "3e3301ecac18cf5115e36cf8e21f70d1d4b0312f5cdea3e757e1705b72b88af9"
+    },
+    "grating-examples.png": {
+      "source": "Light-grating-examples.png",
+      "pixels": [
+        221,
+        234
+      ],
+      "sha256": "eab847111bc7246b151a94cb5c013b94f5c68099db238bb6069d488fb3e945f3"
+    },
+    "language.png": {
+      "source": "Light-ribbon-language.png",
+      "pixels": [
+        152,
+        119
+      ],
+      "sha256": "d5a29a76a3744d613ce06618e66ecc384b90d39034c90afbc5f1368bb9778fe3"
+    },
+    "camera-file.png": {
+      "source": "Light-camera-file-menu.png",
+      "pixels": [
+        376,
+        205
+      ],
+      "sha256": "a60cd01d51cc0485b0499144093420eec54d58ea542fa9117e55b5a877bea37b"
+    },
+    "initial-records.png": {
+      "source": "Light-RunRecords.png",
+      "pixels": [
+        246,
+        97
+      ],
+      "sha256": "dafcd8160645a7a91444aee57ccd0e5916f96f00dc397e6e58502cf7b602c99f"
+    },
+    "initial-tools.png": {
+      "source": "Light-DesignTools.png",
+      "pixels": [
+        312,
+        80
+      ],
+      "sha256": "787c6faf97698cab4218ee3577b8c76d2d0eff06a92e46efeef31971ad0aa036"
+    },
+    "add-object.png": {
+      "source": "Light-nsc-add.png",
+      "pixels": [
+        171,
+        97
+      ],
+      "sha256": "965bdb51781a2e716bc583a44d007d74f1f5ff19d7b49f158d2e4f27cb5e8934"
+    },
+    "more-object.png": {
+      "source": "Light-nsc-more.png",
+      "pixels": [
+        174,
+        204
+      ],
+      "sha256": "fc3548a7e282f8636a927a64ef90895dd4d56cd0e9a577b569b2c45a9f36ef26"
+    },
+    "guide.png": {
+      "source": "Light-guide-export-zh-CN.png",
+      "pixels": [
+        188,
+        106
+      ],
+      "sha256": "15df619c00c9fa16f1d178fe9d54aa4bec582cbc3bc3d84e141a4e16c9d0e1b4"
+    },
+    "categories-100.png": {
+      "source": "Light-example-groups-100.png",
+      "pixels": [
+        232,
+        528
+      ],
+      "sha256": "0d10cb8f420497c036763d6db5f7dd0817cfb5ab622e91d1039f529c6e91785f"
+    },
+    "categories-150.png": {
+      "source": "Light-example-groups-150.png",
+      "pixels": [
+        349,
+        786
+      ],
+      "sha256": "7e600074a2541bf05d3ca434b52c1bc01ebe2af32092241b0d2b48042f574c23"
+    },
+    "categories-200.png": {
+      "source": "Light-example-groups-200.png",
+      "pixels": [
+        464,
+        1042
+      ],
+      "sha256": "f8a857817cbfa9238ecdf8a63a7d889e6b5c38961b2bd34df88cef4c61bdf74d"
+    },
+    "width-Light.png": {
+      "source": "Light-AnalysisCurveWidth.png",
+      "pixels": [
+        132,
+        106
+      ],
+      "sha256": "0797775baa3e50a99578e2c9838286f3e05e1f17ce0804a73c1b3f2be5af4c50"
+    },
+    "width-Dark.png": {
+      "source": "Dark-AnalysisCurveWidth.png",
+      "pixels": [
+        132,
+        106
+      ],
+      "sha256": "631b72bbbecb365ca84f222f542b7ff991b37d4e4bf10c259a9d2054b6c0aec5"
+    },
+    "width-Pixel.png": {
+      "source": "Pixel-AnalysisCurveWidth.png",
+      "pixels": [
+        132,
+        91
+      ],
+      "sha256": "47e649fcb91cab091a6524e0656b5fd619c9a538950b7c20fc8e3fd73a041397"
+    },
+    "width-Isekai.png": {
+      "source": "Isekai-AnalysisCurveWidth.png",
+      "pixels": [
+        158,
+        100
+      ],
+      "sha256": "7d9d223a11ebd37ee002e69ecb6531e4d6cb4b9ff0f74875c275a61a7187da4c"
+    },
+    "width-Lumen.png": {
+      "source": "Lumen-AnalysisCurveWidth.png",
+      "pixels": [
+        132,
+        106
+      ],
+      "sha256": "ee5c0097fdd6bb29206d06e8429072807ec9a427a03ba0b4f8d95e00a1db7277"
+    }
+  },
+  "releaseRecheck": {
+    "appDllSha256": "d84ef81ac9abcb2fe70a4eda2983d8d21152ad23a4b56a8a3a03dad3103a7364",
+    "passedSubset": 10,
+    "filter": "FullyQualifiedName~PaneHeadersStatusAndDraft|FullyQualifiedName~MicroOpticsToolsAndInspector|FullyQualifiedName~LaboratoryFileAndDesignMenus|FullyQualifiedName~LineWidthAndLayerMenus|FullyQualifiedName~GuidePdfContextMenuUpdatesWhileOpen|FullyQualifiedName~.AnalysisCurveWidthTests.|FullyQualifiedName~PlotMenusAndNestedSampleMenus"
+  }
+}

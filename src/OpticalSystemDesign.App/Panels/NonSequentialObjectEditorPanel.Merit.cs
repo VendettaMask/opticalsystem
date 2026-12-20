@@ -18,6 +18,7 @@ public sealed partial class NonSequentialObjectEditorPanel
     {
         var button = CommandButton("原始评价函数");
         button.Name = "nsc-evaluate-original-merit";
+        button.ContentTemplate = LocalIconLabel.Template("merit-function-editor");
         UiLocalization.BindLanguage(button, () =>
         {
             AutomationProperties.SetName(button, UiLocalization.Text("原始评价函数"));

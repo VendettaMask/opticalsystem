@@ -25,12 +25,12 @@ public sealed class CoatingLayerEditorWindow : Window
         Title = $"表面 {surface} · 物理膜层";
         Width = 680; Height = 720; MinWidth = 560; MinHeight = 420;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        var add = new Button { Content = "添加膜层", Name = "AddCoatingLayer" };
+        var add = new Button { ContentTemplate = LocalIconLabel.Template("coating-layer-add"), Content = "添加膜层", Name = "AddCoatingLayer" };
         add.Click += (_, _) => Add(new("Air", 100));
-        var apply = new Button { Content = "应用膜层", Name = "ApplyCoatingLayers" };
+        var apply = new Button { ContentTemplate = LocalIconLabel.Template("action-accept"), Content = "应用膜层", Name = "ApplyCoatingLayers" };
         apply.Classes.Add("accent");
         apply.Click += (_, _) => Apply();
-        var cancel = new Button { Content = "取消" }; cancel.Click += (_, _) => Close();
+        var cancel = new Button { ContentTemplate = LocalIconLabel.Template("x"), Content = "取消" }; cancel.Click += (_, _) => Close();
         var footer = new StackPanel
         {
             Spacing = 8,

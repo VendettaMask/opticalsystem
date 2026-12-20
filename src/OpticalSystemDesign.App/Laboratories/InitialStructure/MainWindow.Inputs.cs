@@ -105,9 +105,9 @@ public sealed partial class MainWindow
         _wavelengthGrid.FontSize = DisplayTypography.BodySmall;
         _wavelengthGrid.RowHeight = Controls.UiDensity.InlineTableRowHeight;
         _wavelengthGrid.Columns[2].Width = new DataGridLength(1, DataGridLengthUnitType.Star);
-        var add = Command("添加", "AddWave");
-        var remove = Command("移除", "RemoveWave");
-        var visible = Command("F / d / C", "VisibleSpectrum");
+        var add = Command("添加", "wavelength-add", "AddWave");
+        var remove = Command("移除", "wavelength-delete", "RemoveWave");
+        var visible = Command("F / d / C", "wavelength-settings", "VisibleSpectrum");
         add.Click += (_, _) => { if (_wavelengths.Count < 64) AddWave(new() { Nanometers = 550, Weight = 1 }); };
         remove.Click += (_, _) => { if (_wavelengthGrid.SelectedItem is WavelengthRow row) { _wavelengths.Remove(row); ParametersChanged(); } };
         visible.Click += (_, _) => SetWaves(new InitialStructureSpecification().Wavelengths);

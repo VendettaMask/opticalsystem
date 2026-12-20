@@ -5,7 +5,7 @@
 主程序 · 优化,可视化优化器,optimization-visual,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,90,由高到低的目标值轨迹与迭代节点表示可视化优化。
 主程序 · 优化,评价函数编辑器,merit-function-editor,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,95,多项加权条目与目标值列表示评价函数编辑。
 主程序 · 优化,优化向导,optimization-wizard,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,96,目标、调整步骤和收敛结果组成向导流程。
-主程序 · 优化,执行优化,action-run,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,100,向前的播放三角表示开始运行。
+主程序 · 优化,执行优化,action-run,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,96,向前的播放三角表示开始运行。
 主程序 · 优化,移除所有变量,optimization-variables-clear,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,101,参数表上的变量点与清除叉表示移除变量而保留条目。
 主程序 · 优化,设全部半径变量,radius-variables,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,105,弧形表面、曲率半径连线与控制点表示半径变量。
 主程序 · 优化,设全部厚度变量,thickness-variables,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,109,两光学面间的双向尺寸标记表示厚度变量。
@@ -48,8 +48,8 @@
 主程序 · 文件,导入,file-import,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,241,箭头从页外进入文档内，表示导入数据。
 主程序 · 文件,CAD（STEP）,file-export-cad,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,243,机械边界和立体模型旁的向外箭头表示导出 STEP 实体。
 主程序 · 文件,导出,file-export,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,243,箭头从文档内部向外离开，表示导出数据。
-主程序 · 文件,撤销,action-undo,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,248,向左回转箭头表示恢复上一步。
-主程序 · 文件,重做,action-redo,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,249,向右回转箭头表示重做下一步。
+主程序 · 文件,撤销,action-undo,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,292,向左回转箭头表示恢复上一步。
+主程序 · 文件,重做,action-redo,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,293,向右回转箭头表示重做下一步。
 主程序 · 示例,示例系统,optical-examples,src/OpticalSystemDesign.App/Shell/MainWindow.Examples.cs,42,包含光学截面的文件夹表示可载入的示例设计。
 主程序 · 示例,示例,optical-examples,src/OpticalSystemDesign.App/Shell/MainWindow.Examples.cs,55,包含光学截面的文件夹表示可载入的示例设计。
 主程序 · 窗口,克隆分析,clone-analysis,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,148,保留用户先前确认的专用矢量稿。
@@ -215,15 +215,15 @@
 实验室 · 膜系设计,删除膜层,action-delete,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Layers.cs,141,容器、提手和两根内容线表示删除项目。
 实验室 · 膜系设计,候选,design-candidates,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Results.cs,33,多个光学结构卡片和选择勾表示候选设计集合。
 实验室 · 膜系设计,指标与公差,coating-tolerance-metrics,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Results.cs,35,目标曲线与上下允许边界表示指标和公差。
-实验室 · 膜系设计,展开 / 下一项,disclosure-closed,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Results.cs,64,向右的短尖角表示折叠分组可展开。
-实验室 · 膜系设计,展开 / 下移,disclosure-expand,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Results.cs,75,向下的短尖角表示展开内容。
-实验室 · 膜系设计,展开 / 下一项,disclosure-closed,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Results.cs,76,向右的短尖角表示折叠分组可展开。
+实验室 · 膜系设计,展开 / 下一项,disclosure-closed,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Results.cs,78,向右的短尖角表示折叠分组可展开。
+实验室 · 膜系设计,展开 / 下移,disclosure-expand,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Results.cs,77,向下的短尖角表示展开内容。
+实验室 · 膜系设计,展开 / 下一项,disclosure-closed,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Results.cs,78,向右的短尖角表示折叠分组可展开。
 实验室 · 膜系设计,导出,file-export,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Results.cs,92,箭头从文档内部向外离开，表示导出数据。
 实验室 · 膜系设计,目标,coating-target,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Spectrum.cs,51,目标光谱的范围带与可调节点表示膜系目标。
 实验室 · 膜系设计,编辑设计目标,edit-target,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Spectrum.cs,56,目标曲线与铅笔表示编辑目标值。
 实验室 · 膜系设计,设置,settings-general,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Spectrum.cs,58,三个独立调节通道表示可调整设置。
 实验室 · 膜系设计,保存光谱 PNG,file-export-image,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Spectrum.cs,63,图像框中的景物与离开边框的箭头表示导出图像。
-实验室 · 膜系设计,刷新光谱,action-recalculate,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Spectrum.cs,76,首尾衔接的环形箭头表示更新计算或刷新。
+实验室 · 膜系设计,刷新光谱,action-recalculate,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Spectrum.cs,81,首尾衔接的环形箭头表示更新计算或刷新。
 实验室 · 膜系设计,重置光谱视图,action-fit-view,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Spectrum.cs,78,四角框与向外定位短线表示完整内容适配窗口。
 实验室 · 膜系设计,实验材料管理,coating-materials,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MaterialEditorWindow.cs,70,折射介质层及可编辑材料条目表示膜系材料管理。
 视图 · 3D/实体模型,前视图,view-front,src/OpticalSystemDesign.App/Panels/ViewerPanel.cs,758,着色目标面表示前视图；后侧或下方面用虚线区别于近侧可见面，方向命令保持原语义。
@@ -235,7 +235,7 @@
 视图 · 3D/实体模型,等轴测视图,view-isometric,src/OpticalSystemDesign.App/Panels/ViewerPanel.cs,764,着色目标面表示等轴测视图；后侧或下方面用虚线区别于近侧可见面，方向命令保持原语义。
 页面 · 2D/3D视图,导出图片（PNG）,file-export-image,src/OpticalSystemDesign.App/Panels/ViewerPanel.Export.cs,17,图像框中的景物与离开边框的箭头表示导出图像。
 页面 · 2D/3D视图,恢复二维视图的缩放与平移,action-reset-view,src/OpticalSystemDesign.App/Panels/ViewerPanel.cs,266,回转箭头围绕中心定位点，表示恢复视图位置。
-页面 · 2D/3D视图,同步并重新生成视图,action-recalculate,src/OpticalSystemDesign.App/Panels/ViewerPanel.cs,456,首尾衔接的环形箭头表示更新计算或刷新。
+页面 · 2D/3D视图,同步并重新生成视图,action-recalculate,src/OpticalSystemDesign.App/Panels/ViewerPanel.cs,502,首尾衔接的环形箭头表示更新计算或刷新。
 页面 · 2D/3D视图,适配窗口,action-fit-view,src/OpticalSystemDesign.App/Panels/ViewerPanel.cs,740,四角框与向外定位短线表示完整内容适配窗口。
 页面 · 优化,添加,action-add,src/OpticalSystemDesign.App/Panels/OptimizationPanel.cs,73,交叉的水平与垂直笔画，表示添加项目。
 页面 · 优化,删除,action-delete,src/OpticalSystemDesign.App/Panels/OptimizationPanel.cs,75,容器、提手和两根内容线表示删除项目。
@@ -245,26 +245,19 @@
 页面 · 优化,重新计算,action-recalculate,src/OpticalSystemDesign.App/Panels/OptimizationPanel.cs,83,首尾衔接的环形箭头表示更新计算或刷新。
 页面 · 优化,执行优化,action-run,src/OpticalSystemDesign.App/Panels/OptimizationPanel.cs,85,向前的播放三角表示开始运行。
 页面 · 优化向导,生成评价函数,merit-function-wizard,src/OpticalSystemDesign.App/Panels/OptimizationWizardWindow.cs,34,由目标生成评价条目，箭头连接目标与函数表。
-页面 · 光学制图,更新预览,action-recalculate,src/OpticalSystemDesign.App/Panels/OpticalDrawingPanel.cs,135,首尾衔接的环形箭头表示更新计算或刷新。
+页面 · 光学制图,更新预览,action-recalculate,src/OpticalSystemDesign.App/Panels/OpticalDrawingPanel.cs,126,首尾衔接的环形箭头表示更新计算或刷新。
 页面 · 光学制图,导出 PDF,file-export-report,src/OpticalSystemDesign.App/Panels/OpticalDrawingPanel.cs,137,带标题、文本和小图表的文档及向外箭头表示报告导出。
 页面 · 光学制图,缩小,action-zoom-out,src/OpticalSystemDesign.App/Panels/OpticalDrawingPanel.cs,139,放大镜与减号表示缩小视图。
 页面 · 光学制图,适合窗口,action-fit-view,src/OpticalSystemDesign.App/Panels/OpticalDrawingPanel.cs,141,四角框与向外定位短线表示完整内容适配窗口。
 页面 · 光学制图,放大,action-zoom-in,src/OpticalSystemDesign.App/Panels/OpticalDrawingPanel.cs,143,放大镜与加号表示放大视图。
 页面 · 光学制图,导入 PNG,file-import-image,src/OpticalSystemDesign.App/Panels/OpticalDrawingPanel.cs,264,图像框与进入画框的箭头表示导入位图。
 页面 · 光学制图,恢复默认,action-reset-view,src/OpticalSystemDesign.App/Panels/OpticalDrawingPanel.cs,266,回转箭头围绕中心定位点，表示恢复视图位置。
-页面 · 公差向导,保存,file-save,src/OpticalSystemDesign.App/Panels/ToleranceWizardWindow.cs,372,存储外壳、顶端记录槽及底部标签区表示保存。
-页面 · 公差向导,载入,file-open,src/OpticalSystemDesign.App/Panels/ToleranceWizardWindow.cs,373,文件夹与进入的箭头表示打开已有文件。
-页面 · 公差向导,验证,action-accept,src/OpticalSystemDesign.App/Panels/ToleranceWizardWindow.cs,374,连贯勾线表示应用或验证通过。
-页面 · 公差向导,公差分析向导,tolerance-wizard,src/OpticalSystemDesign.App/Panels/ToleranceWizardWindow.cs,375,名义区间、扰动箭头与通过标记表示公差向导。
-页面 · 公差向导,重置,action-reset-view,src/OpticalSystemDesign.App/Panels/ToleranceWizardWindow.cs,376,回转箭头围绕中心定位点，表示恢复视图位置。
-页面 · 公差向导,帮助,help-topic,src/OpticalSystemDesign.App/Panels/ToleranceWizardWindow.cs,377,问号与信息圆框表示查看当前功能帮助。
-页面 · 公差向导,帮助 / 关于,help-topic,src/OpticalSystemDesign.App/Panels/ToleranceWizardWindow.cs,575,问号与信息圆框表示查看当前功能帮助。
-页面 · 公差图表,刷新,action-recalculate,src/OpticalSystemDesign.App/Panels/ToleranceChartDocumentPanel.cs,251,首尾衔接的环形箭头表示更新计算或刷新。
+页面 · 公差图表,刷新,action-recalculate,src/OpticalSystemDesign.App/Panels/ToleranceChartDocumentPanel.cs,255,首尾衔接的环形箭头表示更新计算或刷新。
 页面 · 公差图表,重置视图,action-reset-view,src/OpticalSystemDesign.App/Panels/ToleranceChartDocumentPanel.cs,253,回转箭头围绕中心定位点，表示恢复视图位置。
 页面 · 公差数据编辑器,公差向导,tolerance-wizard,src/OpticalSystemDesign.App/Panels/TolerancingPanel.cs,90,名义区间、扰动箭头与通过标记表示公差向导。
-页面 · 公差数据编辑器,添加,action-add,src/OpticalSystemDesign.App/Panels/TolerancingPanel.cs,92,交叉的水平与垂直笔画，表示添加项目。
+页面 · 公差数据编辑器,添加,action-add,src/OpticalSystemDesign.App/Panels/TolerancingPanel.cs,97,交叉的水平与垂直笔画，表示添加项目。
 页面 · 公差数据编辑器,删除,action-delete,src/OpticalSystemDesign.App/Panels/TolerancingPanel.cs,94,容器、提手和两根内容线表示删除项目。
-页面 · 公差数据编辑器,验证,action-accept,src/OpticalSystemDesign.App/Panels/TolerancingPanel.cs,96,连贯勾线表示应用或验证通过。
+页面 · 公差数据编辑器,验证,action-accept,src/OpticalSystemDesign.App/Panels/TolerancingPanel.cs,101,连贯勾线表示应用或验证通过。
 页面 · 公差数据编辑器,保存公差,file-save,src/OpticalSystemDesign.App/Panels/TolerancingPanel.cs,98,存储外壳、顶端记录槽及底部标签区表示保存。
 页面 · 公差数据编辑器,载入公差,file-open,src/OpticalSystemDesign.App/Panels/TolerancingPanel.cs,100,文件夹与进入的箭头表示打开已有文件。
 页面 · 公差数据编辑器,导出报告,file-export-report,src/OpticalSystemDesign.App/Panels/TolerancingPanel.cs,102,带标题、文本和小图表的文档及向外箭头表示报告导出。
@@ -272,19 +265,19 @@
 页面 · 公差文本,复制文本,clipboard-copy-text,src/OpticalSystemDesign.App/Panels/ToleranceTextDocumentPanel.cs,39,剪贴板与文本横线表示复制文本。
 页面 · 公差文本,导出文本,file-export-text,src/OpticalSystemDesign.App/Panels/ToleranceTextDocumentPanel.cs,41,带文本行的页面及向外箭头，表示文本数据导出。
 页面 · 分析页导出与状态,分析异常提示,analysis-warning,src/OpticalSystemDesign.App/Panels/Analysis/AnalysisPanel.Results.cs,677,带感叹号的分析图框表示结果异常提示。
-页面 · 分析页导出与状态,同步当前设置并重新运行,action-recalculate,src/OpticalSystemDesign.App/Panels/AnalysisPanel.cs,83,首尾衔接的环形箭头表示更新计算或刷新。
+页面 · 分析页导出与状态,同步当前设置并重新运行,action-recalculate,src/OpticalSystemDesign.App/Panels/AnalysisPanel.cs,89,首尾衔接的环形箭头表示更新计算或刷新。
 页面 · 分析页导出与状态,复制文本,clipboard-copy-text,src/OpticalSystemDesign.App/Panels/AnalysisPanel.cs,85,剪贴板与文本横线表示复制文本。
 页面 · 分析页导出与状态,导出文本,file-export-text,src/OpticalSystemDesign.App/Panels/AnalysisPanel.cs,87,带文本行的页面及向外箭头，表示文本数据导出。
 页面 · 分析页导出与状态,导出图片（PNG）,file-export-image,src/OpticalSystemDesign.App/Panels/AnalysisPanel.cs,89,图像框中的景物与离开边框的箭头表示导出图像。
 页面 · 可加工性评估,重新评估,manufacturability-review,src/OpticalSystemDesign.App/Panels/ManufacturabilityPanel.Presentation.cs,43,机械边界、尺寸和检查勾表示制造适用性评估。
 页面 · 命令搜索,搜索,action-search,src/OpticalSystemDesign.App/Controls/CommandSearchControl.cs,55,放大镜圆框与延伸柄表示查找。
-页面 · 多重结构,展开操作数属性,disclosure-expand,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Matrix.cs,21,向下的短尖角表示展开内容。
-页面 · 多重结构,上一个操作数,action-previous,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Matrix.cs,22,向左的方向尖角表示顺序后退。
-页面 · 多重结构,下一个操作数,action-next,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Matrix.cs,23,向右的方向尖角表示顺序前进。
+页面 · 多重结构,展开操作数属性,disclosure-expand,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Matrix.cs,23,向下的短尖角表示展开内容。
+页面 · 多重结构,上一个操作数,action-previous,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Matrix.cs,24,向左的方向尖角表示顺序后退。
+页面 · 多重结构,下一个操作数,action-next,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Matrix.cs,25,向右的方向尖角表示顺序前进。
 页面 · 多重结构,上一个结构,action-previous,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Matrix.cs,24,向左的方向尖角表示顺序后退。
 页面 · 多重结构,下一个结构,action-next,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Matrix.cs,25,向右的方向尖角表示顺序前进。
-页面 · 多重结构,收起 / 上移,disclosure-collapse,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Matrix.cs,69,向上的短尖角表示收起内容。
-页面 · 多重结构,展开 / 下移,disclosure-expand,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Matrix.cs,69,向下的短尖角表示展开内容。
+页面 · 多重结构,收起 / 上移,disclosure-collapse,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Matrix.cs,71,向上的短尖角表示收起内容。
+页面 · 多重结构,展开 / 下移,disclosure-expand,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Matrix.cs,71,向下的短尖角表示展开内容。
 页面 · 库存镜头匹配,厂商页面,action-open-link,src/OpticalSystemDesign.App/Panels/StockLensMatchingPanel.cs,39,页面角框与向外箭头表示前往外部页面。
 页面 · 库存镜头匹配,开始匹配,stock-lens-match,src/OpticalSystemDesign.App/Panels/StockLensMatchingPanel.cs,163,目标镜片与库内镜片之间的匹配勾表示镜头匹配。
 页面 · 库存镜头查看,厂商页面,action-open-link,src/OpticalSystemDesign.App/Panels/CommercialLensCatalogPanel.cs,51,页面角框与向外箭头表示前往外部页面。
@@ -292,13 +285,13 @@
 页面 · 库存镜头查看,载入模型,file-open,src/OpticalSystemDesign.App/Panels/CommercialLensCatalogPanel.cs,53,文件夹与进入的箭头表示打开已有文件。
 页面 · 库存镜头查看,搜索,action-search,src/OpticalSystemDesign.App/Panels/CommercialLensCatalogPanel.cs,137,放大镜圆框与延伸柄表示查找。
 页面 · 库存镜头查看,重置,action-reset-view,src/OpticalSystemDesign.App/Panels/CommercialLensCatalogPanel.cs,141,回转箭头围绕中心定位点，表示恢复视图位置。
-页面 · 材料分析,重新计算,action-recalculate,src/OpticalSystemDesign.App/Panels/MaterialAnalysisPanel.cs,61,首尾衔接的环形箭头表示更新计算或刷新。
-页面 · 材料库,重载玻璃库,action-recalculate,src/OpticalSystemDesign.App/Panels/MaterialDatabasePanels.cs,205,首尾衔接的环形箭头表示更新计算或刷新。
+页面 · 材料分析,重新计算,action-recalculate,src/OpticalSystemDesign.App/Panels/MaterialAnalysisPanel.cs,73,首尾衔接的环形箭头表示更新计算或刷新。
+页面 · 材料库,重载玻璃库,action-recalculate,src/OpticalSystemDesign.App/Panels/MaterialDatabasePanels.cs,255,首尾衔接的环形箭头表示更新计算或刷新。
 页面 · 材料库,复制玻璃,material-copy-glass,src/OpticalSystemDesign.App/Panels/MaterialDatabasePanels.cs,206,玻璃块及重叠副本表示复制材料条目。
 页面 · 材料库,复制玻璃报告,material-glass-report,src/OpticalSystemDesign.App/Panels/MaterialDatabasePanels.cs,207,报告页面中的玻璃截面和数据行表示材料报告。
 页面 · 材料库,计算 Nd/Vd,material-nd-vd,src/OpticalSystemDesign.App/Panels/MaterialDatabasePanels.cs,208,透镜两侧的光谱采样与数据求取标记表示折射率和阿贝数计算。
 页面 · 材料库,搜索,action-search,src/OpticalSystemDesign.App/Panels/MaterialDatabasePanels.cs,665,放大镜圆框与延伸柄表示查找。
-页面 · 用户指南,更多操作,action-more,src/OpticalSystemDesign.App/Panels/UserGuidePanel.Layout.cs,173,三个等距实心点表示更多操作菜单。
+页面 · 用户指南,更多操作,action-more,src/OpticalSystemDesign.App/Panels/UserGuidePanel.Layout.cs,175,三个等距实心点表示更多操作菜单。
 页面 · 系统选项,应用偏振,action-accept,src/OpticalSystemDesign.App/Panels/SystemPropertiesPanel.Polarization.cs,25,连贯勾线表示应用或验证通过。
 页面 · 系统选项,加入当前,catalog-add-active,src/OpticalSystemDesign.App/Panels/SystemPropertiesPanel.cs,63,条目进入当前列表与加号表示启用材料库条目。
 页面 · 系统选项,移出当前,catalog-remove-active,src/OpticalSystemDesign.App/Panels/SystemPropertiesPanel.cs,64,从当前列表移出的箭头与减号表示停用条目。
@@ -313,36 +306,384 @@
 页面 · 系统选项,材料库,materials-library,src/OpticalSystemDesign.App/Panels/SystemPropertiesPanel.cs,110,材料层片与玻璃棱块表示光学材料库。
 页面 · 系统选项,环境,environment-settings,src/OpticalSystemDesign.App/Panels/SystemPropertiesPanel.cs,111,温度计与压力刻度表示光学环境参数。
 页面 · 系统选项,高级,settings-general,src/OpticalSystemDesign.App/Panels/SystemPropertiesPanel.cs,112,三个独立调节通道表示可调整设置。
-页面 · 系统选项,展开 / 下一项,disclosure-closed,src/OpticalSystemDesign.App/Panels/SystemPropertiesPanel.cs,536,向右的短尖角表示折叠分组可展开。
-页面 · 系统选项,展开 / 下移,disclosure-expand,src/OpticalSystemDesign.App/Panels/SystemPropertiesPanel.cs,614,向下的短尖角表示展开内容。
-页面 · 系统选项,展开 / 下一项,disclosure-closed,src/OpticalSystemDesign.App/Panels/SystemPropertiesPanel.cs,614,向右的短尖角表示折叠分组可展开。
+页面 · 系统选项,展开 / 下一项,disclosure-closed,src/OpticalSystemDesign.App/Panels/SystemPropertiesPanel.cs,934,向右的短尖角表示折叠分组可展开。
+页面 · 系统选项,展开 / 下移,disclosure-expand,src/OpticalSystemDesign.App/Panels/SystemPropertiesPanel.cs,934,向下的短尖角表示展开内容。
+页面 · 系统选项,展开 / 下一项,disclosure-closed,src/OpticalSystemDesign.App/Panels/SystemPropertiesPanel.cs,934,向右的短尖角表示折叠分组可展开。
 页面 · 系统选项,删除此视场,field-delete,src/OpticalSystemDesign.App/Panels/SystemPropertiesPanel.cs,721,视场扇配减号表示删除场点。
 页面 · 系统选项,删除此波长,wavelength-delete,src/OpticalSystemDesign.App/Panels/SystemPropertiesPanel.cs,802,光谱波形配减号表示删除波长采样。
-页面 · 系统选项,展开 / 下一项,disclosure-closed,src/OpticalSystemDesign.App/Panels/SystemPropertiesPanel.cs,864,向右的短尖角表示折叠分组可展开。
-页面 · 系统选项,展开 / 下移,disclosure-expand,src/OpticalSystemDesign.App/Panels/SystemPropertiesPanel.cs,940,向下的短尖角表示展开内容。
-页面 · 系统选项,展开 / 下一项,disclosure-closed,src/OpticalSystemDesign.App/Panels/SystemPropertiesPanel.cs,940,向右的短尖角表示折叠分组可展开。
+页面 · 系统选项,展开 / 下一项,disclosure-closed,src/OpticalSystemDesign.App/Panels/SystemPropertiesPanel.cs,934,向右的短尖角表示折叠分组可展开。
+页面 · 系统选项,展开 / 下移,disclosure-expand,src/OpticalSystemDesign.App/Panels/SystemPropertiesPanel.cs,934,向下的短尖角表示展开内容。
+页面 · 系统选项,展开 / 下一项,disclosure-closed,src/OpticalSystemDesign.App/Panels/SystemPropertiesPanel.cs,934,向右的短尖角表示折叠分组可展开。
 页面 · 镜头数据,上一个结构,action-previous,src/OpticalSystemDesign.App/Panels/LensEditorPanel.Configurations.cs,22,向左的方向尖角表示顺序后退。
 页面 · 镜头数据,下一个结构,action-next,src/OpticalSystemDesign.App/Panels/LensEditorPanel.Configurations.cs,23,向右的方向尖角表示顺序前进。
-页面 · 镜头数据,上一面,action-previous,src/OpticalSystemDesign.App/Panels/LensEditorPanel.SurfaceProperties.cs,39,向左的方向尖角表示顺序后退。
-页面 · 镜头数据,下一面,action-next,src/OpticalSystemDesign.App/Panels/LensEditorPanel.SurfaceProperties.cs,40,向右的方向尖角表示顺序前进。
-页面 · 镜头数据,展开表面属性,disclosure-expand,src/OpticalSystemDesign.App/Panels/LensEditorPanel.SurfaceProperties.cs,44,向下的短尖角表示展开内容。
-页面 · 镜头数据,收起 / 上移,disclosure-collapse,src/OpticalSystemDesign.App/Panels/LensEditorPanel.SurfaceProperties.cs,57,向上的短尖角表示收起内容。
-页面 · 镜头数据,展开 / 下移,disclosure-expand,src/OpticalSystemDesign.App/Panels/LensEditorPanel.SurfaceProperties.cs,57,向下的短尖角表示展开内容。
-页面 · 镜头数据,还原,action-recalculate,src/OpticalSystemDesign.App/Panels/LensEditorPanel.SurfaceProperties.cs,293,首尾衔接的环形箭头表示更新计算或刷新。
-页面 · 镜头数据,应用,action-accept,src/OpticalSystemDesign.App/Panels/LensEditorPanel.cs,64,连贯勾线表示应用或验证通过。
+页面 · 镜头数据,上一面,action-previous,src/OpticalSystemDesign.App/Panels/LensEditorPanel.SurfaceProperties.cs,55,向左的方向尖角表示顺序后退。
+页面 · 镜头数据,下一面,action-next,src/OpticalSystemDesign.App/Panels/LensEditorPanel.SurfaceProperties.cs,56,向右的方向尖角表示顺序前进。
+页面 · 镜头数据,展开表面属性,disclosure-expand,src/OpticalSystemDesign.App/Panels/LensEditorPanel.SurfaceProperties.cs,60,向下的短尖角表示展开内容。
+页面 · 镜头数据,收起 / 上移,disclosure-collapse,src/OpticalSystemDesign.App/Panels/LensEditorPanel.SurfaceProperties.cs,73,向上的短尖角表示收起内容。
+页面 · 镜头数据,展开 / 下移,disclosure-expand,src/OpticalSystemDesign.App/Panels/LensEditorPanel.SurfaceProperties.cs,60,向下的短尖角表示展开内容。
+页面 · 镜头数据,还原,action-recalculate,src/OpticalSystemDesign.App/Panels/LensEditorPanel.SurfaceProperties.cs,315,首尾衔接的环形箭头表示更新计算或刷新。
+页面 · 镜头数据,应用,action-accept,src/OpticalSystemDesign.App/Panels/LensEditorPanel.cs,66,连贯勾线表示应用或验证通过。
 页面 · 页面设置,设置,settings-general,src/OpticalSystemDesign.App/Controls/SettingsPanelChrome.cs,17,三个独立调节通道表示可调整设置。
 分析 · MTF 曲线,二维视场 FFT MTF,mtf-fourier-map,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,81,active analysis command
 分析 · MTF 曲线,三维 FFT MTF,mtf-fourier-surface,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,80,active analysis command
 分析 · MTF 曲线,二维视场几何 MTF,mtf-geometric-map,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,83,active analysis command
 分析 · MTF 曲线,二维惠更斯 MTF,mtf-huygens-surface,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,82,active analysis command
-主程序 · 分析 · 表面,矢高表,surface-sag-table,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,,真实表面量及对应几何特征
-主程序 · 分析 · 表面,矢高图,surface-sag,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,,真实表面量及对应几何特征
-主程序 · 分析 · 表面,曲率图,surface-curvature,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,,真实表面量及对应几何特征
-主程序 · 分析 · 表面,表面斜率,surface-slope,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,,真实表面量及对应几何特征
-主程序 · 分析 · 表面,相位,surface-phase,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,,真实表面量及对应几何特征
-主程序 · 分析 · 表面,相位斜率,surface-phase-slope,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,,真实表面量及对应几何特征
-主程序 · 分析 · 表面,矢高图截面图,surface-sag-section,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,,真实表面量；虚线表示截面
-主程序 · 分析 · 表面,曲率图截面图,surface-curvature-section,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,,真实表面量；虚线表示截面
-主程序 · 分析 · 表面,表面斜率截面图,surface-slope-section,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,,真实表面量；虚线表示截面
-主程序 · 分析 · 表面,相位截面图,surface-phase-section,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,,真实表面量；虚线表示截面
-主程序 · 分析 · 表面,相位斜率截面图,surface-phase-slope-section,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,,真实表面量；虚线表示截面
+主程序 · 分析 · 表面,矢高表,surface-sag-table,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,106,实际表面量的几何特征；虚线区分截面。
+主程序 · 分析 · 表面,矢高图,surface-sag,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,107,实际表面量的几何特征；虚线区分截面。
+主程序 · 分析 · 表面,曲率图,surface-curvature,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,108,实际表面量的几何特征；虚线区分截面。
+主程序 · 分析 · 表面,表面斜率,surface-slope,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,109,实际表面量的几何特征；虚线区分截面。
+主程序 · 分析 · 表面,矢高截面图,surface-sag-section,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,110,实际表面量的几何特征；虚线区分截面。
+主程序 · 分析 · 表面,曲率截面图,surface-curvature-section,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,111,实际表面量的几何特征；虚线区分截面。
+主程序 · 分析 · 表面,斜率截面,surface-slope-section,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,112,实际表面量的几何特征；虚线区分截面。
+主程序 · 分析 · 表面,相位,surface-phase,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,113,实际表面量的几何特征；虚线区分截面。
+主程序 · 分析 · 表面,相位斜率,surface-phase-slope,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,114,实际表面量的几何特征；虚线区分截面。
+主程序 · 分析 · 表面,相位截面图,surface-phase-section,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,115,实际表面量的几何特征；虚线区分截面。
+主程序 · 分析 · 表面,相位斜率截面图,surface-phase-slope-section,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,116,实际表面量的几何特征；虚线区分截面。
+主程序 · 分析 · 表面,表面,surface-sag,src/OpticalSystemDesign.Application/Services/WorkbenchAnalysisRibbonCatalog.cs,325,实际表面量的几何特征；虚线区分截面。
+主程序 · 优化,重新计算,action-recalculate,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,97,首尾衔接的环形箭头表示更新计算或刷新。
+主程序 · 优化,ZPL 评价宏,file-code,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,99,文档中的代码括号表示宏程序。
+主程序 · 优化,UDOC 程序,blocks,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,100,相邻模块表示外部程序组件。
+主程序 · 设置,镜头缩放,scaling,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,232,尺寸框使用结构色，双向箭头突出缩放动作。
+主程序 · 设置,性能检验,gauge,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,234,表盘使用结构色，指针使用主信息色。
+微纳光学设计,求解器,activity,src/OpticalSystemDesign.App/Laboratories/MicroOpticsWindow.Ribbon.cs,36,脉冲的前后半段分色，标出穿越基线的位置。
+微纳光学设计,布尔运算,blend,src/OpticalSystemDesign.App/Laboratories/MicroOpticsWindow.Ribbon.cs,30,交叠的两个圆以不同颜色区分输入对象。
+微纳光学设计,长方体,box,src/OpticalSystemDesign.App/Laboratories/MicroOpticsWindow.Ribbon.cs,190,外框与内棱分色，突出三个可见面的交界。
+微纳光学设计,收起节点,chevron-down,src/OpticalSystemDesign.App/Laboratories/MicroOpticsWindow.Ribbon.cs,52,向下的两段斜线表示当前节点已展开。
+微纳光学设计,展开节点,chevron-right,src/OpticalSystemDesign.App/Laboratories/MicroOpticsWindow.Ribbon.cs,51,朝右的两段斜线指向节点内容。
+非序列工作区,对象分组,folder,src/OpticalSystemDesign.App/Panels/NonSequentialObjectEditorPanel.Workspace.cs,491,文件夹的上部标签和容器分别着色。
+非序列工作区,整理,layers,src/OpticalSystemDesign.App/Panels/NonSequentialObjectEditorPanel.Workspace.cs,132,突出当前图层，两条下沿表示层级关系。
+非序列工作区,移动对象,move,src/OpticalSystemDesign.App/Panels/NonSequentialObjectEditorPanel.Transforms.cs,51,交叉的轴线作为参照，四个箭头标示移动方向。
+微纳光学设计,几何参数,ruler,src/OpticalSystemDesign.App/Laboratories/MicroOpticsWindow.Inspector.cs,232,标尺刻度和外框分别着色。
+微纳光学设计,参数扫描,sliders-horizontal,src/OpticalSystemDesign.App/Laboratories/MicroOpticsWindow.Ribbon.cs,40,三条横轨上突出不同位置的调节柄。
+微纳光学设计,关闭面板,x,src/OpticalSystemDesign.App/Laboratories/MicroOpticsWindow.Ribbon.cs,50,两段交叉的斜线表示关闭。
+微纳光学设计,电场,zap,src/OpticalSystemDesign.App/Laboratories/MicroOpticsWindow.Ribbon.cs,45,闪电上下两段分色，标识电场监视器。
+设置 · 语言,界面语言,settings-language,src/OpticalSystemDesign.App/Shell/MainWindow.Shell.cs,546,经纬网球与对话框表示界面语言切换。
+示例,顺序与非序列示例分类,folder,src/OpticalSystemDesign.App/Shell/MainWindow.Examples.cs,72,文件夹的上部标签和容器分别着色。
+分析 · 线宽,线宽,chart-line,src/OpticalSystemDesign.App/Panels/Analysis/AnalysisPanel.CurveWidth.cs,47,折线与坐标轴分色。三档线宽沿用同一曲线，笔画从细到粗。
+分析 · 线宽,细、标准、粗,chart-line,src/OpticalSystemDesign.App/Panels/Analysis/AnalysisPanel.CurveWidth.cs,25,折线与坐标轴分色。三档线宽沿用同一曲线，笔画从细到粗。
+使用指南 · 导出,当前章节,file-export-text,src/OpticalSystemDesign.App/Panels/UserGuidePanel.Pdf.cs,29,带文本行的页面及向外箭头，表示文本数据导出。
+使用指南 · 导出,全部计算章节,calculator,src/OpticalSystemDesign.App/Panels/UserGuidePanel.Pdf.cs,30,计算器的屏幕与按键分色，指向公式输入或计算说明。
+使用指南 · 导出,完整指南,user-guide,src/OpticalSystemDesign.App/Panels/UserGuidePanel.Pdf.cs,31,保留用户先前确认的专用矢量稿。
+微纳光学 · 示例,参考模型,optical-examples,src/OpticalSystemDesign.App/Laboratories/MicroOpticsWindow.Ribbon.cs,138,包含光学截面的文件夹表示可载入的示例设计。
+微纳光学 · 示例,光栅设计列表,optical-examples,src/OpticalSystemDesign.App/Laboratories/MicroOpticsWindow.Layout.cs,161,包含光学截面的文件夹表示可载入的示例设计。
+相机成像 · 文件,打开实验,file-open,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Experiments.cs,24,文件夹与进入的箭头表示打开已有文件。
+相机成像 · 文件,保存完整实验,file-save,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Experiments.cs,25,存储外壳、顶端记录槽及底部标签区表示保存。
+相机成像 · 文件,复算 A/B,action-recalculate,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Experiments.cs,26,首尾衔接的环形箭头表示更新计算或刷新。
+相机成像 · 文件,文件,file-open,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Presentation.cs,40,文件夹与进入的箭头表示打开已有文件。
+相机成像 · 文件,导入图像,file-import-image,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Presentation.cs,32,图像框与进入画框的箭头表示导入位图。
+初始结构 · 下拉菜单,实验记录,report-system-summary,src/OpticalSystemDesign.App/Laboratories/InitialStructure/MainWindow.Chrome.cs,20,少量关键指标与分隔线表示系统摘要。
+初始结构 · 下拉菜单,设计工具,initial-structure-design,src/OpticalSystemDesign.App/Laboratories/InitialStructure/MainWindow.Chrome.cs,21,由目标指标生成两片透镜结构，表示初始结构生成。
+非序列工作区 · 下拉菜单,添加,action-add,src/OpticalSystemDesign.App/Panels/NonSequentialObjectEditorPanel.cs,216,交叉的水平与垂直笔画，表示添加项目。
+非序列工作区 · 下拉菜单,导入 STL,file-import,src/OpticalSystemDesign.App/Panels/NonSequentialObjectEditorPanel.cs,217,箭头从页外进入文档内，表示导入数据。
+非序列工作区 · 下拉菜单,优化与公差,optimization-adjust,src/OpticalSystemDesign.App/Panels/NonSequentialObjectEditorPanel.cs,218,共轴光学面与侧边调节杆表示快速调整光学参数。
+非序列工作区 · 下拉菜单,上移,action-move-up,src/OpticalSystemDesign.App/Panels/NonSequentialObjectEditorPanel.cs,219,行条目与向上箭头表示将项目向上调整。
+非序列工作区 · 下拉菜单,下移,action-move-down,src/OpticalSystemDesign.App/Panels/NonSequentialObjectEditorPanel.cs,220,行条目与向下箭头表示将项目向下调整。
+非序列工作区 · 下拉菜单,从顺序配置转换,nonsequential-mode,src/OpticalSystemDesign.App/Panels/NonSequentialObjectEditorPanel.cs,221,分支光线及反射边界表示非序列传播。
+镀膜 · 线宽,线宽,chart-line,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Spectrum.cs,77,折线与坐标轴分色。三档线宽沿用同一曲线，笔画从细到粗。
+镀膜 · 线宽,细、标准、粗,chart-line,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Spectrum.cs,71,折线与坐标轴分色。三档线宽沿用同一曲线，笔画从细到粗。
+镀膜 · 导出,CSV 与 TSV,file-export-text,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Results.cs,82,带文本行的页面及向外箭头，表示文本数据导出。
+镀膜 · 导出,复制全部,clipboard-copy-text,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Results.cs,85,剪贴板与文本横线表示复制文本。
+镀膜 · 示例,参考膜系,coating-stack,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Commands.cs,29,相邻薄膜条带及厚度尺寸表示实际层堆栈。
+镀膜 · 示例,典型镀膜设计,coating-design,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Commands.cs,42,基底上的多层薄膜截面表示光学镀膜。
+镀膜 · 窗口,膜系编辑器,coating-design,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Docking.cs,32,基底上的多层薄膜截面表示光学镀膜。
+镀膜 · 窗口,光学评价,coating-spectrum,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Docking.cs,33,高反射带及透射谷表示膜系光谱分析结果。
+镀膜 · 窗口,堆栈几何,coating-stack,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Docking.cs,34,相邻薄膜条带及厚度尺寸表示实际层堆栈。
+镀膜 · 窗口,镀膜设计结果,report-classified-data,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Docking.cs,35,树状分支和三类条目表示分类数据。
+镀膜 · 窗口,浮动当前面板,layout-float,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Docking.cs,37,分离窗口和斜向移出箭头表示浮动。
+镀膜 · 窗口,停靠全部面板,layout-dock,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Docking.cs,38,相邻分栏和共同外框表示保留停靠布局。
+镀膜 · 窗口,左右布局,columns-2,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Docking.cs,40,竖线分开左右两个停靠区域。
+镀膜 · 窗口,上下布局,rows-2,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Docking.cs,41,横线分开上下两个停靠区域。
+镀膜 · 窗口,标签布局,layout-merge,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Docking.cs,42,两个窗格的指向箭头汇入单一中央窗格。
+镀膜 · 窗口,保存布局,save-default-layout,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Docking.cs,44,保留用户先前确认的专用矢量稿。
+镀膜 · 窗口,恢复布局,load-default-layout,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Docking.cs,45,保留用户先前确认的专用矢量稿。
+镀膜 · 窗口,重置布局,action-reset-view,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Docking.cs,46,回转箭头围绕中心定位点，表示恢复视图位置。
+镀膜 · 膜层工具,撤销,action-undo,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EditorChrome.cs,208,向左回转箭头表示恢复上一步。
+镀膜 · 膜层工具,重做,action-redo,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EditorChrome.cs,211,向右回转箭头表示重做下一步。
+镀膜 · 膜层工具,复制,copy,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EditorChrome.cs,215,前后两份文件分别着色，表示在原位置复制。
+镀膜 · 膜层工具,删除,action-delete,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EditorChrome.cs,216,容器、提手和两根内容线表示删除项目。
+镀膜 · 膜层工具,所选上移,action-move-up,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EditorChrome.cs,218,行条目与向上箭头表示将项目向上调整。
+镀膜 · 膜层工具,所选下移,action-move-down,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EditorChrome.cs,219,行条目与向下箭头表示将项目向下调整。
+镀膜 · 膜层工具,复制到剪贴板,clipboard-copy-text,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EditorChrome.cs,220,剪贴板与文本横线表示复制文本。
+镀膜 · 膜层工具,剪切膜层,scissors,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EditorChrome.cs,221,两片交叉的剪刃表示剪切。
+镀膜 · 膜层工具,粘贴膜层,clipboard-paste,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EditorChrome.cs,222,突出剪贴板前的纸张，表示粘贴已复制的膜层。
+镀膜 · 膜层工具,全选,list-checks,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EditorChrome.cs,224,行首的勾与多行条目表示选择整张表。
+镀膜 · 膜层工具,反转层序,coating-layer-reverse,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EditorChrome.cs,225,厚薄不同的层条及上下对向箭头表示层序反转。
+镀膜 · 膜层工具,固定所选,coating-layer-lock,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EditorChrome.cs,226,薄膜条带与闭合锁梁表示膜层厚度的优化锁定状态。
+镀膜 · 膜层工具,释放所选,coating-layer-unlock,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EditorChrome.cs,227,薄膜条带与打开锁梁表示膜层厚度的优化锁定状态。
+镀膜 · 膜层工具,批量厚度,thickness-variables,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EditorChrome.cs,228,两光学面间的双向尺寸标记表示厚度变量。
+镀膜 · 膜层工具,批量替换材料,coating-materials,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EditorChrome.cs,229,折射介质层及可编辑材料条目表示膜系材料管理。
+镀膜 · 膜层工具,堆栈公式,calculator,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EditorChrome.cs,230,计算器的屏幕与按键分色，指向公式输入或计算说明。
+镀膜 · 膜层工具,表面与评价设置,coating-spectrum,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EditorChrome.cs,232,高反射带及透射谷表示膜系光谱分析结果。
+镀膜 · 设计和优化,设计目标设置,coating-target,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Commands.cs,56,目标光谱的范围带与可调节点表示膜系目标。
+镀膜 · 设计和优化,介质与膜料设置,coating-materials,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Commands.cs,56,折射介质层及可编辑材料条目表示膜系材料管理。
+镀膜 · 设计和优化,生成膜系,coating-stack,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Commands.cs,57,相邻薄膜条带及厚度尺寸表示实际层堆栈。
+镀膜 · 设计和优化,计算 / 复验,action-recalculate,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Commands.cs,57,首尾衔接的环形箭头表示更新计算或刷新。
+镀膜 · 设计和优化,优化设置,optimization-wizard,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Commands.cs,59,目标、调整步骤和收敛结果组成向导流程。
+镀膜 · 设计和优化,公差设置,coating-tolerance-metrics,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Commands.cs,59,目标曲线与上下允许边界表示指标和公差。
+镀膜 · 设计和优化,优化,optimization-adjust,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Commands.cs,60,共轴光学面与侧边调节杆表示快速调整光学参数。
+镀膜 · 设计和优化,结构搜索,search-strategy,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Commands.cs,60,分支参数路径和目标点表示设计搜索策略。
+相机成像 · 工具栏,保存材质场景,file-save,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Materials.cs,14,存储外壳、顶端记录槽及底部标签区表示保存。
+相机成像 · 工具栏,指定反射率 CSV,file-import,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Materials.cs,15,箭头从页外进入文档内，表示导入数据。
+相机成像 · 工具栏,移除材质分区,action-remove,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Materials.cs,16,水平减号表示从当前集合移除。
+相机成像 · 工具栏,导入材质分区,file-import,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Materials.cs,26,箭头从页外进入文档内，表示导入数据。
+相机成像 · 工具栏,三材质样例,optical-examples,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Materials.cs,27,包含光学截面的文件夹表示可载入的示例设计。
+相机成像 · 工具栏,移除响应曲线,action-remove,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SensorFiles.cs,31,水平减号表示从当前集合移除。
+相机成像 · 工具栏,导入传感器,file-import,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SensorFiles.cs,36,箭头从页外进入文档内，表示导入数据。
+相机成像 · 工具栏,保存参数/模板,file-save,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SensorFiles.cs,37,存储外壳、顶端记录槽及底部标签区表示保存。
+相机成像 · 工具栏,导入 QE 曲线,file-import,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SensorFiles.cs,38,箭头从页外进入文档内，表示导入数据。
+相机成像 · 工具栏,暗场／平场标定,camera-imaging,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SensorFiles.cs,39,前置镜头、像素传感器和相机外壳表示物理成像。
+相机成像 · 工具栏,阶段总览,configuration-matrix,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Presentation.cs,17,表格列头与两组处方列表示多重结构矩阵。
+相机成像 · 工具栏,检查本项,action-search,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Sampling.cs,14,放大镜圆框与延伸柄表示查找。
+相机成像 · 工具栏,导出采样报告,file-export-report,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Sampling.cs,15,带标题、文本和小图表的文档及向外箭头表示报告导出。
+相机成像 · 工具栏,载入示例,optical-examples,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Scene3D.cs,23,包含光学截面的文件夹表示可载入的示例设计。
+相机成像 · 工具栏,打开三维场景,file-open,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Scene3D.cs,24,文件夹与进入的箭头表示打开已有文件。
+相机成像 · 工具栏,保存三维场景,file-save,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Scene3D.cs,25,存储外壳、顶端记录槽及底部标签区表示保存。
+相机成像 · 工具栏,生成物方棋盘像,image-geometric-bitmap,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SceneSfr.cs,21,输入像素格及像面上的离散光斑表示位图追迹。
+相机成像 · 工具栏,按冻结镜头复算,action-recalculate,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SceneSfr.cs,22,首尾衔接的环形箭头表示更新计算或刷新。
+相机成像 · 工具栏,取消,action-stop,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SceneSfr.cs,23,独立方形表示停止运行。
+相机成像 · 工具栏,保存线性实验,file-save,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SceneSfr.cs,24,存储外壳、顶端记录槽及底部标签区表示保存。
+相机成像 · 工具栏,打开线性实验,file-open,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SceneSfr.cs,25,文件夹与进入的箭头表示打开已有文件。
+相机成像 · 工具栏,PNG,file-export-image,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SceneSfr.cs,111,图像框中的景物与离开边框的箭头表示导出图像。
+相机成像 · 工具栏,导入光源光谱,file-import,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SceneSpectra.cs,23,箭头从页外进入文档内，表示导入数据。
+相机成像 · 工具栏,导入场景反射率,file-import,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SceneSpectra.cs,24,箭头从页外进入文档内，表示导入数据。
+相机成像 · 工具栏,读取 NSC 结果,detector-view,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.NonSequential.cs,17,像素阵列和选定探测点表示探测器数据。
+相机成像 · 工具栏,添加 ROI,action-add,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SceneRoiSfr.cs,30,交叉的水平与垂直笔画，表示添加项目。
+相机成像 · 工具栏,更新选中,edit-target,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SceneRoiSfr.cs,31,目标曲线与铅笔表示编辑目标值。
+相机成像 · 工具栏,删除选中,action-delete,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SceneRoiSfr.cs,32,容器、提手和两根内容线表示删除项目。
+相机成像 · 工具栏,计算 SFR,mtf-fourier-frequency,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SceneRoiSfr.cs,33,下降的调制传递曲线表示频率响应；采样频谱短线标识傅里叶方法。
+相机成像 · 工具栏,取消测量,action-stop,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SceneRoiSfr.cs,34,独立方形表示停止运行。
+相机成像 · 工具栏,保存 ROI 与结果,file-save,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SceneRoiSfr.cs,35,存储外壳、顶端记录槽及底部标签区表示保存。
+相机成像 · 工具栏,打开并验证 ROI 记录,file-open,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SceneRoiSfr.cs,36,文件夹与进入的箭头表示打开已有文件。
+相机成像 · 工具栏,PNG,file-export-image,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SceneRoiSfr.cs,112,图像框中的景物与离开边框的箭头表示导出图像。
+相机成像 · 工具栏,生成斜边并计算,mtf-fourier-frequency,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Sfr.cs,28,下降的调制传递曲线表示频率响应；采样频谱短线标识傅里叶方法。
+相机成像 · 工具栏,取消,action-stop,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Sfr.cs,29,独立方形表示停止运行。
+相机成像 · 工具栏,保存实验,file-save,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Sfr.cs,30,存储外壳、顶端记录槽及底部标签区表示保存。
+相机成像 · 工具栏,打开实验,file-open,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Sfr.cs,31,文件夹与进入的箭头表示打开已有文件。
+相机成像 · 工具栏,按快照复算,action-recalculate,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Sfr.cs,32,首尾衔接的环形箭头表示更新计算或刷新。
+相机成像 · 工具栏,PNG,file-export-image,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.Sfr.cs,33,图像框中的景物与离开边框的箭头表示导出图像。
+相机成像 · 工具栏,生成全幅线性实验,image-simulation,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SceneBatch.cs,34,物方图形经透镜投影到像面，表示光学图像模拟。
+相机成像 · 工具栏,按冻结条件另存复算,action-recalculate,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SceneBatch.cs,35,首尾衔接的环形箭头表示更新计算或刷新。
+相机成像 · 工具栏,打开全幅线性实验,file-open,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SceneBatch.cs,36,文件夹与进入的箭头表示打开已有文件。
+相机成像 · 工具栏,取消,action-stop,src/OpticalSystemDesign.App/Laboratories/CameraImagingWindow.SceneBatch.cs,37,独立方形表示停止运行。
+镀膜设计 · 工具栏,PNG,file-export-image,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/CoatingStackAnalysisView.cs,23,图像框中的景物与离开边框的箭头表示导出图像。
+杂散光 · 工具栏,导入像面参考图,file-import-image,src/OpticalSystemDesign.App/Laboratories/StrayLightWindow.Images.cs,32,图像框与进入画框的箭头表示导入位图。
+杂散光 · 工具栏,使用测试图,optical-examples,src/OpticalSystemDesign.App/Laboratories/StrayLightWindow.Images.cs,33,包含光学截面的文件夹表示可载入的示例设计。
+微纳光学 · 工具栏,角度探测,detector-view,src/OpticalSystemDesign.App/Laboratories/MicroOpticsWindow.Inspector.cs,539,像素阵列和选定探测点表示探测器数据。
+微纳光学 · 工具栏,应用,action-accept,src/OpticalSystemDesign.App/Laboratories/MicroOpticsWindow.Inspector.cs,552,连贯勾线表示应用或验证通过。
+非序列设计 · 工具栏,应用通过验证的候选,action-accept,src/OpticalSystemDesign.App/Panels/NonSequentialDesignWindow.cs,33,连贯勾线表示应用或验证通过。
+非序列设计 · 工具栏,取消,action-stop,src/OpticalSystemDesign.App/Panels/NonSequentialDesignWindow.cs,51,独立方形表示停止运行。
+非序列模式 · 工具栏,应用设置,action-accept,src/OpticalSystemDesign.App/Panels/NonSequentialModePanel.cs,38,连贯勾线表示应用或验证通过。
+非序列模式 · 工具栏,重载,action-recalculate,src/OpticalSystemDesign.App/Panels/NonSequentialModePanel.cs,39,首尾衔接的环形箭头表示更新计算或刷新。
+非序列模式 · 工具栏,删除末行,wavelength-delete,src/OpticalSystemDesign.App/Panels/NonSequentialModePanel.cs,40,光谱波形配减号表示删除波长采样。
+非序列模式 · 工具栏,添加波长,wavelength-add,src/OpticalSystemDesign.App/Panels/NonSequentialModePanel.cs,53,光谱波形配加号表示添加波长采样。
+非序列光源 · 工具栏,导入 Zemax NSC,file-import,src/OpticalSystemDesign.App/Panels/NonSequentialSourcePanel.cs,22,箭头从页外进入文档内，表示导入数据。
+非序列光源 · 工具栏,撤销,action-undo,src/OpticalSystemDesign.App/Panels/NonSequentialSourcePanel.cs,30,向左回转箭头表示恢复上一步。
+非序列光源 · 工具栏,应用,action-accept,src/OpticalSystemDesign.App/Panels/NonSequentialSourcePanel.cs,66,连贯勾线表示应用或验证通过。
+非序列对象 · 工具栏,移动,move,src/OpticalSystemDesign.App/Panels/NonSequentialObjectEditorPanel.Handles.cs,14,交叉的轴线作为参照，四个箭头标示移动方向。
+非序列对象 · 工具栏,旋转,action-reset-view,src/OpticalSystemDesign.App/Panels/NonSequentialObjectEditorPanel.Handles.cs,15,回转箭头围绕中心定位点，表示恢复视图位置。
+光线数据库 · 工具栏,读取分支功率,ray-path-analysis,src/OpticalSystemDesign.App/Panels/NonSequentialRayDatabaseWindow.Power.cs,47,有方向的分支传播及交互节点表示路径分析。
+光线库 · 工具栏,上一页,action-previous,src/OpticalSystemDesign.App/Panels/NonSequentialRayLibraryWindow.cs,39,向左的方向尖角表示顺序后退。
+光线库 · 工具栏,下一页,action-next,src/OpticalSystemDesign.App/Panels/NonSequentialRayLibraryWindow.cs,40,向右的方向尖角表示顺序前进。
+光线库 · 工具栏,关闭光线文件,x,src/OpticalSystemDesign.App/Panels/NonSequentialRayLibraryWindow.cs,45,两段交叉的斜线表示关闭。
+视图 · 工具栏,准备布局光线,layout-3d,src/OpticalSystemDesign.App/Panels/ViewerPanel.cs,69,透镜的立体椭圆边缘与空间光束表示三维布局。
+视图 · 工具栏,应用,action-accept,src/OpticalSystemDesign.App/Panels/ViewerPanel.cs,587,连贯勾线表示应用或验证通过。
+视图 · 工具栏,重置,action-reset-view,src/OpticalSystemDesign.App/Panels/ViewerPanel.cs,593,回转箭头围绕中心定位点，表示恢复视图位置。
+膜层编辑 · 工具栏,添加膜层,coating-layer-add,src/OpticalSystemDesign.App/Panels/CoatingLayerEditorWindow.cs,28,膜层截面和顶端加号表示新增一层薄膜。
+膜层编辑 · 工具栏,应用膜层,action-accept,src/OpticalSystemDesign.App/Panels/CoatingLayerEditorWindow.cs,30,连贯勾线表示应用或验证通过。
+膜层编辑 · 工具栏,取消,x,src/OpticalSystemDesign.App/Panels/CoatingLayerEditorWindow.cs,33,两段交叉的斜线表示关闭。
+性能检验 · 工具栏,开始检验,gauge,src/OpticalSystemDesign.App/Panels/PerformanceTestWindow.cs,16,表盘使用结构色，指针使用主信息色。
+性能检验 · 工具栏,关闭,x,src/OpticalSystemDesign.App/Panels/PerformanceTestWindow.cs,32,两段交叉的斜线表示关闭。
+评价函数宏 · 工具栏,载入 ZPL 文件,file-import,src/OpticalSystemDesign.App/Panels/MeritMacroWindow.cs,43,箭头从页外进入文档内，表示导入数据。
+评价函数宏 · 工具栏,应用,action-accept,src/OpticalSystemDesign.App/Panels/MeritMacroWindow.cs,44,连贯勾线表示应用或验证通过。
+评价函数宏 · 工具栏,移除已存宏,action-delete,src/OpticalSystemDesign.App/Panels/MeritMacroWindow.cs,45,容器、提手和两根内容线表示删除项目。
+评价函数宏 · 工具栏,还原,action-undo,src/OpticalSystemDesign.App/Panels/MeritMacroWindow.cs,46,向左回转箭头表示恢复上一步。
+评价函数宏 · 工具栏,关闭,x,src/OpticalSystemDesign.App/Panels/MeritMacroWindow.cs,47,两段交叉的斜线表示关闭。
+评价函数宏 · 工具栏,检查运行（传入值为 0）,action-run,src/OpticalSystemDesign.App/Panels/MeritMacroWindow.cs,48,向前的播放三角表示开始运行。
+用户操作数 · 工具栏,选择程序,file-open,src/OpticalSystemDesign.App/Panels/UserOperandProgramsWindow.cs,32,文件夹与进入的箭头表示打开已有文件。
+用户操作数 · 工具栏,移除绑定,action-remove,src/OpticalSystemDesign.App/Panels/UserOperandProgramsWindow.cs,34,水平减号表示从当前集合移除。
+用户操作数 · 工具栏,关闭,x,src/OpticalSystemDesign.App/Panels/UserOperandProgramsWindow.cs,35,两段交叉的斜线表示关闭。
+优化向导 · 工具栏,重置,action-reset-view,src/OpticalSystemDesign.App/Panels/OptimizationWizardWindow.cs,63,回转箭头围绕中心定位点，表示恢复视图位置。
+优化向导 · 工具栏,取消,x,src/OpticalSystemDesign.App/Panels/OptimizationWizardWindow.cs,61,两段交叉的斜线表示关闭。
+优化变量 · 工具栏,应用,action-accept,src/OpticalSystemDesign.App/Panels/OptimizationVariableSliderWindow.cs,61,连贯勾线表示应用或验证通过。
+优化变量 · 工具栏,恢复初值,action-undo,src/OpticalSystemDesign.App/Panels/OptimizationVariableSliderWindow.cs,69,向左回转箭头表示恢复上一步。
+优化变量 · 工具栏,关闭,x,src/OpticalSystemDesign.App/Panels/OptimizationVariableSliderWindow.cs,83,两段交叉的斜线表示关闭。
+项目归档 · 工具栏,取消,x,src/OpticalSystemDesign.App/Panels/ProjectArchiveWindow.cs,62,两段交叉的斜线表示关闭。
+报告 · 工具栏,开始导出,file-export-report,src/OpticalSystemDesign.App/Panels/MarkdownReportWindow.cs,34,带标题、文本和小图表的文档及向外箭头表示报告导出。
+报告 · 工具栏,选择目录,folder,src/OpticalSystemDesign.App/Panels/MarkdownReportWindow.cs,100,文件夹的上部标签和容器分别着色。
+报告 · 工具栏,保存导出设置,file-save,src/OpticalSystemDesign.App/Panels/MarkdownReportWindow.cs,110,存储外壳、顶端记录槽及底部标签区表示保存。
+软件更新 · 工具栏,检查更新,action-search,src/OpticalSystemDesign.App/Panels/SoftwareUpdatePanel.cs,33,放大镜圆框与延伸柄表示查找。
+软件更新 · 工具栏,下载更新,file-import,src/OpticalSystemDesign.App/Panels/SoftwareUpdatePanel.cs,22,箭头从页外进入文档内，表示导入数据。
+软件更新 · 工具栏,安装更新并重启,action-recalculate,src/OpticalSystemDesign.App/Panels/SoftwareUpdatePanel.cs,23,首尾衔接的环形箭头表示更新计算或刷新。
+软件更新 · 工具栏,取消下载,action-stop,src/OpticalSystemDesign.App/Panels/SoftwareUpdatePanel.cs,24,独立方形表示停止运行。
+软件更新 · 工具栏,打开发布页,action-open-link,src/OpticalSystemDesign.App/Panels/SoftwareUpdatePanel.cs,82,页面角框与向外箭头表示前往外部页面。
+软件更新 · 工具栏,检查更新,action-search,src/OpticalSystemDesign.App/Panels/MacSoftwareUpdatePanel.cs,17,放大镜圆框与延伸柄表示查找。
+软件更新 · 工具栏,下载更新,file-import,src/OpticalSystemDesign.App/Panels/MacSoftwareUpdatePanel.cs,18,箭头从页外进入文档内，表示导入数据。
+软件更新 · 工具栏,安装更新并重启,action-recalculate,src/OpticalSystemDesign.App/Panels/MacSoftwareUpdatePanel.cs,19,首尾衔接的环形箭头表示更新计算或刷新。
+软件更新 · 工具栏,取消更新,action-stop,src/OpticalSystemDesign.App/Panels/MacSoftwareUpdatePanel.cs,20,独立方形表示停止运行。
+软件更新 · 工具栏,打开发布页,action-open-link,src/OpticalSystemDesign.App/Panels/MacSoftwareUpdatePanel.cs,42,页面角框与向外箭头表示前往外部页面。
+全息图构造 · 工具栏,应用,action-accept,src/OpticalSystemDesign.App/Panels/ConstructionHologramWindow.cs,26,连贯勾线表示应用或验证通过。
+全息图构造 · 工具栏,选择构建光路 1,file-open,src/OpticalSystemDesign.App/Panels/ConstructionHologramWindow.cs,38,文件夹与进入的箭头表示打开已有文件。
+全息图构造 · 工具栏,选择构建光路 2,file-open,src/OpticalSystemDesign.App/Panels/ConstructionHologramWindow.cs,39,文件夹与进入的箭头表示打开已有文件。
+全息图构造 · 工具栏,关闭,x,src/OpticalSystemDesign.App/Panels/ConstructionHologramWindow.cs,40,两段交叉的斜线表示关闭。
+使用指南 · 工具栏,目录,user-guide,src/OpticalSystemDesign.App/Panels/UserGuidePanel.Layout.cs,26,保留用户先前确认的专用矢量稿。
+使用指南 · 工具栏,上一章,action-previous,src/OpticalSystemDesign.App/Panels/UserGuidePanel.Layout.cs,27,向左的方向尖角表示顺序后退。
+使用指南 · 工具栏,下一章,action-next,src/OpticalSystemDesign.App/Panels/UserGuidePanel.Layout.cs,28,向右的方向尖角表示顺序前进。
+使用指南 · 工具栏,取消,action-stop,src/OpticalSystemDesign.App/Panels/UserGuidePanel.Pdf.cs,13,独立方形表示停止运行。
+公差脚本 · 工具栏,应用脚本映射,action-accept,src/OpticalSystemDesign.App/Panels/ToleranceScriptImportWindow.cs,22,连贯勾线表示应用或验证通过。
+公差脚本 · 工具栏,选择评价表 ZMX,file-open,src/OpticalSystemDesign.App/Panels/ToleranceScriptImportWindow.cs,23,文件夹与进入的箭头表示打开已有文件。
+公差脚本 · 工具栏,取消,x,src/OpticalSystemDesign.App/Panels/ToleranceScriptImportWindow.cs,57,两段交叉的斜线表示关闭。
+显示设置 · 工具栏,应用并保存,file-save,src/OpticalSystemDesign.App/DisplaySettingsWindow.cs,72,存储外壳、顶端记录槽及底部标签区表示保存。
+显示设置 · 工具栏,恢复默认,action-reset-view,src/OpticalSystemDesign.App/DisplaySettingsWindow.cs,198,回转箭头围绕中心定位点，表示恢复视图位置。
+显示设置 · 工具栏,取消,x,src/OpticalSystemDesign.App/DisplaySettingsWindow.cs,197,两段交叉的斜线表示关闭。
+镀膜设计 · 工具栏,应用到当前面,action-accept,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/CoatingFormulaWindow.cs,27,连贯勾线表示应用或验证通过。
+镀膜设计 · 工具栏,预览展开,coating-stack,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/CoatingFormulaWindow.cs,28,相邻薄膜条带及厚度尺寸表示实际层堆栈。
+镀膜设计 · 工具栏,取消,x,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/CoatingFormulaWindow.cs,53,两段交叉的斜线表示关闭。
+镀膜设计 · 工具栏,应用,action-accept,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EvaluationSettings.cs,84,连贯勾线表示应用或验证通过。
+镀膜设计 · 工具栏,另存为默认,file-save,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EvaluationSettings.cs,85,存储外壳、顶端记录槽及底部标签区表示保存。
+镀膜设计 · 工具栏,恢复默认,action-reset-view,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EvaluationSettings.cs,86,回转箭头围绕中心定位点，表示恢复视图位置。
+非序列追迹 · 工具栏,清空,detector-clear,src/OpticalSystemDesign.App/Panels/NonSequentialStrayLightWindows.cs,96,探测器像素阵列与清除斜线表示清空记录。
+非序列追迹 · 工具栏,追加追迹,ray-path-analysis,src/OpticalSystemDesign.App/Panels/NonSequentialStrayLightWindows.cs,97,有方向的分支传播及交互节点表示路径分析。
+非序列追迹 · 工具栏,清空并追迹,action-run,src/OpticalSystemDesign.App/Panels/NonSequentialStrayLightWindows.cs,98,向前的播放三角表示开始运行。
+非序列追迹 · 工具栏,关闭,x,src/OpticalSystemDesign.App/Panels/NonSequentialStrayLightWindows.cs,99,两段交叉的斜线表示关闭。
+非序列追迹 · 工具栏,取消,action-stop,src/OpticalSystemDesign.App/Panels/NonSequentialStrayLightWindows.cs,100,独立方形表示停止运行。
+非序列追迹 · 工具栏,浏览…,folder,src/OpticalSystemDesign.App/Panels/NonSequentialStrayLightWindows.cs,144,文件夹的上部标签和容器分别着色。
+光线数据库 · 工具栏,应用筛选,action-search,src/OpticalSystemDesign.App/Panels/NonSequentialStrayLightWindows.cs,429,放大镜圆框与延伸柄表示查找。
+光线数据库 · 工具栏,上一页,action-previous,src/OpticalSystemDesign.App/Panels/NonSequentialStrayLightWindows.cs,440,向左的方向尖角表示顺序后退。
+光线数据库 · 工具栏,下一页,action-next,src/OpticalSystemDesign.App/Panels/NonSequentialStrayLightWindows.cs,442,向右的方向尖角表示顺序前进。
+光线数据库 · 工具栏,定位分支,action-search,src/OpticalSystemDesign.App/Panels/NonSequentialStrayLightWindows.cs,444,放大镜圆框与延伸柄表示查找。
+光线数据库 · 工具栏,父分支,action-move-up,src/OpticalSystemDesign.App/Panels/NonSequentialStrayLightWindows.cs,446,行条目与向上箭头表示将项目向上调整。
+光线数据库 · 工具栏,打开其他文件…,file-open,src/OpticalSystemDesign.App/Panels/NonSequentialStrayLightWindows.cs,479,文件夹与进入的箭头表示打开已有文件。
+光线数据库 · 工具栏,追迹控制,trace-control,src/OpticalSystemDesign.App/Panels/NonSequentialStrayLightWindows.cs,506,发射光线旁的播放控制表示启动非序列追迹。
+非序列追迹 · 工具栏,暂停,circle-pause,src/OpticalSystemDesign.App/Panels/NonSequentialStrayLightWindows.cs,77,圆环表示运行状态，两道平行竖线表示暂停。
+非序列追迹 · 工具栏,继续,action-run,src/OpticalSystemDesign.App/Panels/NonSequentialStrayLightWindows.cs,78,向前的播放三角表示开始运行。
+非序列设计 · 工具栏,运行优化,optimization-adjust,src/OpticalSystemDesign.App/Panels/NonSequentialDesignWindow.cs,46,共轴光学面与侧边调节杆表示快速调整光学参数。
+非序列设计 · 工具栏,运行公差,tolerance-analysis,src/OpticalSystemDesign.App/Panels/NonSequentialDesignWindow.cs,46,保留用户先前确认的专用矢量稿。
+非序列设计 · 工具栏,保存方案,file-save,src/OpticalSystemDesign.App/Panels/NonSequentialDesignWindow.cs,47,存储外壳、顶端记录槽及底部标签区表示保存。
+非序列设计 · 工具栏,读取方案,file-open,src/OpticalSystemDesign.App/Panels/NonSequentialDesignWindow.cs,47,文件夹与进入的箭头表示打开已有文件。
+非序列设计 · 工具栏,导出结果,file-export,src/OpticalSystemDesign.App/Panels/NonSequentialDesignWindow.cs,48,箭头从文档内部向外离开，表示导出数据。
+非序列设计 · 工具栏,保存完整实验,file-save,src/OpticalSystemDesign.App/Panels/NonSequentialDesignWindow.cs,49,存储外壳、顶端记录槽及底部标签区表示保存。
+非序列设计 · 工具栏,重放实验,action-run,src/OpticalSystemDesign.App/Panels/NonSequentialDesignWindow.cs,50,向前的播放三角表示开始运行。
+非序列设计 · 工具栏,添加变量,action-add,src/OpticalSystemDesign.App/Panels/NonSequentialDesignWindow.cs,67,交叉的水平与垂直笔画，表示添加项目。
+非序列设计 · 工具栏,添加目标,edit-target,src/OpticalSystemDesign.App/Panels/NonSequentialDesignWindow.cs,68,目标曲线与铅笔表示编辑目标值。
+项目归档 · 工具栏,浏览…,folder,src/OpticalSystemDesign.App/Panels/ProjectArchiveWindow.cs,52,文件夹的上部标签和容器分别着色。
+项目归档 · 工具栏,添加文件,action-add,src/OpticalSystemDesign.App/Panels/ProjectArchiveWindow.cs,53,交叉的水平与垂直笔画，表示添加项目。
+项目归档 · 工具栏,重新定位,action-search,src/OpticalSystemDesign.App/Panels/ProjectArchiveWindow.cs,54,放大镜圆框与延伸柄表示查找。
+项目归档 · 工具栏,刷新清单,action-recalculate,src/OpticalSystemDesign.App/Panels/ProjectArchiveWindow.cs,55,首尾衔接的环形箭头表示更新计算或刷新。
+项目归档 · 工具栏,打开所选资料,file-open,src/OpticalSystemDesign.App/Panels/ProjectArchiveWindow.cs,56,文件夹与进入的箭头表示打开已有文件。
+项目归档 · 工具栏,恢复归档,recover-unsaved-project,src/OpticalSystemDesign.App/Panels/ProjectArchiveWindow.cs,49,保留用户先前确认的专用矢量稿。
+项目归档 · 工具栏,创建归档,file-save,src/OpticalSystemDesign.App/Panels/ProjectArchiveWindow.cs,49,存储外壳、顶端记录槽及底部标签区表示保存。
+局部优化 · 工具栏,开始,action-run,src/OpticalSystemDesign.App/Panels/LocalOptimizationWindow.cs,33,向前的播放三角表示开始运行。
+局部优化 · 工具栏,停止,action-stop,src/OpticalSystemDesign.App/Panels/LocalOptimizationWindow.cs,34,独立方形表示停止运行。
+局部优化 · 工具栏,载入,file-open,src/OpticalSystemDesign.App/Panels/LocalOptimizationWindow.cs,35,文件夹与进入的箭头表示打开已有文件。
+局部优化 · 工具栏,重置,action-reset-view,src/OpticalSystemDesign.App/Panels/LocalOptimizationWindow.cs,36,回转箭头围绕中心定位点，表示恢复视图位置。
+局部优化 · 工具栏,保存,file-save,src/OpticalSystemDesign.App/Panels/LocalOptimizationWindow.cs,75,存储外壳、顶端记录槽及底部标签区表示保存。
+局部优化 · 工具栏,退出,x,src/OpticalSystemDesign.App/Panels/LocalOptimizationWindow.cs,77,两段交叉的斜线表示关闭。
+多重结构 · 工具栏,新增行,action-add,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Operands.cs,156,交叉的水平与垂直笔画，表示添加项目。
+多重结构 · 工具栏,上移,action-move-up,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Operands.cs,157,行条目与向上箭头表示将项目向上调整。
+多重结构 · 工具栏,下移,action-move-down,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Operands.cs,158,行条目与向下箭头表示将项目向下调整。
+多重结构 · 工具栏,删除行,action-delete,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Operands.cs,159,容器、提手和两根内容线表示删除项目。
+多重结构 · 工具栏,应用数值,action-accept,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Operands.cs,166,连贯勾线表示应用或验证通过。
+多重结构 · 工具栏,还原输入,action-undo,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Operands.cs,185,向左回转箭头表示恢复上一步。
+多重结构 · 工具栏,设为变量,optimization-adjust,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Operands.cs,187,共轴光学面与侧边调节杆表示快速调整光学参数。
+多重结构 · 工具栏,取消变量,optimization-variables-clear,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Operands.cs,188,参数表上的变量点与清除叉表示移除变量而保留条目。
+多重结构 · 工具栏,新增配置,action-add,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Matrix.cs,48,交叉的水平与垂直笔画，表示添加项目。
+多重结构 · 工具栏,应用拾取,action-accept,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Pickups.cs,32,连贯勾线表示应用或验证通过。
+多重结构 · 工具栏,移除拾取,action-remove,src/OpticalSystemDesign.App/Panels/MultiConfigurationPanel.Pickups.cs,40,水平减号表示从当前集合移除。
+公差分析 · 工具栏,运行,action-run,src/OpticalSystemDesign.App/Panels/TolerancingRunWindow.cs,82,向前的播放三角表示开始运行。
+公差分析 · 工具栏,取消,x,src/OpticalSystemDesign.App/Panels/TolerancingRunWindow.cs,85,两段交叉的斜线表示关闭。
+公差分析 · 工具栏,应用设置,action-accept,src/OpticalSystemDesign.App/Panels/TolerancingRunWindow.cs,87,连贯勾线表示应用或验证通过。
+公差分析 · 工具栏,重置,action-reset-view,src/OpticalSystemDesign.App/Panels/TolerancingRunWindow.cs,89,回转箭头围绕中心定位点，表示恢复视图位置。
+公差向导 · 工具栏,生成公差,tolerance-wizard,src/OpticalSystemDesign.App/Panels/ToleranceWizardWindow.cs,76,名义区间、扰动箭头与通过标记表示公差向导。
+公差向导 · 工具栏,取消,x,src/OpticalSystemDesign.App/Panels/ToleranceWizardWindow.cs,80,两段交叉的斜线表示关闭。
+公差向导 · 工具栏,重置,action-reset-view,src/OpticalSystemDesign.App/Panels/ToleranceWizardWindow.cs,83,回转箭头围绕中心定位点，表示恢复视图位置。
+公差向导 · 工具栏,选择预设,optical-examples,src/OpticalSystemDesign.App/Panels/ToleranceWizardWindow.cs,92,包含光学截面的文件夹表示可载入的示例设计。
+分析设置 · 工具栏,应用,action-accept,src/OpticalSystemDesign.App/Panels/Analysis/AnalysisPanel.Parameters.cs,385,连贯勾线表示应用或验证通过。
+分析设置 · 工具栏,确定,action-accept,src/OpticalSystemDesign.App/Panels/Analysis/AnalysisPanel.Parameters.cs,387,连贯勾线表示应用或验证通过。
+分析设置 · 工具栏,取消,x,src/OpticalSystemDesign.App/Panels/Analysis/AnalysisPanel.Parameters.cs,393,两段交叉的斜线表示关闭。
+分析设置 · 工具栏,保存,file-save,src/OpticalSystemDesign.App/Panels/Analysis/AnalysisPanel.Parameters.cs,399,存储外壳、顶端记录槽及底部标签区表示保存。
+分析设置 · 工具栏,载入,file-open,src/OpticalSystemDesign.App/Panels/Analysis/AnalysisPanel.Parameters.cs,401,文件夹与进入的箭头表示打开已有文件。
+分析设置 · 工具栏,重置,action-reset-view,src/OpticalSystemDesign.App/Panels/Analysis/AnalysisPanel.Parameters.cs,403,回转箭头围绕中心定位点，表示恢复视图位置。
+主程序 · 功能区,向左滚动,action-previous,src/OpticalSystemDesign.App/Controls/RibbonNavigation.cs,20,向左的方向尖角表示顺序后退。
+主程序 · 功能区,向右滚动,action-next,src/OpticalSystemDesign.App/Controls/RibbonNavigation.cs,21,向右的方向尖角表示顺序前进。
+主程序 · 功能区,更多,action-more,src/OpticalSystemDesign.App/Controls/RibbonNavigation.cs,32,三个等距实心点表示更多操作菜单。
+探测器 · 工具栏,打开,file-open,src/OpticalSystemDesign.App/Panels/NonSequentialDetectorViewerPanel.Settings.cs,93,文件夹与进入的箭头表示打开已有文件。
+探测器 · 工具栏,应用,action-accept,src/OpticalSystemDesign.App/Panels/NonSequentialDetectorViewerPanel.Settings.cs,182,连贯勾线表示应用或验证通过。
+探测器 · 工具栏,确定,action-accept,src/OpticalSystemDesign.App/Panels/NonSequentialDetectorViewerPanel.Settings.cs,184,连贯勾线表示应用或验证通过。
+探测器 · 工具栏,取消,x,src/OpticalSystemDesign.App/Panels/NonSequentialDetectorViewerPanel.Settings.cs,189,两段交叉的斜线表示关闭。
+探测器 · 工具栏,保存,file-save,src/OpticalSystemDesign.App/Panels/NonSequentialDetectorViewerPanel.Settings.cs,190,存储外壳、顶端记录槽及底部标签区表示保存。
+探测器 · 工具栏,载入,file-open,src/OpticalSystemDesign.App/Panels/NonSequentialDetectorViewerPanel.Settings.cs,191,文件夹与进入的箭头表示打开已有文件。
+探测器 · 工具栏,重置,action-reset-view,src/OpticalSystemDesign.App/Panels/NonSequentialDetectorViewerPanel.Settings.cs,192,回转箭头围绕中心定位点，表示恢复视图位置。
+镀膜设计 · 工具栏,新建 / 示例格式,file-new,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MaterialEditorWindow.cs,40,空白工程页和加号表示建立新工程。
+镀膜设计 · 工具栏,复制材料,material-copy-glass,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MaterialEditorWindow.cs,41,玻璃块及重叠副本表示复制材料条目。
+镀膜设计 · 工具栏,导入 CSV,file-import,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MaterialEditorWindow.cs,42,箭头从页外进入文档内，表示导入数据。
+镀膜设计 · 工具栏,导出 CSV,file-export-text,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MaterialEditorWindow.cs,53,带文本行的页面及向外箭头，表示文本数据导出。
+镀膜设计 · 工具栏,保存到实验,file-save,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MaterialEditorWindow.cs,59,存储外壳、顶端记录槽及底部标签区表示保存。
+镀膜设计 · 工具栏,取消,x,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MaterialEditorWindow.cs,60,两段交叉的斜线表示关闭。
+镀膜设计 · 工具栏,复制到另一面,copy,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.EditorChrome.cs,49,前后两份文件分别着色，表示在原位置复制。
+镀膜设计 · 工具栏,采用候选,action-accept,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.Results.cs,32,连贯勾线表示应用或验证通过。
+镀膜设计 · 工具栏,公差复验,coating-tolerance-metrics,src/OpticalSystemDesign.App/Laboratories/CoatingDesign/MainWindow.cs,238,目标曲线与上下允许边界表示指标和公差。
+报告 · 工具栏,常用分析,report-system-summary,src/OpticalSystemDesign.App/Panels/MarkdownReportWindow.cs,64,少量关键指标与分隔线表示系统摘要。
+报告 · 工具栏,全选,list-checks,src/OpticalSystemDesign.App/Panels/MarkdownReportWindow.cs,64,行首的勾与多行条目表示选择整张表。
+报告 · 工具栏,清空,action-remove,src/OpticalSystemDesign.App/Panels/MarkdownReportWindow.cs,64,水平减号表示从当前集合移除。
+非序列对象 · 工具栏,原始评价函数,merit-function-editor,src/OpticalSystemDesign.App/Panels/NonSequentialObjectEditorPanel.Merit.cs,21,多项加权条目与目标值列表示评价函数编辑。
+非序列对象 · 工具栏,还原,action-undo,src/OpticalSystemDesign.App/Panels/NonSequentialObjectEditorPanel.cs,254,向左回转箭头表示恢复上一步。
+初始结构 · 工具栏,预检查,action-search,src/OpticalSystemDesign.App/Laboratories/InitialStructure/MainWindow.cs,37,放大镜圆框与延伸柄表示查找。
+初始结构 · 工具栏,开始形式搜索,search-strategy,src/OpticalSystemDesign.App/Laboratories/InitialStructure/MainWindow.cs,38,分支参数路径和目标点表示设计搜索策略。
+初始结构 · 下拉菜单,恢复上次,action-run,src/OpticalSystemDesign.App/Laboratories/InitialStructure/MainWindow.cs,39,向前的播放三角表示开始运行。
+初始结构 · 下拉菜单,打开记录,file-open,src/OpticalSystemDesign.App/Laboratories/InitialStructure/MainWindow.cs,40,文件夹与进入的箭头表示打开已有文件。
+初始结构 · 工具栏,停止并保存,action-stop,src/OpticalSystemDesign.App/Laboratories/InitialStructure/MainWindow.cs,41,独立方形表示停止运行。
+初始结构 · 工具栏,细化选中方案,optimization-adjust,src/OpticalSystemDesign.App/Laboratories/InitialStructure/MainWindow.cs,42,共轴光学面与侧边调节杆表示快速调整光学参数。
+初始结构 · 工具栏,导出结构,file-export,src/OpticalSystemDesign.App/Laboratories/InitialStructure/MainWindow.cs,43,箭头从文档内部向外离开，表示导出数据。
+初始结构 · 工具栏,设为 A,action-pin,src/OpticalSystemDesign.App/Laboratories/InitialStructure/MainWindow.cs,44,固定针的头部、横肩与针尖表示固定面板。
+初始结构 · 工具栏,设为 B,action-pin,src/OpticalSystemDesign.App/Laboratories/InitialStructure/MainWindow.cs,45,固定针的头部、横肩与针尖表示固定面板。
+初始结构 · 工具栏,清除比较,action-remove,src/OpticalSystemDesign.App/Laboratories/InitialStructure/MainWindow.cs,46,水平减号表示从当前集合移除。
+初始结构 · 下拉菜单,自主拓扑设计,initial-structure-design,src/OpticalSystemDesign.App/Laboratories/InitialStructure/MainWindow.cs,47,由目标指标生成两片透镜结构，表示初始结构生成。
+初始结构 · 工具栏,载入预设,optical-examples,src/OpticalSystemDesign.App/Laboratories/InitialStructure/MainWindow.Examples.cs,11,包含光学截面的文件夹表示可载入的示例设计。
+初始结构 · 工具栏,添加,wavelength-add,src/OpticalSystemDesign.App/Laboratories/InitialStructure/MainWindow.Inputs.cs,108,光谱波形配加号表示添加波长采样。
+初始结构 · 工具栏,移除,wavelength-delete,src/OpticalSystemDesign.App/Laboratories/InitialStructure/MainWindow.Inputs.cs,109,光谱波形配减号表示删除波长采样。
+初始结构 · 工具栏,F / d / C,wavelength-settings,src/OpticalSystemDesign.App/Laboratories/InitialStructure/MainWindow.Inputs.cs,110,完整正弦波与一个周期的跨度标记表示波长。
+自主设计 · 工具栏,新建示例任务,file-new,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.cs,99,空白工程页和加号表示建立新工程。
+自主设计 · 工具栏,导入起点,file-import,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.cs,100,箭头从页外进入文档内，表示导入数据。
+自主设计 · 工具栏,打开镜头库,lens-library,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.cs,101,多片透镜装在分格柜中，表示镜头设计库。
+自主设计 · 工具栏,镜头库收录文件,file-import,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.cs,102,箭头从页外进入文档内，表示导入数据。
+自主设计 · 工具栏,镜头库收录当前起点,catalog-add-active,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.cs,103,条目进入当前列表与加号表示启用材料库条目。
+自主设计 · 工具栏,保存镜头库,file-save,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.cs,104,存储外壳、顶端记录槽及底部标签区表示保存。
+自主设计 · 工具栏,生成一阶起点,initial-structure-design,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.cs,105,由目标指标生成两片透镜结构，表示初始结构生成。
+自主设计 · 工具栏,打开设计计划,file-open,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.cs,106,文件夹与进入的箭头表示打开已有文件。
+自主设计 · 工具栏,保存设计计划,file-save,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.cs,107,存储外壳、顶端记录槽及底部标签区表示保存。
+自主设计 · 工具栏,打开自主记录,file-open,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.cs,108,文件夹与进入的箭头表示打开已有文件。
+自主设计 · 工具栏,检查输入,action-search,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.cs,109,放大镜圆框与延伸柄表示查找。
+自主设计 · 工具栏,开始自主设计,action-run,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.cs,110,向前的播放三角表示开始运行。
+自主设计 · 工具栏,继续自主任务,action-run,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.cs,111,向前的播放三角表示开始运行。
+自主设计 · 工具栏,停止并保存,action-stop,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.cs,112,独立方形表示停止运行。
+自主设计 · 工具栏,复制运行记录,clipboard-copy-text,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.cs,113,剪贴板与文本横线表示复制文本。
+自主设计 · 工具栏,导出结构,file-export,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.cs,114,箭头从文档内部向外离开，表示导出数据。
+自主设计 · 工具栏,显示当前记录,report-system-summary,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.Review.cs,44,少量关键指标与分隔线表示系统摘要。
+自主设计 · 工具栏,导出设计报告,file-export-report,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.Review.cs,45,带标题、文本和小图表的文档及向外箭头表示报告导出。
+自主设计 · 工具栏,导出记录数据,file-export-text,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.Review.cs,46,带文本行的页面及向外箭头，表示文本数据导出。
+自主设计 · 工具栏,打开记录数据,file-open,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.Review.cs,47,文件夹与进入的箭头表示打开已有文件。
+自主设计 · 工具栏,导出所选方案,file-export,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.Review.cs,48,箭头从文档内部向外离开，表示导出数据。
+自主设计 · 工具栏,显示所选结构,layout-2d,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.Review.cs,49,侧视透镜截面与折射光线表示二维布局。
+自主设计 · 工具栏,方案库收录当前记录,catalog-add-active,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.Review.cs,50,条目进入当前列表与加号表示启用材料库条目。
+自主设计 · 工具栏,打开方案库,lens-library,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.Review.cs,51,多片透镜装在分格柜中，表示镜头设计库。
+自主设计 · 工具栏,保存方案库,file-save,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.Review.cs,52,存储外壳、顶端记录槽及底部标签区表示保存。
+自主设计 · 工具栏,刷新结构,action-recalculate,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.Structure.cs,38,首尾衔接的环形箭头表示更新计算或刷新。
+自主设计 · 工具栏,重置视图,action-fit-view,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.Structure.cs,39,四角框与向外定位短线表示完整内容适配窗口。
+自主设计 · 工具栏,缩小,action-zoom-out,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.Structure.cs,40,放大镜与减号表示缩小视图。
+自主设计 · 工具栏,放大,action-zoom-in,src/OpticalSystemDesign.App/Laboratories/InitialStructure/AutonomousTopologyWindow.Structure.cs,41,放大镜与加号表示放大视图。
+微纳光学 · 工具栏,保存设计,file-save,src/OpticalSystemDesign.App/Laboratories/MicroOpticsWindow.cs,23,存储外壳、顶端记录槽及底部标签区表示保存。
+微纳光学 · 工具栏,导出 CSV,file-export-text,src/OpticalSystemDesign.App/Laboratories/MicroOpticsWindow.cs,24,带文本行的页面及向外箭头，表示文本数据导出。
+微纳光学 · 工具栏,反算周期,calculator,src/OpticalSystemDesign.App/Laboratories/MicroOpticsWindow.cs,25,计算器的屏幕与按键分色，指向公式输入或计算说明。
+微纳光学 · 工具栏,打开设计,file-open,src/OpticalSystemDesign.App/Laboratories/MicroOpticsWindow.Layout.cs,155,文件夹与进入的箭头表示打开已有文件。
+微纳光学 · 下拉菜单,设计示例,optical-examples,src/OpticalSystemDesign.App/Laboratories/MicroOpticsWindow.Layout.cs,157,包含光学截面的文件夹表示可载入的示例设计。
+公差分析 · 工具栏,添加 TMCO,action-add,src/OpticalSystemDesign.App/Panels/TolerancingRunWindow.Joint.cs,43,交叉的水平与垂直笔画，表示添加项目。
+公差分析 · 工具栏,添加 CMCO,action-add,src/OpticalSystemDesign.App/Panels/TolerancingRunWindow.Joint.cs,44,交叉的水平与垂直笔画，表示添加项目。
+公差分析 · 工具栏,删除,action-delete,src/OpticalSystemDesign.App/Panels/TolerancingRunWindow.Joint.cs,81,容器、提手和两根内容线表示删除项目。
+公差分析 · 工具栏,绑定当前评价表,merit-function-editor,src/OpticalSystemDesign.App/Panels/TolerancingRunWindow.MeritBindings.cs,24,多项加权条目与目标值列表示评价函数编辑。
+公差分析 · 工具栏,改用活动评价表,action-undo,src/OpticalSystemDesign.App/Panels/TolerancingRunWindow.MeritBindings.cs,25,向左回转箭头表示恢复上一步。
+公差分析 · 工具栏,添加补偿器,action-add,src/OpticalSystemDesign.App/Panels/TolerancingRunWindow.Mtf.cs,58,交叉的水平与垂直笔画，表示添加项目。
+公差分析 · 工具栏,删除,action-delete,src/OpticalSystemDesign.App/Panels/TolerancingRunWindow.Mtf.cs,85,容器、提手和两根内容线表示删除项目。
+公差分析 · 工具栏,添加阶段评价,action-add,src/OpticalSystemDesign.App/Panels/TolerancingRunWindow.StageObjectives.cs,13,交叉的水平与垂直笔画，表示添加项目。
+公差分析 · 工具栏,删除,action-delete,src/OpticalSystemDesign.App/Panels/TolerancingRunWindow.StageObjectives.cs,55,容器、提手和两根内容线表示删除项目。
+探测器 · 工具栏,上一页,action-previous,src/OpticalSystemDesign.App/Panels/NonSequentialDetectorViewerPanel.Results.cs,63,向左的方向尖角表示顺序后退。
+探测器 · 工具栏,下一页,action-next,src/OpticalSystemDesign.App/Panels/NonSequentialDetectorViewerPanel.Results.cs,64,向右的方向尖角表示顺序前进。

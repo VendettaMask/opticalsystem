@@ -1,0 +1,73 @@
+类型,入口,窗口或面板,开关轮数,绑定告警数
+顺序工作区,document:viewer-2d,ViewerPanel,2,0
+顺序工作区,document:viewer-3d,ViewerPanel,2,0
+顺序工作区,document:solid-model,ViewerPanel,2,0
+顺序工作区,document:optimization,OptimizationPanel,2,0
+顺序工作区,document:tolerancing,TolerancingPanel,2,0
+顺序工作区,document:multi-configuration,MultiConfigurationPanel,2,0
+顺序工作区,document:tolerance-results,ToleranceResultsPanel,2,0
+顺序工作区,document:tolerance-report,ToleranceTextDocumentPanel,2,0
+顺序工作区,document:tolerance-histogram,ToleranceChartDocumentPanel,2,0
+顺序工作区,document:tolerance-yield,ToleranceChartDocumentPanel,2,0
+顺序工作区,document:material-library,MaterialLibraryPanel,2,0
+顺序工作区,document:lens-library,LensLibraryPanel,2,0
+顺序工作区,document:stock-lens-catalog,CommercialLensCatalogPanel,2,0
+顺序工作区,document:stock-lens-matching,StockLensMatchingPanel,2,0
+顺序工作区,document:optical-drawing,OpticalDrawingPanel,2,0
+顺序工作区,document:manufacturability,ManufacturabilityPanel,2,0
+顺序工作区,document:operand-help,OperandHelpPanel,2,0
+顺序工作区,document:user-guide,UserGuidePanel,2,0
+顺序工作区,document:material-analysis:DispersionDiagram,MaterialAnalysisPanel,2,0
+顺序工作区,document:material-analysis:GlassMap,MaterialAnalysisPanel,2,0
+顺序工作区,document:material-analysis:AthermalGlassMap,MaterialAnalysisPanel,2,0
+顺序工作区,document:material-analysis:InternalTransmission,MaterialAnalysisPanel,2,0
+顺序工作区,document:material-analysis:DispersionVsWavelength,MaterialAnalysisPanel,2,0
+非序列工作区,document:non-sequential-scene-settings,NonSequentialModePanel,2,0
+非序列工作区,document:non-sequential-detector-viewer,NonSequentialDetectorViewerPanel,2,0
+非序列工作区,document:viewer-3d,ViewerPanel,2,0
+独立窗口,命令面板,CommandPaletteWindow,2,0
+独立窗口,显示格式设置,DisplaySettingsWindow,2,0
+独立窗口,镜头缩放,LensScaleWindow,2,0
+独立窗口,未保存的修改,UnsavedChangesWindow,2,0
+独立窗口,表面 1 · 物理膜层,Panels.CoatingLayerEditorWindow,2,0
+独立窗口,计算设置,Panels.ComputeSettingsWindow,2,0
+独立窗口,全息构建光路,Panels.ConstructionHologramWindow,2,0
+独立窗口,文件夹位置,Panels.FolderLocationsWindow,2,0
+独立窗口,表面 1 · GRIN 材料,Panels.GradientIndexMaterialEditorWindow,2,0
+独立窗口,位图文件查看器,Panels.ImageFileViewerWindow,2,0
+独立窗口,局部优化,Panels.LocalOptimizationWindow,2,0
+独立窗口,光学设计报告导出,Panels.MarkdownReportWindow,2,0
+独立窗口,ZPL 评价宏,Panels.MeritMacroWindow,2,0
+独立窗口,优化变量滑块,Panels.OptimizationVariableSliderWindow,2,0
+独立窗口,优化向导,Panels.OptimizationWizardWindow,2,0
+独立窗口,性能检验,Panels.PerformanceTestWindow,2,0
+独立窗口,创建工程归档,Panels.ProjectArchiveWindow,2,0
+独立窗口,导入 OpticStudio 公差脚本,Panels.ToleranceScriptImportWindow,2,0
+独立窗口,公差分析向导,Panels.ToleranceWizardWindow,2,0
+独立窗口,公差分析,Panels.TolerancingRunWindow,2,0
+独立窗口,UDOC 程序,Panels.UserOperandProgramsWindow,2,0
+独立窗口,相机成像仿真 · 实验室,Laboratories.CameraImagingWindow,2,0
+独立窗口,超表面单元阵列   —   微纳光学设计   —   Optical System Design,Laboratories.MicroOpticsWindow,2,0
+独立窗口,光学装调 · 实验室,Laboratories.OpticalAssemblyWindow,2,0
+独立窗口,光机与杂散光（实验室）,Laboratories.StrayLightWindow,2,0
+独立窗口,自主拓扑设计,Laboratories.InitialStructure.AutonomousTopologyWindow,2,0
+独立窗口,智能初始结构实验室,Laboratories.InitialStructure.MainWindow,2,0
+独立窗口,光学镀膜设计,Laboratories.CoatingDesign.MainWindow,2,0
+独立窗口,堆栈公式,Laboratories.CoatingDesign.CoatingFormulaWindow,2,0
+独立窗口,实验材料管理 · n / k 表,Laboratories.CoatingDesign.MaterialEditorWindow,2,0
+独立窗口,非序列优化与公差,Panels.NonSequentialDesignWindow,2,0
+独立窗口,原始评价函数（只读） · example.zmx,Panels.NonSequentialMeritWindow,2,0
+独立窗口,棱镜设计,Panels.NonSequentialPrismWindow,2,0
+独立窗口,光线数据库与路径分析,Panels.NonSequentialRayDatabaseWindow,2,0
+独立窗口,光线数据库,Panels.NonSequentialRayLibraryWindow,2,0
+独立窗口,光源库,Panels.NonSequentialRayLibraryWindow,2,0
+独立窗口,STL 导入选项,Panels.NonSequentialStlImportWindow,2,0
+独立窗口,非序列追迹控制,Panels.NonSequentialTraceControlWindow,2,0
+独立窗口,对象属性,Panels.NonSequentialPropertiesWindow,2,0
+独立窗口,关于 Optical System Design,about,2,0
+独立窗口,导入 Zemax NSC,unavailable,2,0
+独立窗口,镀膜设置,coatingsettings,2,0
+独立窗口,BLUENOTCH · 0°,coatingresponse,2,0
+独立窗口,移动对象,nsc-move,2,0
+独立窗口,旋转对象,nsc-rotate,2,0
+独立窗口,对齐对象,nsc-align,2,0

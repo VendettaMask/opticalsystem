@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.Application.Contracts;
@@ -28,10 +29,10 @@ public sealed class UserOperandProgramsWindow : Window
         _optimization = optimization; _settings = settings;
         Title = "UDOC 程序"; Width = 680; Height = 380; MinWidth = 360; MinHeight = 320;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        var choose = new Button { Name = "UserOperandProgramChoose", Content = "选择程序" };
+        var choose = new Button { ContentTemplate = LocalIconLabel.Template("file-open"), Name = "UserOperandProgramChoose", Content = "选择程序" };
         choose.Click += async (_, _) => await ChooseAsync();
-        var remove = new Button { Name = "UserOperandProgramRemove", Content = "移除绑定" }; remove.Click += (_, _) => Change(null);
-        var close = new Button { Content = "关闭" }; close.Click += (_, _) => Close();
+        var remove = new Button { ContentTemplate = LocalIconLabel.Template("action-remove"), Name = "UserOperandProgramRemove", Content = "移除绑定" }; remove.Click += (_, _) => Change(null);
+        var close = new Button { ContentTemplate = LocalIconLabel.Template("x"), Content = "关闭" }; close.Click += (_, _) => Close();
         var body = new StackPanel
         {
             Spacing = 12,

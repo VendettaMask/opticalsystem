@@ -46,10 +46,17 @@ public sealed class AnalysisCurveWidthTests
                 var commands = Assert.IsAssignableFrom<Panel>(camera.Parent);
                 Assert.Equal(commands.Children.IndexOf(camera) + 1, commands.Children.IndexOf(button));
                 Assert.True(button.IsVisible);
-                Assert.Equal("线宽", Assert.IsType<TextBlock>(button.Content).Text);
+                var label = Assert.IsType<LocalIconLabel>(button.Content);
+                Assert.Equal("线宽", label.Children.OfType<TextBlock>().Single().Text);
+                Assert.Equal("chart-line", label.Children.OfType<LocalIcon>().Single().IconName);
                 var menu = Assert.IsType<MenuFlyout>(button.Flyout);
                 var choices = menu.Items.Cast<MenuItem>().ToArray();
                 Assert.Equal(new[] { "细", "标准", "粗" }, choices.Select(item => item.Header));
+                Assert.Equal(new[] { 1d, 1.5, 2d }, choices.Select(item =>
+                {
+                    var icon = Assert.IsType<LocalIcon>(item.Icon);
+                    return icon.StrokeWidth * icon.Width / 32;
+                }));
                 Assert.Equal(new[] { false, true, false }, choices.Select(item => item.IsChecked));
                 var plots = panel.GetVisualDescendants().OfType<AnalysisPlotControl>().ToArray();
                 Assert.Equal(multiplePanes ? 2 : 1, plots.Length);

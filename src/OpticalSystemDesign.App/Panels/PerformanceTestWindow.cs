@@ -13,7 +13,7 @@ namespace OpticalSystemDesign.App.Panels;
 internal sealed class PerformanceTestWindow : Window
 {
     private readonly IPerformanceTestService _service;
-    private readonly Button _start = new() { Content = UiLocalization.Text("开始检验") };
+    private readonly Button _start = new() { ContentTemplate = LocalIconLabel.Template("gauge"), Content = UiLocalization.Text("开始检验") };
     private readonly OperationStatusBar _status = new() { IsVisible = false };
     private readonly TextBox _result = new() { IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap };
     private CancellationTokenSource? _run;
@@ -29,7 +29,7 @@ internal sealed class PerformanceTestWindow : Window
         MinHeight = 330;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         _start.Classes.Add("accent");
-        var close = new Button { Content = UiLocalization.Text("关闭") };
+        var close = new Button { ContentTemplate = LocalIconLabel.Template("x"), Content = UiLocalization.Text("关闭") };
         _start.Click += async (_, _) => await RunAsync();
         close.Click += (_, _) => Close();
         Closed += (_, _) =>

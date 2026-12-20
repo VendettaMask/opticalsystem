@@ -1,6 +1,8 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Templates;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.VisualTree;
@@ -12,6 +14,8 @@ namespace OpticalSystemDesign.App.Controls;
 public sealed class LocalIcon : Control
 {
     internal bool UseStrokePalette { get; init; }
+    internal static readonly StyledProperty<ScientificIconPalette?> SurfacePaletteProperty =
+        AvaloniaProperty.Register<LocalIcon, ScientificIconPalette?>("SurfacePalette");
     private TemplatedControl? _colourHost;
     public static readonly StyledProperty<string> IconNameProperty =
         AvaloniaProperty.Register<LocalIcon, string>(nameof(IconName), "circle-question-mark");
@@ -35,7 +39,9 @@ public sealed class LocalIcon : Control
             StrokeProperty,
             StrokeWidthProperty,
             AccentStrokeProperty,
-            DisabledColorProperty);
+            DisabledColorProperty,
+            SurfacePaletteProperty,
+            IsEffectivelyEnabledProperty);
     }
 
     public string IconName
@@ -90,7 +96,8 @@ public sealed class LocalIcon : Control
     private void HostColourChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
     {
         if (e.Property == TemplatedControl.BackgroundProperty || e.Property == TemplatedControl.ForegroundProperty ||
-            e.Property == IsEnabledProperty) InvalidateVisual();
+            e.Property == IsEnabledProperty || e.Property == IsPointerOverProperty ||
+            e.Property == Button.IsPressedProperty || e.Property == MenuItem.IsSelectedProperty) InvalidateVisual();
     }
 
     protected override Size MeasureOverride(Size availableSize) => new(24, 24);
@@ -111,17 +118,7 @@ public sealed class LocalIcon : Control
         if (definition.Artwork is { } artwork)
         {
             var theme = ThemeRegistry.FromActualVariant(ActualThemeVariant);
-            var palette = OnSurfacePalette(theme);
-            if (theme.Palette is { } colours)
-            {
-                if (!IsEffectivelyEnabled || Stroke is ISolidColorBrush disabled && disabled.Color == colours.TextDisabled)
-                    palette = ScientificIconPalette.Monochrome(!IsEffectivelyEnabled && DisabledColor is { } disabledColour
-                        ? disabledColour : colours.TextDisabled);
-                else if (Stroke is ISolidColorBrush foreground &&
-                    (UseStrokePalette || foreground.Color == Colors.White || foreground.Color == colours.TextOnAccent ||
-                     foreground.Color == colours.TextError || foreground.Color == colours.TextWarning || foreground.Color == colours.TextSuccess))
-                    palette = ScientificIconPalette.Monochrome(foreground.Color);
-            }
+            var palette = ResolvePalette(theme);
             artwork.Draw(context, Bounds, palette, StrokeWidth);
             return;
         }
@@ -181,28 +178,60 @@ public sealed class LocalIcon : Control
         }
     }
 
-    private ScientificIconPalette OnSurfacePalette(ThemeDefinition theme)
+    private ScientificIconPalette ResolvePalette(ThemeDefinition theme)
+    {
+        if (theme.Palette is { } colours)
+        {
+            if (!IsEffectivelyEnabled || Stroke is ISolidColorBrush disabled && disabled.Color == colours.TextDisabled)
+                return ScientificIconPalette.Monochrome(!IsEffectivelyEnabled && DisabledColor is { } disabledColour
+                    ? disabledColour : colours.TextDisabled);
+            if (Stroke is ISolidColorBrush foreground)
+            {
+                var ink = foreground.Color;
+                if (UseStrokePalette && AccentStroke is ISolidColorBrush detail)
+                    return ScientificIconPalette.TwoTone(ink, detail.Color);
+                if (ink == colours.TextError || ink == colours.TextWarning || ink == colours.TextSuccess)
+                    return ScientificIconPalette.Monochrome(ink);
+                if (GetValue(SurfacePaletteProperty) is { } surface) return surface;
+                if ((ink == Colors.White || ink == colours.TextOnAccent) && _colourHost?.Classes.Contains("accent") != true)
+                    return ScientificIconPalette.Monochrome(ink);
+            }
+        }
+
+        return OnSurfacePalette(this, theme, Stroke);
+    }
+
+    internal static ScientificIconPalette OnSurfacePalette(Control icon, ThemeDefinition theme, IBrush? strokeBrush)
     {
         var palette = theme.IconPalette;
-        foreach (var host in this.GetVisualAncestors().OfType<Control>())
+        foreach (var host in icon.GetVisualAncestors().OfType<Control>())
         {
             var brush = host switch
             {
                 TemplatedControl control => control.Background,
+                ContentPresenter presenter => presenter.Background,
                 Border border => border.Background,
                 Panel panel => panel.Background,
                 _ => null
             };
-            var point = this.TranslatePoint(new Point(Bounds.Width / 2, Bounds.Height / 2), host) ?? default;
+            if (brush is null) continue;
+            var point = brush is ILinearGradientBrush
+                ? icon.TranslatePoint(new Point(icon.Bounds.Width / 2, icon.Bounds.Height / 2), host) ?? default
+                : default;
             if (!IconBackgroundSampling.TrySample(brush, point, host.Bounds.Size, out var background)) continue;
             if (ScientificIconPalette.Contrast(palette.Signal, background) >= 3) return palette;
+            if (theme.TintedSurfaceIconPalette is { } tinted && tinted.IsReadableOn(background)) return tinted;
+            if (theme.OnAccentIconPalette is { } accent && accent.IsReadableOn(background)) return accent;
+
+            // The presenter paints the button's current state, but the button owns its foreground.
+            var owner = host is ContentPresenter { TemplatedParent: TemplatedControl parent } ? parent : host;
             var candidates = new List<Color>();
-            if (host is TemplatedControl templated && templated.Foreground is ISolidColorBrush foreground) candidates.Add(foreground.Color);
-            if (Stroke is ISolidColorBrush stroke) candidates.Add(stroke.Color);
+            if (owner is TemplatedControl templated && templated.Foreground is ISolidColorBrush foreground) candidates.Add(foreground.Color);
+            if (strokeBrush is ISolidColorBrush stroke) candidates.Add(stroke.Color);
             if (theme.Palette is { } colours)
                 candidates.AddRange(new[] { colours.TextPrimary, colours.TextOnAccent, colours.Surface });
-            if (host.Classes.Contains("theme-emphasized") && this.TryFindResource(
-                Services.ThemeResourceBindings.SectionHeaderEmphasizedForeground, ActualThemeVariant, out var emphasis)
+            if (owner.Classes.Contains("theme-emphasized") && icon.TryFindResource(
+                ThemeResourceBindings.SectionHeaderEmphasizedForeground, icon.ActualThemeVariant, out var emphasis)
                 && emphasis is ISolidColorBrush emphasisInk) candidates.Insert(0, emphasisInk.Color);
             var readable = candidates.FirstOrDefault(colour => ScientificIconPalette.Contrast(colour, background) >= 3);
             return ScientificIconPalette.Contrast(readable, background) >= 3
@@ -214,6 +243,10 @@ public sealed class LocalIcon : Control
 
 public sealed class LocalIconLabel : StackPanel
 {
+    // Keep Button.Content as the original, localizable string, including live status changes.
+    internal static FuncDataTemplate<string> Template(string iconName) =>
+        new((text, _) => new LocalIconLabel(iconName, text ?? ""));
+
     public LocalIconLabel(string iconName, string text, double iconSize = 16)
     {
         Orientation = Avalonia.Layout.Orientation.Horizontal;

@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-20",
+  "platform": "macOS arm64",
+  "build": {
+    "app": "dotnet build src/OpticalSystemDesign.App/OpticalSystemDesign.App.csproj -c Release --no-restore /m:1 /nr:false",
+    "warnings": 0,
+    "errors": 0,
+    "tests": "dotnet build tests/OpticalSystemDesign.Tests/OpticalSystemDesign.Tests.csproj -c Release --no-restore /m:1 /nr:false -p:DesignTimeBuild=true -p:BuildProjectReferences=false -p:SkipCompilerExecution=false",
+    "run": "dotnet test tests/OpticalSystemDesign.Tests/OpticalSystemDesign.Tests.csproj -c Release --no-build --no-restore /m:1 /nr:false --filter 'FullyQualifiedName~ScientificIconTests|FullyQualifiedName~IconThemeIdentityTests|FullyQualifiedName~AnalysisToolbarArtworkTests|FullyQualifiedName~SemanticIconTests|FullyQualifiedName~.SettingsRibbonTests.|FullyQualifiedName~.CompactRibbonTests.|FullyQualifiedName~.LightGradientThemeTests.|FullyQualifiedName~.BlueThemeInteractionTests.|FullyQualifiedName~.ThemeRuntimeTests.|FullyQualifiedName~.IsekaiTypographyPolicyTests.|FullyQualifiedName~.NonSequentialWorkspacePresentationTests.|FullyQualifiedName~.IsekaiRibbonDetailsTests.|FullyQualifiedName~.LumenThemeTests.|FullyQualifiedName~.BlackHoleDarkThemeTests.|FullyQualifiedName~.ThemeResourceTests.|FullyQualifiedName~.AnalysisProgressTests.|FullyQualifiedName~.IsekaiCraftedWorkbenchTests.|FullyQualifiedName~.ContextMenuLocalizationTests.|FullyQualifiedName~.DockMenuLocalizationTests.|FullyQualifiedName~.LensSurfaceContextMenuTests.|FullyQualifiedName~.OperandInsertionMenuTests.|FullyQualifiedName~.FolderLocationsTests.|FullyQualifiedName~.LensScaleWindowTests.|FullyQualifiedName~.MicroOpticsExamplesTests.|FullyQualifiedName~ViewDropdownShowsDirectionsAndTracksTheActualCamera'",
+    "appDllSha256": "448e3a6e1413e34f0e9694d362438a0fd64fe451a8136604b0b2e4f354343928",
+    "captureEnvironment": {
+      "OPTICAL_SECONDARY_ICON_CAPTURE": "headless screenshot directory",
+      "OPTICAL_SYSTEM_DESIGN_SETTINGS_DIRECTORY": "isolated preferences directory"
+    }
+  },
+  "testResults": {
+    "total": 214,
+    "outcomes": {
+      "Passed": 214
+    },
+    "byClass": {
+      "AnalysisProgressTests": 17,
+      "AnalysisToolbarArtworkTests": 8,
+      "BlackHoleDarkThemeTests": 6,
+      "BlueThemeInteractionTests": 13,
+      "CompactRibbonTests": 16,
+      "ContextMenuLocalizationTests": 9,
+      "DockMenuLocalizationTests": 2,
+      "FolderLocationsTests": 5,
+      "IconThemeIdentityTests": 4,
+      "IsekaiCraftedWorkbenchTests": 2,
+      "IsekaiRibbonDetailsTests": 6,
+      "IsekaiTypographyPolicyTests": 11,
+      "LensScaleWindowTests": 7,
+      "LensSurfaceContextMenuTests": 10,
+      "LightGradientThemeTests": 4,
+      "LumenThemeTests": 3,
+      "MicroOpticsExamplesTests": 9,
+      "NonSequentialWorkspacePresentationTests": 2,
+      "OperandInsertionMenuTests": 15,
+      "ScientificIconTests": 21,
+      "SemanticIconTests": 7,
+      "SettingsRibbonTests": 6,
+      "ThemeResourceTests": 12,
+      "ThemeRuntimeTests": 9,
+      "Viewer3DGeometryTests": 10
+    }
+  },
+  "ribbon": {
+    "themes": [
+      "Light",
+      "Dark",
+      "Lumen",
+      "Isekai",
+      "Pixel"
+    ],
+    "tabsPerTheme": 11,
+    "fontSizes": [
+      13,
+      18
+    ],
+    "captureFontSize": 13,
+    "renderScalingPercent": [
+      100,
+      150,
+      200
+    ],
+    "captures": 165
+  },
+  "standaloneDrawings": {
+    "themes": [
+      "Light",
+      "Dark",
+      "Pixel"
+    ],
+    "sizes": [
+      18,
+      24,
+      32
+    ],
+    "total": 2124,
+    "unchanged": 1989,
+    "changed": 135,
+    "changedIds": [
+      "action-accept",
+      "action-add",
+      "action-more",
+      "action-next",
+      "action-previous",
+      "action-recalculate",
+      "action-redo",
+      "action-remove",
+      "action-run",
+      "action-stop",
+      "action-undo",
+      "disclosure-closed",
+      "disclosure-collapse",
+      "disclosure-expand",
+      "view-isometric"
+    ],
+    "historicalSamples": 1989,
+    "historicalPlatformDifferencesBeforeEdit": 143,
+    "ribbonChanges": 36,
+    "popupChanges": 99,
+    "popupChangesOverlappingHistoricalPlatformDifferences": 8
+  },
+  "offlinePackage": {
+    "entries": 2264,
+    "validatedSVGs": 2242,
+    "sha256": "e18b18eea8b8bb35612e82d344434030ba7cb03085aef12c745444299cf2c2c1",
+    "galleryEntries": 252
+  },
+  "retainedImages": {
+    "Dark-0-100.png": "23c77bfd27982113bcfea9c1d9bb0931f8b9557abb9494d7fc9b49cad334b08a",
+    "Dark-view-menu.png": "be48a04d2219658aaec75b4f1f8524bbfc8c82cc499fd3cde01ec2c55140fc73",
+    "Isekai-0-100.png": "42787cd1057cdd51ad7dd527f0c3095dc1e599adf476ef246f787435aac69f12",
+    "Isekai-ribbon-menu-material-analysis.png": "85ee0f187e4543d2bc6678f84b772b728af7405b10da6118b7608515995e0dc7",
+    "Light-0-100.png": "c05225365101cda5147e7ab1d949d9d0924ed2f3c8cd32b2380b7e36f52c3eff",
+    "Light-0-200.png": "ab3e628216859cff36aa551992453ea4f838a81e734fa83b580ff58c15e01ec6",
+    "Light-1-150.png": "808d3b5b9c13b0e8f6fd155c158d1ac84a5f39a53b59d93b2372fb790533e2a6",
+    "Light-3-100.png": "b12493e333dcd8aa1bda07a82831f334b51a6fd67aea76a8a029dbf1f3e0a04c",
+    "Light-3-200.png": "7aac75ae032f02f86ecb46bbf512ac145952a7341e935c0b906a6b368746c03c",
+    "Light-5-100.png": "a9d66c1628b8b4c3c3d33dff45fa07adfdc65e2c71eb5a518eef7803a33ecc2f",
+    "Light-NonSequential.png": "bfabbb6ad136225fbdcb164569c521f932f54f7df031d65ea7dd48c2f5b7e1e7",
+    "Light-examples-150.png": "da46007a87b4c3ca523ac34564f61f98d757224afb660f1c4aa111ed0eb6a0b1",
+    "Light-micro-optics.png": "e127fec5b8286983cb6d804e633d15f71b85744d4e027754708e5130c109908b",
+    "Light-move-window.png": "222040984199aa7d29393f5614e03f617c98adf96ceb33c5238b3b0b830f37d2",
+    "Light-nonsequential-examples.png": "7aa61cb3c7ec74b35d68c44eb2c746b6c4c96fd0ad7e6b432c7b57f3b20e2a0e",
+    "Light-properties.png": "73e97a9d707cedb4b79215d70603e2a4adce7b6da018076a9f1e72aaa752cf60",
+    "Light-ribbon-menu-trace-control.png": "a5e28bac521e8fe60838ffc863774cc88e1228cd707bfa01ed2a685fe8310902",
+    "Light-ribbon-menu-window-layout.png": "0e84867d0bd94e3439863a0c6d8cb92378df5093659c4daf4d54c6e8f095d548",
+    "Light-table-menu.png": "03f0ce5a3c95d696a7b4fd1b0d4b829237f619d05aafd4ba500fd4b8021d8f7f",
+    "Light-tree-menu.png": "4428acd2ad695d256f006b719a26a6df58d591391642ede098d3a27fbeb6a0cb",
+    "Light-view-menu.png": "ca5a7373df78d5852f79d98c21ba91d2e1fa95296f115d357046e8dabd2fe26a",
+    "Lumen-0-100.png": "019fc3ed1a5ac85e88856ee77e4b9b8092614538f98f092fdb0681bf4d0f65d9",
+    "Lumen-ribbon-menu-detector-view.png": "436a59c29146ce2e36c6c7326a5505918d1e43256794b9447971483d77aa1941",
+    "Pixel-0-100.png": "54e1caaf7bfa69c0ec40db1fee07e0151e6f769183ec43df3b94c356af08c0d2",
+    "Pixel-view-menu.png": "addae74f8b10381cb36d6ae085362cfa68c28fa066926af6946e569a8dd331a9",
+    "proposal.png": "bbcd25f542cb94f72e4393726c2af631d8399fb90865363a6636c2f451bde2c6"
+  },
+  "popupChecks": {
+    "menuButtons": [
+      "ribbon-menu-chart-line",
+      "ribbon-menu-chart-no-axes-combined",
+      "ribbon-menu-chart-scatter",
+      "ribbon-menu-chart-spline",
+      "ribbon-menu-circle-dot",
+      "ribbon-menu-coating-stack",
+      "ribbon-menu-detector-view",
+      "ribbon-menu-export",
+      "ribbon-menu-file-text",
+      "ribbon-menu-focus",
+      "ribbon-menu-image",
+      "ribbon-menu-import",
+      "ribbon-menu-layout-3d",
+      "ribbon-menu-material-analysis",
+      "ribbon-menu-polarization-settings",
+      "ribbon-menu-ray-database",
+      "ribbon-menu-ray-path-analysis",
+      "ribbon-menu-ray-single-trace",
+      "ribbon-menu-surface-sag",
+      "ribbon-menu-trace-control",
+      "ribbon-menu-waves-horizontal",
+      "ribbon-menu-window-layout"
+    ],
+    "themes": [
+      "Light",
+      "Dark",
+      "Lumen",
+      "Isekai",
+      "Pixel"
+    ],
+    "examplesScalingPercent": [
+      100,
+      150,
+      200
+    ],
+    "separateInkDrawingsPerTheme": 248,
+    "semantic": 236,
+    "additionalWindowGlyphs": 12,
+    "primaryButtonStates": [
+      "idle",
+      "hover",
+      "pressed",
+      "disabled",
+      "enabled"
+    ]
+  }
+}

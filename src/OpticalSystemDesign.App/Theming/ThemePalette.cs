@@ -58,6 +58,16 @@ internal sealed record ThemePalette(
     Color SceneOrientationFill,
     Color SceneOrientationBorder)
 {
+    // Shared by standalone theme dictionaries and the live application's progress controls.
+    internal Color TaskSurface { get; init; } = Color.Parse("#112D4B");
+    internal Color TaskSignal { get; init; } = TextAccent;
+
+    internal void AddTaskBrushes(IResourceDictionary resources)
+    {
+        resources[ThemeResourceBindings.TaskSurface] = Brush(TaskSurface);
+        resources[ThemeResourceBindings.TaskSignal] = Brush(TaskSignal);
+    }
+
     public static ThemePalette Light { get; } = new(
         Surface: BlueThemeTokens.Surface,
         SubtleSurface: BlueThemeTokens.Surface,
@@ -108,7 +118,10 @@ internal sealed record ThemePalette(
         SceneLensEdge: Color.FromRgb(60, 113, 155),
         SceneTarget: Color.FromRgb(83, 133, 181),
         SceneOrientationFill: Color.FromArgb(214, 255, 255, 255),
-        SceneOrientationBorder: Color.FromRgb(120, 166, 205));
+        SceneOrientationBorder: Color.FromRgb(120, 166, 205))
+    {
+        TaskSignal = Color.Parse("#54E0F4")
+    };
 
     public static ThemePalette DarkOpticStudio { get; } = new(
         Surface: Color.FromRgb(28, 32, 38),
@@ -275,6 +288,7 @@ internal sealed record ThemePalette(
             [ThemeResourceBindings.SceneOrientationFill] = Brush(SceneOrientationFill),
             [ThemeResourceBindings.SceneOrientationBorder] = Brush(SceneOrientationBorder)
         };
+        AddTaskBrushes(resources);
         if (BrandAssets.TryLoadCompanyLogoImage(TextPrimary) is { } companyLogo)
             resources[ThemeAssetBindings.CompanyLogo] = companyLogo;
 

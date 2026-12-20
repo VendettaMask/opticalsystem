@@ -60,5 +60,48 @@
       "muted": "#2F5169",
       "border": "#17324D"
     }
-  ]
+  ],
+  "tintedSurface": {
+    "key": "LightOnTint",
+    "name": "普通 · 浅蓝底",
+    "structure": "#4C6279",
+    "signal": "#005BC7",
+    "secondary": "#006F76",
+    "surface": "#B4D9FC",
+    "text": "#14324F",
+    "muted": "#334E68",
+    "border": "#90B4D3"
+  },
+  "isekaiPaper": {
+    "structure": "#23180E",
+    "signal": "#76391C",
+    "secondary": "#3D502F"
+  },
+  "onAccent": {
+    "Light": {
+      "structure": "#FFFFFF",
+      "signal": "#92EDFF",
+      "secondary": "#BBF9D6"
+    },
+    "Dark": {
+      "structure": "#160D08",
+      "signal": "#5C2915",
+      "secondary": "#333D2B"
+    },
+    "Isekai": {
+      "structure": "#23180E",
+      "signal": "#4B1306",
+      "secondary": "#15270D"
+    },
+    "Pixel": {
+      "structure": "#0B2239",
+      "signal": "#47081A",
+      "secondary": "#071F23"
+    },
+    "Lumen": {
+      "structure": "#081216",
+      "signal": "#074555",
+      "secondary": "#56370D"
+    }
+  }
 }

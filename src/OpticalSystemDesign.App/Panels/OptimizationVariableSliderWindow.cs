@@ -60,6 +60,7 @@ public sealed class OptimizationVariableSliderWindow : Window
 
         var applyButton = new Button
         {
+            ContentTemplate = LocalIconLabel.Template("action-accept"),
             Content = "应用",
             MinWidth = 88
         };
@@ -67,6 +68,7 @@ public sealed class OptimizationVariableSliderWindow : Window
         applyButton.Click += (_, _) => ApplyValue(_slider.Value);
         var resetButton = new Button
         {
+            ContentTemplate = LocalIconLabel.Template("action-undo"),
             Content = "恢复初值",
             MinWidth = 88
         };
@@ -80,6 +82,7 @@ public sealed class OptimizationVariableSliderWindow : Window
         };
         var closeButton = new Button
         {
+            ContentTemplate = LocalIconLabel.Template("x"),
             Content = "关闭",
             MinWidth = 88
         };

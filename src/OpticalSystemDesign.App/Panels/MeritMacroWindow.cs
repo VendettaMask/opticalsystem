@@ -40,12 +40,12 @@ public sealed class MeritMacroWindow : Window
         AutomationProperties.SetName(_source, "宏源码"); AutomationProperties.SetName(_number, "宏编号");
         ScrollViewer.SetHorizontalScrollBarVisibility(_source, Avalonia.Controls.Primitives.ScrollBarVisibility.Auto);
         ScrollViewer.SetVerticalScrollBarVisibility(_source, Avalonia.Controls.Primitives.ScrollBarVisibility.Auto);
-        var import = new Button { Content = "载入 ZPL 文件" }; import.Click += async (_, _) => await ImportAsync();
-        var apply = new Button { Name = "MeritMacroApply", Content = "应用", MinWidth = 80 }; apply.Classes.Add("accent"); apply.Click += (_, _) => ApplyDraft();
-        var remove = new Button { Content = "移除已存宏" }; remove.Click += (_, _) => RemoveSaved();
-        var reload = new Button { Name = "MeritMacroReload", Content = "还原" }; reload.Click += (_, _) => { _drafts.Remove(_selectedNumber); LoadSelected(); };
-        var close = new Button { Content = "关闭", MinWidth = 80 }; close.Click += (_, _) => Close();
-        var preview = new Button { Name = "MeritMacroPreview", Content = "检查运行（传入值为 0）" }; preview.Click += async (_, _) => await PreviewAsync();
+        var import = new Button { ContentTemplate = LocalIconLabel.Template("file-import"), Content = "载入 ZPL 文件" }; import.Click += async (_, _) => await ImportAsync();
+        var apply = new Button { ContentTemplate = LocalIconLabel.Template("action-accept"), Name = "MeritMacroApply", Content = "应用", MinWidth = 80 }; apply.Classes.Add("accent"); apply.Click += (_, _) => ApplyDraft();
+        var remove = new Button { ContentTemplate = LocalIconLabel.Template("action-delete"), Content = "移除已存宏" }; remove.Click += (_, _) => RemoveSaved();
+        var reload = new Button { ContentTemplate = LocalIconLabel.Template("action-undo"), Name = "MeritMacroReload", Content = "还原" }; reload.Click += (_, _) => { _drafts.Remove(_selectedNumber); LoadSelected(); };
+        var close = new Button { ContentTemplate = LocalIconLabel.Template("x"), Content = "关闭", MinWidth = 80 }; close.Click += (_, _) => Close();
+        var preview = new Button { ContentTemplate = LocalIconLabel.Template("action-run"), Name = "MeritMacroPreview", Content = "检查运行（传入值为 0）" }; preview.Click += async (_, _) => await PreviewAsync();
         var header = new StackPanel
         {
             Spacing = 8,

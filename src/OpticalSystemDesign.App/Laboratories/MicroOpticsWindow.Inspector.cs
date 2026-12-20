@@ -538,6 +538,7 @@ internal sealed partial class MicroOpticsWindow
             {
                 var angles = new Button
                 {
+                    ContentTemplate = LocalIconLabel.Template("detector-view"),
                     Name = "nano-show-angles",
                     Content = Text("角度探测"),
                     HorizontalAlignment = HorizontalAlignment.Center,
@@ -550,6 +551,7 @@ internal sealed partial class MicroOpticsWindow
         if (_readInspector == null) return;
         var apply = new Button
         {
+            ContentTemplate = LocalIconLabel.Template("action-accept"),
             Name = "nano-apply",
             Content = Text("应用"),
             Classes = { "accent" },

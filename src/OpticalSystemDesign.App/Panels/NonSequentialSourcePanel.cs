@@ -19,7 +19,7 @@ internal sealed class NonSequentialSourcePanel : UserControl
     internal NonSequentialSourcePanel(NonSequentialDocumentDto document, INonSequentialDocumentService service, IOpticalDocumentService? documents, IVisualizationService? visualization)
     {
         var source = Source = document.ZemaxSource!;
-        var import = new Button { Content = "导入 Zemax NSC" };
+        var import = new Button { ContentTemplate = LocalIconLabel.Template("file-import"), Content = "导入 Zemax NSC" };
         import.Click += async (_, _) =>
         {
             if (TopLevel.GetTopLevel(this) is not Window owner) return;
@@ -27,7 +27,7 @@ internal sealed class NonSequentialSourcePanel : UserControl
             try { await NonSequentialFileImport.PickAndImportAsync(owner, service); }
             finally { import.IsEnabled = true; }
         };
-        var undo = new Button { Content = "撤销", IsEnabled = documents?.GetSnapshot().CanUndo == true };
+        var undo = new Button { ContentTemplate = LocalIconLabel.Template("action-undo"), Content = "撤销", IsEnabled = documents?.GetSnapshot().CanUndo == true };
         undo.Click += (_, _) => documents?.Undo();
 
         var table = new DataGrid
@@ -63,7 +63,7 @@ internal sealed class NonSequentialSourcePanel : UserControl
             DisplayMemberBinding = new Binding(nameof(ZemaxNscNumericCell.Label))
         };
         var value = new TextBox { Name = "nsc-source-value", MinWidth = 110 };
-        var apply = new Button { Name = "nsc-source-apply", Content = "应用" };
+        var apply = new Button { ContentTemplate = LocalIconLabel.Template("action-accept"), Name = "nsc-source-apply", Content = "应用" };
         var error = new TextBlock { TextWrapping = TextWrapping.Wrap };
         parameter.SelectionChanged += (_, _) =>
         {

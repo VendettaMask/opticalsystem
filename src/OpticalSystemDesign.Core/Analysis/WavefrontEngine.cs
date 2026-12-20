@@ -182,11 +182,7 @@ public static partial class WavefrontEngine
             aimAtStop, referenceWavelength, null, allowGeometricReference, useSystemFocalReference);
     }
 
-    internal static WavefrontResult GenerateChiefRayGrid(
-        Optic optic, (double Hx, double Hy) field, Wavelength wavelength,
-        PupilGridSpecification grid, bool aimAtStop, Wavelength? referenceWavelength,
-        WavefrontReferenceSphere? referenceSphere, bool allowGeometricReference = false,
-        bool useSystemFocalReference = true)
+    internal static List<PupilSample> CreatePupilSamples(PupilGridSpecification grid)
     {
         var pupilSamples = new List<PupilSample>();
         for (var row = 0; row < grid.SampleCount; row++)
@@ -201,14 +197,42 @@ public static partial class WavefrontEngine
                 }
             }
         }
+        return pupilSamples;
+    }
+
+    internal static WavefrontResult GenerateChiefRayGrid(
+        Optic optic, (double Hx, double Hy) field, Wavelength wavelength,
+        PupilGridSpecification grid, bool aimAtStop, Wavelength? referenceWavelength,
+        WavefrontReferenceSphere? referenceSphere, bool allowGeometricReference = false,
+#if OPTICAL_APPLE_METAL
+        bool useSystemFocalReference = true, bool transientSpectrum = false)
+#else
+        bool useSystemFocalReference = true)
+#endif
+    {
+        var pupilSamples =
+#if OPTICAL_APPLE_METAL
+            MetalAnalysisDevice.MtfNodes(optic, grid) ??
+#endif
+            CreatePupilSamples(grid);
 
         return GenerateChiefRay(optic, field, wavelength, pupilSamples, aimAtStop,
             referenceWavelength: referenceWavelength, referenceSphere: referenceSphere,
             useCachedFftStopMap: grid.UseCachedFftStopMap && grid.SampleCount >= 32,
-            allowGeometricReference: allowGeometricReference, useSystemFocalReference: useSystemFocalReference) with
+            allowGeometricReference: allowGeometricReference, useSystemFocalReference: useSystemFocalReference,
+#if OPTICAL_APPLE_METAL
+            projectForSpectrum: transientSpectrum && MetalAnalysisDevice.UseCurrentSchedule,
+#endif
+            scalarGrid: !useSystemFocalReference && allowGeometricReference ? grid : null) with
         {
             PupilGrid = grid,
-            SourceIdentity = PupilSourceIdentity.Capture(optic)
+            SourceIdentity =
+#if OPTICAL_APPLE_METAL
+                // A transient wavefront is consumed here and cannot be
+                // supplied as a prepared input to any subsequent analysis.
+                transientSpectrum ? null :
+#endif
+                PupilSourceIdentity.Capture(optic)
         };
     }
 
@@ -327,7 +351,11 @@ public static partial class WavefrontEngine
         bool allowGeometricReference = false,
         bool phaseInclusiveAfocalReference = true,
         bool useSystemFocalReference = true,
-        bool allowEmptyGeometricPupil = false, bool keepGeometricSupport = false)
+        bool allowEmptyGeometricPupil = false, bool keepGeometricSupport = false,
+#if OPTICAL_APPLE_METAL
+        bool projectForSpectrum = false,
+#endif
+        PupilGridSpecification? scalarGrid = null)
     {
         var chiefBundle = optic.SequentialRayTracer.RayGenerator.GenerateGeneric(
             field.Hx,
@@ -405,13 +433,56 @@ public static partial class WavefrontEngine
             };
         }
         var radius = sphere?.Radius ?? 0;
-        double ImagePath(RayTraceSample ray) => sphere is null ? 0 : ImageToReferenceSphere(
-            ray, sphere.CenterX, sphere.CenterY, sphere.CenterZ,
+        double ImagePath(Vector3D position, Vector3D direction) => sphere is null ? 0 : ImageToReferenceSphere(
+            position, direction, sphere.CenterX, sphere.CenterY, sphere.CenterZ,
             sphere.IsVirtual ? -radius : radius, imageIndex);
-        var chiefImagePath = ImagePath(chief);
+        var chiefImagePath = ImagePath(chief.Position, chief.Direction);
         var referenceOpticalPath = (chief.PhaseInclusiveOpticalPathLength ?? chief.CumulativeOpticalPathLength) - chiefImagePath;
 
         var generator = optic.SequentialRayTracer.RayGenerator;
+#if OPTICAL_APPLE_METAL
+        if (scalarGrid is not null && !(aimAtStop && useCachedFftStopMap) && !geometricReferenceUsed && !usePolarization
+            && !keepGeometricSupport && chiefBundle.Rays[0].Direction.Z > 0
+            && MetalAnalysisDevice.TryTracePupil(optic, field, wavelength, scalarGrid, pupilSamples, aimAtStop) is { } traced)
+        {
+            var launch = LaunchTiltDirection(optic, field, aimAtStop);
+            bool useIncidentPlane = aimAtStop && ObjectConjugate.IsInfinite(optic.SurfaceGroup.Items[0]);
+            var pupilRadius = optic.Paraxial.EstimateEntrancePupilDiameter() / 2;
+            var transform = generator.GetPupilVignetting(field.Hx, field.Hy);
+            var center = transform.Transform(0, 0);
+            double Tilt(int i) => useIncidentPlane
+                ? Dot(traced[i].Origin - chiefBundle.Rays[0].Origin, chiefBundle.Rays[0].Direction)
+                : EntrancePupilPhasePath(launch, pupilRadius, transform.Transform(pupilSamples[i].X, pupilSamples[i].Y), center);
+            WavefrontSample Materialize(int i)
+            {
+                var point = pupilSamples[i];
+                ref readonly var hit = ref traced[i];
+                return hit.Intensity <= 0 ? new(point.X, point.Y, 0, 0, 0, 0, 0)
+                    : Project(point, hit.Position, hit.Direction, hit.Path, Tilt(i), hit.Intensity, hit.Launch, false);
+            }
+            // This view lives only until the current, unobserved scalar plane
+            // is assembled. Its fallback can still materialize every property.
+            if (projectForSpectrum)
+            {
+                double Phase(int i)
+                {
+                    ref readonly var hit = ref traced[i];
+                    return ProjectPhase(hit.Path, ImagePath(hit.Position, hit.Direction), Tilt(i));
+                }
+                var projected = new ProjectedPupil(pupilSamples, traced, Phase, Materialize);
+                return Complete(projected, projected.Blocked);
+            }
+            var nodes = new WavefrontSample[traced.Length];
+            int lost = 0;
+            for (int i = 0; i < traced.Length; i++)
+            {
+                if ((i & 4095) == 0) Services.ComputationCancellation.ThrowIfCancellationRequested();
+                nodes[i] = Materialize(i);
+                if (traced[i].Intensity <= 0) lost++;
+            }
+            return Complete(nodes, lost);
+        }
+#endif
         var bundle = useCachedFftStopMap && aimAtStop
             && generator.TryGenerateCachedFftPupil(field.Hx, field.Hy, wavelength.Micrometers,
                 pupilSamples, out var cachedBundle) ? cachedBundle!
@@ -455,7 +526,6 @@ public static partial class WavefrontEngine
                 continue;
             }
 
-            var imagePath = ImagePath(ray);
             var tilt = EntrancePupilPhasePath((ux, uy), entrancePupilRadius,
                 vignetting.Transform(pupil.X, pupil.Y), chiefPupil);
             if (ObjectConjugate.IsInfinite(optic.SurfaceGroup.Items.FirstOrDefault())
@@ -468,10 +538,6 @@ public static partial class WavefrontEngine
                 tilt = Dot(bundle.Rays[index].Origin - chiefBundle.Rays[0].Origin,
                     chiefBundle.Rays[0].Direction);
             }
-            var opticalPath = (ray.PhaseInclusiveOpticalPathLength ?? ray.CumulativeOpticalPathLength) - imagePath + tilt;
-            var opdWaves = (referenceOpticalPath - opticalPath) / (wavelength.Micrometers * 1e-3);
-            var t = imageIndex <= 1e-30 ? 0 : imagePath / imageIndex;
-            var pupilPosition = ray.Position - (ray.Direction * t);
             var geometryOnly = keepGeometricSupport && bundle.Rays[index].Intensity == 0;
             var intensity = geometryOnly ? 0 : ray.Intensity;
             if (intensity <= 0)
@@ -479,7 +545,29 @@ public static partial class WavefrontEngine
                 vignetted++;
             }
 
-            samples.Add(new WavefrontSample(
+            samples.Add(Project(pupil, ray.Position, ray.Direction,
+                ray.PhaseInclusiveOpticalPathLength ?? ray.CumulativeOpticalPathLength, tilt,
+                intensity, bundle.Rays[index].Intensity, geometryOnly && ray.Vignetted));
+        }
+        return Complete(samples, vignetted);
+
+#if OPTICAL_APPLE_METAL
+        double ProjectPhase(double path, double imagePath, double tilt) =>
+            (referenceOpticalPath - (path - imagePath + tilt)) / (wavelength.Micrometers * 1e-3);
+#endif
+        WavefrontSample Project(PupilSample pupil, Vector3D position, Vector3D direction, double path,
+            double tilt, double intensity, double launchPower, bool omitDirection)
+        {
+            var imagePath = ImagePath(position, direction);
+#if OPTICAL_APPLE_METAL
+            var opdWaves = ProjectPhase(path, imagePath, tilt);
+#else
+            var opticalPath = path - imagePath + tilt;
+            var opdWaves = (referenceOpticalPath - opticalPath) / (wavelength.Micrometers * 1e-3);
+#endif
+            var t = imageIndex <= 1e-30 ? 0 : imagePath / imageIndex;
+            var pupilPosition = position - (direction * t);
+            return new WavefrontSample(
                 pupil.X,
                 pupil.Y,
                 pupilPosition.X,
@@ -487,11 +575,11 @@ public static partial class WavefrontEngine
                 pupilPosition.Z,
                 opdWaves,
                 intensity,
-                ray.Direction.Z)
-            { LaunchIntensity = bundle.Rays[index].Intensity, ImageDirection = geometryOnly && ray.Vignetted ? null : ray.Direction });
+                direction.Z)
+            { LaunchIntensity = launchPower, ImageDirection = omitDirection ? null : direction };
         }
 
-        return new WavefrontResult(
+        WavefrontResult Complete(IReadOnlyList<WavefrontSample> samples, int vignetted) => new WavefrontResult(
             samples,
             radius,
             referenceOpticalPath,
@@ -737,15 +825,15 @@ public static partial class WavefrontEngine
     }
 
     private static double ImageToReferenceSphere(
-        RayTraceSample ray,
+        Vector3D position, Vector3D imageDirection,
         double centerX,
         double centerY,
         double centerZ,
         double radius,
         double imageIndex)
     {
-        var direction = ray.Direction * -1;
-        var relative = ray.Position - new Vector3D(centerX, centerY, centerZ);
+        var direction = imageDirection * -1;
+        var relative = position - new Vector3D(centerX, centerY, centerZ);
         var a = Dot(direction, direction);
         var b = 2 * Dot(direction, relative);
         var c = Dot(relative, relative) - (radius * radius);

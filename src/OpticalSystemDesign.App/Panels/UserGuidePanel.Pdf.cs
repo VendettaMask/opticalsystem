@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Platform.Storage;
+using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
 
 namespace OpticalSystemDesign.App.Panels;
@@ -9,7 +10,7 @@ namespace OpticalSystemDesign.App.Panels;
 public sealed partial class UserGuidePanel
 {
     private readonly Button _pdfExport = new() { Name = "UserGuideExportPdf", Content = "PDF" };
-    private readonly Button _pdfCancel = new() { Name = "UserGuideCancelPdf", IsVisible = false };
+    private readonly Button _pdfCancel = new() { ContentTemplate = LocalIconLabel.Template("action-stop"), Name = "UserGuideCancelPdf", IsVisible = false };
     private readonly TextBlock _pdfStatus = new() { Name = "UserGuidePdfStatus", TextWrapping = Avalonia.Media.TextWrapping.Wrap, MaxWidth = 250, FontSize = DisplayTypography.BodySmall };
     private CancellationTokenSource? _pdfCancellation;
     private bool _pdfPicking;
@@ -17,10 +18,20 @@ public sealed partial class UserGuidePanel
     {
         _pdfExport.Click += (_, _) =>
         {
+            // This popup opens exclusively from the guide toolbar's More button.
             var menu = new ContextMenu();
             foreach (var scope in Enum.GetValues<UserGuidePdfScope>())
             {
-                var item = new MenuItem { IsEnabled = scope != UserGuidePdfScope.CurrentChapter || _selectedChapterId is not null };
+                var item = new MenuItem
+                {
+                    Icon = DropDownIcons.Create(scope switch
+                    {
+                        UserGuidePdfScope.CurrentChapter => "file-export-text",
+                        UserGuidePdfScope.Calculations => "calculator",
+                        _ => "user-guide"
+                    }),
+                    IsEnabled = scope != UserGuidePdfScope.CurrentChapter || _selectedChapterId is not null
+                };
                 UiLocalization.BindLanguage(item, () => item.Header = PdfScopeText(scope));
                 item.Click += async (_, _) => await ExportPdfAsync(scope);
                 menu.Items.Add(item);

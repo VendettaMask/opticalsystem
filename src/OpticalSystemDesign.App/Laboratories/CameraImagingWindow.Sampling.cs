@@ -11,8 +11,8 @@ namespace OpticalSystemDesign.App.Laboratories;
 public sealed partial class CameraImagingWindow
 {
     private readonly ComboBox _samplingAxis = Choice("camera-sampling-axis", "瞳面加密", "场景加密", "像元加密", "窗口扩大", "保护带扩大");
-    private readonly Button _checkSampling = new() { Name = "camera-check-sampling", Content = "检查本项", Classes = { "accent" } };
-    private readonly Button _exportSampling = new() { Name = "camera-export-sampling", Content = "导出采样报告" };
+    private readonly Button _checkSampling = new() { ContentTemplate = LocalIconLabel.Template("action-search"), Name = "camera-check-sampling", Content = "检查本项", Classes = { "accent" } };
+    private readonly Button _exportSampling = new() { ContentTemplate = LocalIconLabel.Template("file-export-report"), Name = "camera-export-sampling", Content = "导出采样报告" };
     private readonly TextBlock _samplingInfo = new() { Name = "camera-sampling-info", TextWrapping = TextWrapping.Wrap, Margin = new(12) };
     private CameraSamplingReport? _samplingReport;
     private bool _samplingBusy;
