@@ -54,17 +54,17 @@ await session.Dispatch(async () =>
         window.SetRenderScaling(2);
         Tick(window);
         var viewer = panels.Factory.OpenDocuments().Single(d => d.Id == WorkspaceDockFactory.Viewer2DDocumentId);
-        panels.Factory.SetActiveDockable(viewer);
-        Tick(window);
-        panels.TileAllWindows();
-        Tick(window);
-        // Resize the real MDI documents, as a user can with the product's handles.
-        // Give the prescription enough width to show the material column.
+        // Give each page its own document group and let the viewer measure its final pane.
         var dock = panels.Factory.PrimaryDocumentDock!;
-        dock.GetVisibleBounds(out _, out _, out var availableWidth, out var availableHeight);
-        var lens = panels.Factory.OpenDocuments().Single(d => d.Id == WorkspaceDockFactory.LensDocumentId);
-        ((IMdiDocument)lens).MdiBounds = new DockRect(0, 0, availableWidth * 0.60, availableHeight);
-        ((IMdiDocument)viewer).MdiBounds = new DockRect(availableWidth * 0.60, 0, availableWidth * 0.40, availableHeight);
+        var right = panels.Factory.CreateDocumentDock();
+        right.Id = "readme-layout";
+        right.VisibleDockables = panels.Factory.CreateList<IDockable>();
+        panels.Factory.SplitToDock(dock, right, DockOperation.Right);
+        panels.Factory.MoveDockable(dock, right, viewer, null);
+        dock.Proportion = 0.60;
+        right.Proportion = 0.40;
+        panels.Factory.SetActiveDockable(viewer);
+        panels.Factory.SetFocusedDockable(right, viewer);
         Tick(window);
         var deadline = DateTime.UtcNow.AddSeconds(30);
         OpticSceneControl? scene = null;

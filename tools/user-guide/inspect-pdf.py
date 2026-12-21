@@ -70,8 +70,19 @@ for language, column in [('zh-CN', 1), ('en-US', 2), ('ja-JP', 3)]:
     previews = []
     changed_headings = [['FFT 采样策略与收敛', 'FFT sampling policies and convergence', 'FFT サンプリング方針と収束'][column - 1]]
     changed_headings.append(['无焦像方的单位', 'Afocal image-space units', 'アフォーカル像空間の単位'][column - 1])
+    changed_headings.extend(group[column - 1] for group in [
+        ['FFT 与计算设备', 'FFT and compute devices', 'FFT と計算デバイス'],
+        ['周期结构的收敛检查', 'Convergence of periodic structures', '周期構造の収束確認'],
+        ['杂散光的分组功率', 'Stray light by source', '迷光源別のパワー']])
     if args.kind == 'complete':
         changed_headings.extend(group[column - 1] for group in [
+            ['主题、语言与字号', 'Theme, language and text size', 'テーマ、言語、文字サイズ'],
+            ['非序列示例', 'Non-sequential examples', 'ノンシーケンシャルのサンプル'],
+            ['查看计算进度', 'Monitoring a calculation', '計算の進行状況'],
+            ['批量编辑操作数', 'Editing multiple operands', 'オペランドの一括編集'],
+            ['光机与杂散光', 'Optomechanics and stray light', '光学機構と迷光'],
+            ['微纳光学设计', 'Micro/Nano Optics', 'マイクロ・ナノ光学設計'],
+            ['窄窗口与隐藏标签', 'Narrow windows and hidden tabs', '狭いウィンドウと隠れたタブ'],
             ['镜头缩放与长度单位', 'Scale Lens and length units', 'レンズのスケーリングと長さ単位'],
             ['表面绘图与行颜色', 'Surface drawing and row colors', '面の描画と行の色'],
             ['玻璃公式与 Nd/Vd 重算', 'Glass formulas and Nd/Vd calculation', 'ガラスの分散式と Nd/Vd 再計算']])

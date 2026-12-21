@@ -1,20 +1,20 @@
-# 初始结构与镀膜设计：统一产品交付（2026-10-13）
+# 内置实验室与统一交付
 
 ## 固定产品约束
 
-按用户要求，两个实验室不是独立软件，而是 Optical System Design 的必装内置模块。标准安装一次包含全部功能，不提供模块勾选、不要求补装、不提示寻找外部程序。独立进程方案已撤销，不属于可保留架构。
+实验室随 Optical System Design 安装、更新、修复和卸载。用户从主程序打开各工作区，无需选装组件或另找启动程序。
 
-主程序通过“实验室 → AI 初始结构 / 光学镀膜设计”创建同进程、同程序集的受主窗口管理的工作区。重复打开复用原窗口；退出主程序统一等待/关闭。未保存工程的保存、放弃、取消保护保留，这不是模块安装提示。
+“实验室”菜单现有六个工作区。初始结构、镀膜设计、相机成像和光学装调通过专用库交付。光机与杂散光、微纳光学设计的专用源码由 Application 编译。详见[架构分工](ARCHITECTURE.md#内置实验室)。
 
 ## 实现与维护入口
 
 - UI 已移到 `src/OpticalSystemDesign.App/Laboratories/InitialStructure` 与 `CoatingDesign`，使用主程序主题、字体、进度状态与可用性说明。
-- `IntegratedLaboratories` 管理窗口；`ProductModules` 在启动和安装验证时确认两个内置窗口及五个内部模块库。缺失模块必须受控退出，不能回退搜索开发机目录。
+- `IntegratedLaboratories` 管理初始结构与镀膜窗口。[安装包验证脚本](../scripts/verify-built-in-package.ps1)检查 InitialStructure、CoatingDesign、CameraImaging 和 OpticalAssembly 四个同进程模块及七个库。缺失模块时受控退出。
 - `src/OpticalSystemDesign.Modules` 是内部类库，转换共享 Core 结果到 Application 的场景/曲线 DTO；App 仍不直接引用 Core。数值公式、搜索算法和冻结目标没有改变。
 - `labs/` 只保留领域库、持久化、测试、基准工具和历史证据。原两个 App 项目、独立解决方案、启动器和 `Run-CoatingDesign` 脚本已移除，历史可从 Git 恢复；用户文件没有删除。
-- 根解决方案统一构建 19 个项目。CI 使用根解决方案还原、构建、格式检查和依赖审计，并运行两个内置模块的测试；不再维护独立产品构建。
+- [根解决方案](../OpticalSystemDesign.slnx)包含 23 个项目。开发命令和普通 CI 的验证范围由[构建发布指南](BUILD_AND_RELEASE.md)维护。
 
-安装与修复必需的内部类库：`OpticalSystemDesign.Modules.dll`、`OpticalSystemDesign.InitialStructure.Contracts.dll`、`OpticalSystemDesign.InitialStructure.Engine.dll`、`OpticalSystemDesign.InitialStructure.Persistence.dll`、`OpticalSystemDesign.CoatingDesign.Engine.dll`。镀膜的两份 MIT 许可及材料来源声明随主程序发布到 `Licenses/`。
+安装与修复必需的内部类库：`OpticalSystemDesign.Modules.dll`、`OpticalSystemDesign.InitialStructure.Contracts.dll`、`OpticalSystemDesign.InitialStructure.Engine.dll`、`OpticalSystemDesign.InitialStructure.Persistence.dll`、`OpticalSystemDesign.CoatingDesign.Engine.dll`、`OpticalSystemDesign.CameraImaging.Engine.dll`、`OpticalSystemDesign.OpticalAssembly.Engine.dll`。镀膜的两份 MIT 许可及材料来源声明随主程序发布到 `Licenses/`。
 
 ```powershell
 dotnet build OpticalSystemDesign.slnx -c Release
@@ -27,6 +27,8 @@ dotnet run --project src/OpticalSystemDesign.App/OpticalSystemDesign.App.csproj 
 镀膜示例批处理并入唯一主程序：`--batch-coating-examples <目录>` 与 `--batch-coating-daily-examples <目录>`。初始结构记录仍使用原用户目录，镀膜实验仍保持原 `.coating.json` 格式和编辑状态，不隐式改写当前镜头。
 
 ## 验证范围
+
+下述 2026-10-13 记录只覆盖当时的初始结构与镀膜交付。当前包的验证结果应根据实际构建来源和发布任务判断。
 
 本次以默认输出构建，根解决方案 Debug/Release 均为零警告、零错误，锁定还原通过；本次迁移/新增文件的空白格式检查和 `git diff --check` 通过。保留失败尝试及后续修正的 TRX。模块集成回归、原生发布包检查、真实隔离安装检查分别计数，不能相加为“全仓通过”。
 

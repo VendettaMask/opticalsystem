@@ -32,17 +32,26 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/2026-10-27/workbench-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/2026-10-27/workbench-light.png" />
-    <img src="docs/assets/readme/2026-10-27/workbench-light.png" alt="Optical System Design 主窗口中的变焦镜头数据、二维布局与系统选项" width="1120" />
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/2026-12-21/workbench-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/2026-12-21/workbench-light.png" />
+    <img src="docs/assets/readme/2026-12-21/workbench-light.png" alt="Optical System Design 主窗口中的变焦镜头数据、二维布局与系统选项" width="1120" />
   </picture>
 </p>
 
 <p align="center">
-  <sub>2026 年 10 月的工作台截图，展示内置变焦镜头示例的镜头数据、二维布局和系统选项。</sub>
+  <sub>2026 年 12 月 21 日的工作台实图。内置变焦镜头的镜头数据与二维布局并排显示。</sub>
 </p>
 
 ---
+
+## 当前源码中的变化
+
+以下功能以 12 月 21 日的源码为准。使用安装包时，可在 **帮助 → 关于** 查看构建来源，再对照[版本记录](packaging/windows/RELEASE_NOTES.md)。
+
+- **在 Apple 芯片 Mac 上运行 FFT 分析。** 在“设置 → 计算设置”开启自动使用 GPU。追迹与变换可分别选择设备，完成后在 PSF 或 MTF 的状态栏确认是否实际使用 GPU。[调度条件与实测](docs/RAY_TRACING_PERFORMANCE.md)
+- **比较局部优化算法。** 从同一处方开始，设置内核上限，比较函数评价次数、最终评价值和停止原因。自动模式按收敛情况停止，最多迭代 1,000 次。[操作步骤](docs/USER_GUIDE.md#局部优化)
+- **复核窄共振。** 把起止波长设为同一个数，即可用逐波长 Bloch FDTD 复查单点。分别改变网格和记录时长，再检查 RCWA 对傅里叶阶数的敏感性。[收敛检查](docs/USER_GUIDE.md#微纳光学设计)
+- **在窄窗口中工作。** 用箭头查看其余命令，用“更多”选择隐藏标签。计算期间可收起进度卡，对照上一次结果。[工作区操作](docs/USER_GUIDE.md#工作区显示与导出)
 
 ## 12 月 19 日测试版新功能
 
@@ -59,11 +68,11 @@
 
 镜头编辑器、二维和三维布局及分析页支持停靠、分栏与浮动。**实验室** 菜单提供 AI 初始结构、光学镀膜设计、相机成像仿真、光学装调、[光机与杂散光](docs/USER_GUIDE.md#光机与杂散光实验室)和[微纳光学设计](docs/USER_GUIDE.md#微纳光学设计)。
 
-界面支持简体中文、英语和日语，提供普通、暗夜、光域、异世界和像素五种主题。异世界主题采用英文界面和 Almendra 字体。各主题使用项目自绘的[科学 SVG 图标](docs/LOCAL_ICONS.md)。
+界面支持简体中文、英语和日语，可跟随系统外观，也可选择普通、暗夜、光域、异世界或像素主题。异世界主题采用英文界面和 Almendra 字体。各主题使用项目自绘的[科学 SVG 图标](docs/LOCAL_ICONS.md)。
 
 从 **文件 → 示例** 浏览 [14 类、95 支顺序镜头](docs/USER_GUIDE.md#镜头示例)。这 95 支镜头构成精度验收基准，可查阅[逐镜头数值对照](validation/rechecks/2026-11-08/menu-all95-current-replay/README.md)和[当前状态](docs/CURRENT_STATUS.md)。
 
-非序列模式也提供 **文件 → 示例**，收录 16 类、106 个 ZMX 示例。选择后直接显示导入检查，未支持语义或缺失外部资产会阻断场景应用。[示例范围](src/OpticalSystemDesign.App/Assets/NonSequentialExamples/README.md)
+非序列模式也提供 **文件 → 示例**，收录 16 类、106 个 ZMX 示例。完整支持的设计直接打开。若显示源对象表，请先核对追迹限制和所需资源。导入失败时保留当前场景。[示例范围](src/OpticalSystemDesign.App/Assets/NonSequentialExamples/README.md)
 
 其中 Color Fringes 已支持 ZMX 导入、波片模式追迹和彩色探测器显示。[使用方法与光谱拟合范围](docs/NSC_COLOR_FRINGES.md)
 
@@ -162,6 +171,8 @@
 在 **帮助 → 关于** 检查并下载更新，再选择 **安装更新并重启**。**包含测试版**开关用于接收预览版更新。
 
 在 **帮助 → 用户指南** 中搜索功能、分析和操作步骤。
+
+可按当前章节、全部计算原理或完整指南导出 PDF，也可直接查阅中、英、日三种语言的[离线手册](docs/README.md#离线手册)。
 
 ### 从源码启动
 

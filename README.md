@@ -32,17 +32,26 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/2026-10-27/workbench-dark-en.png" />
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/2026-10-27/workbench-light-en.png" />
-    <img src="docs/assets/readme/2026-10-27/workbench-light-en.png" alt="Optical System Design main window with lens data, 2D layout, and system options" width="1120" />
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/2026-12-21/workbench-dark-en.png" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/readme/2026-12-21/workbench-light-en.png" />
+    <img src="docs/assets/readme/2026-12-21/workbench-light-en.png" alt="Optical System Design main window with lens data, 2D layout, and system options" width="1120" />
   </picture>
 </p>
 
 <p align="center">
-  <sub>October 2026 workbench screenshot showing the bundled zoom lens example, its 2D layout, and system options.</sub>
+  <sub>The built-in zoom lens on December 21, 2026. Lens Data and 2D Layout are open side by side.</sub>
 </p>
 
 ---
+
+## Working from source
+
+The December 21 source tree includes the changes below. For a downloaded build, check the source identifier in **Help → About** against the [release notes](packaging/windows/RELEASE_NOTES.md).
+
+- **Run FFT analyses on Apple silicon.** In Settings → Compute Settings, enable automatic GPU use. Check the status of the completed PSF or MTF for actual GPU use. Tracing and transforms can use different devices. [Device selection and measurements](docs/RAY_TRACING_PERFORMANCE.md)
+- **Compare local optimizers.** Start from the same prescription, set a core limit and compare function evaluations, final merit and the stopping reason. Automatic runs stop at convergence or after at most 1,000 iterations. [Workflow](docs/USER_GUIDE.md#局部优化)
+- **Check a narrow resonance.** Run Bloch FDTD at a single wavelength by setting both endpoints to that wavelength. Vary the mesh and recording time independently. For RCWA, vary Fourier order. [Convergence checks](docs/USER_GUIDE.md#微纳光学设计)
+- **Work in a narrow pane.** Use the arrows to scroll commands and More to reach hidden tabs. Collapse progress to view the last result while a calculation runs. [Workspace guide](docs/USER_GUIDE.md#工作区显示与导出)
 
 ## What's new in the December 19 preview
 
@@ -59,11 +68,11 @@
 
 Dock, split, or float the lens editor, 2D and 3D layouts, and analysis views. The **Laboratory** menu includes AI Initial Structure, Optical Coating Design, Camera Imaging Simulation, Optical Assembly, [Optomechanics & stray light](docs/USER_GUIDE.md#光机与杂散光实验室), and [Micro-Optics](docs/USER_GUIDE.md#微纳光学设计).
 
-The interface supports Simplified Chinese, English, and Japanese. Choose from Light, Dark, Lumen, Isekai, and Pixel themes. Isekai uses an English interface and the Almendra typeface. All themes use the project's [custom scientific SVG icons](docs/LOCAL_ICONS.md).
+The interface supports Simplified Chinese, English, and Japanese. Follow the system appearance or choose Light, Dark, Lumen, Isekai or Pixel. Isekai uses an English interface and the Almendra typeface. All themes use the project's [custom scientific SVG icons](docs/LOCAL_ICONS.md).
 
 Open **File → Samples** to browse 95 sequential lenses in 14 categories. These 95 lenses form the numerical validation baseline. [Sample lenses](docs/USER_GUIDE.md#镜头示例) · [Lens-by-lens validation](validation/rechecks/2026-11-08/menu-all95-current-replay/README.md) · [Current status](docs/CURRENT_STATUS.md)
 
-Non-sequential mode also offers **File → Samples**, with 106 ZMX examples in 16 categories. Each opens the import inspection; unresolved semantics or missing external assets block scene application. [Sample scope](src/OpticalSystemDesign.App/Assets/NonSequentialExamples/README.md)
+Non-sequential mode also offers **File → Samples**, with 106 ZMX examples in 16 categories. Supported designs open directly. If the source object table appears, check the tracing limits and required assets before using the scene for analysis. Failed imports preserve the current scene. [Sample scope](src/OpticalSystemDesign.App/Assets/NonSequentialExamples/README.md)
 
 Color Fringes now supports ZMX import, waveplate-mode tracing and true-color detector display. [Workflow and spectral-fit scope](docs/NSC_COLOR_FRINGES.md)
 
@@ -161,7 +170,7 @@ Open the `osx-arm64` DMG and drag **Optical System Design.app** into Application
 
 Open **Help → About** to check for and download updates, then choose **Install update and restart**. Select **Include prereleases** to receive preview updates.
 
-Open **Help → User Guide** to search for features, analyses, and instructions.
+Open **Help → User Guide** to search for a command or review a calculation. Export the current chapter, all calculation chapters or the complete guide. The [offline manuals](docs/README.md#离线手册) are available in English, Simplified Chinese and Japanese.
 
 ### Run from source
 

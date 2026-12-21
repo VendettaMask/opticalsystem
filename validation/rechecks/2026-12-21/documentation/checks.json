@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-21",
+  "baseCommit": "1b68b5d71ab316abd5b290c75fd11bb8950f7fae",
+  "includesWorkingTree": true,
+  "documentation": {
+    "total": 2511,
+    "byCategory": {
+      "Evidence": 1971,
+      "Guide": 119,
+      "Historical": 364,
+      "ThirdParty": 57
+    },
+    "issues": {
+      "BrokenLinks": 0,
+      "MarkdownFenceIssues": 0,
+      "LocalOnlyLinks": 0,
+      "GuideRepeatedParagraphs": 0,
+      "LifecycleIssues": 0
+    },
+    "repeatedParagraphGroupsIncludingHistoryAndEvidence": 17,
+    "guideFilesEdited": [
+      "README.md",
+      "README_ZH.md",
+      "docs/ARCHITECTURE.md",
+      "docs/BUILD_AND_RELEASE.md",
+      "docs/BUILT_IN_MODULES_2026-10-13.md",
+      "docs/CAMERA_IMAGING_LAB.md",
+      "docs/CODE_READING_MAP.md",
+      "docs/COMPUTATION_FORMULAS.md",
+      "docs/COMPUTATION_GUIDE.md",
+      "docs/CURRENT_STATUS.md",
+      "docs/DOCUMENTATION_MAINTENANCE.md",
+      "docs/FILE_FORMATS_AND_PLUGINS.md",
+      "docs/GUI_QUICKSTART_REFACTOR.md",
+      "docs/LOCALIZATION.md",
+      "docs/MICRO_OPTICS_GRATING_PLAN.md",
+      "docs/NONSEQUENTIAL_IMPORT.md",
+      "docs/NONSEQUENTIAL_PHASE2_STRAY_LIGHT.md",
+      "docs/NONSEQUENTIAL_SOURCES.md",
+      "docs/NONSEQUENTIAL_WORKSPACE.md",
+      "docs/NONSEQUENTIAL_ZEMAX_PARITY_ROADMAP.md",
+      "docs/NON_SEQUENTIAL_TRACING.md",
+      "docs/NUMERICAL_PARITY.md",
+      "docs/OPEN_ISSUES_2026-10-08.md",
+      "docs/OPTIMIZATION_ALGORITHMS.md",
+      "docs/PARITY_MATRIX.md",
+      "docs/PROJECT_ARCHIVES.md",
+      "docs/README.md",
+      "docs/STAROPT_FILE_FORMAT.md",
+      "docs/TOLERANCING.md",
+      "docs/TYPOGRAPHY.md",
+      "docs/UI_DESIGN_SPEC.md",
+      "docs/USER_GUIDE.md",
+      "docs/ZPL_MERIT_MACROS.md",
+      "docs/assets/user-guide/README.md",
+      "packaging/macos/README.txt",
+      "packaging/windows/README.txt",
+      "packaging/windows/RELEASE_NOTES.md"
+    ]
+  },
+  "checkerTests": {
+    "Cases": 27,
+    "Passed": 27,
+    "Failed": 0
+  },
+  "screenshotTests": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "notExecuted": 0
+  },
+  "guideTests": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "notExecuted": 0
+  },
+  "guideImagesVerifiedInApp": 54,
+  "homepageImagesVerifiedAgainstManifest": 4,
+  "nonSequentialFilesVerified": {
+    "categories": 16,
+    "designFiles": 106,
+    "assets": 40,
+    "assetBytes": 3746465
+  },
+  "calculationCoverage": {
+    "analysisCount": 106,
+    "calculationChapters": 28,
+    "formulas": 39
+  },
+  "registeredCommands": 400,
+  "complete": {
+    "zh-CN": {
+      "Pages": 145,
+      "Chapters": 84,
+      "Formulas": 39,
+      "Screenshots": 49
+    },
+    "en-US": {
+      "Pages": 153,
+      "Chapters": 84,
+      "Formulas": 39,
+      "Screenshots": 49
+    },
+    "ja-JP": {
+      "Pages": 148,
+      "Chapters": 84,
+      "Formulas": 39,
+      "Screenshots": 49
+    }
+  },
+  "calculations": {
+    "zh-CN": {
+      "Pages": 38,
+      "Chapters": 28,
+      "Formulas": 39,
+      "Screenshots": 14
+    },
+    "en-US": {
+      "Pages": 41,
+      "Chapters": 28,
+      "Formulas": 39,
+      "Screenshots": 14
+    },
+    "ja-JP": {
+      "Pages": 38,
+      "Chapters": 28,
+      "Formulas": 39,
+      "Screenshots": 14
+    }
+  }
+}

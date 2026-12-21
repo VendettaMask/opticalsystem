@@ -1,14 +1,15 @@
 Optical System Design - S.T.A.R. Labs
 
-If you received a *-Setup.exe, run it to use the installation wizard.
+Run the installer ending in -Setup-<eight-character source ID>.exe.
+Earlier packages may use -Setup.exe.
 Choose an installation folder and optional shortcuts. Windows Settings > Apps
 provides the uninstall entry. Installation is per-user, without elevation.
 
 If you received a portable folder instead, start OpticalSystemDesign.App.exe.
 A separate .NET runtime installation is not required on the target computer.
-Initial-structure and coating design are mandatory built-in modules. They run
-inside the main application and are installed, upgraded, repaired and removed
-together with it. There are no separate module installers or optional components.
+The application includes initial structure, coatings, camera imaging, optical
+assembly, optomechanics and stray light, and micro-optics. Use the Laboratory
+menu to open them. Setup manages all six workspaces together.
 Use the build that matches the target architecture (win-x64 or win-arm64).
 
 When distributing the portable version, copy the ENTIRE directory, not just the EXE. DLLs, Assets, and LensLibrary

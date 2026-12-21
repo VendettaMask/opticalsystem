@@ -1,5 +1,11 @@
 # UI 设计走查记录
 
+## 2026-12-21 帮助截图与工作区复核
+
+在离屏窗口选择设置和文件两个页签，逐一核对三种语言。切换二维布局和实体模型时等目标视图取得场景，再检查光路和实体是否入画。首页用同一变焦镜头，按左右分栏复核两种语言的浅色和深色工作台。[图像清单与核验条件](../validation/rechecks/2026-12-21/documentation/README.md)
+
+检查界面绑定时，分别复查[启动](../validation/rechecks/2026-12-20/dock-bindings/README.md)、[浮动及固定](../validation/rechecks/2026-12-20/dock-interactions/README.md)、[打开与关闭子窗口](../validation/rechecks/2026-12-20/child-window-bindings/README.md)和[切换主题、语言与字号](../validation/rechecks/2026-12-20/display-switch-bindings/README.md)的运行记录。静态截图无法代替这些操作的日志。
+
 ## 2026-12-20 主窗口和子窗口缩放
 
 把点列图从 600 收窄到 380，检查末项和两组操作。公差向导缩到 560 × 480 后滚动参数，检查生成按钮位置。将工作台收窄到 720，从“更多”切换到帮助，再拉宽窗口。用 Cooke 示例对照第 5、6 面，手动缩窄标注列并用键盘查看全文。切换相机成像的单图、总览和 A/B 对照，逐项检查标题。[查看实测图](../validation/rechecks/2026-12-20/responsive-workspace/README.md)

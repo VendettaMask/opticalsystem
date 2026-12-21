@@ -83,11 +83,15 @@ public sealed class UserGuideCaptureTests
                         Tick(main); Capture(main, "drawing-legacy");
                         return;
                     }
-                    Capture(main, "workbench");
+                    Ribbon(main, 1); Capture(main, "workbench");
                     Ribbon(main, 0); Capture(main, "projects");
                     panels.ShowViewer(OpticSceneViewMode.TwoDimensional);
-                    Ribbon(main, 2); await WaitScene(main); Capture(main, "layout-2d");
-                    panels.ShowSolidModel(); await WaitScene(main); Capture(main, "solid-model");
+                    Ribbon(main, 2);
+                    await WaitScene(main, OpticSceneViewMode.TwoDimensional);
+                    Capture(main, "layout-2d");
+                    panels.ShowSolidModel();
+                    await WaitScene(main, OpticSceneViewMode.ThreeDimensional);
+                    Capture(main, "solid-model");
                     Ribbon(main, 3);
                     await Analysis("Spot Diagram", "spot");
                     await Analysis("MTF", "mtf");
@@ -163,7 +167,7 @@ public sealed class UserGuideCaptureTests
                 }
             }, CancellationToken.None);
             await File.WriteAllTextAsync(Path.Combine(output, drawingOnly ? "drawing-capture.json" : "capture.json"), JsonSerializer.Serialize(new
-            { language, date = "2026-10-27", renderer = "Actual product controls; Avalonia Headless + Skia; 96 DPI; no native desktop input", screens = captured }, new JsonSerializerOptions { WriteIndented = true }));
+            { language, date = DateTime.Today.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), renderer = "Actual product controls; Avalonia Headless + Skia; 96 DPI; no native desktop input", screens = captured }, new JsonSerializerOptions { WriteIndented = true }));
         }
         finally
         {
@@ -172,8 +176,13 @@ public sealed class UserGuideCaptureTests
         }
     }
 
-    private static async Task WaitScene(Window window) => await WaitUntil(() =>
-        window.GetVisualDescendants().OfType<OpticSceneControl>().Any(control => control.Scene is not null), window);
+    private static Task WaitScene(Window window, OpticSceneViewMode mode) => WaitUntil(() =>
+        window.GetVisualDescendants().OfType<OpticSceneControl>().Any(control =>
+            control.IsEffectivelyVisible && control.Bounds.Width > 0 && control.ViewMode == mode &&
+            (mode == OpticSceneViewMode.TwoDimensional
+                ? control.Scene?.TwoDimensional is not null
+                : control.VisualStyle == OpticSceneVisualStyle.SolidModel &&
+                  control.Scene?.ThreeDimensional?.Surfaces.Count > 0)), window);
     private static async Task WaitUntil(Func<bool> ready, Window window)
     {
         var deadline = DateTimeOffset.UtcNow.AddSeconds(30);
@@ -182,7 +191,7 @@ public sealed class UserGuideCaptureTests
     }
     private static void Ribbon(Window window, int index)
     {
-        window.GetVisualDescendants().OfType<TabControl>().First().SelectedIndex = index;
+        window.GetVisualDescendants().OfType<TabControl>().Single(t => t.Classes.Contains("ribbon-tabs")).SelectedIndex = index;
         Tick(window);
     }
     private static T Field<T>(object owner, string name) => (T)owner.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(owner)!;

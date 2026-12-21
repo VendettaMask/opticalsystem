@@ -1,4 +1,6 @@
+using System.Reflection;
 using Avalonia.Controls;
+using OpticalSystemDesign.App;
 using OpticalSystemDesign.App.Panels;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.Application.Services;
@@ -112,6 +114,59 @@ public sealed class UserGuideMathematicsTests
             }, CancellationToken.None);
         }
         finally { Directory.Delete(temporary, true); }
+    }
+
+    [Fact]
+    public async Task CompleteGuidesIncludeTheRegisteredDesktopCommands()
+    {
+        using var files = new CameraSensorFileTests.TemporaryFiles();
+        const string settingsRoot = "OPTICAL_SYSTEM_DESIGN_SETTINGS_DIRECTORY";
+        var previousRoot = Environment.GetEnvironmentVariable(settingsRoot);
+        Environment.SetEnvironmentVariable(settingsRoot, files.Path("settings"));
+        try
+        {
+            using var session = SafeHeadlessUnitTestSession.StartNew(typeof(OpticalSystemDesign.App.App));
+            await session.Dispatch(async () =>
+            {
+                using var app = WorkbenchApplication.Create("cooke", files.Path("glass"));
+                var main = new MainWindow(new AppSettings(), app, new WorkspaceSessionStore(files.Path("layouts")));
+                try
+                {
+                    var ready = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+                    main.StartupCompleted += (_, _) => ready.TrySetResult();
+                    main.Show();
+                    await ready.Task.WaitAsync(TimeSpan.FromSeconds(30));
+                    var actions = Assert.IsType<ActionManager>(typeof(MainWindow)
+                        .GetField("_actions", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(main)).Actions;
+                    var guide = new UserGuidePanel(actions);
+                    var chapters = guide.ChaptersForPdf(UserGuidePdfScope.CompleteGuide);
+                    Assert.Contains(actions, action => action.Id == "display-settings");
+                    Assert.All(actions, action => Assert.Contains(action.Id, guide.CoveredCommandIds));
+                    Assert.Contains(chapters, chapter => chapter.Id.StartsWith("commands-", StringComparison.Ordinal));
+
+                    var output = Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_GUIDE_PDF_DIR");
+                    if (string.IsNullOrWhiteSpace(output)) return;
+                    Directory.CreateDirectory(output);
+                    var exports = new List<object>();
+                    foreach (var (language, _) in UiLocalization.SupportedLanguages)
+                    {
+                        var path = Path.Combine(output, $"Optical-System-Design-Complete-Guide-{language}.pdf");
+                        var result = await Task.Run(() => UserGuidePdfExporter.Export(path, chapters, language));
+                        Assert.Equal(chapters.Count, result.Chapters);
+                        Assert.Equal(chapters.Sum(c => c.Sections.Count(s => s.Formula is not null)), result.Formulas);
+                        exports.Add(new { language, result });
+                    }
+                    WriteAudit("commands.json", new
+                    {
+                        registeredCommands = actions.Select(a => new { a.Id, a.Category, a.Text }),
+                        chapterIds = chapters.Select(c => c.Id),
+                        exports
+                    });
+                }
+                finally { main.Close(); }
+            }, CancellationToken.None);
+        }
+        finally { Environment.SetEnvironmentVariable(settingsRoot, previousRoot); }
     }
 
     private static void WriteAudit(string name, object data)

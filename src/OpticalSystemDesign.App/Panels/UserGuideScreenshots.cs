@@ -65,7 +65,7 @@ internal sealed class UserGuideScreenshot : Border
         _key = key; _language = language;
         var entry = UserGuideScreenshots.All.Single(item => item.Key == key);
         var title = entry.Title(language);
-        var hint = L("界面截图 · 2026-10-27 · 点击放大", "UI screenshot · 2026-10-27 · Click to enlarge", "実画面・2026-10-27・クリックで拡大");
+        var hint = L("界面截图 · 2026-12-21 · 点击放大", "UI screenshot · 2026-12-21 · Click to enlarge", "実画面・2026-12-21・クリックで拡大");
         var enlarge = new Button
         {
             Name = "UserGuideEnlargeScreenshot",

@@ -1,19 +1,18 @@
 {
   "purpose": "Current README screenshots from the real product main window; presentation assets, not numerical certification.",
-  "renderDate": "2026-10-27",
-  "recordedAtUtc": "2026-10-27T05:52:05.815669+00:00",
+  "renderDate": "2026-12-21",
+  "recordedAtUtc": "2026-12-21T13:53:16.633285+00:00",
   "renderKind": "Actual OpticalSystemDesign.App.MainWindow and real Skia compositor frame; Avalonia Headless",
-  "repositorySourceCommit": "4bb344961ab7a35f87e0cb6c44d315351ed4b7a1",
-  "productSourcesMatchPublishedCommit": "a31fb444e6a4fe4a19f13fd8a506702af63ad383",
+  "repositorySourceCommit": "1b68b5d71ab316abd5b290c75fd11bb8950f7fae",
   "reproduction": "tools/diagnostics/ReadmeScreenshots20261027/README.md",
   "noPixelEdits": true,
   "physicalDesktopUsed": false,
   "personalSettingsModified": false,
   "images": [
     {
-      "file": "workbench-light.png",
-      "theme": "Light",
-      "language": "zh-CN",
+      "file": "workbench-dark-en.png",
+      "theme": "Dark",
+      "language": "en-US",
       "width": 3520,
       "height": 1980,
       "viewportWidth": 1760,
@@ -21,10 +20,11 @@
       "renderScale": 2,
       "lensPaneFraction": 0.6,
       "windowType": "OpticalSystemDesign.App.MainWindow",
-      "applicationVersion": "1.0.4+4bb344961ab7a35f87e0cb6c44d315351ed4b7a1",
+      "applicationVersion": "1.0.4+1b68b5d71ab316abd5b290c75fd11bb8950f7fae",
       "input": "src/OpticalSystemDesign.App/Assets/SequentialExamples/Zoom systems/Zoom lens.zmx",
       "inputSha256": "7103aaf9130acc1b94a864267348ce1df6a7651910adc07379a9321a4670adc9",
-      "bytes": 538133,
+      "imageSha256": "f160fe3f8adf24c89da75e006c6824f83c122f84015e919cf59b84f31b9f611b",
+      "bytes": 610537,
       "surfaceCount": 17,
       "configurationCount": 3,
       "sceneRevision": 1,
@@ -37,8 +37,8 @@
       "userProjectsOpened": false,
       "physicalInput": false,
       "clipboardChanged": false,
-      "path": "docs/assets/readme/2026-10-27/workbench-light.png",
-      "sha256": "8baace32517aa4262a428c2bae129c9c89c17508592f36ae7686924d8cc67eaa"
+      "path": "docs/assets/readme/2026-12-21/workbench-dark-en.png",
+      "sha256": "f160fe3f8adf24c89da75e006c6824f83c122f84015e919cf59b84f31b9f611b"
     },
     {
       "file": "workbench-dark.png",
@@ -51,10 +51,11 @@
       "renderScale": 2,
       "lensPaneFraction": 0.6,
       "windowType": "OpticalSystemDesign.App.MainWindow",
-      "applicationVersion": "1.0.4+4bb344961ab7a35f87e0cb6c44d315351ed4b7a1",
+      "applicationVersion": "1.0.4+1b68b5d71ab316abd5b290c75fd11bb8950f7fae",
       "input": "src/OpticalSystemDesign.App/Assets/SequentialExamples/Zoom systems/Zoom lens.zmx",
       "inputSha256": "7103aaf9130acc1b94a864267348ce1df6a7651910adc07379a9321a4670adc9",
-      "bytes": 533892,
+      "imageSha256": "705bad436ad3f0ff4dd38b51bbee6072be614abf0343c70cb20aa88897d5bfdc",
+      "bytes": 609579,
       "surfaceCount": 17,
       "configurationCount": 3,
       "sceneRevision": 1,
@@ -67,8 +68,8 @@
       "userProjectsOpened": false,
       "physicalInput": false,
       "clipboardChanged": false,
-      "path": "docs/assets/readme/2026-10-27/workbench-dark.png",
-      "sha256": "fcae8679e783aa31db2417467511c48d0c57ec4961983093591f4f83a9045909"
+      "path": "docs/assets/readme/2026-12-21/workbench-dark.png",
+      "sha256": "705bad436ad3f0ff4dd38b51bbee6072be614abf0343c70cb20aa88897d5bfdc"
     },
     {
       "file": "workbench-light-en.png",
@@ -81,10 +82,11 @@
       "renderScale": 2,
       "lensPaneFraction": 0.6,
       "windowType": "OpticalSystemDesign.App.MainWindow",
-      "applicationVersion": "1.0.4+4bb344961ab7a35f87e0cb6c44d315351ed4b7a1",
+      "applicationVersion": "1.0.4+1b68b5d71ab316abd5b290c75fd11bb8950f7fae",
       "input": "src/OpticalSystemDesign.App/Assets/SequentialExamples/Zoom systems/Zoom lens.zmx",
       "inputSha256": "7103aaf9130acc1b94a864267348ce1df6a7651910adc07379a9321a4670adc9",
-      "bytes": 576244,
+      "imageSha256": "682bca1408ff5ac24e97040e4327d9e6f6785302d16d4e804247c47b48326097",
+      "bytes": 650703,
       "surfaceCount": 17,
       "configurationCount": 3,
       "sceneRevision": 1,
@@ -97,13 +99,13 @@
       "userProjectsOpened": false,
       "physicalInput": false,
       "clipboardChanged": false,
-      "path": "docs/assets/readme/2026-10-27/workbench-light-en.png",
-      "sha256": "881ab94e71d554fa534e2ca69a586418207e56497f445f89316cc80b2cc525eb"
+      "path": "docs/assets/readme/2026-12-21/workbench-light-en.png",
+      "sha256": "682bca1408ff5ac24e97040e4327d9e6f6785302d16d4e804247c47b48326097"
     },
     {
-      "file": "workbench-dark-en.png",
-      "theme": "Dark",
-      "language": "en-US",
+      "file": "workbench-light.png",
+      "theme": "Light",
+      "language": "zh-CN",
       "width": 3520,
       "height": 1980,
       "viewportWidth": 1760,
@@ -111,10 +113,11 @@
       "renderScale": 2,
       "lensPaneFraction": 0.6,
       "windowType": "OpticalSystemDesign.App.MainWindow",
-      "applicationVersion": "1.0.4+4bb344961ab7a35f87e0cb6c44d315351ed4b7a1",
+      "applicationVersion": "1.0.4+1b68b5d71ab316abd5b290c75fd11bb8950f7fae",
       "input": "src/OpticalSystemDesign.App/Assets/SequentialExamples/Zoom systems/Zoom lens.zmx",
       "inputSha256": "7103aaf9130acc1b94a864267348ce1df6a7651910adc07379a9321a4670adc9",
-      "bytes": 569304,
+      "imageSha256": "cc0ce542c276d3085b1e70a4525b2f579b084b5837bf91ca8e848eac70e75940",
+      "bytes": 631996,
       "surfaceCount": 17,
       "configurationCount": 3,
       "sceneRevision": 1,
@@ -127,8 +130,9 @@
       "userProjectsOpened": false,
       "physicalInput": false,
       "clipboardChanged": false,
-      "path": "docs/assets/readme/2026-10-27/workbench-dark-en.png",
-      "sha256": "8cdaa0a42c2c06b09b78876a509a449d6e0ec3c2351c76d37024551f0a833f9e"
+      "path": "docs/assets/readme/2026-12-21/workbench-light.png",
+      "sha256": "cc0ce542c276d3085b1e70a4525b2f579b084b5837bf91ca8e848eac70e75940"
     }
-  ]
+  ],
+  "sourceScope": "Base revision with local documentation, guide resources and split-pane capture updates."
 }

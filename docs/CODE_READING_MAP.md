@@ -1,8 +1,16 @@
 # 全仓库代码阅读地图
 
-核对：2026-11-21。按职责定位当前代码；旧静态逐文件/行数表已经移除，使用下方命令获取实际文件。验证结果统一见 [当前状态](CURRENT_STATUS.md)。
+工作区、求解器和帮助入口于 2026-12-21 核对。按职责定位当前代码；旧静态逐文件/行数表已经移除，使用下方命令获取实际文件。验证结果统一见 [当前状态](CURRENT_STATUS.md)。
 
 ## 常用维护入口
+
+| 要追查的问题 | 实现与复核 |
+| --- | --- |
+| GPU 已就绪但本次仍走 CPU | 从 [Metal 调度](../src/OpticalSystemDesign.Core/Analysis/Metal/MetalAnalysisDevice.TraceSchedule.cs)检查节点规模、设备预算，再核对[完整分析计时与回退条件](RAY_TRACING_PERFORMANCE.md) |
+| 同一计算的设置和结果显示不一致 | 对照[工作区设计](ARCHITECTURE.md#avalonia-与-dock-工作区)、[子窗口切换](../tests/OpticalSystemDesign.Tests/ChildWindowBindingTests.cs)和[主题、语言及字号](../tests/OpticalSystemDesign.Tests/DisplaySettingsBindingTests.cs) |
+| 微纳光谱有窄峰或缺点 | [光谱入口](../labs/MicroOptics/NanoSpectrumSolver.cs)、[分层模态](../labs/MicroOptics/RcwaMatrix.Modes.cs)、[时域收敛](../labs/MicroOptics/NanoFdtd.Convergence.cs) |
+| 从杂散光峰值找到来源 | [计算与统计](../labs/StrayLight)、[来源视图](../src/OpticalSystemDesign.App/Laboratories/StrayLightWindow.Origins.cs)、[操作与口径](USER_GUIDE.md#扫描杂散光与定位来源) |
+| 更新应用内帮助或发布离线手册 | [操作章节](../src/OpticalSystemDesign.App/Panels/UserGuidePanel.cs)、[计算映射](../src/OpticalSystemDesign.App/Panels/UserGuidePanel.CalculationCoverage.cs)、[导出测试](../tests/OpticalSystemDesign.Tests/UserGuideMathematicsTests.cs)、[核验步骤](DOCUMENTATION_MAINTENANCE.md) |
 
 | 修改内容 | 源码与文档 |
 | --- | --- |

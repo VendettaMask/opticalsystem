@@ -43,7 +43,7 @@ SURP/SETSURFACEPROPERTY 支持 COMM、CURV（逆镜头单位）、THIC、GLAS（
 
 每份源码最多 256000 字符/4096 行，每表达式 256 节点/64 层，控制块 16 层；每次最多 100000 个计数操作及 128 次 OPEV/OPEW/RAYTRACE 查询，支持取消。工程最多 100 个不同编号，总源码最多 1000000 字符。
 
-早期只读标量语言按需 STAROPT v46；扩展语法 v48。当前快照 schema 15，旧 schema 14 仍可读取早期语言。版本身份由实际源码编译决定，低版本夹带扩展语法拒绝；组合其他功能选择最高门槛。源列表不可变并随撤销、候选和保存往返，有损文本导出拒绝。
+早期只读标量语言按需 STAROPT v46；扩展语法 v48。扩展语法最低需要快照 schema 15，其他功能可能提高[版本要求](STAROPT_FILE_FORMAT.md#版本选择)，旧 schema 14 仍可读取早期语言。版本身份由实际源码编译决定，低版本夹带扩展语法拒绝；组合其他功能选择最高门槛。源列表不可变并随撤销、候选和保存往返，有损文本导出拒绝。
 
 2026-11-30 的 238 项早期验证保留于[原证据](../validation/rechecks/2026-11-30/mfe-zpl/README.md)。扩展语言及五项新路径的[当前证据](../validation/rechecks/2026-12-01/operand-completion/README.md)和[具体计算边界](MERIT_EXTENSIONS_2026-12-01.md)单独记录，不扩展为完整语言或商业精度认证。外部程序使用用户选定的[本软件 UDOC API](USER_OPERAND_API.md)。
 

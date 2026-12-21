@@ -56,6 +56,8 @@ OpticalSurface
 
 ## 数值后端与光线追迹
 
+[Metal 分析实现](../src/OpticalSystemDesign.Core/Analysis/Metal)对 Apple 芯片的 FFT 变换、批量光瞳追迹和光谱合成分别判定适用条件。真实光阑瞄准时，CPU 根据 GPU 返回的探测交点修正发射参数。最终追迹恢复实际孔径。设备忙、内存预算不足或几何条件不满足时，相关步骤交回 CPU。适用面型、精度对照和批量调度见[追迹性能](RAY_TRACING_PERFORMANCE.md)。此路径和[初始结构搜索](AUTOLENS_GPU.md)的设备选择相互独立。
+
 2026-10-13：标量批处理适配与 SIMD 批处理共用 `StandardIntersectionValidation` 的显式矢高选根/容差校验；向量化系数计算和标量尾部处理仍分开。制造端通过 Application 的只读几何 DTO 恢复同一 Core 面型，径向矢高/斜率/厚度计算不再留在 App；适用面型和图纸边界见 [制造说明](MANUFACTURING_DRAWINGS.md#实际面型与共享计算2026-10-13)。
 
 2026-10-14：`SurfaceGeometryDefinitionDto` 按面型标识和全部参数键值判等；字典插入顺序不影响相等或哈希值。构造时仍复制并冻结参数，使重新读取、撤销和事务回滚得到的同值处方保持一致，参数变化仍可区分。
@@ -112,6 +114,8 @@ WorkbenchApplication
 
 ## Avalonia 与 Dock 工作区
 
+[停靠权限](../src/OpticalSystemDesign.App/Services/DockCapabilityBindings.cs)在主工作区与镀膜工作区初始化时补齐权限对象，保留显式设置和继承。浮窗标题、焦点和工具面板显示由[停靠表现绑定](../src/OpticalSystemDesign.App/Services/DockPresentationBindings.cs)维护。恢复、重停靠与重置布局需回收旧浮窗。分析数据表和复制命令经同一只读行接口取列值。回归时从创建到关闭收集绑定告警，见[窗口测试](../tests/OpticalSystemDesign.Tests/ChildWindowBindingTests.cs)和[显示切换测试](../tests/OpticalSystemDesign.Tests/DisplaySettingsBindingTests.cs)。
+
 ```text
 MainWindow
   ActionManager
@@ -157,7 +161,7 @@ MainWindow
 
 ## 内置实验室
 
-「实验室」菜单下的五项功能在主程序进程内运行。各实验室的专用计算代码位于 `labs/<模块>`。
+“实验室”菜单的六个工作区在主进程内运行。前四项提供独立领域库。后两项的源文件由 [Application 项目](../src/OpticalSystemDesign.Application/OpticalSystemDesign.Application.csproj)直接编译，随主程序交付。
 
 | 实验室 | 目录 | 专用计算 |
 | --- | --- | --- |
@@ -166,6 +170,7 @@ MainWindow
 | 相机成像仿真 | [`labs/CameraImaging`](../labs/CameraImaging) | 相机场景渲染、传感器响应与标定、RAW/ISP、斜边 SFR |
 | 光学装调 | [`labs/OpticalAssembly`](../labs/OpticalAssembly) | 装调共轭、找像与叉丝回程仿真 |
 | 光机与杂散光 | [`labs/StrayLight`](../labs/StrayLight) | Application 编译的光机副本、旋转结构生成、外部平行光扫描和杂散光统计 |
+| 微纳光学设计 | [`labs/MicroOptics`](../labs/MicroOptics) | 光栅方向设计、周期单元、分层 RCWA、宽带和逐波长 Bloch FDTD |
 
 共享的曲面求交、光线追迹、材料、薄膜物理和衍射计算由 `src/OpticalSystemDesign.Core` 提供。Application 与 Modules 负责工作区快照、应用服务和显示数据映射。实验室窗口位于 `src/OpticalSystemDesign.App/Laboratories`。跨层集成测试在主测试工程运行，初始结构和镀膜另有各自的领域测试项目。
 

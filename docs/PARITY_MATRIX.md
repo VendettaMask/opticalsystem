@@ -1,6 +1,6 @@
 # 产品能力与格式兼容矩阵
 
-核对：2026-11-21。当前构建、回归与已知失败统一见 [状态页](CURRENT_STATUS.md)。全部菜单镜头的直接分类与专项处置见 [95 支复跑](../validation/rechecks/2026-11-08/menu-all95-current-replay/README.md)，接续范围见 [交接清单](EXAMPLE_ACCURACY_HANDOFF_2026-11-01.md)，未关闭项见 [问题清单](OPEN_ISSUES_2026-10-08.md)。历史 MS-L7 的 44 Pass / 6 Close / 2 Difference 仅属 2026-09-06 阶段；API 或功能存在不等于精度通过。
+能力边界于 2026-12-21 核对。当前构建、回归与已知失败统一见 [状态页](CURRENT_STATUS.md)。全部菜单镜头的直接分类与专项处置见 [95 支复跑](../validation/rechecks/2026-11-08/menu-all95-current-replay/README.md)，接续范围见 [交接清单](EXAMPLE_ACCURACY_HANDOFF_2026-11-01.md)，未关闭项见 [问题清单](OPEN_ISSUES_2026-10-08.md)。历史 MS-L7 的 44 Pass / 6 Close / 2 Difference 仅属 2026-09-06 阶段；API 或功能存在不等于精度通过。
 
 本表跟踪纯 C#/.NET 产品的已实现能力及明确支持的格式。“已实现”只表示列出的边界，不代表完整等价。
 
@@ -20,7 +20,10 @@
 | 相机与 SFR | `labs/CameraImaging`、相机应用服务 | 三维直射/有界标量衍射及 NSC 功率进入传感器/RAW/ISP，冻结 A/B、分级采样和回放；局部单色/镜头多波长斜边与完整瞳孔对照另有原协议。[物方棋盘](SCENE_SLANTED_EDGE_SFR.md)支持预算内完整传感器逐源谱、浮点/Gray16 和原图多 ROI 水平/竖直斜边、质量/法线与回放，不经过 QE/ISP。原例完整幅面、独立工具、正式对照及 ROM/黑盒仍按[独立计划](ANSYS_SCENE_SFR_IMPLEMENTATION_PLAN_2026-11-02.md)验收 |
 | 初始结构 | 内置模块、共享 Core | 托管 AutoLens、自主拓扑、一阶准备、兼容镜头检索、受约束补偿、SPC 单层分支/自动准备、自主胶合调度、检查点/方案库/报告已接入。自动口径、递归 SPC、条件生成及更广结构支持仍开放，见 [当前范围](INITIAL_STRUCTURE_LAB_PLAN.md) |
 | 分析 | `Analysis` | Core 规范目录、Workbench 单一描述符和按顺序/非序列模式隔离的两套入口；独立畸变入口已合并到场曲/畸变，旧离焦 MTF 名称统一到 Fourier 入口，报告菜单含 5 个真实入口；目录以 `AnalysisCatalog.Names` 为准 |
-| 优化 | `Optimization` | 变量、操作数、缩放和五种按真实实现命名的本地搜索；未实现的 BFGS、L-BFGS-B、COBYLA、DE/CMA-ES、信赖域 LM 和 Glass Expert 明确返回不支持，不映射为别的算法。ZMX 评价函数可保留受支持的行与原始参数；执行数量、模式、原生列和数值认证缺口只在 [操作数规范](ZEMAX_OPERAND_SUPPORT.md) 维护，兼容保留不等于完整数值支持 |
+| FFT 加速 | [Metal](RAY_TRACING_PERFORMANCE.md) | Apple 芯片支持适用的批量标量光瞳追迹及 FFT。实际借助 GPU 的步骤取决于采样、设备与模型 |
+| 微纳周期结构 | [微纳光学设计](USER_GUIDE.md#微纳光学设计) | 理想二元相位屏、分层 RCWA、宽带和逐波长 Bloch FDTD。须分别核对截断阶数、网格与时窗 |
+| 光机与杂散光 | [光机工作区](USER_GUIDE.md#光机与杂散光实验室) | 旋转结构、镜片支承、平行光扫描、PST 与来源分组。剖面代表路径不能代替全组功率 |
+| 优化 | `Optimization` | 变量、操作数、缩放和五种按真实实现命名的本地搜索；DLS 可在连续改善较小时试算 BFGS 步。作为独立算法尚不可用的 BFGS、L-BFGS-B、COBYLA、DE/CMA-ES、信赖域 LM 和 Glass Expert 明确返回不支持，不映射为别的算法。ZMX 评价函数可保留受支持的行与原始参数；执行数量、模式、原生列和数值认证缺口只在 [操作数规范](ZEMAX_OPERAND_SUPPORT.md) 维护，兼容保留不等于完整数值支持 |
 | 公差 | `Tolerancing` | 向导、验证、灵敏度、有界补偿、指定频率 FFT/几何 MTF 与逐视场良率、确定性 Monte Carlo；保存兼容与原生数值缺口见 [公差指南](TOLERANCING.md) |
 | 多配置 | `Multiconfig` | 配置复制、激活、操作数行表、受支持的变量/拾取与属性链接、持久化；导入保留与实际执行能力分开，见 [配置操作数](MULTI_CONFIGURATION_OPERANDS_2026-10-03.md) |
 | 镜头缩放 | `LensScaler`、处方应用服务 | 正倍率、闭区间面范围、全部配置和拾取原子更新、一次撤销；镜头表 mm/cm/m/in 显示输入换算保持内部 mm。未支持量纲/GRIN/相位明确拒绝，见 [用户指南](USER_GUIDE.md#镜头缩放与长度单位) |

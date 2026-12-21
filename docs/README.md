@@ -1,6 +1,6 @@
 # 项目文档索引
 
-索引更新：2026-11-27。当前操作、计算定义、代码入口、三语应用内帮助与 PDF 按同一实现维护。各阶段实际结果见[当前状态](CURRENT_STATUS.md)，历史通过数和旧命令保留在[历史索引](history/README.md)及各自证据中；专项通过不替代全部镜头或任意参数的精度验收。
+本索引于 2026-12-21 核对。当前操作、计算定义、代码入口、三语应用内帮助与 PDF 按同一实现维护。各阶段实际结果见[当前状态](CURRENT_STATUS.md)，历史通过数和旧命令保留在[历史索引](history/README.md)及各自证据中；专项通过不替代全部镜头或任意参数的精度验收。
 
 ## 从这里开始
 
@@ -19,6 +19,11 @@
 
 | 内容 | 当前说明与证据 |
 | --- | --- |
+| 选择计算设备 | [自动使用 GPU](USER_GUIDE.md#工作区显示与导出)、[Metal 批量追迹和变换](RAY_TRACING_PERFORMANCE.md)、[M4 实测范围](../validation/rechecks/2026-12-20/metal-concurrency/README.md) |
+| 编辑操作数和运行局部优化 | [批量操作](USER_GUIDE.md#用右键插入复制粘贴或删除操作数)、[停止与复核](USER_GUIDE.md#局部优化)、[算法](OPTIMIZATION_ALGORITHMS.md) |
+| 核对周期结构的功率 | [微纳设计工作区](USER_GUIDE.md#微纳光学设计)、[逐波长网格核验](../validation/rechecks/2026-12-20/micro-bloch-grid/README.md)、[独立求解器对照](../validation/rechecks/2026-12-20/micro-interfaces/README.md) |
+| 从杂散光峰值追查路径 | [非序列 PST](USER_GUIDE.md#非序列-pst-扫描与溯源)、[光机与杂散光实验室](USER_GUIDE.md#光机与杂散光实验室) |
+| 调整工作区 | [窗口与工具栏](GUI_QUICKSTART_REFACTOR.md)、[计算进度](USER_GUIDE.md#查看和收起计算进度)、[主题和字号切换检查](../validation/rechecks/2026-12-20/display-switch-bindings/README.md) |
 | 几何图像分析 | [直接追迹、显示及兼容边界](GEOMETRIC_IMAGE_ANALYSIS.md)、[专项验证](../validation/rechecks/2026-12-03/geometric-image/README.md) |
 | 物方与像方远心度 | [操作、定义与范围](TELECENTRICITY_ANALYSIS.md)、[实际页面和验证](../validation/rechecks/2026-11-26/telecentricity/README.md) |
 | 镜头倍率与单位 | [镜头缩放](USER_GUIDE.md#镜头缩放与长度单位)、[实现与专项验证](../validation/rechecks/2026-11-21/lens-scaling/README.md) |
@@ -36,7 +41,7 @@
 | English | [PDF](../output/pdf/Optical-System-Design-Complete-Guide-en-US.pdf) | [PDF](../output/pdf/Optical-System-Design-Calculations-en-US.pdf) |
 | 日本語 | [PDF](../output/pdf/Optical-System-Design-Complete-Guide-ja-JP.pdf) | [PDF](../output/pdf/Optical-System-Design-Calculations-ja-JP.pdf) |
 
-三语 PDF 来自应用内同源章节；实际命令目录随该次导出的注册集合冻结。后续新增功能以现行正文和应用内帮助为准，重导出与核验方法见[文档维护](DOCUMENTATION_MAINTENANCE.md)。
+2026-12-21 从应用内帮助导出。完整指南含 84 章，使用主窗口实际注册的 400 个命令生成参考。计算原理单册含 28 章、39 组公式，覆盖[106 个分析入口](COMPUTATION_COVERAGE.md)。截图保留拍摄时的界面。参阅[维护与复核步骤](DOCUMENTATION_MAINTENANCE.md)及[文件指纹与逐册页数](../validation/rechecks/2026-12-21/documentation/README.md)。
 
 ## 当前指南与功能契约
 
@@ -69,7 +74,7 @@
 
 ### 正在推进的计划
 
-- [微纳光学工作区](USER_GUIDE.md#微纳光学设计)与[一维光栅开发与验收方案](MICRO_OPTICS_GRATING_PLAN.md)分别说明当前操作、解析算例和后续全波验证。
+- [微纳光学工作区](USER_GUIDE.md#微纳光学设计)与[一维光栅开发与验收方案](MICRO_OPTICS_GRATING_PLAN.md)分别说明当前操作、解析算例及 RCWA 和 FDTD 的验证边界。
 - [初始结构搜索阶段计划](INITIAL_STRUCTURE_SEARCH_IMPLEMENTATION_PLAN_2026-10-30.md)：按最新进度区分已交付、暂缓及仍未实现项。
 - [Ansys 场景斜边与 ROM/黑盒计划](ANSYS_SCENE_SFR_IMPLEMENTATION_PLAN_2026-11-02.md)：现有局部 PSF/SFR 不代表该物方场景工作流已经完成。
 
@@ -136,6 +141,12 @@
 - [Zemax 顺序模式操作数支持规范](ZEMAX_OPERAND_SUPPORT.md)
 
 </details>
+
+### 专题与配套资料
+
+- [表面几何与相位](SURFACE_ANALYSIS.md)、[梯度折射率剖面](GRIN_PROFILE_ANALYSIS.md)、[激光束分析](LASER_BEAM_ANALYSES.md)、[图像模拟采样](IMAGE_SIMULATION_SAMPLING.md)
+- [场景显示](SCENE_RENDERING.md)、[非序列彩色条纹](NSC_COLOR_FRINGES.md)、[外部操作数接口](USER_OPERAND_API.md)
+- [图标资源与规范](assets/icons/README.md)、[帮助截图记录](assets/user-guide/README.md)、[异世界主题参考资料](assets/themes/isekai/references/README.md)、[非序列场景树交互提案](assets/ui-proposals/2026-11-23/non-sequential-scene-tree/README.md)
 
 ## 模块、工具和样例入口
 

@@ -1,7 +1,8 @@
 Optical System Design — Apple Silicon (M 系列) / arm64
 
 将 Optical System Design.app 拖入 Applications（应用程序），然后从应用程序启动。
-程序已包含 .NET、初始结构设计、镀膜设计和字体，不需要另装运行时或模块。
+程序已包含 .NET 和字体。从“实验室”打开初始结构、镀膜设计、相机成像、光学装调、光机与杂散光或微纳光学设计，无需另装模块。
+在“设置 → 计算设置”查看设备。设备名带 (Metal) 表示通过自检，分析完成后可在结果状态中确认本次是否使用 GPU。
 仅支持 Apple Silicon Mac，不提供 Intel 版。
 
 当前包使用 ad-hoc 完整性签名，尚无 Apple Developer ID 签名和公证。
