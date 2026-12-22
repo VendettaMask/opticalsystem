@@ -5,30 +5,24 @@ namespace OpticalSystemDesign.App.Controls;
 
 internal sealed class TitledSquarePlotCard : Grid
 {
-    private readonly TextBlock _title;
-    private readonly OptionalSquarePlotHost _plotHost;
+    internal TextBlock Title { get; }
+    internal Control Metrics { get; }
 
-    public TitledSquarePlotCard(TextBlock title, OptionalSquarePlotHost plotHost)
+    public TitledSquarePlotCard(TextBlock title, OptionalSquarePlotHost plotHost, Control metrics)
     {
-        _title = title;
-        _plotHost = plotHost;
-        RowDefinitions = new RowDefinitions("Auto,*");
-        Children.Add(title);
+        Title = title;
+        Metrics = metrics;
+        RowDefinitions = new RowDefinitions("Auto,*,Auto");
         SetRow(plotHost, 1);
+        SetRow(metrics, 2);
+        Children.Add(title);
         Children.Add(plotHost);
+        Children.Add(metrics);
     }
 
-    protected override Size ArrangeOverride(Size finalSize)
+    internal void SetSlots(double titleHeight, double metricHeight)
     {
-        var result = base.ArrangeOverride(finalSize);
-        if (_plotHost.Child is { } plot)
-        {
-            // Keep the square canvas and its axes in their existing slot. Attach
-            // only the title to the canvas instead of the top of a tall grid cell.
-            var squareTop = _plotHost.Bounds.Top + plot.Bounds.Top;
-            var titleHeight = _title.DesiredSize.Height;
-            _title.Arrange(new Rect(0, Math.Max(0, squareTop - titleHeight), finalSize.Width, titleHeight));
-        }
-        return result;
+        RowDefinitions[0].Height = new GridLength(titleHeight);
+        RowDefinitions[2].Height = new GridLength(metricHeight);
     }
 }

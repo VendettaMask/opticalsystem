@@ -142,6 +142,69 @@ public sealed class AnalysisResponsivePlotTests
         }, CancellationToken.None);
     }
 
+    [Theory]
+    [InlineData(18)]
+    [InlineData(33)]
+    [InlineData(44)]
+    [InlineData(96)]
+    [InlineData(192)]
+    public async Task SeidelGroupsFitBothSheetWidthsWithoutDroppingRows(int count)
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(AnalysisResponsivePlotTests));
+        await session.Dispatch(() =>
+        {
+            using var application = WorkbenchApplication.Create();
+            DisplayTypography.Configure(new() { FontSize = 13, FontShape = "Bold" });
+            ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light");
+            DiagramSheetLayout.Configure(new() { DiagramAspectRatio = DiagramSheetLayout.Wide });
+            var source = View(AnalysisPresentationKind.SeidelDiagram);
+            var rows = Enumerable.Range(1, count).Select(i =>
+            {
+                var label = i == count ? "总和" : i == count - 1 ? "像面" : i == 8 ? "光阑" : i.ToString();
+                return (IReadOnlyList<string>)new[] { label }.Concat(Enumerable.Range(1, 7).Select(j =>
+                    (0.09 * Math.Sin(i * j) / j).ToString("F6", System.Globalization.CultureInfo.InvariantCulture))).ToArray();
+            }).ToArray();
+            var view = source with
+            {
+                Name = "赛德尔图", Series = [],
+                Rows = [new("波长", "0.266"), new("最大像差范围", "0.1"), new("网格线间隔", "0.01")],
+                Table = new AnalysisTableDto(source.Table!.Columns, rows)
+            };
+            var tabs = Build(view, application);
+            tabs.SelectedIndex = 0;
+            var window = new Window { Width = 1600, Height = 950, Content = tabs };
+            try
+            {
+                window.Show();
+                foreach (var (aspect, width) in new[] { (DiagramSheetLayout.Wide, 1600), (DiagramSheetLayout.Standard, 1200) })
+                {
+                    DiagramSheetLayout.Configure(new() { DiagramAspectRatio = aspect });
+                    window.Width = width;
+                    Render(window);
+                    var page = Assert.Single(tabs.GetVisualDescendants().OfType<UniformDiagramPage>());
+                    var plot = Assert.IsType<SeidelDiagramControl>(page.Plot);
+                    Assert.False(page.HasOverflow);
+                    Assert.Equal(new Size(width, UniformDiagramPage.PlotHeight), plot.Bounds.Size);
+                    Assert.Same(view.Table, plot.Table);
+                    page.ValidateForExport();
+                    if (Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_ANALYSIS_FIT_CAPTURE_DIR") is { Length: > 0 } directory)
+                    {
+                        Directory.CreateDirectory(directory);
+                        using var image = ExportImageFrame.CaptureConfigured(page);
+                        ExportImageAssertions.HasCompleteBorder(image);
+                        image.Save(Path.Combine(directory, $"seidel-{count}-{width}.png"), PngBitmapEncoderOptions.Default);
+                    }
+                }
+            }
+            finally
+            {
+                window.Close();
+                DiagramSheetLayout.Configure(new());
+                DisplayTypography.Configure(new());
+            }
+        }, CancellationToken.None);
+    }
+
     [Fact]
     public async Task DataAndReportTabsScrollWithinTheAvailableHeight()
     {
@@ -223,13 +286,18 @@ public sealed class AnalysisResponsivePlotTests
                         Assert.Equal(new Size(1200, 900), page.Bounds.Size);
                         if (page.HasOverflow)
                         {
-                            // Six field summaries with two named metrics each also exceed
-                            // the fixed caption at normal font size; preserve them and fail explicitly.
-                            Assert.True(fontSize > 13 || kind == AnalysisPresentationKind.SpotDiagram, kind.ToString());
+                            Assert.True(fontSize > 13, kind.ToString());
                             if (kind == AnalysisPresentationKind.SpotDiagram)
                             {
-                                Assert.Equal(6, view.PlotPanes.Count);
-                                Assert.All(view.PlotPanes, pane => Assert.Equal(2, pane.Metrics!.Count));
+                                // Large type and the deliberately long document title may exhaust
+                                // the fixed caption. The six fields themselves must still fit.
+                                var available = new Size(page.Width, double.PositiveInfinity);
+                                page.Caption.Measure(available);
+                                page.Plot.Measure(available);
+                                Assert.True(page.Caption.DesiredSize.Height > UniformDiagramPage.CaptionHeight + .5,
+                                    $"Caption {page.Caption.DesiredSize}, plot {page.Plot.DesiredSize}");
+                                Assert.True(page.Plot.DesiredSize.Height <= UniformDiagramPage.PlotHeight + .5);
+                                Assert.True(ResponsiveAnalysisPlotHost.MinimumReadableWidth(page.Plot) <= page.Width + .5);
                             }
                             Assert.Throws<InvalidOperationException>(page.ValidateForExport);
                             continue;

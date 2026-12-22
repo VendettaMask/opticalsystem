@@ -4,11 +4,14 @@ namespace OpticalSystemDesign.App.Controls;
 
 internal static class SpectralColorMap
 {
-    private const double VisibleMinimumNanometers = 380;
-    private const double VisibleMaximumNanometers = 780;
-
+    // Preserve the engineering colours from 380 to 780 nm. The false colours
+    // outside that range are shared by rays, plots, legends and source editors.
     private static readonly SpectralStop[] DisplayStops =
-    {
+    [
+        new(0, Color.FromRgb(62, 12, 100)),
+        new(193, Color.FromRgb(96, 26, 164)),
+        new(266, Color.FromRgb(121, 54, 209)),
+        new(355, Color.FromRgb(145, 57, 241)),
         new(380, Color.FromRgb(126, 54, 255)),
         new(430, Color.FromRgb(50, 82, 255)),
         new(486.1, Color.FromRgb(0, 140, 255)),
@@ -18,13 +21,20 @@ internal static class SpectralColorMap
         new(610, Color.FromRgb(255, 116, 0)),
         new(656.3, Color.FromRgb(255, 52, 48)),
         new(700, Color.FromRgb(232, 0, 73)),
-        new(780, Color.FromRgb(145, 0, 76))
-    };
+        new(780, Color.FromRgb(145, 0, 76)),
+        new(808, Color.FromRgb(204, 38, 37)),
+        new(940, Color.FromRgb(186, 59, 36)),
+        new(1064, Color.FromRgb(170, 71, 39)),
+        new(1550, Color.FromRgb(148, 82, 44)),
+        new(3000, Color.FromRgb(133, 65, 33)),
+        new(10600, Color.FromRgb(108, 50, 24)),
+        new(1000000, Color.FromRgb(74, 34, 17))
+    ];
 
     // Approximate visible hues for the prescription editor. Analysis curves retain
     // the established engineering palette above (including a green Fraunhofer d).
     private static readonly SpectralStop[] VisibleStops =
-    {
+    [
         new(380, Color.FromRgb(110, 0, 150)),
         new(420, Color.FromRgb(106, 0, 255)),
         new(440, Color.FromRgb(0, 0, 255)),
@@ -34,19 +44,19 @@ internal static class SpectralColorMap
         new(645, Color.FromRgb(255, 0, 0)),
         new(700, Color.FromRgb(225, 0, 0)),
         new(780, Color.FromRgb(100, 0, 0))
-    };
+    ];
 
     internal static Color FromNanometers(double wavelengthNanometers) =>
         FromNanometers(wavelengthNanometers, DisplayStops);
 
     internal static Color FromVisibleNanometers(double wavelengthNanometers) =>
-        FromNanometers(wavelengthNanometers, VisibleStops);
+        FromNanometers(wavelengthNanometers,
+            wavelengthNanometers >= VisibleStops[0].Nanometers && wavelengthNanometers <= VisibleStops[^1].Nanometers
+                ? VisibleStops : DisplayStops);
 
     private static Color FromNanometers(double wavelengthNanometers, SpectralStop[] stops)
     {
-        if (!double.IsFinite(wavelengthNanometers)
-            || wavelengthNanometers < VisibleMinimumNanometers
-            || wavelengthNanometers > VisibleMaximumNanometers)
+        if (!double.IsFinite(wavelengthNanometers) || wavelengthNanometers <= 0)
         {
             return Color.FromRgb(126, 132, 145);
         }

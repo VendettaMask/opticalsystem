@@ -55,6 +55,7 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
             : 1);
 
     internal const double PlotTextSize = 11.5;
+    internal bool SquarePlotArea { get; init; }
 
     private static readonly IBrush BackgroundBrush = new SolidColorBrush(Color.FromRgb(255, 255, 255));
     private static readonly IBrush TextBrush = new SolidColorBrush(Color.FromRgb(38, 38, 38));
@@ -565,6 +566,15 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
             top,
             Math.Max(1, Bounds.Width - left - right),
             Math.Max(1, Bounds.Height - top - bottom));
+        // A square host alone does not account for the unequal X/Y caption margins.
+        if (SquarePlotArea)
+        {
+            // Centre the frame under the field title and above its two radius values.
+            var inset = DisplayTypography.Scale(30);
+            var topInset = DisplayTypography.Scale(10);
+            var side = Math.Max(1, Math.Min(Bounds.Width - 2 * inset, Bounds.Height - topInset - bottom));
+            plot = new Rect((Bounds.Width - side) / 2, (Bounds.Height - side - bottom + topInset) / 2, side, side);
+        }
         var allPoints = axisSeries.SelectMany(item => item.Points).ToArray();
         var xMin = PlotOptions.XMinimum ?? allPoints.Min(point => point.X);
         var xMax = PlotOptions.XMaximum ?? allPoints.Max(point => point.X);
@@ -586,7 +596,7 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
         }
 
         var fitHeatmap = UseHeatmapIntervals || SampledHeatmap;
-        if (PlotOptions.EqualAspect && !fitHeatmap)
+        if (PlotOptions.EqualAspect && !fitHeatmap && !(SquarePlotArea && xMax - xMin == yMax - yMin))
         {
             MakeEqualAspect(plot, ref xMin, ref xMax, ref yMin, ref yMax);
         }

@@ -83,35 +83,51 @@ public sealed class SeidelDiagramControl : Control, IReadOnlyChartAutomationSour
         var groupWidth = plot.Width / rowCount;
         var zeroY = plot.Center.Y;
         var gridPen = new Pen(new SolidColorBrush(ThemeColor(ThemeResourceBindings.PlotGrid, Color.FromRgb(212, 212, 212))), 1);
-        var separatorPen = new Pen(ThemeBrush(ThemeResourceBindings.PlotAxis, new SolidColorBrush(Color.FromRgb(38, 38, 38))), 1);
+        var axisBrush = ThemeBrush(ThemeResourceBindings.PlotAxis, new SolidColorBrush(Color.FromRgb(38, 38, 38)));
+        var axisPen = new Pen(axisBrush, 1);
+        var separatorPen = new Pen(axisBrush, Math.Min(1, groupWidth * 0.1));
+        var textBrush = ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black);
 
         var gridCount = Math.Min(100, (int)Math.Floor(maximum / interval));
         for (var index = -gridCount; index <= gridCount; index++)
         {
             var y = zeroY - ((index * interval / maximum) * (plot.Height / 2));
             context.DrawLine(
-                index == 0 ? separatorPen : gridPen,
+                index == 0 ? axisPen : gridPen,
                 new Point(plot.Left, y),
                 new Point(plot.Right, y));
         }
 
-        for (var rowIndex = 0; rowIndex <= rowCount; rowIndex++)
+        // Place the total first. Stagger crowded labels within the existing header,
+        // thinning only the labels when neither line fits. Every group keeps its slot.
+        var lowerEdge = Bounds.Width;
+        var upperEdge = Bounds.Width;
+        var labelGap = DisplayTypography.Scale(2);
+        context.DrawLine(separatorPen, plot.TopRight, plot.BottomRight);
+        for (var rowIndex = rowCount - 1; rowIndex >= 0; rowIndex--)
         {
             var x = plot.Left + (rowIndex * groupWidth);
             context.DrawLine(separatorPen, new Point(x, plot.Top), new Point(x, plot.Bottom));
-            if (rowIndex == rowCount)
+            var label = CreateText(Table.Rows[rowIndex][0], groupWidth < DisplayTypography.Scale(34) ? 8 : 10, textBrush);
+            var left = x + (groupWidth - label.Width) / 2;
+            var right = left + label.Width;
+            var top = plot.Top - label.Height - 7;
+            if (right <= lowerEdge)
+                lowerEdge = left - labelGap;
+            else if (right <= upperEdge)
             {
-                continue;
+                upperEdge = left - labelGap;
+                top -= label.Height + labelGap;
             }
-
-            var label = CreateText(Table.Rows[rowIndex][0], groupWidth < 34 ? 8 : 10, ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
-            context.DrawText(
-                label,
-                new Point(x + ((groupWidth - label.Width) / 2), Math.Max(3, plot.Top - label.Height - 7)));
+            else
+                continue;
+            context.DrawText(label, new Point(left, Math.Max(3, top)));
         }
 
-        var usableBarWidth = Math.Max(1, groupWidth * 0.72);
-        var barWidth = Math.Max(1, usableBarWidth / Colors.Length);
+        // A one-DIP minimum per coefficient would spill into adjacent narrow groups.
+        var usableBarWidth = groupWidth * 0.72;
+        var barPitch = usableBarWidth / Colors.Length;
+        var barWidth = barPitch - Math.Min(0.5, barPitch * 0.25);
         for (var rowIndex = 0; rowIndex < rowCount; rowIndex++)
         {
             var row = Table.Rows[rowIndex];
@@ -129,14 +145,14 @@ public sealed class SeidelDiagramControl : Control, IReadOnlyChartAutomationSour
 
                 var clipped = Math.Clamp(coefficient, -maximum, maximum);
                 var valueY = zeroY - ((clipped / maximum) * (plot.Height / 2));
-                var x = groupLeft + (coefficientIndex * barWidth);
+                var x = groupLeft + (coefficientIndex * barPitch);
                 context.DrawRectangle(
                     new SolidColorBrush(Colors[coefficientIndex]),
                     null,
                     new Rect(
                         x,
                         Math.Min(zeroY, valueY),
-                        Math.Max(1, barWidth - 0.5),
+                        barWidth,
                         Math.Max(1, Math.Abs(zeroY - valueY))));
             }
         }
@@ -151,7 +167,7 @@ public sealed class SeidelDiagramControl : Control, IReadOnlyChartAutomationSour
                 new SolidColorBrush(Colors[index]),
                 null,
                 new Rect(x, y, legendWidth, DisplayTypography.Scale(16)));
-            var label = CreateText(Names[index], 9, ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
+            var label = CreateText(Names[index], 9, textBrush);
             context.DrawText(
                 label,
                 new Point(x + ((legendWidth - label.Width) / 2), y + DisplayTypography.Scale(22)));

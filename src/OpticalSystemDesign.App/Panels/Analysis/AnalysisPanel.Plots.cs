@@ -238,108 +238,50 @@ public sealed partial class AnalysisPanel
             return new Grid();
         }
 
-        if (panes.Count > 9)
-        {
-            return BuildPanePlot(panes, 3);
-        }
-
-        var gridSize = StandardSpotGridSize(panes.Count);
-        var columnUnits = panes.Count == 3 ? 2 : 1;
-        var fieldGrid = new ResponsiveAnalysisPaneGrid(gridSize.Columns, DisplayTypography.Scale(200), columnUnits)
-        {
-            ColumnDefinitions = new ColumnDefinitions(
-                string.Join(',', Enumerable.Repeat("*", gridSize.Columns * columnUnits))),
-            RowDefinitions = new RowDefinitions(
-                string.Join(',', Enumerable.Repeat("*", gridSize.Rows)))
-        };
+        var cards = new List<TitledSquarePlotCard>(panes.Count);
         var plots = new List<AnalysisPlotControl>(panes.Count);
-
-        for (var paneIndex = 0; paneIndex < panes.Count; paneIndex++)
+        foreach (var pane in panes)
         {
-            var pane = panes[paneIndex];
             var plot = new AnalysisPlotControl
             {
                 Series = pane.Series,
+                SquarePlotArea = true,
                 PlotOptions = pane.PlotOptions with
                 {
                     Title = string.Empty,
                     ShowLegend = false,
                     HideTickLabels = true
-                },
-                MinWidth = DisplayTypography.Scale(176),
-                MinHeight = DisplayTypography.Scale(176)
-            };
-            var plotHost = new OptionalSquarePlotHost
-            {
-                Child = plot,
-                IsSquare = true,
-                MinWidth = DisplayTypography.Scale(176),
-                MinHeight = DisplayTypography.Scale(176),
-                Margin = new Thickness(8)
+                }
             };
             var title = new TextBlock
             {
                 Text = pane.Title,
-                FontSize = DisplayTypography.CompactBody,
+                FontSize = DisplayTypography.CardTitle,
                 FontWeight = FontWeight.SemiBold,
                 TextAlignment = TextAlignment.Center,
                 TextWrapping = TextWrapping.Wrap,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Center,
-                Margin = new Thickness(4, 2, 4, 4)
+                VerticalAlignment = VerticalAlignment.Bottom,
+                Margin = new Thickness(4, 2, 4, 0)
             };
-            var card = new TitledSquarePlotCard(title, plotHost) { Margin = new Thickness(4) };
-            var position = StandardSpotGridPosition(panes.Count, paneIndex);
-            Grid.SetColumnSpan(card, columnUnits);
-            Grid.SetColumn(card, position.Column);
-            Grid.SetRow(card, position.Row);
-            fieldGrid.Children.Add(card);
+            title.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.PlotText);
+            var metrics = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Top };
+            foreach (var metric in pane.Metrics ?? [])
+            {
+                var text = new TextBlock
+                {
+                    Text = $"{metric.Label}：{NumericDisplayFormatter.Format(metric.Value)} {metric.Unit}".TrimEnd(),
+                    FontSize = DisplayTypography.Body,
+                    TextAlignment = TextAlignment.Center,
+                    TextWrapping = TextWrapping.Wrap
+                };
+                text.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.PlotText);
+                metrics.Children.Add(text);
+            }
+            cards.Add(new TitledSquarePlotCard(title, new OptionalSquarePlotHost { Child = plot, IsSquare = true }, metrics));
             plots.Add(plot);
         }
 
-        return BuildPanePlotContent(fieldGrid, panes, plots);
-    }
-
-    internal static (int Column, int Row) StandardSpotGridPosition(int paneCount, int paneIndex)
-    {
-        if (paneCount < 1 || paneCount > 9)
-        {
-            throw new ArgumentOutOfRangeException(nameof(paneCount));
-        }
-
-        if (paneIndex < 0 || paneIndex >= paneCount)
-        {
-            throw new ArgumentOutOfRangeException(nameof(paneIndex));
-        }
-
-        var positions = paneCount switch
-        {
-            1 => new[] { (0, 0) },
-            2 => new[] { (0, 0), (1, 0) },
-            3 => new[] { (0, 0), (2, 0), (1, 1) },
-            4 => new[] { (0, 0), (2, 0), (0, 2), (2, 2) },
-            5 => new[] { (0, 0), (2, 0), (1, 1), (0, 2), (2, 2) },
-            6 => new[] { (0, 0), (2, 0), (0, 1), (2, 1), (0, 2), (2, 2) },
-            7 => new[] { (0, 0), (2, 0), (0, 1), (1, 1), (2, 1), (0, 2), (2, 2) },
-            8 => new[] { (0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2) },
-            _ => new[]
-            {
-                (0, 0), (1, 0), (2, 0),
-                (0, 1), (1, 1), (2, 1),
-                (0, 2), (1, 2), (2, 2)
-            }
-        };
-        return positions[paneIndex];
-    }
-
-    internal static (int Columns, int Rows) StandardSpotGridSize(int paneCount)
-    {
-        if (paneCount < 1 || paneCount > 9)
-        {
-            throw new ArgumentOutOfRangeException(nameof(paneCount));
-        }
-
-        return paneCount switch { 1 or 2 => (paneCount, 1), 3 => (2, 2), _ => (3, 3) };
+        return BuildPanePlotContent(new StandardSpotGrid(cards), panes, plots);
     }
 
     private static Control BuildMatrixSpotPanePlot(

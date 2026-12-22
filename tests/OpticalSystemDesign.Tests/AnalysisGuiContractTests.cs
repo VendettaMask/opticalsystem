@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
+using Avalonia.VisualTree;
 using OpticalSystemDesign.App;
 using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Panels;
@@ -800,8 +801,29 @@ public sealed class AnalysisGuiContractTests
             AnalysisPlotControl.SeriesColor(fieldCoded.ColorIndex),
             AnalysisPlotControl.SeriesColor(fieldCoded));
 
-        var infrared = AnalysisPlotControl.WavelengthColor(1064);
-        Assert.Equal(Avalonia.Media.Color.FromRgb(126, 132, 145), infrared);
+        Assert.Equal(Avalonia.Media.Color.FromRgb(126, 54, 255), AnalysisPlotControl.WavelengthColor(380));
+        Assert.Equal(Avalonia.Media.Color.FromRgb(145, 0, 76), AnalysisPlotControl.WavelengthColor(780));
+    }
+
+    [Fact]
+    public void WavelengthRampsDistinguishUltravioletAndInfraredAcrossPlotsSourcesAndEditor()
+    {
+        var uv = new[] { 193, 248, 266, 300, 355 }.Select(nm => AnalysisPlotControl.WavelengthColor(nm)).ToArray();
+        Assert.All(uv, c => Assert.True(c.B > c.R && c.R > c.G));
+        Assert.Equal(Avalonia.Media.Color.FromRgb(121, 54, 209), uv[2]);
+        Assert.True(uv.Zip(uv.Skip(1)).All(pair => pair.First.B < pair.Second.B));
+        var ir = new[] { 808, 850, 940, 980, 1064, 1550, 3000, 10600 }.Select(nm => AnalysisPlotControl.WavelengthColor(nm)).ToArray();
+        Assert.True(ir.Zip(ir.Skip(1)).All(pair => pair.First.R > pair.Second.R));
+        Assert.Equal(Avalonia.Media.Color.FromRgb(148, 82, 44), ir[5]);
+        Assert.All(ir, c => Assert.True(c.R > c.G && c.G > c.B));
+        foreach (var nm in new[] { 193, 266, 355, 365, 790, 808, 980, 1064, 1550, 10600 })
+        {
+            var color = AnalysisPlotControl.WavelengthColor(nm);
+            Assert.Equal(color, OpticSceneControl.NonSequentialSourceColor(nm));
+            Assert.Equal(color, SpectralColorMap.FromVisibleNanometers(nm));
+        }
+        foreach (var nm in new[] { double.NaN, double.PositiveInfinity, 0, -10 })
+            Assert.Equal(Avalonia.Media.Color.FromRgb(126, 132, 145), AnalysisPlotControl.WavelengthColor(nm));
     }
 
     [Fact]
@@ -1258,31 +1280,8 @@ public sealed class AnalysisGuiContractTests
     }
 
     [Fact]
-    public void StandardSpotDiagramUsesCenteredThreeFieldAndSymmetricFiveFieldLayouts()
+    public void StandardSpotDiagramUsesSquareFieldPlotsWithTheirOwnMetrics()
     {
-        Assert.Equal((Columns: 1, Rows: 1), AnalysisPanel.StandardSpotGridSize(1));
-        Assert.Equal((Columns: 2, Rows: 1), AnalysisPanel.StandardSpotGridSize(2));
-        Assert.Equal((Columns: 2, Rows: 2), AnalysisPanel.StandardSpotGridSize(3));
-        Assert.Equal((Columns: 3, Rows: 3), AnalysisPanel.StandardSpotGridSize(5));
-        Assert.Equal(
-            new[] { (Column: 0, Row: 0), (Column: 2, Row: 0), (Column: 1, Row: 1) },
-            Enumerable.Range(0, 3)
-                .Select(index => AnalysisPanel.StandardSpotGridPosition(3, index)));
-
-        var fiveFieldPositions = Enumerable.Range(0, 5)
-            .Select(index => AnalysisPanel.StandardSpotGridPosition(5, index))
-            .ToArray();
-        Assert.Equal(
-            new[]
-            {
-                (Column: 0, Row: 0),
-                (Column: 2, Row: 0),
-                (Column: 1, Row: 1),
-                (Column: 0, Row: 2),
-                (Column: 2, Row: 2)
-            },
-            fiveFieldPositions);
-
         var connector = new WorkbenchRuntime(Optic.CreateCookeTriplet());
         var view = connector.BuildAnalysisView("Spot Diagram", new Dictionary<string, string>
         {
@@ -1303,21 +1302,17 @@ public sealed class AnalysisGuiContractTests
         Assert.NotNull(method);
         var layout = Assert.IsAssignableFrom<Avalonia.Controls.Grid>(
             method.Invoke(null, new object[] { viewDto.PlotPanes }));
-        var fieldGrid = Assert.IsAssignableFrom<Avalonia.Controls.Grid>(layout.Children[0]);
-        Assert.Empty(fieldGrid.Children.OfType<Avalonia.Controls.Viewbox>());
-        Assert.True(double.IsNaN(fieldGrid.Width));
-        Assert.True(double.IsNaN(fieldGrid.Height));
-        Assert.Equal(4, fieldGrid.ColumnDefinitions.Count);
-        Assert.Equal(2, fieldGrid.RowDefinitions.Count);
-        Assert.All(fieldGrid.Children, card => Assert.Equal(2, Avalonia.Controls.Grid.GetColumnSpan(card)));
-        Assert.Equal(viewDto.PlotPanes.Count, fieldGrid.Children.Count);
-        Assert.All(fieldGrid.Children.OfType<Avalonia.Controls.Grid>(), card =>
+        var fieldGrid = Assert.IsType<StandardSpotGrid>(layout.Children[0]);
+        var cards = fieldGrid.GetVisualDescendants().OfType<TitledSquarePlotCard>().ToArray();
+        Assert.Equal(viewDto.PlotPanes.Count, cards.Length);
+        Assert.All(cards, card =>
         {
             var host = Assert.Single(card.Children.OfType<OptionalSquarePlotHost>());
             Assert.True(host.IsSquare);
             Assert.True(double.IsNaN(host.Width));
             Assert.True(double.IsNaN(host.Height));
             var plot = Assert.IsType<AnalysisPlotControl>(host.Child);
+            Assert.True(plot.SquarePlotArea);
             Assert.All(plot.Series, series =>
             {
                 Assert.False(string.IsNullOrWhiteSpace(series.XAxisLabel));

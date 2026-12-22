@@ -160,7 +160,8 @@ public sealed partial class AnalysisPanel
                 : BuildSinglePlot(view);
         var titleBlock = BuildAnalysisTitleBlock(view, document, generatedAt);
         var plotPage = new UniformDiagramPage(plotRoot, titleBlock,
-            preservePlotGeometry: view.PlotOptions.EqualAspect || view.PlotPanes.Any(pane => pane.PlotOptions.EqualAspect),
+            preservePlotGeometry: !IsStandardSpotView(view)
+                && (view.PlotOptions.EqualAspect || view.PlotPanes.Any(pane => pane.PlotOptions.EqualAspect)),
             fitPlotToSheet: IsConfigurationMatrixSpotView(view) || IsMatrixSpotView(view));
         AnalysisArtwork.SetKind(plotPage, AnalysisArtwork.For(view));
         Control resultsGrid = BuildResultsGrid(view);
@@ -450,7 +451,7 @@ public sealed partial class AnalysisPanel
                 : FindRowNumber(view, "最大像差范围", 0.1),
             GridInterval = FindRowNumber(view, "网格线间隔", 0.01),
             MinHeight = DisplayTypography.Scale(AnalysisPlotMinimumHeight),
-            MinWidth = DisplayTypography.Scale(Math.Max(360, (view.Table?.Rows.Count ?? 0) * 36 + 48))
+            MinWidth = DisplayTypography.Scale(360)
         };
     }
 
@@ -830,7 +831,7 @@ public sealed partial class AnalysisPanel
         var overlay = view.ConfigurationScope?.Display == AnalysisConfigurationDisplay.Overlay;
         var compactSummary = overlay ? null : BuildCompactAnalysisSummary(view);
         var useFanFooter = !overlay && (IsRayFanView(view) || IsOpticalPathDifferenceView(view));
-        var showPaneMetrics = !overlay && !IsConfigurationMatrixSpotView(view);
+        var showPaneMetrics = !overlay && !IsConfigurationMatrixSpotView(view) && !IsStandardSpotView(view);
         var hasPaneMetrics = showPaneMetrics
             && view.PlotPanes.Any(pane => pane.Metrics is { Count: > 0 });
         var visibleRows = hasPaneMetrics || compactSummary is not null
@@ -1549,6 +1550,12 @@ public sealed partial class AnalysisPanel
                 lines.Add($"衍射极限变化：{Value(diffractionLimit)}");
             lines.Add($"光瞳区域：{data?.PupilZone.ToString("0.0000", CultureInfo.InvariantCulture) ?? "—"}");
             return new CompactAnalysisSummary(UiLocalization.Text("色焦移"), UiLocalization.AnalysisReport(string.Join(Environment.NewLine, lines)));
+        }
+
+        if (IsStandardSpotView(view) && view.PlotPanes.Any(pane => pane.Metrics is { Count: > 0 }))
+        {
+            var reference = view.PlotPanes.Select(pane => pane.Footer).FirstOrDefault(text => !string.IsNullOrWhiteSpace(text));
+            return new CompactAnalysisSummary(view.Name, reference ?? string.Empty);
         }
 
         if (IsSeidelDiagramView(view))
