@@ -1,10 +1,14 @@
 # 当前实现与验证状态
 
+## 2026-12-22 矩阵点列图与几何筛查界面
+
+矩阵点列图、结构矩阵点列图根据图纸净宽高调整正方形子图和间距。保留视场行、波长或结构列、图例勾选和坐标范围。[Double Gauss 导出图](../validation/rechecks/2026-12-22/matrix-spot/README.md)覆盖 16∶9、4∶3 和单列结构矩阵。矩阵、点列图、分析图框、制造和图纸相关 Release 定向回归合计通过 413 项，未跳过用例。
+
 ## 2026-12-22 单片分析工作区
 
 “加工与图纸 → 可制造性评估”默认打开[单片分析](MANUFACTURING_DRAWINGS.md#单片分析)，原五项阈值保留在“几何筛查”。镜片剖面、径向厚度和带半径的检查结果联动。外径缺失时先显示共同净口径内的采样数据，临时补录仅用于评估。
 
-Release 定向回归通过 301 项，含 7 项[面板测试](../tests/OpticalSystemDesign.Tests/ManufacturabilityPanelLayoutTests.cs)。[离屏验证](../validation/rechecks/2026-12-22/lens-dfm/README.md)覆盖三种语言、两种主题、窄窗和 150% 渲染。界面文案检查无缺失。单独加跑的分层检查 `ApplicationContractsDoNotExposeCoreTypes` 未通过，已有的 [CameraSceneLinearBatchContracts.cs](../src/OpticalSystemDesign.Application/Contracts/CameraSceneLinearBatchContracts.cs) 直接引用 Core 的 `ScalarSpectrumSample`。
+页签已改用正文字号与光学图标。几何筛查移除统计栏和结论侧栏，几何指标表占满可用宽度。点击“设置”编辑五个阈值，确认后重新筛查。8 项[面板测试](../tests/OpticalSystemDesign.Tests/ManufacturabilityPanelLayoutTests.cs)通过。[离屏验证](../validation/rechecks/2026-12-22/lens-dfm/README.md)覆盖三种语言、两种主题、窄窗切换和 150%、175% 渲染。界面文案检查无缺失。首版单独加跑的分层检查 `ApplicationContractsDoNotExposeCoreTypes` 未通过，已有的 [CameraSceneLinearBatchContracts.cs](../src/OpticalSystemDesign.Application/Contracts/CameraSceneLinearBatchContracts.cs) 直接引用 Core 的 `ScalarSpectrumSample`。
 
 ## 2026-12-22 单透镜可加工性分析引擎
 

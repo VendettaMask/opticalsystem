@@ -7,6 +7,7 @@ internal static partial class UiLocalization
         add("r {0} · t {1} mm", "r {0} · t {1} mm", "r {0} · t {1} mm");
         add("单片分析", "Lens DFM", "単レンズ分析");
         add("几何筛查", "Geometry screening", "形状チェック");
+        add("几何筛查设置", "Geometry screening settings", "形状チェックの設定");
         add("工艺模板", "Process profile", "工程テンプレート");
         add("直径余量 (mm)", "Allowance (mm)", "直径加工代 (mm)");
         add("成品外径 (mm)", "Finished OD (mm)", "仕上げ外径 (mm)");
@@ -207,7 +208,7 @@ internal static partial class UiLocalization
         add("表面边缘倾角", "Surface edge angle", "面の縁傾斜角");
         add("按前后表面较大半口径计算", "From the larger front/back semidiameter", "前後面の大きい方の半径から算出");
         add("按共同净半口径计算", "At the common clear semidiameter", "共通の有効半径で算出");
-        add("共享 Core 实际面型在共同净半口径处的切线角", "Tangent angle of the actual surface at the common clear semidiameter", "実際の面形状の共通有効半径における接線角");
+        add("共同净半口径处的切线角", "Tangent angle at the common clear radius", "共通有効半径での接線角");
         add("最小边缘厚度", "Minimum edge thickness", "最小縁厚");
         add("曲面有效域", "Surface validity", "曲面の有効領域");
         add("口径/厚度比", "Diameter/thickness ratio", "口径／厚さ比");

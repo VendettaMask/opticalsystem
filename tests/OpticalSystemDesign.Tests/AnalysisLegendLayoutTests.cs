@@ -32,6 +32,53 @@ public sealed class AnalysisLegendLayoutTests
     }
 
     [Theory]
+    [InlineData(1)]
+    [InlineData(9)]
+    public async Task MatrixSpotKeepsSparseAndDenseFieldsInsideTheSheet(int rows)
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(AnalysisLegendLayoutTests));
+        await session.Dispatch(() =>
+        {
+            ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light");
+            using var app = WorkbenchApplication.Create();
+            var source = View(AnalysisPresentationKind.MatrixSpot, false);
+            var panes = Enumerable.Range(0, rows * 3).Select(i => source.PlotPanes[i % 3] with
+            {
+                Footer = $"Field {i / 3 + 1}"
+            }).ToArray();
+            var tabs = Build(source with { PlotPanes = panes }, app);
+            var window = new Window { Width = 1640, Height = 1010, Content = tabs };
+            try
+            {
+                window.Show();
+                foreach (var width in new[] { 1640, 760, 1640 })
+                {
+                    window.Width = width;
+                    Render(window);
+                    var page = Assert.Single(tabs.GetVisualDescendants().OfType<UniformDiagramPage>());
+                    page.ValidateForExport();
+                    var legend = Legend(tabs);
+                    AssertAnchor(tabs, legend);
+                    var plots = page.GetVisualDescendants().OfType<AnalysisPlotControl>().ToArray();
+                    Assert.Equal(panes.Length, plots.Length);
+                    var cells = plots.Select(p => Bounds(p, page)).ToArray();
+                    for (var i = 0; i < cells.Length; i++)
+                    {
+                        var cell = cells[i];
+                        Assert.InRange(cell.Bottom, 0, UniformDiagramPage.PlotHeight + 1);
+                        Assert.True(cell.Right <= Bounds(legend, page).Left);
+                        Assert.True(cell.Width > 0);
+                        Assert.Equal(cell.Width, cell.Height, 3);
+                        if (i >= 3) Assert.True(cells[i - 3].Bottom <= cell.Top);
+                        if (i % 3 != 0) Assert.True(cells[i - 1].Right <= cell.Left);
+                    }
+                }
+            }
+            finally { window.Close(); }
+        }, CancellationToken.None);
+    }
+
+    [Theory]
     [InlineData(AnalysisPresentationKind.Standard, false)]
     [InlineData(AnalysisPresentationKind.Standard, true)]
     [InlineData(AnalysisPresentationKind.SpotDiagram, false)]

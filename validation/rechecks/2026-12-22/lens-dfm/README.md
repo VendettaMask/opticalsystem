@@ -1,5 +1,18 @@
 # 单片可加工性分析界面走查
 
+## 紧凑页签与几何筛查
+
+使用 Cooke 示例复查两页切换和筛查参数的应用。下列截图由实际面板离屏渲染。
+
+- [中文几何筛查](manufacturability-Light-zh-CN-1192.png)为 1192 × 690 逻辑窗口，按 175% 渲染。统计栏和结论侧栏已移除，指标表随窗口分配列宽。
+- [几何筛查设置](thresholds-Light-zh-CN-1192.png)集中编辑五项阈值，验证确定、取消、关闭、恢复默认及重新打开后的值。
+- [中文单片分析](dfm-Light-zh-CN-1440.png)核对两个页签的选中状态、图标和工具栏边距。
+- [英文深色](manufacturability-Dark-en-US-1440.png)和[日文窄窗](manufacturability-Light-ja-JP-680.png)核对换行、列宽和超限指标。
+
+[面板用例](../../../../tests/OpticalSystemDesign.Tests/ManufacturabilityPanelLayoutTests.cs)新增反馈尺寸复查，共 8 项。原版走查记录与截图保留如下。
+
+## 首版单片分析
+
 使用 Windows Release 版 Avalonia 控件和内置 Cooke 示例，打开“加工与图纸 → 可制造性评估”。第一片的 20 mm 成品外径为临时测试输入，使用精密玻璃模板和 1 mm 直径总余量。图中等级仅用于示范初筛。
 
 - [缺少外径时的中文初始页](dfm-open-Light-zh-CN-1440.png)显示共同净口径内的剖面和厚度，等待补充成品外径。

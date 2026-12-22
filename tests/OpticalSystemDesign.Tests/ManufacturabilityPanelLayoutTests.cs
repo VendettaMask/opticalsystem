@@ -127,9 +127,10 @@ public sealed class ManufacturabilityPanelLayoutTests
 
     [Theory]
     [InlineData("Light", "zh-CN", 1440, 960, 13)]
+    [InlineData("Light", "zh-CN", 1192, 690, 13)]
     [InlineData("Dark", "en-US", 1440, 960, 13)]
     [InlineData("Light", "ja-JP", 680, 760, 18)]
-    public async Task LayoutKeepsEveryMetricAndFindingAndReflowsAtNarrowWidths(
+    public async Task GeometryScreeningKeepsEveryMetricAndMovesThresholdsToSettings(
         string theme, string language, int width, int height, double fontSize)
     {
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(ManufacturabilityPanelLayoutTests));
@@ -146,45 +147,49 @@ public sealed class ManufacturabilityPanelLayoutTests
             {
                 window.Show();
                 Tick(window);
-                Named<TabControl>(panel, "ManufacturingPages").SelectedIndex = 1;
+                var pages = Named<TabControl>(panel, "ManufacturingPages");
+                Assert.Equal(2, pages.ItemCount);
+                foreach (var tab in pages.Items.Cast<TabItem>())
+                {
+                    Assert.Equal(DisplayTypography.Body, tab.FontSize);
+                    Assert.InRange(tab.Bounds.Height, 30, DisplayTypography.Scale(38));
+                }
+                pages.SelectedIndex = 1;
                 Tick(window);
                 var report = OpticalManufacturingModel.Evaluate(app.Prescription.GetSurfaces(), new ManufacturabilitySettings());
-                Assert.Equal(report.GeometryMetrics.Count, Named<DataGrid>(panel, "ManufacturingMetrics").ItemsSource.Cast<object>().Count());
-                Assert.Equal(report.Findings.Count, Cards(panel).Length);
-                Assert.Equal(report.Elements.Count.ToString(), Named<TextBlock>(panel, "ManufacturingElementCount").Text);
-                Assert.Equal(report.WarningCount.ToString(), Named<TextBlock>(panel, "ManufacturingWarningCount").Text);
+                var grid = Named<DataGrid>(panel, "ManufacturingMetrics");
+                Assert.Equal(report.GeometryMetrics.Count, grid.ItemsSource.Cast<object>().Count());
+                Assert.True(grid.Columns.Sum(column => column.ActualWidth) <= grid.Bounds.Width + 1,
+                    "The notes column should fit without horizontal scrolling.");
+                Assert.DoesNotContain(panel.GetVisualDescendants().OfType<Control>(), c => c.Name is
+                    "ManufacturingSummary" or "ManufacturingFindings" or "ManufacturingFindingSection" or
+                    "ManufacturingElementCount" or "ManufacturingPassCount" or "ManufacturingWarningCount" or "ManufacturingErrorCount");
+                Assert.Empty(panel.GetVisualDescendants().OfType<NumericUpDown>());
                 if (language == UiLocalization.English)
+                    Assert.Contains(grid.ItemsSource.Cast<ManufacturabilityGeometryMetric>(), item => item.Item == "Mechanical diameter");
+                Assert.True(grid.Bounds.Width >= width - 40);
+                Assert.True(grid.Bounds.Height >= height - 170);
+                var note = Named<TextBlock>(panel, "ManufacturingScreeningNote");
+                Assert.True(note.TranslatePoint(default, panel)!.Value.Y + note.Bounds.Height <= panel.Bounds.Height);
+                Assert.Contains("accent", Named<Button>(panel, "ReevaluateManufacturing").Classes);
+                var scale = width == 1192 ? 1.75 : 1;
+                Capture(window, $"manufacturability-{theme}-{language}-{width}.png", scale);
+                var dialog = Settings(panel, window);
+                Assert.Equal(5, dialog.GetVisualDescendants().OfType<NumericUpDown>().Count());
+                var accept = Named<Button>(dialog, "ManufacturingAccept");
+                Assert.True(accept.TranslatePoint(default, dialog)!.Value.Y + accept.Bounds.Height <= dialog.ClientSize.Height);
+                Capture(dialog, $"thresholds-{theme}-{language}-{width}.png", scale);
+                dialog.Close();
+                Tick(window);
+                if (width == 1192)
                 {
-                    var displayed = Named<DataGrid>(panel, "ManufacturingMetrics").ItemsSource.Cast<ManufacturabilityGeometryMetric>().ToArray();
-                    Assert.Contains(displayed, item => item.Item == "Mechanical diameter");
-                    Assert.DoesNotContain(Cards(panel).SelectMany(card => card.GetVisualDescendants()).OfType<SelectableTextBlock>(),
-                        text => text.Text?.Contains("建议不小于", StringComparison.Ordinal) == true);
-                }
-                var metrics = Named<Border>(panel, "ManufacturingMetricSection");
-                var findings = Named<Border>(panel, "ManufacturingFindingSection");
-                var metricsPosition = metrics.TranslatePoint(default, panel)!.Value;
-                var findingsPosition = findings.TranslatePoint(default, panel)!.Value;
-                if (width >= 1120)
-                {
-                    Assert.True(findingsPosition.X >= metricsPosition.X + metrics.Bounds.Width);
-                    var note = Named<TextBlock>(panel, "ManufacturingScreeningNote");
-                    Assert.True(note.TranslatePoint(default, panel)!.Value.Y + note.Bounds.Height <= panel.Bounds.Height);
-                }
-                else
-                    Assert.True(findingsPosition.Y >= metricsPosition.Y + metrics.Bounds.Height);
-                Assert.True(metrics.Bounds.Width > 0 && metrics.Bounds.Height >= 300);
-                Assert.True(findings.Bounds.Width > 0 && findings.Bounds.Height > 200);
-                var action = Named<Button>(panel, "ReevaluateManufacturing");
-                Assert.Contains("accent", action.Classes);
-                var actionPosition = action.TranslatePoint(default, panel)!.Value;
-                Assert.True(actionPosition.X + action.Bounds.Width <= panel.Bounds.Width);
-                Capture(window, $"manufacturability-{theme}-{language}-{width}.png");
-                if (width < 1120)
-                {
-                    var scroll = Named<ScrollViewer>(panel, "ManufacturingPageScroll");
-                    scroll.Offset = new Vector(0, scroll.Extent.Height);
+                    window.Width = 680;
                     Tick(window);
-                    Capture(window, $"manufacturability-{theme}-{language}-{width}-findings.png");
+                    Assert.InRange(grid.Bounds.Width, 640, 680);
+                    window.Width = width;
+                    Tick(window);
+                    Assert.True(grid.Bounds.Width >= width - 40);
+                    Assert.Equal(report.GeometryMetrics.Count, grid.ItemsSource.Cast<object>().Count());
                 }
             }
             finally
@@ -197,40 +202,83 @@ public sealed class ManufacturabilityPanelLayoutTests
     }
 
     [Fact]
-    public async Task ReassessmentAndDocumentSwitchUpdateCardsWithoutStaleCounts()
+    public async Task ThresholdsApplyOnlyOnConfirmationAndNeverChangePrescriptionGeometry()
     {
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(ManufacturabilityPanelLayoutTests));
         await session.Dispatch(() =>
         {
+            UiLocalization.InstallGlobalHooks();
+            UiLocalization.Apply(UiLocalization.Chinese);
             using var app = WorkbenchApplication.Create("cooke");
             using var panel = new ManufacturabilityPanel(app.Prescription, app.Events);
-            var window = new Window { Width = 1440, Height = 960, Content = panel };
+            var window = new Window { Width = 1192, Height = 690, Content = panel };
             try
             {
                 window.Show(); Tick(window);
                 Named<TabControl>(panel, "ManufacturingPages").SelectedIndex = 1;
                 Tick(window);
-                Named<NumericUpDown>(panel, "MinimumCenterThickness").Value = 20;
-                Named<Button>(panel, "ReevaluateManufacturing").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                var table = Named<DataGrid>(panel, "ManufacturingMetrics");
+                ManufacturabilityGeometryMetric[] Rows() => table.ItemsSource.Cast<ManufacturabilityGeometryMetric>().ToArray();
+                var original = Rows();
+                var first = Settings(panel, window);
+                Named<NumericUpDown>(first, "MinimumCenterThickness").Value = 20;
+                Click(first, "ManufacturingCancel");
                 Tick(window);
-                var expected = OpticalManufacturingModel.Evaluate(app.Prescription.GetSurfaces(),
-                    new ManufacturabilitySettings(MinimumCenterThickness: 20));
-                Assert.Equal(expected.WarningCount.ToString(), Named<TextBlock>(panel, "ManufacturingWarningCount").Text);
-                Assert.Equal(expected.Findings.Count, Cards(panel).Length);
-                Assert.True(expected.WarningCount > 0);
+                Assert.Equal(original, Rows());
+
+                var dialog = Settings(panel, window);
+                var center = Named<NumericUpDown>(dialog, "MinimumCenterThickness");
+                Assert.Equal(1m, center.Value);
+                center.Text = "";
+                Click(dialog, "ManufacturingAccept");
+                Tick(dialog);
+                Assert.True(Named<TextBlock>(dialog, "ManufacturingInputError").IsVisible);
+                center.Value = 20;
+                Named<NumericUpDown>(dialog, "MinimumEdgeThickness").Value = 12;
+                Named<NumericUpDown>(dialog, "MaximumDiameterThicknessRatio").Value = 5;
+                Named<NumericUpDown>(dialog, "MinimumRadiusDiameterRatio").Value = 4;
+                Named<NumericUpDown>(dialog, "MaximumEdgeSlope").Value = 1;
+                Click(dialog, "ManufacturingAccept");
+                Tick(window);
+                Assert.Empty(window.OwnedWindows);
+                var updated = Rows();
+                Assert.Equal(original.Select(r => r.Value), updated.Select(r => r.Value));
+                foreach (var limit in new[] { "CT < 20 mm", "ETmin < 12 mm", "D/CT > 5", "|R|/D < 4", "θ > 1°" })
+                    Assert.Contains(updated, r => r.LimitHint?.Contains(limit, StringComparison.Ordinal) == true);
+                var reopen = Settings(panel, window);
+                Assert.Equal(20m, Named<NumericUpDown>(reopen, "MinimumCenterThickness").Value);
+                Click(reopen, "ManufacturingDefaults");
+                Assert.Equal(1m, Named<NumericUpDown>(reopen, "MinimumCenterThickness").Value);
+                reopen.Close();
+                Tick(window);
+                Click(panel, "ReevaluateManufacturing");
+                Assert.Equal(updated, Rows());
+                var reset = Settings(panel, window);
+                Click(reset, "ManufacturingDefaults");
+                Click(reset, "ManufacturingAccept");
+                Tick(window);
+                Assert.Equal(original, Rows());
                 UiLocalization.Apply(UiLocalization.English); Tick(window);
-                Assert.Equal(UiLocalization.Text("部分项目需要工艺评审"), Named<TextBlock>(panel, "ManufacturingSummary").Text);
+                Assert.Contains(Rows(), row => row.Item == "Mechanical diameter");
                 app.Documents.NewBlank(); Tick(window);
-                Assert.Equal("0", Named<TextBlock>(panel, "ManufacturingElementCount").Text);
-                Assert.Empty(Cards(panel));
-                Assert.Empty(Named<DataGrid>(panel, "ManufacturingMetrics").ItemsSource.Cast<object>());
+                Assert.Empty(Rows());
+                Assert.True(Named<TextBlock>(panel, "ManufacturingEmpty").IsVisible);
             }
             finally { window.Close(); UiLocalization.Apply(UiLocalization.Chinese); }
         }, CancellationToken.None);
     }
 
-    private static Border[] Cards(Control panel) => panel.GetVisualDescendants().OfType<Border>()
-        .Where(card => card.Classes.Contains("manufacturing-finding")).ToArray();
+    private static void Click(Control owner, string name) =>
+        Named<Button>(owner, name).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+
+    private static ManufacturingSettingsWindow Settings(Control panel, Window owner)
+    {
+        Click(panel, "ManufacturingSettings");
+        Tick(owner);
+        var dialog = Assert.Single(owner.OwnedWindows.OfType<ManufacturingSettingsWindow>());
+        Tick(dialog);
+        return dialog;
+    }
 
     private static T Named<T>(Control root, string name) where T : Control =>
         root.GetVisualDescendants().OfType<T>().Single(control => control.Name == name);
@@ -246,7 +294,7 @@ public sealed class ManufacturabilityPanelLayoutTests
         var directory = Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_MANUFACTURING_CAPTURE_DIR");
         if (string.IsNullOrWhiteSpace(directory)) return;
         Directory.CreateDirectory(directory);
-        using var bitmap = new RenderTargetBitmap(new PixelSize((int)(window.Width * scale), (int)(window.Height * scale)),
+        using var bitmap = new RenderTargetBitmap(new PixelSize((int)(window.ClientSize.Width * scale), (int)(window.ClientSize.Height * scale)),
             new Vector(96 * scale, 96 * scale));
         bitmap.Render(window);
         bitmap.Save(Path.Combine(directory, name), PngBitmapEncoderOptions.Default);

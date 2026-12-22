@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Templates;
 using Avalonia.Data;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -16,16 +17,7 @@ public sealed partial class ManufacturabilityPanel : UserControl, IDisposable
 {
     private readonly IPrescriptionService _prescription;
     private readonly IWorkspaceEventStream _events;
-    private readonly NumericUpDown _minimumCenterThickness = Number(1, 0.1m, 20, 0.1m);
-    private readonly NumericUpDown _minimumEdgeThickness = Number(0.8m, 0.1m, 20, 0.1m);
-    private readonly NumericUpDown _maximumAspectRatio = Number(25, 1, 200, 1);
-    private readonly NumericUpDown _minimumRadiusRatio = Number(0.55m, 0.05m, 5, 0.05m);
-    private readonly NumericUpDown _maximumEdgeSlope = Number(60, 1, 89, 1);
-    private readonly TextBlock _summary = new()
-    {
-        FontWeight = FontWeight.SemiBold,
-        VerticalAlignment = VerticalAlignment.Center
-    };
+    private ManufacturabilitySettings _settings = new();
     private readonly TextBlock _basis = new()
     {
         Text = "规则用于设计阶段筛查，最终结论应由加工和检验人员审核。",
@@ -49,13 +41,16 @@ public sealed partial class ManufacturabilityPanel : UserControl, IDisposable
         _pages = new TabControl
         {
             Name = "ManufacturingPages",
+            ItemsPanel = new FuncTemplate<Panel?>(() => new WrapPanel { Margin = new Thickness(10, 2, 10, 0) }),
+            Padding = new Thickness(0, 3, 0, 0),
             Items =
             {
-                new TabItem { Header = "单片分析", Content = _dfm },
-                new TabItem { Header = "几何筛查", Content = BuildPage() }
+                PageTab("单片分析", "optical-drawing", _dfm),
+                PageTab("几何筛查", "manufacturability-review", BuildPage())
             },
             SelectedIndex = 0
         };
+        _pages.BindThemeResource(BackgroundProperty, ThemeResourceBindings.SubtleSurface);
         _pages.SelectionChanged += (_, args) =>
         {
             if (args.Source == _pages && _pages.SelectedIndex == 1) Refresh();
@@ -66,6 +61,18 @@ public sealed partial class ManufacturabilityPanel : UserControl, IDisposable
         UiLocalization.LanguageChanged += OnLanguageChanged;
         _dfm.Reassess();
     }
+
+    private static TabItem PageTab(string header, string icon, Control content) => new()
+    {
+        Header = header,
+        HeaderTemplate = new FuncDataTemplate<string>((text, _) =>
+            new LocalIconLabel(icon, text ?? "") { Margin = new Thickness(0, 0, 0, 4) }),
+        Content = content,
+        FontSize = DisplayTypography.Body,
+        FontWeight = FontWeight.Medium,
+        Padding = new Thickness(12, 5, 12, 4),
+        MinHeight = UiDensity.StandardControlHeight
+    };
 
     public void Dispose()
     {
@@ -84,22 +91,28 @@ public sealed partial class ManufacturabilityPanel : UserControl, IDisposable
     {
         var grid = BaseGrid();
         grid.Columns.Add(Column("元件", nameof(ManufacturabilityGeometryMetric.ElementNumber), 64));
-        grid.Columns.Add(Column("表面", nameof(ManufacturabilityGeometryMetric.Surfaces), 86));
-        grid.Columns.Add(Column("项目", nameof(ManufacturabilityGeometryMetric.Item), 174));
-        grid.Columns.Add(new DataGridTextColumn
+        grid.Columns.Add(Column("表面", nameof(ManufacturabilityGeometryMetric.Surfaces), 76));
+        grid.Columns.Add(new DataGridTemplateColumn
         {
-            Header = "计算值",
-            Binding = new Binding(nameof(ManufacturabilityGeometryMetric.Value)),
-            Width = new DataGridLength(1, DataGridLengthUnitType.Star),
-            MinWidth = 185
+            Header = "项目",
+            SortMemberPath = nameof(ManufacturabilityGeometryMetric.Item),
+            MinWidth = 118,
+            Width = new DataGridLength(1.1, DataGridLengthUnitType.Star),
+            CellTemplate = new FuncDataTemplate<ManufacturabilityGeometryMetric>((metric, _) =>
+            {
+                var label = new TextBlock { Text = metric.Item, VerticalAlignment = VerticalAlignment.Center };
+                if (metric.LimitHint is { Length: > 0 } hint)
+                {
+                    label.FontWeight = FontWeight.SemiBold;
+                    label.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextWarning);
+                    ToolTip.SetTip(label, hint);
+                    Avalonia.Automation.AutomationProperties.SetHelpText(label, hint);
+                }
+                return label;
+            })
         });
-        grid.Columns.Add(new DataGridTextColumn
-        {
-            Header = "说明",
-            Binding = new Binding(nameof(ManufacturabilityGeometryMetric.Note)),
-            Width = new DataGridLength(1, DataGridLengthUnitType.Star),
-            MinWidth = 190
-        });
+        grid.Columns.Add(Column("计算值", nameof(ManufacturabilityGeometryMetric.Value), 152, 1.7));
+        grid.Columns.Add(Column("说明", nameof(ManufacturabilityGeometryMetric.Note), 136, 1.45));
         grid.Name = "ManufacturingMetrics";
         grid.Styles.Add(new Style(selector => selector.OfType<DataGridCell>().Descendant().OfType<TextBlock>())
         {
@@ -133,16 +146,10 @@ public sealed partial class ManufacturabilityPanel : UserControl, IDisposable
             return;
         }
 
-        var settings = new ManufacturabilitySettings(
-            (double)(_minimumCenterThickness.Value ?? 1),
-            (double)(_minimumEdgeThickness.Value ?? 0.8m),
-            (double)(_maximumAspectRatio.Value ?? 25),
-            (double)(_minimumRadiusRatio.Value ?? 0.55m),
-            (double)(_maximumEdgeSlope.Value ?? 60));
         ManufacturabilityReport report;
         try
         {
-            report = OpticalManufacturingModel.Evaluate(_prescription.GetSurfaces(), settings);
+            report = OpticalManufacturingModel.Evaluate(_prescription.GetSurfaces(), _settings);
         }
         catch (Exception exception) when (exception is NotSupportedException or InvalidOperationException or ArgumentException)
         {
@@ -166,21 +173,11 @@ public sealed partial class ManufacturabilityPanel : UserControl, IDisposable
         BorderThickness = new Thickness(0)
     };
 
-    private static DataGridTextColumn Column(string header, string property, double width) => new()
+    private static DataGridTextColumn Column(string header, string property, double minimum, double? weight = null) => new()
     {
         Header = header,
         Binding = new Binding(property),
-        Width = new DataGridLength(width)
-    };
-
-    private static NumericUpDown Number(decimal value, decimal minimum, decimal maximum, decimal increment) => new()
-    {
-        Value = value,
-        Minimum = minimum,
-        Maximum = maximum,
-        Increment = increment,
-        HorizontalAlignment = HorizontalAlignment.Stretch,
-        MinHeight = 34,
-        FormatString = "0.###"
+        Width = weight.HasValue ? new DataGridLength(weight.Value, DataGridLengthUnitType.Star) : new DataGridLength(minimum),
+        MinWidth = minimum
     };
 }

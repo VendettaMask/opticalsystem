@@ -93,7 +93,10 @@ public sealed record ManufacturabilityGeometryMetric(
     string Surfaces,
     string Item,
     string Value,
-    string Note = "");
+    string Note = "")
+{
+    internal string? LimitHint { get; init; }
+}
 
 public sealed record ManufacturabilityReport(
     IReadOnlyList<OpticalElementDefinition> Elements,
@@ -179,11 +182,12 @@ public static class OpticalManufacturingModel
         ManufacturabilitySettings settings)
     {
         var elements = BuildElements(surfaces);
-        var metrics = elements.SelectMany(BuildGeometryMetrics).ToArray();
+        var metrics = new List<ManufacturabilityGeometryMetric>();
         var findings = new List<ManufacturabilityFinding>();
         foreach (var element in elements)
         {
-            EvaluateElement(element, settings, findings);
+            var limits = EvaluateElement(element, settings, findings);
+            metrics.AddRange(BuildGeometryMetrics(element, limits));
         }
 
         return new ManufacturabilityReport(elements, metrics, findings);
@@ -202,18 +206,25 @@ public static class OpticalManufacturingModel
                 $"元件 S{element.FrontSurface.Number}-S{element.BackSurface.Number} 的中心厚度必须为有限正数，不能导出单片或胶合制造图。");
     }
 
+    private sealed class GeometryLimits
+    {
+        public string? Center, Edge, Aspect;
+        public List<string> Radii { get; } = [];
+        public List<string> Slopes { get; } = [];
+    }
+
     private static IReadOnlyList<ManufacturabilityGeometryMetric> BuildGeometryMetrics(
-        OpticalElementDefinition element)
+        OpticalElementDefinition element, GeometryLimits limits)
     {
         var surfaces = SurfaceRange(element);
         var result = new List<ManufacturabilityGeometryMetric>
         {
-            Metric(element, "机械直径", FormatMillimeters(element.MechanicalDiameter), "按前后表面较大半口径计算"),
-            Metric(element, "中心厚度", FormatMillimeters(element.CenterThickness)),
-            Metric(element, "有光焦度面半径绝对值", PoweredRadiusText(element)),
+            Metric(element, "机械直径", FormatMillimeters(element.MechanicalDiameter), "按前后表面较大半口径计算", limits.Aspect),
+            Metric(element, "中心厚度", FormatMillimeters(element.CenterThickness), limit: limits.Center),
+            Metric(element, "有光焦度面半径绝对值", PoweredRadiusText(element), limit: string.Join(Environment.NewLine, limits.Radii)),
             Metric(element, "全口径弧高", FullApertureSagText(element), "按共同净半口径计算"),
-            Metric(element, "全口径边厚", FullApertureEdgeThicknessText(element), "按共同净半口径计算"),
-            Metric(element, "表面边缘倾角", EdgeSlopeText(element), "共享 Core 实际面型在共同净半口径处的切线角"),
+            Metric(element, "全口径边厚", FullApertureEdgeThicknessText(element), "按共同净半口径计算", limits.Edge),
+            Metric(element, "表面边缘倾角", EdgeSlopeText(element), "共同净半口径处的切线角", string.Join(Environment.NewLine, limits.Slopes)),
             Metric(element, "表面类型", SurfaceTypeText(element))
         };
         return result;
@@ -222,8 +233,8 @@ public static class OpticalManufacturingModel
             OpticalElementDefinition item,
             string name,
             string value,
-            string note = "") =>
-            new(item.ElementNumber, surfaces, name, value, note);
+            string note = "", string? limit = null) =>
+            new(item.ElementNumber, surfaces, name, value, note) { LimitHint = string.IsNullOrEmpty(limit) ? null : limit };
     }
 
     private static string PoweredRadiusText(OpticalElementDefinition element)
@@ -301,19 +312,23 @@ public static class OpticalManufacturingModel
 
     private static string FormatNumber(double value) => value.ToString("0.###");
 
-    private static void EvaluateElement(
+    private static GeometryLimits EvaluateElement(
         OpticalElementDefinition element,
         ManufacturabilitySettings settings,
         ICollection<ManufacturabilityFinding> findings)
     {
+        // Use the unrounded checks. The sampled minimum can differ from the rim thickness shown in the table.
+        var limits = new GeometryLimits();
         var surfaceText = $"S{element.FrontSurface.Number}-S{element.BackSurface.Number}";
         var before = findings.Count;
         if (!double.IsFinite(element.CenterThickness) || element.CenterThickness <= 0)
         {
+            limits.Center = $"CT = {element.CenterThickness} mm";
             Add(ManufacturabilitySeverity.Error, "中心厚度", $"{element.CenterThickness:0.###} mm", "中心厚度必须大于 0 mm。");
         }
         else if (element.CenterThickness < settings.MinimumCenterThickness)
         {
+            limits.Center = $"CT < {settings.MinimumCenterThickness} mm";
             Add(ManufacturabilitySeverity.Warning, "中心厚度", $"{element.CenterThickness:0.###} mm", $"建议不小于 {settings.MinimumCenterThickness:0.###} mm，或由工艺人员确认夹持方案。");
         }
 
@@ -324,10 +339,12 @@ public static class OpticalManufacturingModel
         }
         else if (edgeThickness <= 0)
         {
+            limits.Edge = "ETmin ≤ 0 mm";
             Add(ManufacturabilitySeverity.Error, "最小边缘厚度", $"{edgeThickness:0.###} mm", "两曲面发生相交，必须修改半径、口径或中心厚度。");
         }
         else if (edgeThickness < settings.MinimumEdgeThickness)
         {
+            limits.Edge = $"ETmin < {settings.MinimumEdgeThickness} mm";
             Add(ManufacturabilitySeverity.Warning, "最小边缘厚度", $"{edgeThickness:0.###} mm", $"建议不小于 {settings.MinimumEdgeThickness:0.###} mm，以满足倒边和装夹余量。");
         }
 
@@ -336,6 +353,7 @@ public static class OpticalManufacturingModel
             var ratio = element.Diameter / element.CenterThickness;
             if (ratio > settings.MaximumDiameterThicknessRatio)
             {
+                limits.Aspect = $"D/CT > {settings.MaximumDiameterThicknessRatio}";
                 Add(ManufacturabilitySeverity.Warning, "口径/厚度比", ratio.ToString("0.##"), $"高于设定上限 {settings.MaximumDiameterThicknessRatio:0.##}，薄片加工和检测易变形。");
             }
         }
@@ -348,7 +366,7 @@ public static class OpticalManufacturingModel
             Add(ManufacturabilitySeverity.Pass, "综合评估", "满足当前规则", "可进入公差细化和工艺审核。");
         }
 
-        return;
+        return limits;
 
         void CheckSurface(SurfaceRowDto surface, string label)
         {
@@ -357,6 +375,7 @@ public static class OpticalManufacturingModel
                 var ratio = Math.Abs(surface.Radius) / Math.Max(1e-9, element.Diameter);
                 if (ratio < settings.MinimumRadiusDiameterRatio)
                 {
+                    limits.Radii.Add($"S{surface.Number}   |R|/D < {settings.MinimumRadiusDiameterRatio}");
                     Add(ManufacturabilitySeverity.Warning, $"{label}曲率", $"|R|/D = {ratio:0.###}", "曲面较陡，建议确认磨削工具、抛光头可达性和检测补偿能力。");
                 }
             }
@@ -368,6 +387,7 @@ public static class OpticalManufacturingModel
             }
             else if (edgeSlope > settings.MaximumEdgeSlopeDegrees)
             {
+                limits.Slopes.Add($"S{surface.Number}   θ > {settings.MaximumEdgeSlopeDegrees}°");
                 Add(ManufacturabilitySeverity.Warning, $"{label}边缘斜率", $"{edgeSlope:0.#}°", $"超过 {settings.MaximumEdgeSlopeDegrees:0.#}°，需要专用工装或非传统加工路线。");
             }
 

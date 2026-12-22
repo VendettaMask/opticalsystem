@@ -160,7 +160,9 @@ internal sealed partial class LensDfmView : UserControl, IDisposable
         host.Children.Add(_empty);
         var root = new DockPanel();
         root.BindThemeResource(BackgroundProperty, T.SubtleSurface);
-        AddDock(root, Surface(toolbar), Avalonia.Controls.Dock.Top);
+        var commands = Surface(toolbar);
+        commands.Margin = new Thickness(10, 5, 10, 0);
+        AddDock(root, commands, Avalonia.Controls.Dock.Top);
         _status.Margin = new Thickness(14, 2, 14, 6);
         AddDock(root, _status, Avalonia.Controls.Dock.Bottom);
         root.Children.Add(_status.WithProgress(host, "单片分析"));

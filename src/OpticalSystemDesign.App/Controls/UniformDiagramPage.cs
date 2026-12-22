@@ -17,7 +17,7 @@ internal sealed class UniformDiagramPage : Grid
     internal static double ExportScale => ImageExportResolution.Scale;
     private readonly Control _plot;
     private readonly Control _plotHost;
-    private readonly bool _fitPlotToSheet;
+    private readonly Border? _fitCanvas;
     private readonly Control _caption;
     private readonly double _captionHeight;
     private readonly bool _fillViewportAspect;
@@ -44,9 +44,9 @@ internal sealed class UniformDiagramPage : Grid
         ClipToBounds = true;
         UseLayoutRounding = false;
         _plot = plot;
-        _fitPlotToSheet = fitPlotToSheet;
+        if (fitPlotToSheet) _fitCanvas = new Border { Child = plot, UseLayoutRounding = false };
         _plotHost = fitPlotToSheet
-            ? new Viewbox { Child = plot, Stretch = Stretch.Uniform, StretchDirection = StretchDirection.DownOnly }
+            ? new Viewbox { Child = _fitCanvas, Stretch = Stretch.Uniform, StretchDirection = StretchDirection.DownOnly }
             : preservePlotGeometry ? new OriginalPlotLayout(plot) : plot;
         _caption = caption;
         Children.Add(_plotHost);
@@ -131,10 +131,21 @@ internal sealed class UniformDiagramPage : Grid
 
     protected override Size MeasureOverride(Size availableSize)
     {
-        _plotHost.Measure(new Size(Width, _fitPlotToSheet ? Height - _captionHeight : double.PositiveInfinity));
+        var plotHeight = Height - _captionHeight;
+        if (_fitCanvas is not null)
+        {
+            // A Viewbox measures with infinity. Allocate the whole sheet to the star-sized
+            // cells first, and scale down only if the matrix or legend really needs it.
+            _plot.Measure(Size.Infinity);
+            var size = _plot.DesiredSize;
+            var factor = Math.Max(1, Math.Max(size.Width / Width, size.Height / plotHeight));
+            _fitCanvas.Width = Width * factor;
+            _fitCanvas.Height = plotHeight * factor;
+        }
+        _plotHost.Measure(new Size(Width, _fitCanvas is not null ? plotHeight : double.PositiveInfinity));
         _caption.Measure(new Size(Width, double.PositiveInfinity));
         HasOverflow = _plotHost.DesiredSize.Height > Height - _captionHeight + .5
-            || !_fitPlotToSheet && ResponsiveAnalysisPlotHost.MinimumReadableWidth(_plot) > (_plotHost == _plot ? Width : SheetWidth) + .5
+            || _fitCanvas is null && ResponsiveAnalysisPlotHost.MinimumReadableWidth(_plot) > (_plotHost == _plot ? Width : SheetWidth) + .5
             || _caption.DesiredSize.Height > _captionHeight + .5;
         _overflow.IsVisible = HasOverflow;
         base.MeasureOverride(new Size(Width, Height));

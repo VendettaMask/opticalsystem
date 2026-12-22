@@ -311,7 +311,7 @@ public sealed partial class AnalysisPanel
     {
         var columns = Math.Clamp(requestedColumns, 1, Math.Max(1, panes.Count));
         var rows = (int)Math.Ceiling(panes.Count / (double)columns);
-        var matrix = new Grid
+        var matrix = new MatrixSpotGrid
         {
             ColumnDefinitions = new ColumnDefinitions(
                 "Auto," + string.Join(',', Enumerable.Repeat("*", columns))),
@@ -320,8 +320,9 @@ public sealed partial class AnalysisPanel
             Margin = new Thickness(8)
         };
 
-        matrix.MinWidth = DisplayTypography.Scale(120 + columns * 176);
-        matrix.MinHeight = DisplayTypography.Scale(34 + rows * 176);
+        // The grid measures its actual row/column headings. Keep enough room for
+        // both axis labels in very dense matrices, without fixing a normal cell's size.
+        var minimum = DisplayTypography.Scale(132);
 
         var corner = new TextBlock
         {
@@ -364,22 +365,25 @@ public sealed partial class AnalysisPanel
                 break;
             }
 
+            var field = configurationMatrix
+                ? panes[paneIndex].MatrixCell?.FieldLabel ?? ConfigurationMatrixFieldLabel(panes[paneIndex].Title)
+                : panes[paneIndex].Footer;
+            if (field.StartsWith("Field ", StringComparison.Ordinal) &&
+                int.TryParse(field.AsSpan(6), NumberStyles.None, CultureInfo.InvariantCulture, out var number))
+                field = $"视场 {number}";
             var fieldLabel = new TextBlock
             {
-                Text = configurationMatrix
-                    ? panes[paneIndex].MatrixCell?.FieldLabel ?? ConfigurationMatrixFieldLabel(panes[paneIndex].Title)
-                    : panes[paneIndex].Footer,
+                Text = field,
                 FontSize = DisplayTypography.CompactBody,
-                Classes = { configurationMatrix ? "interface-text" : ProductFonts.NumericClass },
-                FontWeight = configurationMatrix
-                    ? FontWeight.SemiBold
-                    : FontWeight.Normal,
+                Classes = { "interface-text" },
+                FontWeight = FontWeight.SemiBold,
                 TextWrapping = TextWrapping.Wrap,
                 TextAlignment = TextAlignment.Right,
                 HorizontalAlignment = HorizontalAlignment.Right,
                 VerticalAlignment = VerticalAlignment.Center,
                 Margin = new Thickness(8, 0, 14, 0)
             };
+            UiLocalization.BindLanguage(fieldLabel, () => fieldLabel.Text = UiLocalization.Text(field));
             Grid.SetRow(fieldLabel, row + 1);
             matrix.Children.Add(fieldLabel);
         }
@@ -399,21 +403,21 @@ public sealed partial class AnalysisPanel
             var plot = new AnalysisPlotControl
             {
                 Series = compactSeries,
+                SquarePlotArea = true,
+                CompactMatrixAxes = true,
                 PlotOptions = pane.PlotOptions with
                 {
                     Title = string.Empty,
                     ShowLegend = false,
                     HideTickLabels = true
-                },
-                MinWidth = DisplayTypography.Scale(176),
-                MinHeight = DisplayTypography.Scale(176)
+                }
             };
             var plotHost = new OptionalSquarePlotHost
             {
                 Child = plot,
                 IsSquare = true,
-                MinWidth = DisplayTypography.Scale(176),
-                MinHeight = DisplayTypography.Scale(176),
+                MinWidth = minimum,
+                MinHeight = minimum,
                 Margin = new Thickness(3)
             };
             if (configurationMatrix) ToolTip.SetTip(plotHost, pane.Title + Environment.NewLine + pane.Footer);
@@ -497,6 +501,30 @@ public sealed partial class AnalysisPanel
             }
         });
         return BuildPlotLegendLayout(matrix, legend);
+    }
+
+    private sealed class MatrixSpotGrid : Grid
+    {
+        protected override Size ArrangeOverride(Size finalSize)
+        {
+            var result = base.ArrangeOverride(finalSize);
+            // Each host centres a square. Keep the headings next to its actual
+            // edge even on a single-column configuration or a single-field sheet.
+            var first = Children.OfType<OptionalSquarePlotHost>().FirstOrDefault();
+            if (first?.Child is not { } plot) return result;
+            var offset = plot.Bounds.Position;
+            foreach (var label in Children.OfType<TextBlock>())
+            {
+                var dx = GetColumn(label) == 0 ? offset.X : 0;
+                var dy = GetRow(label) == 0 ? offset.Y : 0;
+                if (dx == 0 && dy == 0) continue;
+                var position = label.Bounds.Position;
+                label.Arrange(new Rect(position.X + dx - label.Margin.Left, position.Y + dy - label.Margin.Top,
+                    label.Bounds.Width + label.Margin.Left + label.Margin.Right,
+                    label.Bounds.Height + label.Margin.Top + label.Margin.Bottom));
+            }
+            return result;
+        }
     }
 
     private static string MatrixWavelengthLabel(string title)

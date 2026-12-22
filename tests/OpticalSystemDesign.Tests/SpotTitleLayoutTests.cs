@@ -211,6 +211,86 @@ public sealed class SpotTitleLayoutTests
         }, CancellationToken.None);
     }
 
+    [Theory]
+    [InlineData("Matrix Spot Diagram", 3)]
+    [InlineData("Configuration Matrix Spot Diagram", 1)]
+    public async Task MatrixUsesSheetSpaceWithoutReorderingFieldsOrChangingScale(string analysis, int columns)
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(SpotTitleLayoutTests));
+        await session.Dispatch(async () =>
+        {
+            var settings = new AppSettings { DiagramAspectRatio = DiagramSheetLayout.Automatic };
+            DisplayTypography.Configure(settings);
+            ImageExportResolution.Configure(settings);
+            ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light");
+            using var app = WorkbenchApplication.Create();
+            await app.Documents.OpenAsync(SequentialExampleCatalog.Examples.Single(e =>
+                e.RelativePath == "Objectives/Double Gauss 28 degree field.zmx").FilePath);
+            var result = await app.Analyses.RunAsync(new(Guid.NewGuid(), 1, analysis,
+                new Dictionary<string, string> { ["RayDensity"] = "9", ["Reference"] = "主光线", ["UseSymbols"] = "true" }));
+            Assert.Equal(AnalysisOutcome.Success, result.View.Outcome);
+            Assert.Equal(columns, result.View.PlotPaneColumns);
+            Assert.Equal(3 * columns, result.View.PlotPanes.Count);
+            using var panel = new AnalysisPanel(app.Analyses, app.Visualization, app.Documents, app.Events, settings, analysis);
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            typeof(AnalysisPanel).GetField("_initialRunRequested", flags)!.SetValue(panel, true);
+            panel.PresentResult(result.View, app.Documents.GetSnapshot(), DateTimeOffset.Now);
+            var window = new Window { Width = 1640, Height = 1010, Content = panel };
+            try
+            {
+                window.Show();
+                Render(window);
+                var page = Assert.Single(panel.GetVisualDescendants().OfType<UniformDiagramPage>());
+                var plots = page.GetVisualDescendants().OfType<AnalysisPlotControl>().ToArray();
+                Assert.Equal(columns * 3, plots.Length);
+                var frame = typeof(AnalysisPlotControl).GetField("_lastPlot", flags)!;
+                var axes = typeof(AnalysisPlotControl).GetField("_lastRenderedViewport", flags)!;
+                var initial = plots.Select(p => axes.GetValue(p)).ToArray();
+                var legend = Assert.Single(page.GetVisualDescendants().OfType<StackPanel>(),
+                    p => p.Children.Count > 0 && p.Children.All(c => c is CheckBox));
+                var firstToggle = Assert.IsType<CheckBox>(legend.Children[0]);
+                foreach (var width in new[] { 1640, 1240, 1640 })
+                {
+                    window.Width = width;
+                    Render(window);
+                    page.ValidateForExport();
+                    Assert.Equal(width == 1640 ? 1600 : 1200, page.Width);
+                    Assert.Equal(initial, plots.Select(p => axes.GetValue(p)).ToArray());
+                    var frames = plots.Select(p => ((Rect)frame.GetValue(p)!).TransformToAABB(p.TransformToVisual(page)!.Value)).ToArray();
+                    for (var i = 0; i < frames.Length; ++i)
+                    {
+                        var rect = frames[i];
+                        Assert.True(rect.Width > 165, $"Frame {i} is only {rect.Width} wide.");
+                        Assert.Equal(rect.Width, rect.Height, 4);
+                        Assert.InRange(Math.Abs(rect.Width - frames[0].Width), 0, 1.1);
+                        Assert.InRange(rect.Bottom, 0, UniformDiagramPage.PlotHeight);
+                        Assert.True(rect.Right < Bounds(legend, page).Left);
+                        if (i >= columns)
+                        {
+                            Assert.Equal(frames[i - columns].Center.X, rect.Center.X, 2);
+                            Assert.True(frames[i - columns].Bottom < rect.Top);
+                        }
+                        if (i % columns != 0) Assert.True(frames[i - 1].Right < rect.Left);
+                    }
+                    Assert.True(Bounds(legend, page).Right > page.Width - 20);
+                    if (columns > 1) Assert.True(frames[columns - 1].Right - frames[0].Left > page.Width * .63);
+                    if (width == 1240) Assert.False(firstToggle.IsChecked);
+                    firstToggle.IsChecked = true;
+                    Render(window);
+                    if (!string.IsNullOrWhiteSpace(CaptureDirectory))
+                    {
+                        Directory.CreateDirectory(CaptureDirectory);
+                        using var bitmap = panel.CapturePlotImage(1);
+                        bitmap.Save(Path.Combine(CaptureDirectory, $"matrix-{columns}cols-{page.Width}.png"), PngBitmapEncoderOptions.Default);
+                    }
+                    firstToggle.IsChecked = false;
+                    Render(window);
+                }
+            }
+            finally { window.Close(); DisplayTypography.Configure(new()); ImageExportResolution.Configure(new()); }
+        }, CancellationToken.None);
+    }
+
     private static Rect Bounds(Control control, Visual relativeTo) => new Rect(control.Bounds.Size)
         .TransformToAABB(control.TransformToVisual(relativeTo)!.Value);
 

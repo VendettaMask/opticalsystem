@@ -56,6 +56,7 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
 
     internal const double PlotTextSize = 11.5;
     internal bool SquarePlotArea { get; init; }
+    internal bool CompactMatrixAxes { get; init; }
 
     private static readonly IBrush BackgroundBrush = new SolidColorBrush(Color.FromRgb(255, 255, 255));
     private static readonly IBrush TextBrush = new SolidColorBrush(Color.FromRgb(38, 38, 38));
@@ -567,7 +568,14 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
             Math.Max(1, Bounds.Width - left - right),
             Math.Max(1, Bounds.Height - top - bottom));
         // A square host alone does not account for the unequal X/Y caption margins.
-        if (SquarePlotArea)
+        if (CompactMatrixAxes)
+        {
+            // Centre each square on its row and column labels, with no tick-label gutter.
+            var inset = DisplayTypography.Scale(23);
+            var side = Math.Max(1, Math.Min(Bounds.Width, Bounds.Height) - 2 * inset);
+            plot = new Rect((Bounds.Width - side) / 2, (Bounds.Height - side) / 2, side, side);
+        }
+        else if (SquarePlotArea)
         {
             // Centre the frame under the field title and above its two radius values.
             var inset = DisplayTypography.Scale(30);
@@ -1449,7 +1457,7 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
             xLabel,
             new Point(
                 plot.Center.X - (xLabel.Width / 2),
-                plot.Bottom + DisplayTypography.Scale(XAxisLabelOffset(hideTickLabels))));
+                plot.Bottom + DisplayTypography.Scale(CompactMatrixAxes ? 3 : XAxisLabelOffset(hideTickLabels))));
 
         var yLabelText = AnalysisAxisFormatting.FormatLabel(
             series.YAxisLabel,
@@ -1457,7 +1465,7 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
             series.YUnit);
         var yLabel = CreateText(UiLocalization.Text(yLabelText), PlotTextSize, ThemeBrush(ThemeResourceBindings.PlotText, TextBrush));
         yLabel.MaxTextWidth = Math.Max(1, plot.Height);
-        var center = new Point(Math.Max(yLabel.Height / 2 + 2, DisplayTypography.Scale(17)), plot.Center.Y);
+        var center = new Point(Math.Max(yLabel.Height / 2 + 2, DisplayTypography.Scale(CompactMatrixAxes ? 11 : 17)), plot.Center.Y);
         using (context.PushTransform(Matrix.CreateRotation(-Math.PI / 2, center)))
         {
             context.DrawText(yLabel, new Point(center.X - (yLabel.Width / 2), center.Y - (yLabel.Height / 2)));
