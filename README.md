@@ -22,6 +22,7 @@
 
 <p align="center">
   <a href="#features"><strong>Features</strong></a> ·
+  <a href="#themes"><strong>Themes</strong></a> ·
   <a href="#installation-and-startup"><strong>Download & Install</strong></a> ·
   <a href="#developer-quick-start"><strong>Quick Start</strong></a> ·
   <a href="docs/README.md"><strong>Documentation</strong></a> ·
@@ -60,15 +61,21 @@ Use **Settings → Lens Tools → Scale Lens** to scale a supported surface rang
 
 ## Features
 
+The images show actual application interfaces; click any image to view it at full resolution. Built-in examples are demonstrations, not numerical certification.
+
 <table>
   <tr>
     <td width="50%" valign="top">
       <h3>🔭 Lens modeling and layout</h3>
+      <p><a href="docs/assets/user-guide/en-US/layout-2d.png"><img src="docs/assets/user-guide/en-US/layout-2d.png" alt="Sequential ray layout" width="420" /></a></p>
+      <p><sub>Sequential ray layout</sub></p>
       <p>Edit curvature, thickness, materials, surface geometry, apertures, fields, and wavelengths, with variables, solves, and pickups. Step through configurations from the lens header, keeping system options, layouts, and undo/redo in sync.</p>
       <a href="docs/GUI_QUICKSTART_REFACTOR.md">Desktop workflow →</a>
     </td>
     <td width="50%" valign="top">
       <h3>📈 Ray tracing and image analysis</h3>
+      <p><a href="docs/assets/user-guide/en-US/mtf.png"><img src="docs/assets/user-guide/en-US/mtf.png" alt="Fourier MTF analysis" width="420" /></a></p>
+      <p><sub>Fourier MTF analysis</sub></p>
       <p>Evaluate geometric aberrations, wavefronts, interference fringes, PSF, MTF, encircled energy, and relative illumination by field, wavelength, and lens configuration.</p>
       <a href="docs/PARITY_MATRIX.md">Analyses and models →</a>
     </td>
@@ -76,11 +83,15 @@ Use **Settings → Lens Tools → Scale Lens** to scale a supported surface rang
   <tr>
     <td width="50%" valign="top">
       <h3>🎯 Optimization and tolerancing</h3>
+      <p><a href="docs/assets/user-guide/en-US/optimization.png"><img src="docs/assets/user-guide/en-US/optimization.png" alt="Merit-function editor" width="420" /></a></p>
+      <p><sub>Merit-function editor</sub></p>
       <p>Optimize designs with variables, merit functions, and constraints. Evaluate manufacturing variation with two-sided sensitivity, inverse tolerancing, lens-group compensation, and Monte Carlo. Review histograms, yield, and reports for joint studies across configurations.</p>
       <a href="docs/OPTIMIZATION_ALGORITHMS.md">Optimization algorithms</a> · <a href="docs/TOLERANCING.md">Tolerance analysis →</a>
     </td>
     <td width="50%" valign="top">
       <h3>🧩 Initial-structure design</h3>
+      <p><a href="docs/assets/user-guide/en-US/initial-structure.png"><img src="docs/assets/user-guide/en-US/initial-structure.png" alt="Design specification and candidate workspace" width="420" /></a></p>
+      <p><sub>Design specification and candidate workspace</sub></p>
       <p>Generate or retrieve starting lenses from a design specification. Run autonomous topology searches, constrained compensation, and searches for cemented structures. Generate candidates with the managed AutoLens CPU or CUDA path, resume from checkpoints, and collect designs that meet the specification in the solution library.</p>
       <a href="labs/InitialStructure/README.md">Built-in module guide →</a>
     </td>
@@ -88,11 +99,15 @@ Use **Settings → Lens Tools → Scale Lens** to scale a supported surface rang
   <tr>
     <td width="50%" valign="top">
       <h3>🌈 Optical coating design</h3>
+      <p><a href="docs/assets/user-guide/en-US/coating.png"><img src="docs/assets/user-guide/en-US/coating.png" alt="Coating layer stack and optical spectrum" width="420" /></a></p>
+      <p><sub>Coating layer stack and optical spectrum</sub></p>
       <p>Design antireflection, high-reflection, and narrowband coatings. Edit layer thickness and n/k materials, calculate R/T/A and optical-density spectra, optimize layer stacks, evaluate manufacturing tolerances, and save coating experiments.</p>
       <a href="labs/CoatingDesign/README.md">Built-in module guide →</a>
     </td>
     <td width="50%" valign="top">
       <h3>🛠️ Projects, materials, and manufacturing data</h3>
+      <p><a href="docs/assets/user-guide/en-US/drawing.png"><img src="docs/assets/user-guide/en-US/drawing.png" alt="Optical assembly drawing" width="420" /></a></p>
+      <p><sub>Optical assembly drawing</sub></p>
       <p>Use the material and lens libraries and save projects as .staropt files. Create a single .starpack archive with project inputs, laboratory records, and selected results for sharing and restoration. Export prescription and analysis CSV files, PNGs, Word/PDF/Markdown/HTML design reports, manufacturing drawings, and faceted STEP. The file guide lists the available ZMX, SEQ, and LEN exchange fields.</p>
       <a href="docs/FILE_FORMATS_AND_PLUGINS.md">Files and exchange formats</a> · <a href="docs/MARKDOWN_REPORT_EXPORT.md">Design reports →</a>
     </td>
@@ -100,13 +115,33 @@ Use **Settings → Lens Tools → Scale Lens** to scale a supported surface rang
   <tr>
     <td width="50%" valign="top">
       <h3>🔦 Non-sequential and stray-light workflows</h3>
+      <p><a href="docs/assets/user-guide/en-US/non-sequential.png"><img src="docs/assets/user-guide/en-US/non-sequential.png" alt="Non-sequential ray layout" width="420" /></a></p>
+      <p><sub>Non-sequential ray layout</sub></p>
       <p>Edit sources, optical objects, mechanical STL meshes, and detectors in a separate object document. Inspect propagation and energy through branch tracing, ray databases, path filters, and detector reconstruction.</p>
       <a href="docs/NON_SEQUENTIAL_TRACING.md">Non-sequential workflow</a> · <a href="docs/NONSEQUENTIAL_PHASE2_STRAY_LIGHT.md">Stray-light pipeline →</a>
     </td>
     <td width="50%" valign="top">
       <h3>📷 Camera imaging simulation</h3>
+      <p><a href="docs/assets/user-guide/en-US/camera.png"><img src="docs/assets/user-guide/en-US/camera.png" alt="Camera imaging laboratory" width="420" /></a></p>
+      <p><sub>Camera imaging laboratory</sub></p>
       <p>Feed 3D direct-light, scalar-diffraction, and non-sequential detector power into sensor, RAW/ADC, and basic ISP stages. Compare A/B imaging results, generate scene images by spectral band, and measure slanted-edge SFR across multiple regions.</p>
       <a href="docs/CAMERA_IMAGING_LAB.md">Camera Imaging Lab</a> · <a href="docs/SCENE_SLANTED_EDGE_SFR.md">Scene slanted-edge analysis →</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🔬 Micro-Optics</h3>
+      <p><a href="validation/rechecks/2026-12-18/micro-studio/studio-en-US.png"><img src="validation/rechecks/2026-12-18/micro-studio/studio-en-US.png" alt="Micro/Nano Optics interface preview" width="420" /></a></p>
+      <p><sub>Micro/Nano Optics interface preview</sub></p>
+      <p>Model infinite periodic microstructures and explore RCWA and FDTD spectral responses, oblique incidence and diffraction orders within the documented solver scope.</p>
+      <a href="docs/USER_GUIDE.md#微纳光学设计">Micro-Optics guide →</a>
+    </td>
+    <td width="50%" valign="top">
+      <h3>⚙️ Optical alignment and optomechanics</h3>
+      <p><a href="validation/rechecks/2026-12-16/stray-workspace/Isekai-1280.png"><img src="validation/rechecks/2026-12-16/stray-workspace/Isekai-1280.png" alt="Optomechanics assembly section" width="420" /></a></p>
+      <p><sub>Optomechanics assembly section</sub></p>
+      <p>Inspect surface conjugate positions for optical alignment, generate barrel and aperture geometry, check lens supports and clearances, and explore point-source transmittance (PST) and contributing paths within the supported models.</p>
+      <a href="docs/USER_GUIDE.md#光机与杂散光实验室">Optomechanics guide →</a>
     </td>
   </tr>
 </table>
@@ -123,6 +158,45 @@ Use **Settings → Lens Tools → Scale Lens** to scale a supported surface rang
 | Layouts and solids | 2D layout, 3D layout, and solid model with view presets, orientation indicators, ray display, and PNG export |
 
 See the [User Guide](docs/USER_GUIDE.md) for analysis settings and the [interferogram guide](docs/INTERFEROGRAM_2026-10-26.md) for fringe sampling and computation.
+
+## Themes
+
+Choose from five native themes or follow the system appearance. The gallery shows the same micro-optics model in different themes, using the available localized interface captures. The preview spectrum contains sample data, not a numerical validation result. Isekai uses the English interface.
+
+<table>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <strong>Light — glass-blue workbench</strong><br />
+      <a href="validation/rechecks/2026-12-18/micro-studio/studio-en-US.png"><img src="validation/rechecks/2026-12-18/micro-studio/studio-en-US.png" alt="Light — glass-blue workbench" width="420" /></a>
+    </td>
+    <td width="50%" valign="top" align="center">
+      <strong>Dark — black-hole palette</strong><br />
+      <a href="validation/rechecks/2026-12-18/micro-studio/studio-Dark-zh-CN.png"><img src="validation/rechecks/2026-12-18/micro-studio/studio-Dark-zh-CN.png" alt="Dark — black-hole palette" width="420" /></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <strong>Lumen — dark teal and amber</strong><br />
+      <a href="validation/rechecks/2026-12-18/micro-studio/studio-Lumen-zh-CN.png"><img src="validation/rechecks/2026-12-18/micro-studio/studio-Lumen-zh-CN.png" alt="Lumen — dark teal and amber" width="420" /></a>
+    </td>
+    <td width="50%" valign="top" align="center">
+      <strong>Isekai — walnut and antique gold</strong><br />
+      <a href="validation/rechecks/2026-12-18/micro-studio/studio-Isekai-zh-CN.png"><img src="validation/rechecks/2026-12-18/micro-studio/studio-Isekai-zh-CN.png" alt="Isekai — walnut and antique gold" width="420" /></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <strong>Pixel — 8-bit-inspired workbench</strong><br />
+      <a href="validation/rechecks/2026-12-18/micro-studio/studio-Pixel-zh-CN.png"><img src="validation/rechecks/2026-12-18/micro-studio/studio-Pixel-zh-CN.png" alt="Pixel — 8-bit-inspired workbench" width="420" /></a>
+    </td>
+    <td width="50%" valign="top" align="center">
+      <strong>Isekai — parchment optical drawing detail</strong><br />
+      <a href="validation/rechecks/2026-11-26/layout-pane-fit/frames/blue-notch-Isekai-1600x470.png"><img src="validation/rechecks/2026-11-26/layout-pane-fit/frames/blue-notch-Isekai-1600x470.png" alt="Isekai parchment 2D ray layout" width="420" /></a>
+    </td>
+  </tr>
+</table>
+
+The themes use custom scientific icons. See the [theme and appearance guide](docs/THEME_PACKAGES.md).
 
 ## Installation and startup
 
