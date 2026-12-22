@@ -39,30 +39,10 @@
 </p>
 
 <p align="center">
-  <sub>The built-in zoom lens on December 21, 2026. Lens Data and 2D Layout are open side by side.</sub>
+  <sub>The built-in zoom lens with Lens Data and 2D Layout open side by side.</sub>
 </p>
 
 ---
-
-## Working from source
-
-The December 21 source tree includes the changes below. For a downloaded build, check the source identifier in **Help → About** against the [release notes](packaging/windows/RELEASE_NOTES.md).
-
-- **Run FFT analyses on Apple silicon.** In Settings → Compute Settings, enable automatic GPU use. Check the status of the completed PSF or MTF for actual GPU use. Tracing and transforms can use different devices. [Device selection and measurements](docs/RAY_TRACING_PERFORMANCE.md)
-- **Compare local optimizers.** Start from the same prescription, set a core limit and compare function evaluations, final merit and the stopping reason. Automatic runs stop at convergence or after at most 1,000 iterations. [Workflow](docs/USER_GUIDE.md#局部优化)
-- **Check a narrow resonance.** Run Bloch FDTD at a single wavelength by setting both endpoints to that wavelength. Vary the mesh and recording time independently. For RCWA, vary Fourier order. [Convergence checks](docs/USER_GUIDE.md#微纳光学设计)
-- **Work in a narrow pane.** Use the arrows to scroll commands and More to reach hidden tabs. Collapse progress to view the last result while a calculation runs. [Workspace guide](docs/USER_GUIDE.md#工作区显示与导出)
-
-## What's new in the December 19 preview
-
-- **Edit several operands at once.** Shift-click row numbers to select a range or Ctrl-click to pick separate rows. Right-click the selection to copy, paste, or delete it. The merit and tolerance editors insert copies in table order. The multi-configuration editor writes values to compatible rows and preserves their parameter bindings. [Editing guide](docs/USER_GUIDE.md#用右键插入复制粘贴或删除操作数)
-- **Check a spectrum near a diffraction cutoff.** In Micro-Optics, set the incidence angle, inspect the outgoing orders by angle, and compare FDTD results at two grid spacings. Subpixel material averaging and the two-grid check are independent options. The data table retains the original time-domain powers for comparison. [Solver settings and limits](docs/USER_GUIDE.md#微纳光学设计)
-- **Trace stray light back to its source.** In non-sequential mode, scan point source transmittance (PST) by angle, refine the scan around a peak, and inspect the paths that contribute to it. [PST workflow](docs/USER_GUIDE.md#非序列-pst-扫描与溯源)
-- **Identify an imported lens by filename.** Opening or importing a sequential ZMX file shows the original filename and extension in the window title and keeps the lens title stored in the file.
-
-**Known limitation in build `dd6ae0c2`.** For a 90 nm radius pillar at 30° incidence and 90° azimuth on a 20 nm grid, FDTD gives 66.96% transmittance at 572 nm. The reference is 73.15%. The 6.19 percentage point difference exceeds the 5 point tolerance for this case. Refine the mesh and cross-check narrow resonances with an independent method.
-
-[Download the preview](https://github.com/VendettaMask/opticalsystem/releases/tag/v1.0.4-test.20261219) · [Release notes](packaging/windows/RELEASE_NOTES.md)
 
 ## Desktop workbench
 
@@ -156,7 +136,7 @@ Open [GitHub Releases](https://github.com/VendettaMask/opticalsystem/releases) a
 | Windows ARM64 | `win-arm64` · EXE |
 | Mac Apple Silicon (M-series) | `osx-arm64` · DMG |
 
-Each package includes the .NET runtime, the built-in laboratories, and the application fonts. Release notes are published with the installers.
+Each package includes the .NET runtime, the built-in laboratories, and the application fonts. See [GitHub Releases](https://github.com/VendettaMask/opticalsystem/releases) for version-specific changes and known limitations, and the [development release notes](packaging/windows/RELEASE_NOTES.md) for changes in the source tree that may not be included in a published package.
 
 ### Windows installer
 
