@@ -161,42 +161,39 @@
 
 ## 主题展示
 
-支持五套原生主题与跟随系统的外观设置。以下为同一微纳结构工作区的五种主题效果；光谱为界面预览示例数据，不作为数值验证。异世界采用固定英文界面。
+使用同一支内置 Double Gauss 28° 物镜，左侧显示镜头数据，右上显示二维光路，右下显示实际计算的傅里叶 MTF。五套主题均采用相同处方、视场、波长和工作区布局。异世界使用固定英文界面。点击图片查看原图。
 
-<table>
-  <tr>
-    <td width="50%" valign="top" align="center">
-      <strong>普通 · 浅蓝玻璃工作台</strong><br />
-      <a href="validation/rechecks/2026-12-18/micro-studio/studio-zh-CN.png"><img src="validation/rechecks/2026-12-18/micro-studio/studio-zh-CN.png" alt="普通 · 浅蓝玻璃工作台" width="420" /></a>
-    </td>
-    <td width="50%" valign="top" align="center">
-      <strong>暗夜 · 黑洞与暖橙金</strong><br />
-      <a href="validation/rechecks/2026-12-18/micro-studio/studio-Dark-zh-CN.png"><img src="validation/rechecks/2026-12-18/micro-studio/studio-Dark-zh-CN.png" alt="暗夜 · 黑洞与暖橙金" width="420" /></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center">
-      <strong>光域 · 深青灰与暖金</strong><br />
-      <a href="validation/rechecks/2026-12-18/micro-studio/studio-Lumen-zh-CN.png"><img src="validation/rechecks/2026-12-18/micro-studio/studio-Lumen-zh-CN.png" alt="光域 · 深青灰与暖金" width="420" /></a>
-    </td>
-    <td width="50%" valign="top" align="center">
-      <strong>异世界 · 棕皮与旧金</strong><br />
-      <a href="validation/rechecks/2026-12-18/micro-studio/studio-Isekai-zh-CN.png"><img src="validation/rechecks/2026-12-18/micro-studio/studio-Isekai-zh-CN.png" alt="异世界 · 棕皮与旧金" width="420" /></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center">
-      <strong>像素 · 8-bit 复古风格</strong><br />
-      <a href="validation/rechecks/2026-12-18/micro-studio/studio-Pixel-zh-CN.png"><img src="validation/rechecks/2026-12-18/micro-studio/studio-Pixel-zh-CN.png" alt="像素 · 8-bit 复古风格" width="420" /></a>
-    </td>
-    <td width="50%" valign="top" align="center">
-      <strong>异世界 · 羊皮纸光路细节</strong><br />
-      <a href="validation/rechecks/2026-11-26/layout-pane-fit/frames/blue-notch-Isekai-1600x470.png"><img src="validation/rechecks/2026-11-26/layout-pane-fit/frames/blue-notch-Isekai-1600x470.png" alt="异世界羊皮纸二维光路" width="420" /></a>
-    </td>
-  </tr>
-</table>
+### 普通（Light）
 
-各主题使用自绘科学图标，详见[主题与图标说明](docs/THEME_PACKAGES.md)。
+<p align="center">
+  <a href="docs/assets/readme/2026-12-22/themes/objective-light.png"><img src="docs/assets/readme/2026-12-22/themes/objective-light.png" alt="普通（Light）主题：双高斯物镜、镜头数据、二维光路和傅里叶 MTF" width="1120" /></a>
+</p>
+
+### 暗夜（Dark）
+
+<p align="center">
+  <a href="docs/assets/readme/2026-12-22/themes/objective-dark.png"><img src="docs/assets/readme/2026-12-22/themes/objective-dark.png" alt="暗夜（Dark）主题：双高斯物镜、镜头数据、二维光路和傅里叶 MTF" width="1120" /></a>
+</p>
+
+### 光域（Lumen）
+
+<p align="center">
+  <a href="docs/assets/readme/2026-12-22/themes/objective-lumen.png"><img src="docs/assets/readme/2026-12-22/themes/objective-lumen.png" alt="光域（Lumen）主题：双高斯物镜、镜头数据、二维光路和傅里叶 MTF" width="1120" /></a>
+</p>
+
+### 异世界（Isekai）
+
+<p align="center">
+  <a href="docs/assets/readme/2026-12-22/themes/objective-isekai-en.png"><img src="docs/assets/readme/2026-12-22/themes/objective-isekai-en.png" alt="异世界（Isekai）主题：双高斯物镜、镜头数据、二维光路和傅里叶 MTF" width="1120" /></a>
+</p>
+
+### 像素（Pixel）
+
+<p align="center">
+  <a href="docs/assets/readme/2026-12-22/themes/objective-pixel.png"><img src="docs/assets/readme/2026-12-22/themes/objective-pixel.png" alt="像素（Pixel）主题：双高斯物镜、镜头数据、二维光路和傅里叶 MTF" width="1120" /></a>
+</p>
+
+真实离屏截图与来源见[采集记录](docs/assets/readme/2026-12-22/themes/manifest.json)。主题不改变光学数据；示例图不作为新的数值精度认证。更多见[主题和图标说明](docs/THEME_PACKAGES.md)。
 
 ## 安装与启动
 

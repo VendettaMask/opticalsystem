@@ -161,42 +161,39 @@ See the [User Guide](docs/USER_GUIDE.md) for analysis settings and the [interfer
 
 ## Themes
 
-Choose from five native themes or follow the system appearance. The gallery shows the same micro-optics model in different themes, using the available localized interface captures. The preview spectrum contains sample data, not a numerical validation result. Isekai uses the English interface.
+The five themes share the same built-in Double Gauss 28° objective and workbench layout: Lens Data on the left, 2D Layout at upper right, and a computed Fourier MTF at lower right. The optical prescription, fields, wavelengths, and analysis are unchanged. Click any image for the full-resolution capture.
 
-<table>
-  <tr>
-    <td width="50%" valign="top" align="center">
-      <strong>Light — glass-blue workbench</strong><br />
-      <a href="validation/rechecks/2026-12-18/micro-studio/studio-en-US.png"><img src="validation/rechecks/2026-12-18/micro-studio/studio-en-US.png" alt="Light — glass-blue workbench" width="420" /></a>
-    </td>
-    <td width="50%" valign="top" align="center">
-      <strong>Dark — black-hole palette</strong><br />
-      <a href="validation/rechecks/2026-12-18/micro-studio/studio-Dark-zh-CN.png"><img src="validation/rechecks/2026-12-18/micro-studio/studio-Dark-zh-CN.png" alt="Dark — black-hole palette" width="420" /></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center">
-      <strong>Lumen — dark teal and amber</strong><br />
-      <a href="validation/rechecks/2026-12-18/micro-studio/studio-Lumen-zh-CN.png"><img src="validation/rechecks/2026-12-18/micro-studio/studio-Lumen-zh-CN.png" alt="Lumen — dark teal and amber" width="420" /></a>
-    </td>
-    <td width="50%" valign="top" align="center">
-      <strong>Isekai — walnut and antique gold</strong><br />
-      <a href="validation/rechecks/2026-12-18/micro-studio/studio-Isekai-zh-CN.png"><img src="validation/rechecks/2026-12-18/micro-studio/studio-Isekai-zh-CN.png" alt="Isekai — walnut and antique gold" width="420" /></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center">
-      <strong>Pixel — 8-bit-inspired workbench</strong><br />
-      <a href="validation/rechecks/2026-12-18/micro-studio/studio-Pixel-zh-CN.png"><img src="validation/rechecks/2026-12-18/micro-studio/studio-Pixel-zh-CN.png" alt="Pixel — 8-bit-inspired workbench" width="420" /></a>
-    </td>
-    <td width="50%" valign="top" align="center">
-      <strong>Isekai — parchment optical drawing detail</strong><br />
-      <a href="validation/rechecks/2026-11-26/layout-pane-fit/frames/blue-notch-Isekai-1600x470.png"><img src="validation/rechecks/2026-11-26/layout-pane-fit/frames/blue-notch-Isekai-1600x470.png" alt="Isekai parchment 2D ray layout" width="420" /></a>
-    </td>
-  </tr>
-</table>
+### Light
 
-The themes use custom scientific icons. See the [theme and appearance guide](docs/THEME_PACKAGES.md).
+<p align="center">
+  <a href="docs/assets/readme/2026-12-22/themes/objective-light-en.png"><img src="docs/assets/readme/2026-12-22/themes/objective-light-en.png" alt="Light theme: Double Gauss objective, Lens Data, 2D Layout and Fourier MTF" width="1120" /></a>
+</p>
+
+### Dark
+
+<p align="center">
+  <a href="docs/assets/readme/2026-12-22/themes/objective-dark-en.png"><img src="docs/assets/readme/2026-12-22/themes/objective-dark-en.png" alt="Dark theme: Double Gauss objective, Lens Data, 2D Layout and Fourier MTF" width="1120" /></a>
+</p>
+
+### Lumen
+
+<p align="center">
+  <a href="docs/assets/readme/2026-12-22/themes/objective-lumen-en.png"><img src="docs/assets/readme/2026-12-22/themes/objective-lumen-en.png" alt="Lumen theme: Double Gauss objective, Lens Data, 2D Layout and Fourier MTF" width="1120" /></a>
+</p>
+
+### Isekai
+
+<p align="center">
+  <a href="docs/assets/readme/2026-12-22/themes/objective-isekai-en.png"><img src="docs/assets/readme/2026-12-22/themes/objective-isekai-en.png" alt="Isekai theme: Double Gauss objective, Lens Data, 2D Layout and Fourier MTF" width="1120" /></a>
+</p>
+
+### Pixel
+
+<p align="center">
+  <a href="docs/assets/readme/2026-12-22/themes/objective-pixel-en.png"><img src="docs/assets/readme/2026-12-22/themes/objective-pixel-en.png" alt="Pixel theme: Double Gauss objective, Lens Data, 2D Layout and Fourier MTF" width="1120" /></a>
+</p>
+
+See the [capture manifest](docs/assets/readme/2026-12-22/themes/manifest.json) for provenance. The captures demonstrate the application appearance; they do not constitute new external numerical certification. See the [theme and appearance guide](docs/THEME_PACKAGES.md).
 
 ## Installation and startup
 
