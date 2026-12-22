@@ -38,7 +38,8 @@ public sealed partial class AnalysisPanel
         {
             var row = new Grid
             {
-                ColumnDefinitions = new ColumnDefinitions("120,*"), MaxWidth = 330,
+                ColumnDefinitions = new ColumnDefinitions("120,*"),
+                MaxWidth = 330,
                 RowDefinitions = new RowDefinitions("34"),
                 Margin = new Thickness(0, 0, 0, 6),
                 Name = "AnalysisConfigurationSetting"

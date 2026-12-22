@@ -68,8 +68,10 @@ public sealed partial class MainWindow
         {
             var item = UiLocalization.BindMenuItem(new MenuItem
             {
-                Icon = DropDownIcons.LineWidth(scale), Tag = name,
-                ToggleType = MenuItemToggleType.Radio, IsChecked = scale == 1.5
+                Icon = DropDownIcons.LineWidth(scale),
+                Tag = name,
+                ToggleType = MenuItemToggleType.Radio,
+                IsChecked = scale == 1.5
             }, name);
             item.Click += (_, _) => { _plot.SetCurveWidth(scale); foreach (var choice in widthMenu.Items.OfType<MenuItem>()) choice.IsChecked = ReferenceEquals(choice, item); };
             widthMenu.Items.Add(item);

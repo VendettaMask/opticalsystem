@@ -17,7 +17,10 @@ public sealed partial class TolerancingPanel
     private readonly DataGridTextColumn _fringeWavelength = OptionalNumber("条纹检测波长 (µm)", nameof(ToleranceOperandEditorRow.FringeWavelength), 192);
     private readonly DataGridTemplateColumn _isoUnit = new()
     {
-        Header = "ISO 面形单位", Width = Pixels(174), MinWidth = 132, IsVisible = false,
+        Header = "ISO 面形单位",
+        Width = Pixels(174),
+        MinWidth = 132,
+        IsVisible = false,
         CellTemplate = new FuncDataTemplate<ToleranceOperandEditorRow>((row, _) =>
         {
             var picker = Choice<IsoSurfaceFormUnit>(row, nameof(row.IsoUnit), unit => unit switch
@@ -39,9 +42,11 @@ public sealed partial class TolerancingPanel
     {
         var picker = new ComboBox
         {
-            ItemsSource = Enum.GetValues<T>(), MinWidth = 0,
+            ItemsSource = Enum.GetValues<T>(),
+            MinWidth = 0,
             Classes = { OperandRowAppearance.TypeEditorClass },
-            Background = Brushes.Transparent, HorizontalAlignment = HorizontalAlignment.Stretch
+            Background = Brushes.Transparent,
+            HorizontalAlignment = HorizontalAlignment.Stretch
         };
         UiLocalization.BindChoices(picker, caption);
         picker.Bind(ComboBox.SelectedItemProperty, new Binding(property) { Source = row, Mode = BindingMode.TwoWay });
@@ -50,7 +55,9 @@ public sealed partial class TolerancingPanel
 
     private static DataGridTemplateColumn CreateTypeColumn() => new()
     {
-        Header = "类型", Width = Pixels(160), MinWidth = 142,
+        Header = "类型",
+        Width = Pixels(160),
+        MinWidth = 142,
         CellTemplate = new FuncDataTemplate<ToleranceOperandEditorRow>((row, _) =>
         {
             var picker = Choice<ToleranceOperandKind>(row, nameof(row.Kind), KindName);
@@ -67,14 +74,16 @@ public sealed partial class TolerancingPanel
         {
             var editor = new TextBox { Classes = { OperandRowAppearance.TypeEditorClass }, Background = Brushes.Transparent };
             editor.Bind(TextBox.TextProperty, new Binding(nameof(row.Code))
-                { Source = row, Mode = BindingMode.TwoWay, UpdateSourceTrigger = UpdateSourceTrigger.LostFocus });
+            { Source = row, Mode = BindingMode.TwoWay, UpdateSourceTrigger = UpdateSourceTrigger.LostFocus });
             return editor;
         })
     };
 
     private static DataGridTemplateColumn CreateStatisticsColumn() => new()
     {
-        Header = "统计", Width = Pixels(144), MinWidth = 110,
+        Header = "统计",
+        Width = Pixels(144),
+        MinWidth = 110,
         CellTemplate = new FuncDataTemplate<ToleranceOperandEditorRow>((row, _) =>
         {
             var cell = new ContentControl

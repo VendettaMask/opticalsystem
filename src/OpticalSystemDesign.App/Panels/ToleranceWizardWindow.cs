@@ -183,7 +183,8 @@ public sealed class ToleranceWizardWindow : Window
             }
         });
         var lower = new ResponsiveSettingsGrid(
-            [new StackPanel { Spacing = 10, Children = { elements, materials } }, options], 620) { RowSpacing = 10 };
+            [new StackPanel { Spacing = 10, Children = { elements, materials } }, options], 620)
+        { RowSpacing = 10 };
         var form = new ScrollViewer
         {
             Name = "ToleranceWizardParameters",
@@ -203,7 +204,8 @@ public sealed class ToleranceWizardWindow : Window
             Child = new WrapPanel
             {
                 HorizontalAlignment = HorizontalAlignment.Right,
-                ItemSpacing = 6, LineSpacing = 6,
+                ItemSpacing = 6,
+                LineSpacing = 6,
                 Children = { reset, cancel, generate }
             }
         };

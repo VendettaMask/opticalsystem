@@ -170,7 +170,7 @@ public sealed class DlsModelTests
         var problem = new OptimizationProblem { AutoIterations = true };
         problem.AddVariable(new DelegateVariable("x", () => x, v => x = v, -2, 2));
         problem.AddVariable(new DelegateVariable("y", () => y, v => y = v, -2, 2));
-        problem.AddOperand(new Operand("radius", 0, 1, () => Math.Sqrt(1 + x*x + .01*y*y)));
+        problem.AddOperand(new Operand("radius", 0, 1, () => Math.Sqrt(1 + x * x + .01 * y * y)));
         var result = new DampedLeastSquaresOptimizer().Optimize(problem, 200);
         Assert.NotEqual("MaximumIterations", result.StopReason);
         Assert.InRange(result.FinalMerit, 1, 1 + 1e-10);
@@ -185,7 +185,7 @@ public sealed class DlsModelTests
         problem.AddVariable(new DelegateVariable("x", () => x, v => x = v, -10, 10));
         problem.AddVariable(new DelegateVariable("y", () => y, v => y = v, -10, 10));
         problem.AddOperand(new Operand("sum", 3, 1, () => x + y));
-        problem.AddOperand(new Operand("difference", 0, 1, () => 2*x - y));
+        problem.AddOperand(new Operand("difference", 0, 1, () => 2 * x - y));
         return problem;
     }
 }

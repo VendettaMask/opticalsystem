@@ -136,7 +136,8 @@ public sealed class SpotTitleLayoutTests
         var runtime = new WorkbenchRuntime(optic);
         var view = WorkbenchMapper.ToAnalysisViewDto(runtime.BuildAnalysisView("Spot Diagram",
             new Dictionary<string, string> { ["RayDensity"] = "9", ["Reference"] = "主光线", ["UseSymbols"] = "true" }))
-            with { PresentationKind = AnalysisPresentationKind.SpotDiagram };
+            with
+        { PresentationKind = AnalysisPresentationKind.SpotDiagram };
         Assert.Equal(fieldCount, view.PlotPanes.Count);
         Assert.All(view.PlotPanes, pane => Assert.Equal(2, pane.Metrics!.Count));
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(SpotTitleLayoutTests));

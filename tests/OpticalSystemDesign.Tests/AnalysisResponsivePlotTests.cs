@@ -166,7 +166,8 @@ public sealed class AnalysisResponsivePlotTests
             }).ToArray();
             var view = source with
             {
-                Name = "赛德尔图", Series = [],
+                Name = "赛德尔图",
+                Series = [],
                 Rows = [new("波长", "0.266"), new("最大像差范围", "0.1"), new("网格线间隔", "0.01")],
                 Table = new AnalysisTableDto(source.Table!.Columns, rows)
             };
@@ -227,7 +228,8 @@ public sealed class AnalysisResponsivePlotTests
             }).ToArray();
             var view = source with
             {
-                Name = "赛德尔图", Series = series,
+                Name = "赛德尔图",
+                Series = series,
                 Rows = [new("波长", "0.266"), new("最大像差范围", "4.417"), new("网格线间隔", "0.01")],
                 PlotOptions = new AnalysisPlotOptionsDto(YMinimum: -4.417, YMaximum: 4.417),
                 Table = new AnalysisTableDto(source.Table!.Columns, rows)

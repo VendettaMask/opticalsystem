@@ -45,7 +45,8 @@ internal sealed class ComputeSettingsWindow : Window
         {
             var backend = new ComboBox
             {
-                Name = "ComputeBackend", HorizontalAlignment = HorizontalAlignment.Stretch,
+                Name = "ComputeBackend",
+                HorizontalAlignment = HorizontalAlignment.Stretch,
                 ItemsSource = prescription.GetOptions().Backends,
                 SelectedItem = prescription.GetSystemSettings().Backend
             };
@@ -62,7 +63,9 @@ internal sealed class ComputeSettingsWindow : Window
 
         var toggle = new CheckBox
         {
-            Name = "UseGpuAcceleration", Content = "自动使用 GPU", IsChecked = settings.UseGpuAcceleration
+            Name = "UseGpuAcceleration",
+            Content = "自动使用 GPU",
+            IsChecked = settings.UseGpuAcceleration
         };
         var device = new TextBlock { Name = "DetectedAnalysisGpu", TextWrapping = TextWrapping.Wrap };
         AddRow("硬件加速", toggle);
@@ -71,15 +74,19 @@ internal sealed class ComputeSettingsWindow : Window
         var hint = new TextBlock
         {
             Text = "分析计算从下次运行起生效，窗口绘图在重启后生效。",
-            TextWrapping = TextWrapping.Wrap, FontSize = DisplayTypography.BodySmall
+            TextWrapping = TextWrapping.Wrap,
+            FontSize = DisplayTypography.BodySmall
         };
         hint.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextSecondary);
         var error = new TextBlock { IsVisible = false, TextWrapping = TextWrapping.Wrap };
         error.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextError);
         var close = new Button
         {
-            Content = "关闭", IsCancel = true, MinWidth = 88,
-            HorizontalAlignment = HorizontalAlignment.Right, HorizontalContentAlignment = HorizontalAlignment.Center
+            Content = "关闭",
+            IsCancel = true,
+            MinWidth = 88,
+            HorizontalAlignment = HorizontalAlignment.Right,
+            HorizontalContentAlignment = HorizontalAlignment.Center
         };
         close.Click += (_, _) => Close();
         var footer = new Border { Padding = new Thickness(20, 10), BorderThickness = new Thickness(0, 1, 0, 0), Child = close };

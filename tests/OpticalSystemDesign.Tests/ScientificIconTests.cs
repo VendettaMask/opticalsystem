@@ -94,8 +94,12 @@ public sealed partial class ScientificIconTests
 
             var file = MainWindow.CreateRibbonCommand("save", "file-save", "保存");
             var category = new AnalysisCategoryIcon("chart-no-axes-combined") { Width = 22, Height = 22 };
-            var row = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top,
-                Children = { file, category } };
+            var row = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                VerticalAlignment = VerticalAlignment.Top,
+                Children = { file, category }
+            };
             var backgroundPanel = new Grid { Background = BlueThemeTokens.WorkbenchGradient, Children = { row } };
             var window = new Window { Width = 320, Height = 640, Content = backgroundPanel };
             try

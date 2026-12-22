@@ -490,8 +490,8 @@ public static partial class DiffractionEngine
         }
         else
 #endif
-            psf = croppedOutputSize is null && gridSize >= 128 && IsPowerOfTwo(gridSize)
-                ? AnalysisGpuSession.Current?.TryPsf(pupil, gridSize, normalization) : null;
+        psf = croppedOutputSize is null && gridSize >= 128 && IsPowerOfTwo(gridSize)
+            ? AnalysisGpuSession.Current?.TryPsf(pupil, gridSize, normalization) : null;
         if (psf is null)
         {
             Complex[,] shifted;
@@ -517,7 +517,7 @@ public static partial class DiffractionEngine
                     Fft2DManaged(padded);
                 else
 #endif
-                    Fft2D(padded);
+                Fft2D(padded);
                 shifted = FftShift(padded);
             }
             psf = new double[outputSize, outputSize];

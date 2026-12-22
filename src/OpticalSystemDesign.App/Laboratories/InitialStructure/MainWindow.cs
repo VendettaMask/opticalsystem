@@ -219,8 +219,12 @@ public sealed partial class MainWindow : Window
     }
     private static Button Command(string label, string icon, string id) => Named(new Button
     {
-        Content = label, ContentTemplate = LocalIconLabel.Template(icon),
-        FontSize = DisplayTypography.BodySmall, MinHeight = 34, Padding = new Thickness(12, 6), Margin = new Thickness(0, 0, 6, 4)
+        Content = label,
+        ContentTemplate = LocalIconLabel.Template(icon),
+        FontSize = DisplayTypography.BodySmall,
+        MinHeight = 34,
+        Padding = new Thickness(12, 6),
+        Margin = new Thickness(0, 0, 6, 4)
     }, id, label);
     private static WrapPanel Buttons(params Button[] buttons)
     {

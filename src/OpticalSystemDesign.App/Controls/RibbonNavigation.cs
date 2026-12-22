@@ -83,10 +83,14 @@ internal sealed class RibbonNavigation
     {
         var button = new Button
         {
-            Name = name, Content = DropDownIcons.Create(icon),
+            Name = name,
+            Content = DropDownIcons.Create(icon),
             VerticalAlignment = VerticalAlignment.Bottom,
-            Width = ArrowWidth - 4, MinWidth = 0, Padding = new Thickness(0),
-            Margin = new Thickness(2, 0, 2, 6), IsVisible = false
+            Width = ArrowWidth - 4,
+            MinWidth = 0,
+            Padding = new Thickness(0),
+            Margin = new Thickness(2, 0, 2, 6),
+            IsVisible = false
         };
         AutomationProperties.SetName(button, label);
         ToolTip.SetTip(button, label);

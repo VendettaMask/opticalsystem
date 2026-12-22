@@ -20,8 +20,11 @@ internal sealed class TaskProgressHost : Grid
     private readonly LocalIcon _signal = new() { IconName = "action-run", UseStrokePalette = true, Width = 18, Height = 18 };
     private readonly TextBlock _heading = new()
     {
-        Name = "TaskTitle", FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center,
-        TextWrapping = TextWrapping.Wrap, TextTrimming = TextTrimming.CharacterEllipsis
+        Name = "TaskTitle",
+        FontWeight = FontWeight.SemiBold,
+        VerticalAlignment = VerticalAlignment.Center,
+        TextWrapping = TextWrapping.Wrap,
+        TextTrimming = TextTrimming.CharacterEllipsis
     };
     private readonly Button _toggle = ActionButton("ToggleTaskProgress");
     private readonly Grid _layout = new() { RowDefinitions = new("Auto,Auto"), ColumnDefinitions = new("*,Auto") };
@@ -29,8 +32,10 @@ internal sealed class TaskProgressHost : Grid
     private readonly TextBlock _notCancellable = new()
     {
         Text = "当前操作不可取消",
-        VerticalAlignment = VerticalAlignment.Center, FontSize = DisplayTypography.CompactBody,
-        TextWrapping = TextWrapping.Wrap, IsVisible = false
+        VerticalAlignment = VerticalAlignment.Center,
+        FontSize = DisplayTypography.CompactBody,
+        TextWrapping = TextWrapping.Wrap,
+        IsVisible = false
     };
     private readonly Grid _actions = new() { ColumnDefinitions = new("Auto,Auto"), ColumnSpacing = 8, HorizontalAlignment = HorizontalAlignment.Right };
     private bool? _compact;
@@ -40,11 +45,13 @@ internal sealed class TaskProgressHost : Grid
     internal TextBlock Message { get; } = new()
     {
         Name = "AnalysisProgressMessage",
-        TextWrapping = TextWrapping.Wrap, TextTrimming = TextTrimming.CharacterEllipsis
+        TextWrapping = TextWrapping.Wrap,
+        TextTrimming = TextTrimming.CharacterEllipsis
     };
     internal TextBlock Elapsed { get; } = UiLocalization.Preserve(new TextBlock
     {
-        Name = "AnalysisElapsed", VerticalAlignment = VerticalAlignment.Center,
+        Name = "AnalysisElapsed",
+        VerticalAlignment = VerticalAlignment.Center,
         FontWeight = FontWeight.SemiBold
     });
 
@@ -61,7 +68,8 @@ internal sealed class TaskProgressHost : Grid
         SetColumn(Elapsed, 2);
         _info.Children.Add(new Grid
         {
-            ColumnDefinitions = new("Auto,*,Auto"), ColumnSpacing = 8,
+            ColumnDefinitions = new("Auto,*,Auto"),
+            ColumnSpacing = 8,
             Children = { _signal, _heading, Elapsed }
         });
         _info.Children.Add(Message);
@@ -174,7 +182,9 @@ internal sealed class TaskProgressHost : Grid
 
     private static Button ActionButton(string name) => new()
     {
-        Name = name, MinHeight = 30, Padding = new Thickness(10, 4),
+        Name = name,
+        MinHeight = 30,
+        Padding = new Thickness(10, 4),
         HorizontalContentAlignment = HorizontalAlignment.Center
     };
 }

@@ -10,8 +10,8 @@ using OpticalSystemDesign.App.Panels;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.Application.Services;
-using MaterialEditor = OpticalSystemDesign.App.Laboratories.CoatingDesign.MaterialEditorWindow;
 using InitialWindow = OpticalSystemDesign.App.Laboratories.InitialStructure.MainWindow;
+using MaterialEditor = OpticalSystemDesign.App.Laboratories.CoatingDesign.MaterialEditorWindow;
 
 namespace OpticalSystemDesign.Tests;
 

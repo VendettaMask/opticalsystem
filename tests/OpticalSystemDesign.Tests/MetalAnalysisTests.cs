@@ -304,7 +304,8 @@ public sealed partial class MetalAnalysisTests(ITestOutputHelper log)
         var options = new Dictionary<string, string>
         {
             ["Sampling"] = key == "PSF" ? "256 x 256" : "256",
-            ["WavelengthNumber"] = spectrum ? "0" : "1", ["FieldNumber"] = spectrum ? "0" : "1"
+            ["WavelengthNumber"] = spectrum ? "0" : "1",
+            ["FieldNumber"] = spectrum ? "0" : "1"
         };
         if (key == "PSF")
         {

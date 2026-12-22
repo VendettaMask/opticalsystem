@@ -2190,3 +2190,11 @@ STAR 光线数据库	STAR ray database	STAR 光線データベース
 拖动箭头沿轴移动对象。正对视线的轴可上下拖动。按 Esc 取消。	Drag an arrow to move along its axis. Drag up or down for an end-on axis. Press Esc to cancel.	矢印をドラッグして軸に沿って移動します。視線に平行な軸は上下にドラッグします。Esc でキャンセルします。
 拖动圆环绕轴旋转对象。按 Esc 取消。	Drag a ring to rotate about its axis. Press Esc to cancel.	リングをドラッグして軸の周りに回転します。Esc でキャンセルします。
 使用基准对象的局部坐标轴，关闭时使用全局坐标轴。	Use the anchor object's local axes. Turn off to use global axes.	基準オブジェクトのローカル軸を使います。オフにするとグローバル軸を使います。
+生成公差	Generate tolerances	公差を生成
+转换为非序列	Convert to non-sequential	ノンシーケンシャルに変換
+将当前顺序镜头转换为非序列场景	Convert the current sequential lens to a non-sequential scene	現在の順次レンズをノンシーケンシャルシーンに変換します
+正在将镜头转换为非序列场景…	Converting the lens to a non-sequential scene…	レンズをノンシーケンシャルシーンに変換しています…
+替换非序列场景	Replace non-sequential scene	ノンシーケンシャルシーンを置き換え
+替换并转换	Replace and convert	置き換えて変換
+转换将替换现有非序列场景及其中的光源和探测器。顺序镜头保持不变，替换后可撤销。	Conversion replaces the existing non-sequential scene, including its sources and detectors. The sequential lens stays unchanged and the replacement can be undone.	変換すると既存のノンシーケンシャルシーンと光源・検出器が置き換わります。順次レンズは変更されず、置き換えは取り消せます。
+滚轮缩放，Shift 加滚轮横向缩放，Ctrl 加滚轮纵向缩放。左键拖动平移，双击复位。	Use the wheel to zoom, Shift+wheel for horizontal zoom and Ctrl+wheel for vertical zoom. Drag with the left button to pan and double-click to reset.	ホイールで拡大・縮小、Shift＋ホイールで横方向、Ctrl＋ホイールで縦方向に拡大・縮小します。左ドラッグで移動し、ダブルクリックで元に戻します。

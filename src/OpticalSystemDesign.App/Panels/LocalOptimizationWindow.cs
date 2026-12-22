@@ -76,17 +76,30 @@ internal sealed class LocalOptimizationWindow : Window
         save.Click += async (_, _) => await SettingsFileAsync(true);
         var exit = Command("LocalExit", "退出", "x");
         exit.Click += (_, _) => Close();
-        var help = new Button { Content = new LocalIcon { IconName = "help-topic", Width = 18, Height = 18 },
-            MinWidth = 32, Padding = new Thickness(6), VerticalContentAlignment = VerticalAlignment.Center };
+        var help = new Button
+        {
+            Content = new LocalIcon { IconName = "help-topic", Width = 18, Height = 18 },
+            MinWidth = 32,
+            Padding = new Thickness(6),
+            VerticalContentAlignment = VerticalAlignment.Center
+        };
         ToolTip.SetTip(help, Text("帮助"));
         AutomationProperties.SetName(help, Text("帮助"));
-        help.Flyout = new Flyout { Content = new TextBlock { MaxWidth = 370, TextWrapping = TextWrapping.Wrap,
-            Text = Text("自动迭代会根据收敛情况停止，安全上限为 1000 次。内核数目限制并行计算。自动更新显示运行中的评价值。停止会丢弃本次试算。保存和载入仅处理优化设置。") } };
+        help.Flyout = new Flyout
+        {
+            Content = new TextBlock
+            {
+                MaxWidth = 370,
+                TextWrapping = TextWrapping.Wrap,
+                Text = Text("自动迭代会根据收敛情况停止，安全上限为 1000 次。内核数目限制并行计算。自动更新显示运行中的评价值。停止会丢弃本次试算。保存和载入仅处理优化设置。")
+            }
+        };
         var grid = new Grid
         {
             ColumnDefinitions = new ColumnDefinitions("Auto,1.5*,Auto,*"),
             RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto,Auto"),
-            ColumnSpacing = 12, RowSpacing = 6
+            ColumnSpacing = 12,
+            RowSpacing = 6
         };
         foreach (var row in grid.RowDefinitions) row.MinHeight = 24;
         Field(0, 0, "算法", _algorithm);
@@ -100,13 +113,22 @@ internal sealed class LocalOptimizationWindow : Window
         Field(4, 0, "当前评价函数", _current);
         var line = new Border { Height = 1 };
         line.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Border);
-        var actions = new WrapPanel { ItemSpacing = 6, LineSpacing = 6,
-            Children = { _update, _start, _stop, exit, save, _load, _reset, help } };
-        save.Margin = new Thickness(12, 0, 0, 0);
-        Content = _operationStatus.WithProgress(new ScrollViewer { Content = new StackPanel
+        var actions = new WrapPanel
         {
-            Margin = new Thickness(18, 14), Spacing = 12, Children = { grid, _note, line, actions }
-        }}, "局部优化");
+            ItemSpacing = 6,
+            LineSpacing = 6,
+            Children = { _update, _start, _stop, exit, save, _load, _reset, help }
+        };
+        save.Margin = new Thickness(12, 0, 0, 0);
+        Content = _operationStatus.WithProgress(new ScrollViewer
+        {
+            Content = new StackPanel
+            {
+                Margin = new Thickness(18, 14),
+                Spacing = 12,
+                Children = { grid, _note, line, actions }
+            }
+        }, "局部优化");
         _clock.Tick += (_, _) => UpdateReadout();
         Opened += async (_, _) => await PreviewAsync();
         Closing += (_, args) =>
@@ -127,8 +149,12 @@ internal sealed class LocalOptimizationWindow : Window
 
         void Field(int row, int column, string name, Control value)
         {
-            var label = new TextBlock { Text = Text(name), VerticalAlignment = VerticalAlignment.Center,
-                Margin = new Thickness(column == 0 ? 0 : 10, 0, 0, 0) };
+            var label = new TextBlock
+            {
+                Text = Text(name),
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(column == 0 ? 0 : 10, 0, 0, 0)
+            };
             label.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextSecondary);
             Grid.SetColumn(label, column);
             Grid.SetRow(label, row);
@@ -262,8 +288,11 @@ internal sealed class LocalOptimizationWindow : Window
             {
                 using var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
                 {
-                    Title = Text("保存优化设置"), SuggestedFileName = "optimization.json",
-                    DefaultExtension = "json", ShowOverwritePrompt = true, FileTypeChoices = [type]
+                    Title = Text("保存优化设置"),
+                    SuggestedFileName = "optimization.json",
+                    DefaultExtension = "json",
+                    ShowOverwritePrompt = true,
+                    FileTypeChoices = [type]
                 });
                 if (file is null) return;
                 await SaveSettingsAsync(file.Path.LocalPath);
@@ -271,7 +300,7 @@ internal sealed class LocalOptimizationWindow : Window
             else
             {
                 var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
-                    { Title = Text("载入优化设置"), AllowMultiple = false, FileTypeFilter = [type] });
+                { Title = Text("载入优化设置"), AllowMultiple = false, FileTypeFilter = [type] });
                 using var file = files.FirstOrDefault();
                 if (file is not null) await LoadSettingsAsync(file.Path.LocalPath);
             }
@@ -298,12 +327,27 @@ internal sealed class LocalOptimizationWindow : Window
     private void Fail(Exception error) { _state.Text = Text("失败"); Note(error.Message); }
     private void Note(string? text) { _note.Text = text; _note.IsVisible = !string.IsNullOrEmpty(text); }
     private static string Format(double value) => value.ToString("G10", CultureInfo.InvariantCulture);
-    private static TextBlock Value(string name) => new() { Name = name, Text = "—",
-        VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
-    private static ComboBox Picker(string name) => new() { Name = name,
-        HorizontalAlignment = HorizontalAlignment.Stretch, MaxDropDownHeight = 300 };
-    private static Button Command(string name, string caption, string icon) => new() { Name = name, ContentTemplate = LocalIconLabel.Template(icon),
-        Content = Text(caption), MinWidth = 66, HorizontalContentAlignment = HorizontalAlignment.Center };
+    private static TextBlock Value(string name) => new()
+    {
+        Name = name,
+        Text = "—",
+        VerticalAlignment = VerticalAlignment.Center,
+        TextWrapping = TextWrapping.Wrap
+    };
+    private static ComboBox Picker(string name) => new()
+    {
+        Name = name,
+        HorizontalAlignment = HorizontalAlignment.Stretch,
+        MaxDropDownHeight = 300
+    };
+    private static Button Command(string name, string caption, string icon) => new()
+    {
+        Name = name,
+        ContentTemplate = LocalIconLabel.Template(icon),
+        Content = Text(caption),
+        MinWidth = 66,
+        HorizontalContentAlignment = HorizontalAlignment.Center
+    };
     private static string AlgorithmName(string name) => name switch
     {
         "Damped Least Squares" => Text("阻尼最小二乘法"),

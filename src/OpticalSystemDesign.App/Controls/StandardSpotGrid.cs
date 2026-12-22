@@ -21,8 +21,11 @@ internal sealed class StandardSpotGrid : Decorator
         // retains the same physical scale, including an incomplete last row.
         Child = new Viewbox
         {
-            Child = _canvas, Stretch = Stretch.Uniform, StretchDirection = StretchDirection.DownOnly,
-            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
+            Child = _canvas,
+            Stretch = Stretch.Uniform,
+            StretchDirection = StretchDirection.DownOnly,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center
         };
     }
 

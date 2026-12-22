@@ -69,7 +69,9 @@ public sealed partial class MainWindow
     {
         var category = UiLocalization.BindMenuItem(new MenuItem
         {
-            Icon = DropDownIcons.Create("folder"), MinWidth = 230, Padding = new Thickness(10, 8)
+            Icon = DropDownIcons.Create("folder"),
+            MinWidth = 230,
+            Padding = new Thickness(10, 8)
         }, displayName);
         AutomationProperties.SetName(category, displayName);
         category.Classes.Add("ribbon-menu-item");

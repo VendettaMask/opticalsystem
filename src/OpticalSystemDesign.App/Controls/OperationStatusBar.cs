@@ -154,7 +154,10 @@ internal sealed class OperationStatusBar : DockPanel, IDisposable
         _message.TextTrimming = TextTrimming.CharacterEllipsis;
         _overlayProgress = new ProgressBar
         {
-            Name = "AnalysisProgress", IsIndeterminate = true, Height = 6, Minimum = 0
+            Name = "AnalysisProgress",
+            IsIndeterminate = true,
+            Height = 6,
+            Minimum = 0
         };
         _taskHost = new TaskProgressHost(body, title, _overlayProgress);
         _overlay = _taskHost.Overlay;

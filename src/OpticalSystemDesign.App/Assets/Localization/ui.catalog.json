@@ -12324,10 +12324,10 @@
     "Japanese": "読み取り専用グラフです。完全なデータは解析結果のデータページで確認できます。"
   },
   {
-    "Source": "滚轮缩放，Shift 加滚轮横向缩放，Ctrl 加滚轮纵向缩放。左键拖动平移，双击复位。",
-    "Chinese": "滚轮缩放，Shift 加滚轮横向缩放，Ctrl 加滚轮纵向缩放。左键拖动平移，双击复位。",
-    "English": "Use the wheel to zoom, Shift+wheel for horizontal zoom and Ctrl+wheel for vertical zoom. Drag with the left button to pan and double-click to reset.",
-    "Japanese": "ホイールで拡大・縮小、Shift＋ホイールで横方向、Ctrl＋ホイールで縦方向に拡大・縮小します。左ドラッグで移動し、ダブルクリックで元に戻します。"
+    "Source": "只读图表；可在分析结果的数据页查看完整系数表。",
+    "Chinese": "只读图表；可在分析结果的数据页查看完整系数表。",
+    "English": "Read-only plot; the complete coefficient table is available on the analysis Data tab.",
+    "Japanese": "読み取り専用グラフです。完全な係数表は解析結果のデータページで確認できます。"
   },
   {
     "Source": "只读图表；可在分析结果的数据页查看完整采样数据。",
@@ -15706,6 +15706,12 @@
     "Chinese": "射线数、随机种子、限制参数或最小能量格式无效。",
     "English": "Invalid ray count, random seed, limit or minimum-energy format.",
     "Japanese": "光線数・乱数シード・制限パラメータ・最小エネルギーの形式が無効です。"
+  },
+  {
+    "Source": "将当前顺序镜头转换为非序列场景",
+    "Chinese": "将当前顺序镜头转换为非序列场景",
+    "English": "Convert the current sequential lens to a non-sequential scene",
+    "Japanese": "現在の順次レンズをノンシーケンシャルシーンに変換します"
   },
   {
     "Source": "将所有页面分别独立浮动",
@@ -22422,6 +22428,12 @@
     "Japanese": "プレビューを更新"
   },
   {
+    "Source": "替换并转换",
+    "Chinese": "替换并转换",
+    "English": "Replace and convert",
+    "Japanese": "置き換えて変換"
+  },
+  {
     "Source": "替换当前公差数据",
     "Chinese": "替换当前公差数据",
     "English": "Replace Current Tolerance Data",
@@ -22438,6 +22450,12 @@
     "Chinese": "替换材料",
     "English": "Replace Material",
     "Japanese": "材料を置換"
+  },
+  {
+    "Source": "替换非序列场景",
+    "Chinese": "替换非序列场景",
+    "English": "Replace non-sequential scene",
+    "Japanese": "ノンシーケンシャルシーンを置き換え"
   },
   {
     "Source": "最低峰值透过率 (%)",
@@ -24936,6 +24954,12 @@
     "Japanese": "書き出し完了後に設定を変更できます"
   },
   {
+    "Source": "正在将镜头转换为非序列场景…",
+    "Chinese": "正在将镜头转换为非序列场景…",
+    "English": "Converting the lens to a non-sequential scene…",
+    "Japanese": "レンズをノンシーケンシャルシーンに変換しています…"
+  },
+  {
     "Source": "正在恢复原有剩余预算…",
     "Chinese": "正在恢复原有剩余预算…",
     "English": "Restoring Original Remaining Budget…",
@@ -26772,6 +26796,12 @@
     "Japanese": "ホイールで拡大縮小 · ドラッグで移動 · ダブルクリックでリセット · ホバーで値表示"
   },
   {
+    "Source": "滚轮缩放，Shift 加滚轮横向缩放，Ctrl 加滚轮纵向缩放。左键拖动平移，双击复位。",
+    "Chinese": "滚轮缩放，Shift 加滚轮横向缩放，Ctrl 加滚轮纵向缩放。左键拖动平移，双击复位。",
+    "English": "Use the wheel to zoom, Shift+wheel for horizontal zoom and Ctrl+wheel for vertical zoom. Drag with the left button to pan and double-click to reset.",
+    "Japanese": "ホイールで拡大・縮小、Shift＋ホイールで横方向、Ctrl＋ホイールで縦方向に拡大・縮小します。左ドラッグで移動し、ダブルクリックで元に戻します。"
+  },
+  {
     "Source": "满白每波段辐照度 (W/m²)",
     "Chinese": "满白每波段辐照度 (W/m²)",
     "English": "Full-White Irradiance per Band (W/m²)",
@@ -27546,16 +27576,16 @@
     "Japanese": "鏡筒を生成"
   },
   {
-    "Source": "生成公差",
-    "Chinese": "生成公差",
-    "English": "Generate tolerances",
-    "Japanese": "公差を生成"
-  },
-  {
     "Source": "生成全幅线性实验",
     "Chinese": "生成全幅线性实验",
     "English": "Generate Full-Frame Linear Experiment",
     "Japanese": "全画面線形実験を生成"
+  },
+  {
+    "Source": "生成公差",
+    "Chinese": "生成公差",
+    "English": "Generate tolerances",
+    "Japanese": "公差を生成"
   },
   {
     "Source": "生成净半口径 (mm)",
@@ -33860,62 +33890,8 @@
   {
     "Source": "转换为非序列",
     "Chinese": "转换为非序列",
-    "English": "Convert to Non-Sequential",
+    "English": "Convert to non-sequential",
     "Japanese": "ノンシーケンシャルに変換"
-  },
-  {
-    "Source": "将当前顺序镜头转换为非序列场景",
-    "Chinese": "将当前顺序镜头转换为非序列场景",
-    "English": "Convert the current sequential lens to a non-sequential scene",
-    "Japanese": "現在のシーケンシャルレンズをノンシーケンシャルシーンに変換"
-  },
-  {
-    "Source": "正在将镜头转换为非序列场景…",
-    "Chinese": "正在将镜头转换为非序列场景…",
-    "English": "Converting the lens to a non-sequential scene…",
-    "Japanese": "レンズをノンシーケンシャルシーンに変換しています…"
-  },
-  {
-    "Source": "替换非序列场景",
-    "Chinese": "替换非序列场景",
-    "English": "Replace Non-Sequential Scene",
-    "Japanese": "ノンシーケンシャルシーンの置換"
-  },
-  {
-    "Source": "替换并转换",
-    "Chinese": "替换并转换",
-    "English": "Replace and Convert",
-    "Japanese": "置換して変換"
-  },
-  {
-    "Source": "转换将替换现有非序列场景及其中的光源和探测器。顺序镜头保持不变，替换后可撤销。",
-    "Chinese": "转换将替换现有非序列场景及其中的光源和探测器。顺序镜头保持不变，替换后可撤销。",
-    "English": "Conversion will replace the existing non-sequential scene, including its sources and detectors. The sequential lens will remain unchanged. You can undo the replacement.",
-    "Japanese": "既存のノンシーケンシャルシーンは光源と検出器を含めて置き換えられます。シーケンシャルレンズは変更されません。置換は元に戻せます。"
-  },
-  {
-    "Source": "已生成光学组件和像面探测器。追迹前请添加与物方介质匹配的光源。",
-    "Chinese": "已生成光学组件和像面探测器。追迹前请添加与物方介质匹配的光源。",
-    "English": "Optical assembly and image detector created. Before tracing, add a source that matches the object-space medium.",
-    "Japanese": "光学アセンブリと像面検出器を作成しました。追跡前に物体側の媒質に合う光源を追加してください。"
-  },
-  {
-    "Source": "转换不会推断光源；请添加与物方介质一致的光源后再追迹。",
-    "Chinese": "转换不会推断光源；请添加与物方介质一致的光源后再追迹。",
-    "English": "Sources are not inferred. Add a source that matches the object-space medium before tracing.",
-    "Japanese": "光源は自動生成されません。追跡前に物体側の媒質に合う光源を追加してください。"
-  },
-  {
-    "Source": "镜头或非序列场景已更改，请重新转换。",
-    "Chinese": "镜头或非序列场景已更改，请重新转换。",
-    "English": "The lens or non-sequential scene has changed. Please run the conversion again.",
-    "Japanese": "レンズまたはノンシーケンシャルシーンが変更されました。もう一度変換してください。"
-  },
-  {
-    "Source": "完整转换需要至少两个实体光学界面。",
-    "Chinese": "完整转换需要至少两个实体光学界面。",
-    "English": "Conversion requires at least two physical optical interfaces.",
-    "Japanese": "変換には少なくとも 2 つの実体光学面が必要です。"
   },
   {
     "Source": "转换前波长编号",
@@ -33928,6 +33904,12 @@
     "Chinese": "转换后波长编号",
     "English": "Output wavelength number",
     "Japanese": "変換後の波長番号"
+  },
+  {
+    "Source": "转换将替换现有非序列场景及其中的光源和探测器。顺序镜头保持不变，替换后可撤销。",
+    "Chinese": "转换将替换现有非序列场景及其中的光源和探测器。顺序镜头保持不变，替换后可撤销。",
+    "English": "Conversion replaces the existing non-sequential scene, including its sources and detectors. The sequential lens stays unchanged and the replacement can be undone.",
+    "Japanese": "変換すると既存のノンシーケンシャルシーンと光源・検出器が置き換わります。順次レンズは変更されず、置き換えは取り消せます。"
   },
   {
     "Source": "转换权重",

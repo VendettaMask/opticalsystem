@@ -461,7 +461,8 @@ internal sealed partial class NonSequentialRayDatabaseWindow : Window
         var pageBar = _pageBar = new WrapPanel
         {
             Orientation = Orientation.Horizontal,
-            ItemSpacing = 8, LineSpacing = 4,
+            ItemSpacing = 8,
+            LineSpacing = 4,
             Margin = new Avalonia.Thickness(0, 0, 0, 8),
             Children = { previous, new TextBlock { Text = "页码", VerticalAlignment = VerticalAlignment.Center }, _page, next,
                 _branchId, locate, parent }

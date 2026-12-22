@@ -42,7 +42,10 @@ internal static class SequentialLensConversion
         var dialog = new Window
         {
             Title = UiLocalization.Text("替换非序列场景"),
-            Width = 520, MinWidth = 340, MaxHeight = 600, SizeToContent = SizeToContent.Height,
+            Width = 520,
+            MinWidth = 340,
+            MaxHeight = 600,
+            SizeToContent = SizeToContent.Height,
             WindowStartupLocation = WindowStartupLocation.CenterOwner
         };
         AutomationProperties.SetAutomationId(dialog, "nsc-conversion-confirmation");
@@ -54,7 +57,9 @@ internal static class SequentialLensConversion
         replace.Click += (_, _) => dialog.Close(true);
         var buttons = new WrapPanel
         {
-            HorizontalAlignment = HorizontalAlignment.Right, ItemSpacing = 10, LineSpacing = 8,
+            HorizontalAlignment = HorizontalAlignment.Right,
+            ItemSpacing = 10,
+            LineSpacing = 8,
             Children = { cancel, replace }
         };
         var message = new StackPanel
