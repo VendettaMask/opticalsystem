@@ -22,6 +22,7 @@
 
 <p align="center">
   <a href="#功能一览"><strong>功能一览</strong></a> ·
+  <a href="#主题展示"><strong>主题展示</strong></a> ·
   <a href="#安装与启动"><strong>下载与安装</strong></a> ·
   <a href="#开发者快速开始"><strong>快速开始</strong></a> ·
   <a href="docs/README.md"><strong>阅读文档</strong></a> ·
@@ -60,15 +61,21 @@
 
 ## 功能一览
 
+以下均使用软件实际界面截图，点击图片可查看原图；内置示例不等同于光学精度认证。
+
 <table>
   <tr>
     <td width="50%" valign="top">
       <h3>🔭 镜头建模与布局</h3>
+      <p><a href="docs/assets/user-guide/zh-CN/layout-2d.png"><img src="docs/assets/user-guide/zh-CN/layout-2d.png" alt="顺序光线追迹二维布局" width="420" /></a></p>
+      <p><sub>顺序光线追迹二维布局</sub></p>
       <p>编辑曲率、厚度、材料、面型、孔径、视场和波长，设置变量、解与拾取。多配置可在镜头表头前后切换，并与系统选项、布局和撤销/重做联动。</p>
       <a href="docs/GUI_QUICKSTART_REFACTOR.md">桌面工作流 →</a>
     </td>
     <td width="50%" valign="top">
       <h3>📈 追迹与成像分析</h3>
+      <p><a href="docs/assets/user-guide/zh-CN/mtf.png"><img src="docs/assets/user-guide/zh-CN/mtf.png" alt="傅里叶 MTF 分析" width="420" /></a></p>
+      <p><sub>傅里叶 MTF 分析</sub></p>
       <p>按视场、波长和镜头配置计算几何像差、波前、干涉条纹、PSF、MTF、包围能量和相对照度。</p>
       <a href="docs/PARITY_MATRIX.md">分析与模型一览 →</a>
     </td>
@@ -76,11 +83,15 @@
   <tr>
     <td width="50%" valign="top">
       <h3>🎯 优化与公差</h3>
+      <p><a href="docs/assets/user-guide/zh-CN/optimization.png"><img src="docs/assets/user-guide/zh-CN/optimization.png" alt="评价函数编辑器" width="420" /></a></p>
+      <p><sub>评价函数编辑器</sub></p>
       <p>通过变量、评价函数和约束驱动优化。用双侧灵敏度、反向公差、镜组补偿和 Monte Carlo 评估制造偏差，查看多配置联合分析的直方图、良率与报告。</p>
       <a href="docs/OPTIMIZATION_ALGORITHMS.md">优化算法</a> · <a href="docs/TOLERANCING.md">公差分析 →</a>
     </td>
     <td width="50%" valign="top">
       <h3>🧩 初始结构设计</h3>
+      <p><a href="docs/assets/user-guide/zh-CN/initial-structure.png"><img src="docs/assets/user-guide/zh-CN/initial-structure.png" alt="初始结构设计规格与候选方案工作区" width="420" /></a></p>
+      <p><sub>初始结构设计规格与候选方案工作区</sub></p>
       <p>根据设计规格生成或检索起始镜头，开展自主拓扑搜索、受约束补偿及胶合结构搜索。使用托管 AutoLens 的 CPU 或 CUDA 路径生成候选，通过检查点续跑，并将按规格验收的方案收录到方案库。</p>
       <a href="labs/InitialStructure/README.md">内置模块说明 →</a>
     </td>
@@ -88,11 +99,15 @@
   <tr>
     <td width="50%" valign="top">
       <h3>🌈 光学镀膜设计</h3>
+      <p><a href="docs/assets/user-guide/zh-CN/coating.png"><img src="docs/assets/user-guide/zh-CN/coating.png" alt="镀膜层表与光谱" width="420" /></a></p>
+      <p><sub>镀膜层表与光谱</sub></p>
       <p>设计减反、高反和窄带膜系，编辑膜厚与 n/k 材料，计算 R/T/A 和 OD 光谱。支持膜厚优化、膜系结构搜索、制造公差分析及实验保存。</p>
       <a href="labs/CoatingDesign/README.md">内置模块说明 →</a>
     </td>
     <td width="50%" valign="top">
       <h3>🛠️ 工程、材料与制造资料</h3>
+      <p><a href="docs/assets/user-guide/zh-CN/drawing.png"><img src="docs/assets/user-guide/zh-CN/drawing.png" alt="光学工程图" width="420" /></a></p>
+      <p><sub>光学工程图</sub></p>
       <p>使用材料库和镜头库，以 .staropt 保存工程。将工程输入、实验记录和所选结果创建为单文件 .starpack 归档，供分享和恢复。导出处方和分析 CSV、PNG 图像、Word/PDF/Markdown/HTML 设计报告、制造图纸和分面 STEP。文件指南列出 ZMX、SEQ、LEN 的交换格式与字段。</p>
       <a href="docs/FILE_FORMATS_AND_PLUGINS.md">文件与交换格式</a> · <a href="docs/MARKDOWN_REPORT_EXPORT.md">设计报告 →</a>
     </td>
@@ -100,13 +115,33 @@
   <tr>
     <td width="50%" valign="top">
       <h3>🔦 非序列与杂散光</h3>
+      <p><a href="docs/assets/user-guide/zh-CN/non-sequential.png"><img src="docs/assets/user-guide/zh-CN/non-sequential.png" alt="非序列光线布局" width="420" /></a></p>
+      <p><sub>非序列光线布局</sub></p>
       <p>在独立对象文档中编辑光源、光学对象、机械 STL 网格与探测器；通过分支追迹、光线数据库、路径筛选和探测器重建检查传播与能量。</p>
       <a href="docs/NON_SEQUENTIAL_TRACING.md">非序列工作流</a> · <a href="docs/NONSEQUENTIAL_PHASE2_STRAY_LIGHT.md">杂散光链路 →</a>
     </td>
     <td width="50%" valign="top">
       <h3>📷 相机成像仿真</h3>
+      <p><a href="docs/assets/user-guide/zh-CN/camera.png"><img src="docs/assets/user-guide/zh-CN/camera.png" alt="相机成像实验室" width="420" /></a></p>
+      <p><sub>相机成像实验室</sub></p>
       <p>将三维直射、标量衍射及非序列探测功率接入传感器、RAW/ADC 和基础 ISP。比较 A/B 成像结果，按波段生成场景图像，并对多个斜边区域测量 SFR。</p>
       <a href="docs/CAMERA_IMAGING_LAB.md">相机成像实验室</a> · <a href="docs/SCENE_SLANTED_EDGE_SFR.md">场景斜边分析 →</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🔬 微纳光学设计</h3>
+      <p><a href="validation/rechecks/2026-12-20/icon-contrast/Light-micro-optics.png"><img src="validation/rechecks/2026-12-20/icon-contrast/Light-micro-optics.png" alt="微纳周期结构与光谱分析" width="420" /></a></p>
+      <p><sub>微纳周期结构与光谱分析</sub></p>
+      <p>建模无限周期微纳结构，在当前求解器适用范围内进行 RCWA、FDTD 光谱计算、斜入射分析及衍射级次查看。</p>
+      <a href="docs/USER_GUIDE.md#微纳光学设计">微纳光学使用指南 →</a>
+    </td>
+    <td width="50%" valign="top">
+      <h3>⚙️ 光学装调与光机设计</h3>
+      <p><a href="validation/rechecks/2026-12-16/stray-workspace/components.png"><img src="validation/rechecks/2026-12-16/stray-workspace/components.png" alt="双高斯镜筒剖面与机械零件表" width="420" /></a></p>
+      <p><sub>双高斯镜筒剖面与机械零件表</sub></p>
+      <p>查看光学装调的表面共轭位置，生成镜筒和光阑结构，检查镜片支承与通光，并在受支持模型范围内分析点源透射率（PST）及来源光路。</p>
+      <a href="docs/USER_GUIDE.md#光机与杂散光实验室">光机与杂散光使用指南 →</a>
     </td>
   </tr>
 </table>
@@ -123,6 +158,45 @@
 | 布局与实体 | 二维布局、三维布局与实体模型，支持视角预设、方向指示、光线显示及 PNG 导出 |
 
 分析设置见[用户指南](docs/USER_GUIDE.md)，干涉条纹的采样与计算见[干涉条纹说明](docs/INTERFEROGRAM_2026-10-26.md)。
+
+## 主题展示
+
+支持五套原生主题与跟随系统的外观设置。以下为同一微纳结构工作区的五种主题效果；光谱为界面预览示例数据，不作为数值验证。异世界采用固定英文界面。
+
+<table>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <strong>普通 · 浅蓝玻璃工作台</strong><br />
+      <a href="validation/rechecks/2026-12-18/micro-studio/studio-zh-CN.png"><img src="validation/rechecks/2026-12-18/micro-studio/studio-zh-CN.png" alt="普通 · 浅蓝玻璃工作台" width="420" /></a>
+    </td>
+    <td width="50%" valign="top" align="center">
+      <strong>暗夜 · 黑洞与暖橙金</strong><br />
+      <a href="validation/rechecks/2026-12-18/micro-studio/studio-Dark-zh-CN.png"><img src="validation/rechecks/2026-12-18/micro-studio/studio-Dark-zh-CN.png" alt="暗夜 · 黑洞与暖橙金" width="420" /></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <strong>光域 · 深青灰与暖金</strong><br />
+      <a href="validation/rechecks/2026-12-18/micro-studio/studio-Lumen-zh-CN.png"><img src="validation/rechecks/2026-12-18/micro-studio/studio-Lumen-zh-CN.png" alt="光域 · 深青灰与暖金" width="420" /></a>
+    </td>
+    <td width="50%" valign="top" align="center">
+      <strong>异世界 · 棕皮与旧金</strong><br />
+      <a href="validation/rechecks/2026-12-18/micro-studio/studio-Isekai-zh-CN.png"><img src="validation/rechecks/2026-12-18/micro-studio/studio-Isekai-zh-CN.png" alt="异世界 · 棕皮与旧金" width="420" /></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <strong>像素 · 8-bit 复古风格</strong><br />
+      <a href="validation/rechecks/2026-12-18/micro-studio/studio-Pixel-zh-CN.png"><img src="validation/rechecks/2026-12-18/micro-studio/studio-Pixel-zh-CN.png" alt="像素 · 8-bit 复古风格" width="420" /></a>
+    </td>
+    <td width="50%" valign="top" align="center">
+      <strong>异世界 · 羊皮纸光路细节</strong><br />
+      <a href="validation/rechecks/2026-11-26/layout-pane-fit/frames/blue-notch-Isekai-1600x470.png"><img src="validation/rechecks/2026-11-26/layout-pane-fit/frames/blue-notch-Isekai-1600x470.png" alt="异世界羊皮纸二维光路" width="420" /></a>
+    </td>
+  </tr>
+</table>
+
+各主题使用自绘科学图标，详见[主题与图标说明](docs/THEME_PACKAGES.md)。
 
 ## 安装与启动
 
