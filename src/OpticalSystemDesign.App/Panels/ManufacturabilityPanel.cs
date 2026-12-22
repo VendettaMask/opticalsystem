@@ -33,6 +33,8 @@ public sealed partial class ManufacturabilityPanel : UserControl, IDisposable
         TextWrapping = TextWrapping.Wrap
     };
     private readonly DataGrid _metricGrid;
+    private readonly LensDfmView _dfm;
+    private readonly TabControl _pages;
     private ManufacturabilityReport? _report;
     private bool _disposed;
 
@@ -43,11 +45,26 @@ public sealed partial class ManufacturabilityPanel : UserControl, IDisposable
         _prescription = prescription;
         _events = events;
         _metricGrid = BuildMetricGrid();
-        Content = BuildPage();
+        _dfm = new LensDfmView(prescription);
+        _pages = new TabControl
+        {
+            Name = "ManufacturingPages",
+            Items =
+            {
+                new TabItem { Header = "单片分析", Content = _dfm },
+                new TabItem { Header = "几何筛查", Content = BuildPage() }
+            },
+            SelectedIndex = 0
+        };
+        _pages.SelectionChanged += (_, args) =>
+        {
+            if (args.Source == _pages && _pages.SelectedIndex == 1) Refresh();
+        };
+        Content = _pages;
 
         _events.Changed += OnWorkspaceChanged;
         UiLocalization.LanguageChanged += OnLanguageChanged;
-        Refresh();
+        _dfm.Reassess();
     }
 
     public void Dispose()
@@ -58,6 +75,7 @@ public sealed partial class ManufacturabilityPanel : UserControl, IDisposable
         }
 
         _disposed = true;
+        _dfm.Dispose();
         _events.Changed -= OnWorkspaceChanged;
         UiLocalization.LanguageChanged -= OnLanguageChanged;
     }
@@ -100,7 +118,12 @@ public sealed partial class ManufacturabilityPanel : UserControl, IDisposable
 
     private void OnWorkspaceChanged(object? sender, WorkspaceChangedEventArgs args)
     {
-        Dispatcher.UIThread.Post(Refresh);
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (_disposed) return;
+            _dfm.Reassess(reset: true);
+            if (_pages.SelectedIndex == 1) Refresh();
+        });
     }
 
     private void Refresh()

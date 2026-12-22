@@ -1,0 +1,72 @@
+{
+  "Defaults": {
+    "Version": "1.0",
+    "Source": "Lens DFM design brief, empirical screening only",
+    "Scope": "Coaxial precision optics, units mm and rad",
+    "Allowance": 1,
+    "CenterOffset": 0.001,
+    "WeakSag": 0.1,
+    "HardPenalty": 1000000,
+    "AreaWeighted": true,
+    "FreeVertex": true,
+    "Mode": "Full",
+    "FromDiameter": null,
+    "ToDiameter": null,
+    "Families": [],
+    "Rules": {
+      "EdgeThickness": {
+        "Lower": 1, "Scale": 0.5, "Boundaries": [0.5, 0.7, 1, 1.5, 2],
+        "Ratings": ["Critical", "HighRisk", "Warning", "Normal", "Good", "Excellent"]
+      },
+      "ProcessEdge": { "Lower": 0.7, "Scale": 0.7, "Group": "ProcessThickness" },
+      "ProcessMinimum": { "Lower": 0.7, "Scale": 0.7, "Group": "ProcessThickness" },
+      "CenterAspect": {
+        "Upper": 6, "Scale": 2, "Boundaries": [3, 5, 6, 8, 10],
+        "Ratings": ["Excellent", "Good", "Normal", "Warning", "HighRisk", "Critical"]
+      },
+      "RadiusDiameter": {
+        "Lower": 1, "Scale": 0.2, "Group": "Steepness", "Boundaries": [0.6, 0.7, 0.8, 1, 1.5],
+        "Ratings": ["Critical", "HighRisk", "Warning", "Attention", "Normal", "Good"]
+      },
+      "AngleDegrees": {
+        "Upper": 40, "Scale": 10, "Group": "Steepness", "Boundaries": [20, 30, 40, 50, 60],
+        "Ratings": ["Excellent", "Good", "Normal", "Warning", "HighRisk", "Critical"]
+      },
+      "ClearRatio": {
+        "Upper": 0.9, "Scale": 0.05, "Boundaries": [0.8, 0.9, 0.95, 0.98],
+        "Ratings": ["Excellent", "Good", "Warning", "HighRisk", "Critical"]
+      },
+      "Karow": {
+        "Lower": 0.56, "Scale": 0.26, "Boundaries": [0.1, 0.3, 0.56, 1],
+        "Ratings": ["Critical", "HighRisk", "Warning", "Normal", "Good"]
+      },
+      "CenterDistance": { "Lower": 2, "Scale": 2 }
+    },
+    "Capability": {
+      "Class": "Custom",
+      "Source": null,
+      "MinimumDiameter": null,
+      "MaximumDiameter": null,
+      "MinimumToolRadius": null,
+      "ToolSafety": 0,
+      "MaximumSlope": null,
+      "MaximumSag": null,
+      "RadialTravel": null,
+      "MaximumTestNA": null,
+      "MaximumConvexTestRadius": null,
+      "Tolerances": {},
+      "Objectives": [],
+      "Uncertainties": {}
+    },
+    "Tight": {},
+    "Materials": {}
+  },
+  "Profiles": {
+    "PrecisionGlass": { "Capability": { "Class": "Precision" } },
+    "SmallDiameter": { "Scope": "Small optics template, configure diameter range and limits" },
+    "LargeDiameter": { "Scope": "Large optics template, configure diameter range and limits" },
+    "FusedSilica": { "Scope": "Fused silica template", "Families": ["FusedSilica"] },
+    "CaF2": { "Scope": "CaF2 crystal template", "Families": ["CaF2"] },
+    "CustomVendor": { "Source": "Unconfigured vendor template, inherited screening only" }
+  }
+}

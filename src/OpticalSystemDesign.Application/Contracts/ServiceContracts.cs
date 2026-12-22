@@ -207,6 +207,8 @@ public interface IOpticalDocumentService
 
 public interface IPrescriptionService
 {
+    Task<LensDfmReportDto> AnalyzeLensDfmAsync(LensDfmRequestDto request, CancellationToken cancellationToken);
+
     PrescriptionOptionsDto GetOptions();
 
     IReadOnlyList<SurfaceRowDto> GetSurfaces();

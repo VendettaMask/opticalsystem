@@ -1290,6 +1290,12 @@
     "Japanese": "Jones 瞳"
   },
   {
+    "Source": "Karow 定心系数",
+    "Chinese": "Karow 定心系数",
+    "English": "Karow factor",
+    "Japanese": "Karow 芯取り係数"
+  },
+  {
     "Source": "K{0} 系数",
     "Chinese": "K{0} 系数",
     "English": "K{0} Coefficient",
@@ -3390,6 +3396,12 @@
     "Japanese": "p 格子差上限"
   },
   {
+    "Source": "r {0} · t {1} mm",
+    "Chinese": "r {0} · t {1} mm",
+    "English": "r {0} · t {1} mm",
+    "Japanese": "r {0} · t {1} mm"
+  },
+  {
     "Source": "s 偏振 · 虚线",
     "Chinese": "s 偏振 · 虚线",
     "English": "s polarization · dashed",
@@ -4866,6 +4878,12 @@
     "Japanese": "中心厚は 0 mm より大きい必要があります。"
   },
   {
+    "Source": "中心径厚比",
+    "Chinese": "中心径厚比",
+    "English": "Center aspect ratio",
+    "Japanese": "直径／中心厚"
+  },
+  {
     "Source": "中心波长 (nm)",
     "Chinese": "中心波长 (nm)",
     "English": "Center Wavelength (nm)",
@@ -4900,6 +4918,12 @@
     "Chinese": "中间阶段验收，不代表原规格合格",
     "English": "Intermediate-stage acceptance, not original qualification",
     "Japanese": "中間段階の検証・元の仕様への適合ではありません"
+  },
+  {
+    "Source": "临时外径仅用于本次分析，清空可恢复处方值。",
+    "Chinese": "临时外径仅用于本次分析，清空可恢复处方值。",
+    "English": "Temporary OD for this assessment only. Clear to use the prescription.",
+    "Japanese": "今回の評価だけに使う仮の外径です。空欄で元の値を使用します。"
   },
   {
     "Source": "临时覆盖射线数",
@@ -5202,6 +5226,18 @@
     "Japanese": "サブピクセル材料境界"
   },
   {
+    "Source": "亚表面损伤敏感性",
+    "Chinese": "亚表面损伤敏感性",
+    "English": "Subsurface damage",
+    "Japanese": "表面下損傷"
+  },
+  {
+    "Source": "亚表面损伤要求",
+    "Chinese": "亚表面损伤要求",
+    "English": "Subsurface requirement",
+    "Japanese": "表面下損傷要件"
+  },
+  {
     "Source": "交互",
     "Chinese": "交互",
     "English": "Interaction",
@@ -5356,6 +5392,12 @@
     "Chinese": "仅球面",
     "English": "Spherical Only",
     "Japanese": "球面のみ"
+  },
+  {
+    "Source": "仅用于工艺初筛，临时尺寸不会修改处方。",
+    "Chinese": "仅用于工艺初筛，临时尺寸不会修改处方。",
+    "English": "Screening only. No edits.",
+    "Japanese": "予備評価・処方変更なし"
   },
   {
     "Source": "仅系统概览与所选布局",
@@ -5790,6 +5832,12 @@
     "Japanese": "擬似カラー"
   },
   {
+    "Source": "估算",
+    "Chinese": "估算",
+    "English": "Estimate",
+    "Japanese": "推定"
+  },
+  {
     "Source": "位图文件",
     "Chinese": "位图文件",
     "English": "Bitmap file",
@@ -5932,6 +5980,12 @@
     "Chinese": "使用与目标 1 相同的光学指标。官方未公布图中 20 个种子的编号；本地协议使用 1–20。载入只设置首个种子，完整批量验证由专用验收工具执行。",
     "English": "Uses Target 1 optics. The 20 upstream seed ids are unpublished; this protocol uses 1–20. Loading selects the first seed only; the dedicated validation tool runs the complete batch.",
     "Japanese": "目標 1 と同じ光学仕様です。公式図の 20 シード番号は未公開のため、ローカルでは 1–20 を使用します。読み込みは最初のシードのみを設定し、全件検証は専用ツールで行います。"
+  },
+  {
+    "Source": "使用临时外径",
+    "Chinese": "使用临时外径",
+    "English": "Temporary OD",
+    "Japanese": "仮の外径を使用"
   },
   {
     "Source": "使用保存的实际扩展光源设置计算给定距离内的能量分数",
@@ -6546,6 +6600,18 @@
     "Japanese": "光源余白"
   },
   {
+    "Source": "保持当前余量时的中厚增量。",
+    "Chinese": "保持当前余量时的中厚增量。",
+    "English": "Extra center thickness at current allowance.",
+    "Japanese": "現在の加工代で必要な中心厚の増分です。"
+  },
+  {
+    "Source": "保持成品尺寸，减小直径余量。",
+    "Chinese": "保持成品尺寸，减小直径余量。",
+    "English": "Reduce allowance at fixed finished dimensions.",
+    "Japanese": "仕上げ寸法を維持し、直径加工代を減らします。"
+  },
+  {
     "Source": "保留不同结构与玻璃组合",
     "Chinese": "保留不同结构与玻璃组合",
     "English": "Retain Diverse Structures and Glasses",
@@ -6634,6 +6700,12 @@
     "Chinese": "倒二面角",
     "English": "Supplementary Dihedral Angle",
     "Japanese": "二面角の補角"
+  },
+  {
+    "Source": "倒角尺寸",
+    "Chinese": "倒角尺寸",
+    "English": "Bevel dimensions",
+    "Japanese": "面取り寸法"
   },
   {
     "Source": "倒边 0.2 × 45°；不允许崩边进入净口径",
@@ -7480,6 +7552,12 @@
     "Chinese": "允许改变片数",
     "English": "Allow Element Count Changes",
     "Japanese": "レンズ枚数の変更を許可"
+  },
+  {
+    "Source": "允许的最大直径余量",
+    "Chinese": "允许的最大直径余量",
+    "English": "Maximum allowance",
+    "Japanese": "直径加工代の上限"
   },
   {
     "Source": "允许的目录玻璃（逗号分隔）",
@@ -8616,6 +8694,12 @@
     "Japanese": "光軸"
   },
   {
+    "Source": "光轴方向敏感性",
+    "Chinese": "光轴方向敏感性",
+    "English": "Axis sensitivity",
+    "Japanese": "光軸感度"
+  },
+  {
     "Source": "光迹图",
     "Chinese": "光迹图",
     "English": "Footprint Diagram",
@@ -8980,6 +9064,12 @@
     "Chinese": "全部",
     "English": "All",
     "Japanese": "すべて"
+  },
+  {
+    "Source": "全部 ({0})",
+    "Chinese": "全部 ({0})",
+    "English": "All ({0})",
+    "Japanese": "すべて ({0})"
   },
   {
     "Source": "全部原目标、制造限制、采样、权限和预算如下，未作放宽。",
@@ -9378,6 +9468,12 @@
     "Japanese": "実際の面形状の共通有効半径における接線角"
   },
   {
+    "Source": "共同通光直径",
+    "Chinese": "共同通光直径",
+    "English": "Common clear aperture",
+    "Japanese": "共通有効径"
+  },
+  {
     "Source": "共轭在无穷远；需平行光设置",
     "Chinese": "共轭在无穷远；需平行光设置",
     "English": "Conjugate at infinity; collimated-light setup required",
@@ -9696,10 +9792,58 @@
     "Japanese": "有効半径"
   },
   {
+    "Source": "净口径最大倾角",
+    "Chinese": "净口径最大倾角",
+    "English": "Clear aperture angle",
+    "Japanese": "有効径最大傾斜"
+  },
+  {
+    "Source": "净口径最小厚度（采样）",
+    "Chinese": "净口径最小厚度（采样）",
+    "English": "Sampled minimum",
+    "Japanese": "有効径の最小厚（標本値）"
+  },
+  {
+    "Source": "净口径检测 NA",
+    "Chinese": "净口径检测 NA",
+    "English": "Clear test NA",
+    "Japanese": "有効径検査 NA"
+  },
+  {
+    "Source": "净口径检测 R 数",
+    "Chinese": "净口径检测 R 数",
+    "English": "Clear test R-number",
+    "Japanese": "有効径検査 R 値"
+  },
+  {
     "Source": "净口径求解请在镜头数据表的净口径单元格中右键设置自动、固定或拾取。净口径与物理孔径是不同设置；原孔径类型未变时保留其导入参数。",
     "Chinese": "净口径求解请在镜头数据表的净口径单元格中右键设置自动、固定或拾取。净口径与物理孔径是不同设置；原孔径类型未变时保留其导入参数。",
     "English": "Right-click a clear semi-diameter cell in Lens Data to select automatic, fixed or pickup. Clear semi-diameter and physical aperture are separate settings; imported parameters are retained while aperture type is unchanged.",
     "Japanese": "レンズデータの有効半径セルを右クリックして自動・固定・ピックアップを選択します。有効半径と物理開口は別設定で、開口タイプを変更しない限り読み込みパラメータを保持します。"
+  },
+  {
+    "Source": "净口径矢高",
+    "Chinese": "净口径矢高",
+    "English": "Clear sag",
+    "Japanese": "有効径サグ"
+  },
+  {
+    "Source": "净口径范围",
+    "Chinese": "净口径范围",
+    "English": "Clear aperture",
+    "Japanese": "有効径の範囲"
+  },
+  {
+    "Source": "净口径边厚",
+    "Chinese": "净口径边厚",
+    "English": "Clear edge thickness",
+    "Japanese": "有効径の縁厚"
+  },
+  {
+    "Source": "净口径预览，请补录成品外径。",
+    "Chinese": "净口径预览，请补录成品外径。",
+    "English": "Clear aperture preview. Enter the finished OD.",
+    "Japanese": "有効径のプレビューです。仕上げ外径を入力してください。"
   },
   {
     "Source": "准备和主搜索费用分列，阶段费用已包含在累计费用中，不得重复相加；未记录不代表零工作。",
@@ -9894,6 +10038,12 @@
     "Japanese": "幾何焦点通過 MTF"
   },
   {
+    "Source": "几何筛查",
+    "Chinese": "几何筛查",
+    "English": "Geometry screening",
+    "Japanese": "形状チェック"
+  },
+  {
     "Source": "几何线/边缘扩散",
     "Chinese": "几何线/边缘扩散",
     "English": "Geometric Line/Edge Spread",
@@ -9910,6 +10060,12 @@
     "Chinese": "几何预览",
     "English": "Geometry preview",
     "Japanese": "形状プレビュー"
+  },
+  {
+    "Source": "凸面检测半径",
+    "Chinese": "凸面检测半径",
+    "English": "Convex test radius",
+    "Japanese": "凸面検査半径"
   },
   {
     "Source": "出射介质",
@@ -9976,6 +10132,12 @@
     "Chinese": "出瞳直径：{0} 毫米",
     "English": "Exit pupil diameter: {0} mm",
     "Japanese": "射出瞳径：{0} mm"
+  },
+  {
+    "Source": "刀具径向行程",
+    "Chinese": "刀具径向行程",
+    "English": "Radial tool travel",
+    "Japanese": "工具の径方向移動量"
   },
   {
     "Source": "刀口",
@@ -10272,6 +10434,12 @@
     "Japanese": "断面"
   },
   {
+    "Source": "划伤敏感性",
+    "Chinese": "划伤敏感性",
+    "English": "Scratch sensitivity",
+    "Japanese": "傷感度"
+  },
+  {
     "Source": "创建工程归档",
     "Chinese": "创建工程归档",
     "English": "Create Project Archive",
@@ -10306,6 +10474,12 @@
     "Chinese": "初始评价函数",
     "English": "Initial merit",
     "Japanese": "初期メリット値"
+  },
+  {
+    "Source": "初评 {0}",
+    "Chinese": "初评 {0}",
+    "English": "Preliminary {0}",
+    "Japanese": "暫定評価 {0}"
   },
   {
     "Source": "删片",
@@ -10468,6 +10642,12 @@
     "Chinese": "前压圈",
     "English": "Front retainer",
     "Japanese": "前部押さえ環"
+  },
+  {
+    "Source": "前后面相交",
+    "Chinese": "前后面相交",
+    "English": "Surface intersection",
+    "Japanese": "前後面の交差"
   },
   {
     "Source": "前圆锥系数",
@@ -10728,6 +10908,60 @@
     "Japanese": "製造と図面(_M)"
   },
   {
+    "Source": "加工余量超出可用面形。",
+    "Chinese": "加工余量超出可用面形。",
+    "English": "Stock exceeds the available surface.",
+    "Japanese": "加工代が有効な面形状を超えます。"
+  },
+  {
+    "Source": "加工公差要求",
+    "Chinese": "加工公差要求",
+    "English": "Tolerance requirements",
+    "Japanese": "加工公差要件"
+  },
+  {
+    "Source": "加工区相交",
+    "Chinese": "加工区相交",
+    "English": "Stock intersection",
+    "Japanese": "加工域の交差"
+  },
+  {
+    "Source": "加工外环最小厚度",
+    "Chinese": "加工外环最小厚度",
+    "English": "Minimum stock thickness",
+    "Japanese": "加工外周の最小厚"
+  },
+  {
+    "Source": "加工最大倾角",
+    "Chinese": "加工最大倾角",
+    "English": "Machining angle",
+    "Japanese": "加工最大傾斜"
+  },
+  {
+    "Source": "加工深度",
+    "Chinese": "加工深度",
+    "English": "Machining depth",
+    "Japanese": "加工深さ"
+  },
+  {
+    "Source": "加工矢高",
+    "Chinese": "加工矢高",
+    "English": "Machining sag",
+    "Japanese": "加工面サグ"
+  },
+  {
+    "Source": "加工边厚",
+    "Chinese": "加工边厚",
+    "English": "Machining edge",
+    "Japanese": "加工縁厚"
+  },
+  {
+    "Source": "加工面形定义域",
+    "Chinese": "加工面形定义域",
+    "English": "Machining domain",
+    "Japanese": "加工面の定義域"
+  },
+  {
     "Source": "加载布局槽位 1",
     "Chinese": "加载布局槽位 1",
     "English": "Load Layout Slot 1",
@@ -10744,6 +10978,12 @@
     "Chinese": "动量梯度下降",
     "English": "Momentum Gradient Descent",
     "Japanese": "慣性付き勾配降下法"
+  },
+  {
+    "Source": "努氏硬度",
+    "Chinese": "努氏硬度",
+    "English": "Knoop hardness",
+    "Japanese": "ヌープ硬度"
   },
   {
     "Source": "勾选变量后填写优化上下限，当前值必须在范围内。仅优化当前配置的已选系数；色散和积分设置保持固定。",
@@ -10974,6 +11214,12 @@
     "Japanese": "単一帯域の波長 (nm)"
   },
   {
+    "Source": "单片分析",
+    "Chinese": "单片分析",
+    "English": "Lens DFM",
+    "Japanese": "単レンズ分析"
+  },
+  {
     "Source": "单独移动球体可能使开口错位。勾选后，重合球面仅随本次平移。",
     "Chinese": "单独移动球体可能使开口错位。勾选后，重合球面仅随本次平移。",
     "English": "Moving the sphere alone can misalign its ports. Select to move matching surfaces with it for this edit only.",
@@ -10996,6 +11242,12 @@
     "Chinese": "单色波长 / Cornell 波段 (nm)",
     "English": "Monochromatic Wavelength / Cornell Band (nm)",
     "Japanese": "単色波長 / Cornell帯域 (nm)"
+  },
+  {
+    "Source": "单边保护宽度",
+    "Chinese": "单边保护宽度",
+    "English": "Radial margin",
+    "Japanese": "片側保護幅"
   },
   {
     "Source": "单边配合间隙 (mm)",
@@ -11152,6 +11404,12 @@
     "Chinese": "厚度和空气间隔",
     "English": "Thickness and Air Spacing",
     "Japanese": "厚さと空気間隔"
+  },
+  {
+    "Source": "厚度定义域",
+    "Chinese": "厚度定义域",
+    "English": "Thickness domain",
+    "Japanese": "厚さ定義域"
   },
   {
     "Source": "厚度差异尚未登记为操作数行；可新增相同类型和表面号后设置变量或拾取。",
@@ -11520,6 +11778,12 @@
     "Japanese": "パラメータが変更されました。傾斜エッジを再生成してください。"
   },
   {
+    "Source": "参数已更改，请重新评估。",
+    "Chinese": "参数已更改，请重新评估。",
+    "English": "Settings changed. Reassess to update results.",
+    "Japanese": "設定を変更しました。再評価してください。"
+  },
+  {
     "Source": "参数或工程已更改，请重新生成或扫描。",
     "Chinese": "参数或工程已更改，请重新生成或扫描。",
     "English": "Inputs changed. Rebuild or scan again.",
@@ -11692,6 +11956,12 @@
     "Chinese": "参考线",
     "English": "Reference line",
     "Japanese": "基準線"
+  },
+  {
+    "Source": "参考范围",
+    "Chinese": "参考范围",
+    "English": "Limits",
+    "Japanese": "基準範囲"
   },
   {
     "Source": "参考表面",
@@ -12394,6 +12664,12 @@
     "Chinese": "可用性",
     "English": "Availability",
     "Japanese": "利用可否"
+  },
+  {
+    "Source": "可用检测镜头",
+    "Chinese": "可用检测镜头",
+    "English": "Test objectives",
+    "Japanese": "検査対物レンズ"
   },
   {
     "Source": "可用玻璃库",
@@ -13902,6 +14178,12 @@
     "Japanese": "評価長さを入力する場合は Ra も指定してください。"
   },
   {
+    "Source": "填写成品外径后重新评估。",
+    "Chinese": "填写成品外径后重新评估。",
+    "English": "Enter the finished OD and reassess.",
+    "Japanese": "仕上げ外径を入力して再評価してください。"
+  },
+  {
     "Source": "增片",
     "Chinese": "增片",
     "English": "Insert",
@@ -14046,10 +14328,22 @@
     "Japanese": "複素電場成分"
   },
   {
+    "Source": "复核加工余量和夹持方案。",
+    "Chinese": "复核加工余量和夹持方案。",
+    "English": "Review stock allowance and fixturing.",
+    "Japanese": "加工代と保持方法を確認してください。"
+  },
+  {
     "Source": "复核峰值方向采样",
     "Chinese": "复核峰值方向采样",
     "English": "Check peak sampling stability",
     "Japanese": "ピーク方向の標本安定性を確認"
+  },
+  {
+    "Source": "复核成品薄边与倒角余量。",
+    "Chinese": "复核成品薄边与倒角余量。",
+    "English": "Check edge thickness and bevel allowance.",
+    "Japanese": "縁厚と面取り代を確認してください。"
   },
   {
     "Source": "复算 A/B",
@@ -14104,6 +14398,24 @@
     "Chinese": "外径₂ (mm)",
     "English": "Outer Ø₂ (mm)",
     "Japanese": "外径₂ (mm)"
+  },
+  {
+    "Source": "外径为估算值",
+    "Chinese": "外径为估算值",
+    "English": "Estimated OD",
+    "Japanese": "推定外径"
+  },
+  {
+    "Source": "外环拐点",
+    "Chinese": "外环拐点",
+    "English": "Outer inflection",
+    "Japanese": "外周変曲点"
+  },
+  {
+    "Source": "外环面形反转",
+    "Chinese": "外环面形反转",
+    "English": "Outer slope reversal",
+    "Japanese": "外周傾斜反転"
   },
   {
     "Source": "外界光分布（对数）",
@@ -14262,6 +14574,12 @@
     "Japanese": "多項式 n²"
   },
   {
+    "Source": "大口径透镜",
+    "Chinese": "大口径透镜",
+    "English": "Large diameter",
+    "Japanese": "大口径レンズ"
+  },
+  {
     "Source": "大小",
     "Chinese": "大小",
     "English": "Size",
@@ -14290,6 +14608,12 @@
     "Chinese": "失败或不适用",
     "English": "Failed or Not Applicable",
     "Japanese": "失敗または適用外"
+  },
+  {
+    "Source": "夹具接触直径",
+    "Chinese": "夹具接触直径",
+    "English": "Chuck contact diameter",
+    "Japanese": "治具接触径"
   },
   {
     "Source": "夹持宽度",
@@ -14434,6 +14758,12 @@
     "Chinese": "安装更新并重启",
     "English": "Install update and restart",
     "Japanese": "更新して再起動"
+  },
+  {
+    "Source": "完全同心",
+    "Chinese": "完全同心",
+    "English": "Concentric surfaces",
+    "Japanese": "同心面"
   },
   {
     "Source": "完全吸收",
@@ -14698,6 +15028,12 @@
     "Chinese": "定光圈 · 双喇叭口",
     "English": "Fixed · double flare",
     "Japanese": "固定絞り · 両側テーパー"
+  },
+  {
+    "Source": "定心磨边余量",
+    "Chinese": "定心磨边余量",
+    "English": "Centering allowance",
+    "Japanese": "芯取り加工代"
   },
   {
     "Source": "定焦实验",
@@ -15744,6 +16080,12 @@
     "Japanese": "レンズの重みを物体側光源の放射輝度倍率に使用"
   },
   {
+    "Source": "小口径透镜",
+    "Chinese": "小口径透镜",
+    "English": "Small diameter",
+    "Japanese": "小口径レンズ"
+  },
+  {
     "Source": "小数位数",
     "Chinese": "小数位数",
     "English": "Decimal Places",
@@ -15912,6 +16254,12 @@
     "Japanese": "局所最適化手法"
   },
   {
+    "Source": "局部刀具可达性",
+    "Chinese": "局部刀具可达性",
+    "English": "Local tool access",
+    "Japanese": "局所工具到達性"
+  },
+  {
     "Source": "局部加密",
     "Chinese": "局部加密",
     "English": "Local refinement",
@@ -15958,6 +16306,12 @@
     "Chinese": "局部材料轴 Z",
     "English": "Local material axis Z",
     "Japanese": "局所材料軸Z"
+  },
+  {
+    "Source": "局部球心位置",
+    "Chinese": "局部球心位置",
+    "English": "Local sphere center",
+    "Japanese": "局所球心位置"
   },
   {
     "Source": "局部网格",
@@ -16360,6 +16714,12 @@
     "Chinese": "工程自动恢复",
     "English": "Project recovery",
     "Japanese": "プロジェクトの自動復元"
+  },
+  {
+    "Source": "工艺模板",
+    "Chinese": "工艺模板",
+    "English": "Process profile",
+    "Japanese": "工程テンプレート"
   },
   {
     "Source": "工艺说明",
@@ -17082,6 +17442,12 @@
     "Japanese": "平滑化半径"
   },
   {
+    "Source": "平环起始半径",
+    "Chinese": "平环起始半径",
+    "English": "Flat rim start",
+    "Japanese": "平面部開始半径"
+  },
+  {
     "Source": "平直到下表面",
     "Chinese": "平直到下表面",
     "English": "Flat to next surface",
@@ -17098,6 +17464,12 @@
     "Chinese": "平移",
     "English": "Pan",
     "Japanese": "平行移動"
+  },
+  {
+    "Source": "平行定向沉积模型",
+    "Chinese": "平行定向沉积模型",
+    "English": "Parallel deposition model",
+    "Japanese": "平行蒸着モデル"
   },
   {
     "Source": "平铺全部",
@@ -17122,6 +17494,12 @@
     "Chinese": "平面安装边按完全吸收处理。",
     "English": "Flat mounting lands are fully absorbing.",
     "Japanese": "平坦な取付しろは完全吸収として扱います。"
+  },
+  {
+    "Source": "平面检测",
+    "Chinese": "平面检测",
+    "English": "Plane inspection",
+    "Japanese": "平面検査"
   },
   {
     "Source": "平面波",
@@ -17554,6 +17932,12 @@
     "Chinese": "弧矢场曲 = {0} 毫米",
     "English": "Sagittal field curvature = {0} mm",
     "Japanese": "サジタル像面湾曲 = {0} mm"
+  },
+  {
+    "Source": "弱曲率面",
+    "Chinese": "弱曲率面",
+    "English": "Weak curvature",
+    "Japanese": "弱曲率面"
   },
   {
     "Source": "强调状态",
@@ -18030,6 +18414,12 @@
     "Japanese": "現在レンズの波長と重み"
   },
   {
+    "Source": "当前面型不支持径向分析。",
+    "Chinese": "当前面型不支持径向分析。",
+    "English": "This surface does not support radial analysis.",
+    "Japanese": "この面は半径方向の解析に対応していません。"
+  },
+  {
     "Source": "当前项目或公差数据有未保存的修改",
     "Chinese": "当前项目或公差数据有未保存的修改",
     "English": "Unsaved project or tolerance changes",
@@ -18144,6 +18534,12 @@
     "Japanese": "放射分布光源"
   },
   {
+    "Source": "径向厚度 (mm)",
+    "Chinese": "径向厚度 (mm)",
+    "English": "Radial thickness (mm)",
+    "Japanese": "半径方向の厚さ (mm)"
+  },
+  {
     "Source": "径向定位",
     "Chinese": "径向定位",
     "English": "Centering",
@@ -18160,6 +18556,18 @@
     "Chinese": "径向梯度折射率参数无效。步长必须为正，两个周期应同时为零或同时为正。",
     "English": "Invalid radial GRIN parameters. The step size must be positive and both periods must be zero or both positive.",
     "Japanese": "径方向 GRIN パラメータが無効です。ステップ幅を正にし、両方の周期をゼロまたは両方とも正にしてください。"
+  },
+  {
+    "Source": "待确认",
+    "Chinese": "待确认",
+    "English": "Unconfirmed",
+    "Japanese": "要確認"
+  },
+  {
+    "Source": "待补充 ({0})",
+    "Chinese": "待补充 ({0})",
+    "English": "Missing data ({0})",
+    "Japanese": "不足データ ({0})"
   },
   {
     "Source": "微纳光学设计",
@@ -18558,6 +18966,42 @@
     "Japanese": "成功：{0}、失敗または対象外：{1}。"
   },
   {
+    "Source": "成品几何",
+    "Chinese": "成品几何",
+    "English": "Finished geometry",
+    "Japanese": "完成形状"
+  },
+  {
+    "Source": "成品外径 (mm)",
+    "Chinese": "成品外径 (mm)",
+    "English": "Finished OD (mm)",
+    "Japanese": "仕上げ外径 (mm)"
+  },
+  {
+    "Source": "成品最大倾角",
+    "Chinese": "成品最大倾角",
+    "English": "Finished angle",
+    "Japanese": "完成面最大傾斜"
+  },
+  {
+    "Source": "成品矢高",
+    "Chinese": "成品矢高",
+    "English": "Finished sag",
+    "Japanese": "完成面サグ"
+  },
+  {
+    "Source": "成品边厚",
+    "Chinese": "成品边厚",
+    "English": "Finished edge",
+    "Japanese": "仕上げ縁厚"
+  },
+  {
+    "Source": "成品面形定义域",
+    "Chinese": "成品面形定义域",
+    "English": "Finished surface domain",
+    "Japanese": "完成面の定義域"
+  },
+  {
     "Source": "截断 (W)",
     "Chinese": "截断 (W)",
     "English": "Truncated (W)",
@@ -18808,6 +19252,18 @@
     "Chinese": "所选：{0}",
     "English": "Selected: {0}",
     "Japanese": "選択：{0}"
+  },
+  {
+    "Source": "所需中厚增量",
+    "Chinese": "所需中厚增量",
+    "English": "Required center increase",
+    "Japanese": "中心厚の必要増分"
+  },
+  {
+    "Source": "所需检测 NA",
+    "Chinese": "所需检测 NA",
+    "English": "Required test NA",
+    "Japanese": "必要検査 NA"
   },
   {
     "Source": "手动",
@@ -19398,6 +19854,12 @@
     "Japanese": "投影：第一角法"
   },
   {
+    "Source": "抗弯刚度参考值",
+    "Chinese": "抗弯刚度参考值",
+    "English": "Plate stiffness",
+    "Japanese": "曲げ剛性参考値"
+  },
+  {
     "Source": "折射",
     "Chinese": "折射",
     "English": "Refraction",
@@ -19450,6 +19912,18 @@
     "Chinese": "折射率数据与环境匹配",
     "English": "Match Index Data to Environment",
     "Japanese": "屈折率データを環境に合わせる"
+  },
+  {
+    "Source": "抛光余量",
+    "Chinese": "抛光余量",
+    "English": "Polishing margin",
+    "Japanese": "研磨代"
+  },
+  {
+    "Source": "抛光加工性",
+    "Chinese": "抛光加工性",
+    "English": "Polishability",
+    "Japanese": "研磨性"
   },
   {
     "Source": "报告",
@@ -19570,6 +20044,12 @@
     "Chinese": "拆片",
     "English": "Split",
     "Japanese": "分割"
+  },
+  {
+    "Source": "拐点数量",
+    "Chinese": "拐点数量",
+    "English": "Inflections",
+    "Japanese": "変曲点数"
   },
   {
     "Source": "拖动圆环绕轴旋转对象。按 Esc 取消。",
@@ -20652,6 +21132,12 @@
     "Japanese": "開口数："
   },
   {
+    "Source": "数值微分",
+    "Chinese": "数值微分",
+    "English": "Numerical derivatives",
+    "Japanese": "数値微分"
+  },
+  {
     "Source": "数值结果\u3000{0} / {1}\u3000·\u3000共 {2} 行",
     "Chinese": "数值结果\u3000{0} / {1}\u3000·\u3000共 {2} 行",
     "English": "Numerical Results {0} / {1} · {2} rows total",
@@ -21078,6 +21564,12 @@
     "Japanese": "スキューガウシアン位相曲率"
   },
   {
+    "Source": "断裂韧性",
+    "Chinese": "断裂韧性",
+    "English": "Fracture toughness",
+    "Japanese": "破壊靭性"
+  },
+  {
     "Source": "斯特列尔比",
     "Chinese": "斯特列尔比",
     "English": "Strehl Ratio",
@@ -21462,6 +21954,12 @@
     "Japanese": "ピーク正規化と外挿は行いません。積分は全折点を保持し、最大間隔で分割して各区間に 3 点 Gauss–Legendre 求積を使用します。\n連続モードでは入力を線形グレースケールに変換し、光源面のラベル領域ごとに反射スペクトルを適用して、波長別の光学伝搬を一度行います。境界を越えるぼけを許容します。光学プレビューは反射エネルギー / 総入力エネルギーで、最終画像は CFA と基本 ISP の結果です。測色校正画像ではありません。\n理想光学は最大 36864 積分点で、最初にスペクトル係数を正確に集計します。現在のレンズは最大 32 点で、共通の光学計算予算に制約されます。解像度、折点、範囲を減らすか積分間隔を広げてください。"
   },
   {
+    "Source": "无效",
+    "Chinese": "无效",
+    "English": "Invalid",
+    "Japanese": "無効"
+  },
+  {
     "Source": "无效主光线",
     "Chinese": "无效主光线",
     "English": "Invalid Chief Rays",
@@ -21610,6 +22108,12 @@
     "Chinese": "无法确定外光扫描角域，请输入有效半视场。",
     "English": "Enter a valid half field before scanning.",
     "Japanese": "走査の前に有効な半画角を入力してください。"
+  },
+  {
+    "Source": "无法绘制剖面，请检查下方结果。",
+    "Chinese": "无法绘制剖面，请检查下方结果。",
+    "English": "Section unavailable. See findings below.",
+    "Japanese": "断面を表示できません。下の結果を確認してください。"
   },
   {
     "Source": "无法计算：F、d、C 谱线超出材料有效波长或折射率表范围。",
@@ -22182,6 +22686,12 @@
     "Japanese": "ライト"
   },
   {
+    "Source": "晶向",
+    "Chinese": "晶向",
+    "English": "Crystal orientation",
+    "Japanese": "結晶方位"
+  },
+  {
     "Source": "晶轴方向",
     "Chinese": "晶轴方向",
     "English": "Crystal Axis",
@@ -22198,6 +22708,12 @@
     "Chinese": "智能初始结构实验室",
     "English": "Initial Structure Laboratory",
     "Japanese": "初期構造ラボ"
+  },
+  {
+    "Source": "暂不支持",
+    "Chinese": "暂不支持",
+    "English": "Unsupported",
+    "Japanese": "未対応"
   },
   {
     "Source": "暂停",
@@ -22302,10 +22818,22 @@
     "Japanese": "曲率半径 mm"
   },
   {
+    "Source": "曲率半径与外径比",
+    "Chinese": "曲率半径与外径比",
+    "English": "Radius / diameter",
+    "Japanese": "曲率半径／外径"
+  },
+  {
     "Source": "曲率图",
     "Chinese": "曲率图",
     "English": "Surface curvature",
     "Japanese": "曲率マップ"
+  },
+  {
+    "Source": "曲率奇点",
+    "Chinese": "曲率奇点",
+    "English": "Singular curvature",
+    "Japanese": "曲率特異点"
   },
   {
     "Source": "曲率截面图",
@@ -22554,6 +23082,12 @@
     "Japanese": "最大偏差"
   },
   {
+    "Source": "最大偏离斜率",
+    "Chinese": "最大偏离斜率",
+    "English": "Max. departure slope",
+    "Japanese": "最大偏差勾配"
+  },
+  {
     "Source": "最大像差范围（毫米，0=自动）",
     "Chinese": "最大像差范围（毫米，0=自动）",
     "English": "Maximum Aberration Range (mm, 0 = auto)",
@@ -22620,6 +23154,12 @@
     "Japanese": "最大半画角 / °"
   },
   {
+    "Source": "最大厚度",
+    "Chinese": "最大厚度",
+    "English": "Maximum thickness",
+    "Japanese": "最大厚"
+  },
+  {
     "Source": "最大口径：",
     "Chinese": "最大口径：",
     "English": "Maximum Aperture:",
@@ -22678,6 +23218,12 @@
     "Chinese": "最大折射率（0 为自动）",
     "English": "Maximum index (0 = auto)",
     "Japanese": "最大屈折率（0 = 自動）"
+  },
+  {
+    "Source": "最大最小厚度比",
+    "Chinese": "最大最小厚度比",
+    "English": "Max/min thickness",
+    "Japanese": "最大厚／最小厚"
   },
   {
     "Source": "最大极角 (°)",
@@ -22944,16 +23490,34 @@
     "Japanese": "最小コバ厚 (mm)"
   },
   {
+    "Source": "最小厚度",
+    "Chinese": "最小厚度",
+    "English": "Minimum thickness",
+    "Japanese": "最小厚"
+  },
+  {
     "Source": "最小后焦 mm",
     "Chinese": "最小后焦 mm",
     "English": "Min. Back Focus / mm",
     "Japanese": "最小バックフォーカス / mm"
   },
   {
+    "Source": "最小局部曲率半径",
+    "Chinese": "最小局部曲率半径",
+    "English": "Min. local radius",
+    "Japanese": "最小局所曲率半径"
+  },
+  {
     "Source": "最小折射率（0 为自动）",
     "Chinese": "最小折射率（0 为自动）",
     "English": "Minimum index (0 = auto)",
     "Japanese": "最小屈折率（0 = 自動）"
+  },
+  {
+    "Source": "最小材料内角",
+    "Chinese": "最小材料内角",
+    "English": "Min. interior angle",
+    "Japanese": "最小材料内角"
   },
   {
     "Source": "最小波长",
@@ -23002,6 +23566,12 @@
     "Chinese": "最小边缘厚度",
     "English": "Minimum edge thickness",
     "Japanese": "最小縁厚"
+  },
+  {
+    "Source": "最小边缘角",
+    "Chinese": "最小边缘角",
+    "English": "Min. edge angle",
+    "Japanese": "最小縁角度"
   },
   {
     "Source": "最小隔圈实体厚度 (mm)",
@@ -23098,6 +23668,18 @@
     "Chinese": "最终验收评价表",
     "English": "Final acceptance merit table",
     "Japanese": "最終合格判定の評価表"
+  },
+  {
+    "Source": "最薄处径厚比",
+    "Chinese": "最薄处径厚比",
+    "English": "Minimum thickness ratio",
+    "Japanese": "直径／最小厚"
+  },
+  {
+    "Source": "最薄处径厚比限值",
+    "Chinese": "最薄处径厚比限值",
+    "English": "Minimum thickness limit ratio",
+    "Japanese": "直径／最小厚の上限"
   },
   {
     "Source": "最长波长 / nm",
@@ -23706,16 +24288,34 @@
     "Japanese": "材料公差"
   },
   {
+    "Source": "材料内角",
+    "Chinese": "材料内角",
+    "English": "Interior angle",
+    "Japanese": "材料内角"
+  },
+  {
     "Source": "材料分析",
     "Chinese": "材料分析",
     "English": "Material Analysis",
     "Japanese": "材料解析"
   },
   {
+    "Source": "材料加工属性",
+    "Chinese": "材料加工属性",
+    "English": "Material properties",
+    "Japanese": "材料加工特性"
+  },
+  {
     "Source": "材料参数",
     "Chinese": "材料参数",
     "English": "Material Parameters",
     "Japanese": "材料パラメータ"
+  },
+  {
+    "Source": "材料各向异性",
+    "Chinese": "材料各向异性",
+    "English": "Anisotropy",
+    "Japanese": "異方性"
   },
   {
     "Source": "材料名称",
@@ -24006,6 +24606,12 @@
     "Japanese": "極角 (°)"
   },
   {
+    "Source": "极高风险",
+    "Chinese": "极高风险",
+    "English": "Critical",
+    "Japanese": "重大"
+  },
+  {
     "Source": "构建光路已应用，可撤销。",
     "Chinese": "构建光路已应用，可撤销。",
     "English": "Recording systems applied; undo is available.",
@@ -24246,6 +24852,12 @@
     "Japanese": "確認内容"
   },
   {
+    "Source": "核对钟形夹具的接触直径与定心方式。",
+    "Chinese": "核对钟形夹具的接触直径与定心方式。",
+    "English": "Check the bell-chuck contact diameter and centering method.",
+    "Japanese": "ベルチャックの接触径と芯取り方法を確認してください。"
+  },
+  {
     "Source": "根据当前视场、波长和光瞳采样生成可直接执行的评价函数。",
     "Chinese": "根据当前视场、波长和光瞳采样生成可直接执行的评价函数。",
     "English": "Generate a ready-to-use merit function from the current fields, wavelengths and pupil sampling.",
@@ -24420,6 +25032,12 @@
     "Japanese": "GRIN 積分刻み (mm)"
   },
   {
+    "Source": "检查前后面相交位置和中厚。",
+    "Chinese": "检查前后面相交位置和中厚。",
+    "English": "Check the intersection and center thickness.",
+    "Japanese": "面の交差位置と中心厚を確認してください。"
+  },
+  {
     "Source": "检查孔径",
     "Chinese": "检查孔径",
     "English": "Check Apertures",
@@ -24450,6 +25068,12 @@
     "Japanese": "選択項目を確認"
   },
   {
+    "Source": "检查结果",
+    "Chinese": "检查结果",
+    "English": "Findings",
+    "Japanese": "検査結果"
+  },
+  {
     "Source": "检查输入",
     "Chinese": "检查输入",
     "English": "Check Inputs",
@@ -24460,6 +25084,12 @@
     "Chinese": "检查运行（传入值为 0）",
     "English": "Test run (arguments = 0)",
     "Japanese": "テスト実行（引数は 0）"
+  },
+  {
+    "Source": "检查通光直径与成品外径。",
+    "Chinese": "检查通光直径与成品外径。",
+    "English": "Check clear aperture and finished OD.",
+    "Japanese": "有効径と仕上げ外径を確認してください。"
   },
   {
     "Source": "检查非序列示例：{0}",
@@ -24474,6 +25104,12 @@
     "Japanese": "確認項目"
   },
   {
+    "Source": "检测 R 数",
+    "Chinese": "检测 R 数",
+    "English": "Test R-number",
+    "Japanese": "検査 R 値"
+  },
+  {
     "Source": "检测到上次未正常结束时的工程副本。恢复后作为未保存工程打开，请另存；原文件保持不变。",
     "Chinese": "检测到上次未正常结束时的工程副本。恢复后作为未保存工程打开，请另存；原文件保持不变。",
     "English": "A project copy from an abnormal shutdown was found. Recovery opens an unsaved project; save it separately. The original file is unchanged.",
@@ -24484,6 +25120,18 @@
     "Chinese": "检测到遮挡，请检查支承和通光余量。",
     "English": "Clipping detected. Check seats and radial margin.",
     "Japanese": "遮光を検出しました。支持位置と光束余裕を確認してください。"
+  },
+  {
+    "Source": "检测口径覆盖",
+    "Chinese": "检测口径覆盖",
+    "English": "Test aperture coverage",
+    "Japanese": "検査径範囲"
+  },
+  {
+    "Source": "检测设备 NA",
+    "Chinese": "检测设备 NA",
+    "English": "Instrument NA",
+    "Japanese": "検査装置 NA"
   },
   {
     "Source": "检索完整验收候选上限",
@@ -24742,6 +25390,18 @@
     "Chinese": "模板对象编号无效。",
     "English": "Invalid template object number.",
     "Japanese": "テンプレートのオブジェクト番号が無効です。"
+  },
+  {
+    "Source": "模板适用材料",
+    "Chinese": "模板适用材料",
+    "English": "Profile material",
+    "Japanese": "テンプレート対象材料"
+  },
+  {
+    "Source": "模板适用直径",
+    "Chinese": "模板适用直径",
+    "English": "Profile diameter",
+    "Japanese": "テンプレート対象径"
   },
   {
     "Source": "横向像差 X 分量",
@@ -25260,6 +25920,12 @@
     "Japanese": "計算中です。中止または入力変更が可能です。"
   },
   {
+    "Source": "正在评估镜片",
+    "Chinese": "正在评估镜片",
+    "English": "Evaluating lens elements",
+    "Japanese": "レンズを評価中"
+  },
+  {
     "Source": "正在读取光源文件…",
     "Chinese": "正在读取光源文件…",
     "English": "Reading source file…",
@@ -25342,6 +26008,12 @@
     "Chinese": "正在验证减片",
     "English": "Validating Reduction",
     "Japanese": "減枚を検証中"
+  },
+  {
+    "Source": "正常",
+    "Chinese": "正常",
+    "English": "Normal",
+    "Japanese": "正常"
   },
   {
     "Source": "正常光路 (W)",
@@ -25740,6 +26412,24 @@
     "Japanese": "気泡等級"
   },
   {
+    "Source": "氟化钙工艺复核",
+    "Chinese": "氟化钙工艺复核",
+    "English": "CaF2 process review",
+    "Japanese": "フッ化カルシウムの工程確認"
+  },
+  {
+    "Source": "氟化钙晶体",
+    "Chinese": "氟化钙晶体",
+    "English": "Calcium fluoride",
+    "Japanese": "フッ化カルシウム"
+  },
+  {
+    "Source": "氟化钙薄边",
+    "Chinese": "氟化钙薄边",
+    "English": "CaF2 thin edge",
+    "Japanese": "フッ化カルシウム薄縁"
+  },
+  {
     "Source": "氮化硅亚波长光栅 · 320 nm",
     "Chinese": "氮化硅亚波长光栅 · 320 nm",
     "English": "Si₃N₄ subwavelength grating · 320 nm",
@@ -25942,6 +26632,12 @@
     "Chinese": "没有正周期解，请检查目标角和级次符号。",
     "English": "No positive period. Check the signs of the target angle and order.",
     "Japanese": "正の周期解がありません。目標角と次数の符号を確認してください。"
+  },
+  {
+    "Source": "没有符合条件的项目",
+    "Chinese": "没有符合条件的项目",
+    "English": "No matching checks",
+    "Japanese": "該当項目なし"
   },
   {
     "Source": "没有符合筛选条件的试验。",
@@ -26940,10 +27636,28 @@
     "Japanese": "ヒートマップ配色"
   },
   {
+    "Source": "热导率",
+    "Chinese": "热导率",
+    "English": "Thermal conductivity",
+    "Japanese": "熱伝導率"
+  },
+  {
+    "Source": "热应力敏感性",
+    "Chinese": "热应力敏感性",
+    "English": "Thermal stress",
+    "Japanese": "熱応力感度"
+  },
+  {
     "Source": "热数据需核对：目录参考温度、d 谱线下 dn/dT={0}/K；已保留原始 TD 数据，未缩放或修正。",
     "Chinese": "热数据需核对：目录参考温度、d 谱线下 dn/dT={0}/K；已保留原始 TD 数据，未缩放或修正。",
     "English": "Thermal data needs review: dn/dT={0}/K at the catalog reference temperature and d line; original TD data is retained without rescaling or correction.",
     "Japanese": "熱データの確認が必要：カタログ基準温度・d線でdn/dT={0}/Kです。元のTDデータは再スケーリング・修正せず保持しています。"
+  },
+  {
+    "Source": "热膨胀系数",
+    "Chinese": "热膨胀系数",
+    "English": "Thermal expansion",
+    "Japanese": "熱膨張係数"
   },
   {
     "Source": "焦移 (D)",
@@ -27010,6 +27724,12 @@
     "Chinese": "熔融",
     "English": "Melt",
     "Japanese": "溶解ロット"
+  },
+  {
+    "Source": "熔融石英",
+    "Chinese": "熔融石英",
+    "English": "Fused silica",
+    "Japanese": "合成石英"
   },
   {
     "Source": "熔融频率",
@@ -27510,10 +28230,34 @@
     "Japanese": "曲率中心像"
   },
   {
+    "Source": "球心横向误差",
+    "Chinese": "球心横向误差",
+    "English": "Center offset",
+    "Japanese": "球心横ずれ"
+  },
+  {
+    "Source": "球心距离",
+    "Chinese": "球心距离",
+    "English": "Center separation",
+    "Japanese": "球心間隔"
+  },
+  {
+    "Source": "球心重合，无法单独确定光轴。",
+    "Chinese": "球心重合，无法单独确定光轴。",
+    "English": "Coincident centers do not define an axis.",
+    "Japanese": "球心が一致するため光軸を決定できません。"
+  },
+  {
     "Source": "球面 / 二次曲面",
     "Chinese": "球面 / 二次曲面",
     "English": "Spherical / Conic",
     "Japanese": "球面 / 円錐面"
+  },
+  {
+    "Source": "球面检测",
+    "Chinese": "球面检测",
+    "English": "Sphere test",
+    "Japanese": "球面検査"
   },
   {
     "Source": "球面稀疏补偿",
@@ -27550,6 +28294,12 @@
     "Chinese": "理论最大耦合效率",
     "English": "Theoretical maximum coupling",
     "Japanese": "理論最大結合効率"
+  },
+  {
+    "Source": "理论膜厚变化",
+    "Chinese": "理论膜厚变化",
+    "English": "Theoretical film variation",
+    "Japanese": "理論膜厚変化"
   },
   {
     "Source": "瑞利长度 (mm)",
@@ -28032,6 +28782,24 @@
     "Japanese": "直径下側偏差"
   },
   {
+    "Source": "直径余量 (mm)",
+    "Chinese": "直径余量 (mm)",
+    "English": "Allowance (mm)",
+    "Japanese": "直径加工代 (mm)"
+  },
+  {
+    "Source": "直径总余量",
+    "Chinese": "直径总余量",
+    "English": "Diameter allowance",
+    "Japanese": "直径加工代"
+  },
+  {
+    "Source": "直径总余量，单边取一半。",
+    "Chinese": "直径总余量，单边取一半。",
+    "English": "Total diameter allowance. Half applies to each side.",
+    "Japanese": "直径全体の加工代です。片側はその半分です。"
+  },
+  {
     "Source": "直方图",
     "Chinese": "直方图",
     "English": "Histogram",
@@ -28126,6 +28894,12 @@
     "Chinese": "相对功率 (%)",
     "English": "Relative power (%)",
     "Japanese": "相対パワー (%)"
+  },
+  {
+    "Source": "相对厚度变化",
+    "Chinese": "相对厚度变化",
+    "English": "Relative thickness change",
+    "Japanese": "相対厚さ変化"
   },
   {
     "Source": "相对名义变化",
@@ -28512,6 +29286,12 @@
     "Japanese": "石英レリーフ格子 · 800 nm"
   },
   {
+    "Source": "研磨加工性",
+    "Chinese": "研磨加工性",
+    "English": "Grindability",
+    "Japanese": "研削性"
+  },
+  {
     "Source": "硅圆盘",
     "Chinese": "硅圆盘",
     "English": "Silicon disk",
@@ -28534,6 +29314,12 @@
     "Chinese": "确定",
     "English": "OK",
     "Japanese": "OK"
+  },
+  {
+    "Source": "确认抛光和镀膜所需的保护边。",
+    "Chinese": "确认抛光和镀膜所需的保护边。",
+    "English": "Check polishing and coating margins.",
+    "Japanese": "研磨と成膜の余白を確認してください。"
   },
   {
     "Source": "示例",
@@ -29254,6 +30040,12 @@
     "Chinese": "粘贴膜层",
     "English": "Paste Layers",
     "Japanese": "層を貼り付け"
+  },
+  {
+    "Source": "精密玻璃",
+    "Chinese": "精密玻璃",
+    "English": "Precision glass",
+    "Japanese": "精密ガラス"
   },
   {
     "Source": "精度等级",
@@ -30192,10 +30984,22 @@
     "Japanese": "GRADIUM 素材カタログが見つかりません。"
   },
   {
+    "Source": "缺少倒角宽度与角度。",
+    "Chinese": "缺少倒角宽度与角度。",
+    "English": "Bevel width and angle required.",
+    "Japanese": "面取り幅と角度が必要です。"
+  },
+  {
     "Source": "缺少光线文件 {0} 或文件超出读取限额。",
     "Chinese": "缺少光线文件 {0} 或文件超出读取限额。",
     "English": "Ray file {0} is missing or exceeds the read limit.",
     "Japanese": "光線ファイル {0} が見つからないか、読み込み上限を超えています。"
+  },
+  {
+    "Source": "缺少数据",
+    "Chinese": "缺少数据",
+    "English": "Missing",
+    "Japanese": "データ不足"
   },
   {
     "Source": "缺少有效波长或热数据",
@@ -30366,6 +31170,18 @@
     "Japanese": "光路差を考慮"
   },
   {
+    "Source": "耐化学性",
+    "Chinese": "耐化学性",
+    "English": "Chemical resistance",
+    "Japanese": "耐薬品性"
+  },
+  {
+    "Source": "耐水性",
+    "Chinese": "耐水性",
+    "English": "Water resistance",
+    "Japanese": "耐水性"
+  },
+  {
     "Source": "联动平移时请保持球体半径和参考对象不变。",
     "Chinese": "联动平移时请保持球体半径和参考对象不变。",
     "English": "Keep the radius and reference object unchanged when moving surfaces together.",
@@ -30508,6 +31324,12 @@
     "Chinese": "膜层材料",
     "English": "Layer Material",
     "Japanese": "膜層材料"
+  },
+  {
+    "Source": "膜应力参考曲率",
+    "Chinese": "膜应力参考曲率",
+    "English": "Film stress curvature",
+    "Japanese": "膜応力参考曲率"
   },
   {
     "Source": "膜系公式",
@@ -32166,6 +32988,12 @@
     "Japanese": "解析微分 · 復元/品質 v2"
   },
   {
+    "Source": "解理风险",
+    "Chinese": "解理风险",
+    "English": "Cleavage risk",
+    "Japanese": "へき開リスク"
+  },
+  {
     "Source": "警告：正在把过期光线显示在新场景中，仅供对比。",
     "Chinese": "警告：正在把过期光线显示在新场景中，仅供对比。",
     "English": "Warning: stale rays are displayed in the new scene for comparison only.",
@@ -32506,6 +33334,18 @@
     "Chinese": "设全部厚度变量",
     "English": "Set All Thickness Variables",
     "Japanese": "全厚さを変数に設定"
+  },
+  {
+    "Source": "设备加工直径",
+    "Chinese": "设备加工直径",
+    "English": "Machine diameter",
+    "Japanese": "装置の加工径"
+  },
+  {
+    "Source": "设备斜率上限",
+    "Chinese": "设备斜率上限",
+    "English": "Machine slope limit",
+    "Japanese": "装置の傾斜上限"
   },
   {
     "Source": "设备检测",
@@ -33220,6 +34060,12 @@
     "Chinese": "请新建计划以修改输入，继续任务保持原计划",
     "English": "Create a new plan to change inputs; resumed tasks keep their original plan",
     "Japanese": "入力を変更するには新しい計画を作成してください。再開時は元の計画を保持します"
+  },
+  {
+    "Source": "请核实模板与材料是否匹配。",
+    "Chinese": "请核实模板与材料是否匹配。",
+    "English": "Check that the profile matches the material.",
+    "Japanese": "テンプレートと材料の適合を確認してください。"
   },
   {
     "Source": "请核对全幅实验参数。",
@@ -34260,6 +35106,12 @@
     "Japanese": "縁  {0}"
   },
   {
+    "Source": "边缘与中心膜厚比",
+    "Chinese": "边缘与中心膜厚比",
+    "English": "Edge/center film ratio",
+    "Japanese": "周辺／中心膜厚比"
+  },
+  {
     "Source": "边缘光线",
     "Chinese": "边缘光线",
     "English": "Marginal Ray",
@@ -34278,6 +35130,18 @@
     "Japanese": "縁処理"
   },
   {
+    "Source": "边缘径厚比",
+    "Chinese": "边缘径厚比",
+    "English": "Edge aspect ratio",
+    "Japanese": "直径／縁厚"
+  },
+  {
+    "Source": "边缘径厚比限值",
+    "Chinese": "边缘径厚比限值",
+    "English": "Edge aspect limit",
+    "Japanese": "直径／縁厚の上限"
+  },
+  {
     "Source": "边缘显示",
     "Chinese": "边缘显示",
     "English": "Draw edges as",
@@ -34294,6 +35158,12 @@
     "Chinese": "边缘滤光片（四分之一波堆栈）",
     "English": "Edge Filter QW Stack",
     "Japanese": "エッジフィルター（1/4波長積層）"
+  },
+  {
+    "Source": "边缘角",
+    "Chinese": "边缘角",
+    "English": "Edge angle",
+    "Japanese": "縁角度"
   },
   {
     "Source": "边缘：{0}",
@@ -34456,6 +35326,12 @@
     "Chinese": "运行预算",
     "English": "Run Budget",
     "Japanese": "実行予算"
+  },
+  {
+    "Source": "近同心，复核光轴定位精度。",
+    "Chinese": "近同心，复核光轴定位精度。",
+    "English": "Near-concentric. Check axis alignment.",
+    "Japanese": "ほぼ同心です。光軸の位置精度を確認してください。"
   },
   {
     "Source": "近场分布",
@@ -34938,6 +35814,12 @@
     "Japanese": "選択が変更されました。結果を更新してください。"
   },
   {
+    "Source": "选择带半径的项目可在图中定位。",
+    "Chinese": "选择带半径的项目可在图中定位。",
+    "English": "Select a row with a radius to locate it on both plots.",
+    "Japanese": "半径のある行を選ぶと両図に位置を表示します。"
+  },
+  {
     "Source": "选择恢复位置",
     "Chinese": "选择恢复位置",
     "English": "Choose Restoration Location",
@@ -35260,6 +36142,12 @@
     "Chinese": "通光余量 (mm)",
     "English": "Clear margin (mm)",
     "Japanese": "有効径の余裕 (mm)"
+  },
+  {
+    "Source": "通光口径占比",
+    "Chinese": "通光口径占比",
+    "English": "Clear aperture ratio",
+    "Japanese": "有効径比"
   },
   {
     "Source": "通光核对",
@@ -35784,6 +36672,24 @@
     "Japanese": "コーティング上下配置"
   },
   {
+    "Source": "镀膜保护边",
+    "Chinese": "镀膜保护边",
+    "English": "Coating margin",
+    "Japanese": "成膜余白"
+  },
+  {
+    "Source": "镀膜口径",
+    "Chinese": "镀膜口径",
+    "English": "Coating aperture",
+    "Japanese": "成膜径"
+  },
+  {
+    "Source": "镀膜夹持",
+    "Chinese": "镀膜夹持",
+    "English": "Coating fixture",
+    "Japanese": "成膜治具"
+  },
+  {
     "Source": "镀膜实验",
     "Chinese": "镀膜实验",
     "English": "Coating Experiment",
@@ -35836,6 +36742,12 @@
     "Chinese": "镀膜窗口",
     "English": "Coating Window",
     "Japanese": "コーティングウィンドウ"
+  },
+  {
+    "Source": "镀膜要求",
+    "Chinese": "镀膜要求",
+    "English": "Coating specification",
+    "Japanese": "成膜仕様"
   },
   {
     "Source": "镀膜设置",
@@ -36084,6 +36996,18 @@
     "Japanese": "レンズ / 面"
   },
   {
+    "Source": "镜片列表",
+    "Chinese": "镜片列表",
+    "English": "Lens elements",
+    "Japanese": "レンズ一覧"
+  },
+  {
+    "Source": "镜片剖面",
+    "Chinese": "镜片剖面",
+    "English": "Lens section",
+    "Japanese": "レンズ断面"
+  },
+  {
     "Source": "镜片外径按真实光束包络增减；实体光阑的通光口径由系统入瞳标定，不随镜片裕量放大。",
     "Chinese": "镜片外径按真实光束包络增减；实体光阑的通光口径由系统入瞳标定，不随镜片裕量放大。",
     "English": "Lens diameters follow the actual ray envelope. The physical stop is calibrated to the entrance pupil, not enlarged by the lens margin.",
@@ -36244,6 +37168,12 @@
     "Chinese": "问号表示原目录未提供该参数。",
     "English": "A question mark means the source catalog does not provide this value.",
     "Japanese": "疑問符は出典カタログに値がないことを示します。"
+  },
+  {
+    "Source": "阴影区为加工余量",
+    "Chinese": "阴影区为加工余量",
+    "English": "Shading shows stock",
+    "Japanese": "着色部は加工代"
   },
   {
     "Source": "阵列",
@@ -36696,6 +37626,30 @@
     "Japanese": "0 次の方向から周期は求められません。"
   },
   {
+    "Source": "需复核 ({0})",
+    "Chinese": "需复核 ({0})",
+    "English": "Review ({0})",
+    "Japanese": "要確認 ({0})"
+  },
+  {
+    "Source": "需提供加工设备能力。",
+    "Chinese": "需提供加工设备能力。",
+    "English": "Machine limits required.",
+    "Japanese": "加工装置の能力が必要です。"
+  },
+  {
+    "Source": "需提供检测设备参数。",
+    "Chinese": "需提供检测设备参数。",
+    "English": "Test equipment data required.",
+    "Japanese": "検査装置データが必要です。"
+  },
+  {
+    "Source": "需补充材料加工数据。",
+    "Chinese": "需补充材料加工数据。",
+    "English": "Material data required.",
+    "Japanese": "材料の加工データが必要です。"
+  },
+  {
     "Source": "需要 1–256 个实体表面（不含物面和像面）。",
     "Chinese": "需要 1–256 个实体表面（不含物面和像面）。",
     "English": "Requires 1–256 physical surfaces, excluding object and image surfaces.",
@@ -36936,6 +37890,18 @@
     "Japanese": "非球面パラメータ番号"
   },
   {
+    "Source": "非球面最大偏离量",
+    "Chinese": "非球面最大偏离量",
+    "English": "Max. departure",
+    "Japanese": "最大非球面偏差"
+  },
+  {
+    "Source": "非球面检测",
+    "Chinese": "非球面检测",
+    "English": "Asphere inspection",
+    "Japanese": "非球面検査"
+  },
+  {
     "Source": "非相干照度",
     "Chinese": "非相干照度",
     "English": "Incoherent Irradiance",
@@ -37044,10 +38010,28 @@
     "Japanese": "面形状定義の参照"
   },
   {
+    "Source": "面型支持范围",
+    "Chinese": "面型支持范围",
+    "English": "Surface support",
+    "Japanese": "対応面形状"
+  },
+  {
     "Source": "面形不规则度（球差 + 像散）",
     "Chinese": "面形不规则度（球差 + 像散）",
     "English": "Surface irregularity (spherical + astigmatism)",
     "Japanese": "面形状不規則度（球面 + 非点）"
+  },
+  {
+    "Source": "面形保护边",
+    "Chinese": "面形保护边",
+    "English": "Profile margin",
+    "Japanese": "面形状余白"
+  },
+  {
+    "Source": "面形定义域",
+    "Chinese": "面形定义域",
+    "English": "Profile domain",
+    "Japanese": "面形状定義域"
   },
   {
     "Source": "面形导数目前支持标准面、Even/Odd Asphere、XY 多项式和不规则面。",
@@ -37648,6 +38632,12 @@
     "Chinese": "高级设置（已启用路径筛选）",
     "English": "Advanced settings (filter active)",
     "Japanese": "詳細設定（経路フィルター有効）"
+  },
+  {
+    "Source": "高风险",
+    "Chinese": "高风险",
+    "English": "High risk",
+    "Japanese": "高リスク"
   },
   {
     "Source": "鬼像",

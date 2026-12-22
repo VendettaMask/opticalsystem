@@ -114,7 +114,7 @@ public static class SurfaceDifferentialMetrics
         return r == 0 ? (0, 1) : (x / r, y / r);
     }
 
-    private static SurfaceSagDifferential Radial(StandardGeometry standard, IReadOnlyList<double> coefficients,
+    internal static SurfaceSagDifferential Radial(StandardGeometry standard, IReadOnlyList<double> coefficients,
         bool odd, double x, double y)
     {
         var r = Math.Sqrt(x * x + y * y);

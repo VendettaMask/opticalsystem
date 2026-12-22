@@ -1,5 +1,17 @@
 # 当前实现与验证状态
 
+## 2026-12-22 单片分析工作区
+
+“加工与图纸 → 可制造性评估”默认打开[单片分析](MANUFACTURING_DRAWINGS.md#单片分析)，原五项阈值保留在“几何筛查”。镜片剖面、径向厚度和带半径的检查结果联动。外径缺失时先显示共同净口径内的采样数据，临时补录仅用于评估。
+
+Release 定向回归通过 301 项，含 7 项[面板测试](../tests/OpticalSystemDesign.Tests/ManufacturabilityPanelLayoutTests.cs)。[离屏验证](../validation/rechecks/2026-12-22/lens-dfm/README.md)覆盖三种语言、两种主题、窄窗和 150% 渲染。界面文案检查无缺失。单独加跑的分层检查 `ApplicationContractsDoNotExposeCoreTypes` 未通过，已有的 [CameraSceneLinearBatchContracts.cs](../src/OpticalSystemDesign.Application/Contracts/CameraSceneLinearBatchContracts.cs) 直接引用 Core 的 `ScalarSpectrumSample`。
+
+## 2026-12-22 单透镜可加工性分析引擎
+
+[Lens DFM](LENS_DFM.md) 现支持单片、单面与顺序系统逐片只读分析、可配置工艺规则、JSON 和 CSV 导出。既有光学计算路径保持原样。引擎阶段 Release 解决方案构建通过，0 个警告、0 个错误。定向回归通过 298 项，含 36 项新增 [几何](../tests/OpticalSystemDesign.Tests/LensDfmTests.cs) 与 [工艺](../tests/OpticalSystemDesign.Tests/LensDfmProcessTests.cs) 测试以及 262 项既有回归。此结果不代表全库测试或真实供应商工艺认证。
+
+按默认经验模板，双凸算例的成品边厚为 1.000000 mm，加工边厚为 0.57099957 mm，初评 B。近同心弯月算例的球心距为 0.300000 mm，按有效口径估算的 Karow 系数为 0.188538，初评 C。设备、材料及实际接触直径等缺失数据均随报告标注。
+
 ## 2026-12-22 远端打包质量检查修复
 
 补齐顺序转非序列和赛德尔缩放新增界面文本的三语本地化源，重新生成本地 UI catalog。检查结果为 6299 条本地翻译、4821 个 UI 文本、0 个缺失、0 个错误。按远端报告格式化 23 个历史漂移文件及本次新增文件，转换服务和赛德尔测试均纳入格式检查。定向 Release 测试通过 25 项。

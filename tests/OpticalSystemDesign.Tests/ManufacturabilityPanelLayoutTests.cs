@@ -25,6 +25,107 @@ public sealed class ManufacturabilityPanelLayoutTests
     }
 
     [Theory]
+    [InlineData("Light", "zh-CN", 1440, 900, 13)]
+    [InlineData("Dark", "en-US", 1280, 800, 13)]
+    [InlineData("Light", "ja-JP", 680, 760, 18)]
+    public async Task DfmLinksTheSelectedLensToBothPlotsAndClearsOldResults(
+        string theme, string language, int width, int height, double size)
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(ManufacturabilityPanelLayoutTests));
+        await session.Dispatch(async () =>
+        {
+            ThemeApplicationService.Apply(Avalonia.Application.Current!, theme);
+            UiLocalization.InstallGlobalHooks();
+            UiLocalization.Apply(language);
+            DisplayTypography.Configure(new AppSettings { FontSize = size });
+            using var app = WorkbenchApplication.Create("cooke");
+            using var panel = new ManufacturabilityPanel(app.Prescription, app.Events);
+            var window = new Window { Width = width, Height = height, Content = panel };
+            try
+            {
+                window.Show();
+                Tick(window);
+                var view = Named<LensDfmView>(panel, "LensDfmView");
+                await view.CurrentAssessment;
+                Tick(window);
+                var list = Named<ListBox>(view, "DfmLensList");
+                var combo = Named<ComboBox>(view, "DfmCompactSelector");
+                var table = Named<DataGrid>(view, "DfmResults");
+                var od = Named<NumericUpDown>(view, "DfmDiameter");
+                Assert.True(list.ItemCount >= 2);
+                Assert.Equal(width >= 990, list.IsVisible);
+                Assert.NotEqual(list.IsVisible, combo.IsVisible);
+                var original = app.Prescription.GetSurfaces().Select(s => s.MechanicalSemiDiameter).ToArray();
+                Capture(window, $"dfm-open-{theme}-{language}-{width}.png");
+                if (list.IsVisible) list.SelectedIndex = 1;
+                else combo.SelectedIndex = 1;
+                Tick(window);
+                Assert.Equal(1, combo.SelectedIndex);
+                Assert.Equal(1, list.SelectedIndex);
+                combo.SelectedIndex = 0;
+                var element = OpticalManufacturingModel.BuildElements(app.Prescription.GetSurfaces())[0];
+                var requested = (decimal)(2 * Math.Max(element.FrontSurface.SemiDiameter, element.BackSurface.SemiDiameter)) + 0.3m;
+                od.Value = requested;
+                Assert.False(Named<Button>(view, "DfmCsv").IsEnabled);
+                Named<Button>(view, "DfmReassess").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                await view.CurrentAssessment;
+                Tick(window);
+                Assert.Equal(requested, od.Value);
+                Assert.Equal(original, app.Prescription.GetSurfaces().Select(s => s.MechanicalSemiDiameter));
+                Assert.True(Named<Button>(view, "DfmCsv").IsEnabled);
+                var section = Named<LensDfmPlot>(view, "DfmSection");
+                var curve = Named<LensDfmPlot>(view, "DfmThickness");
+                Assert.True(section.Bounds.Height > 120 && curve.Bounds.Height > 120);
+                Assert.Equal(width < 720, curve.TranslatePoint(default, view)!.Value.Y > section.TranslatePoint(default, view)!.Value.Y + 50);
+                var filter = Named<ComboBox>(view, "DfmFilter");
+                Assert.NotEmpty(table.ItemsSource.Cast<object>());
+                Capture(window, $"dfm-{theme}-{language}-{width}.png");
+                if (width >= 990)
+                {
+                    window.MouseMove(curve.TranslatePoint(new Point(curve.Bounds.Width * 0.6, curve.Bounds.Height / 2), window)!.Value);
+                    Tick(window);
+                    Assert.True(curve.HighlightedRadius > 0);
+                    Assert.Equal(curve.HighlightedRadius, section.HighlightedRadius);
+                    window.MouseMove(new Point(1, 1));
+                    var row = table.GetVisualDescendants().OfType<DataGridRow>()
+                        .First(r => r.GetVisualDescendants().OfType<TextBlock>().Any(t => t.Text?.Contains("r = ") == true));
+                    table.SelectedItem = row.DataContext;
+                    Tick(window);
+                    Assert.True(section.HighlightedRadius > 0);
+                    Assert.Equal(section.HighlightedRadius, curve.HighlightedRadius);
+                    Capture(window, $"dfm-linked-{theme}-{language}-{width}.png", 1.5);
+                }
+                filter.SelectedIndex = 2;
+                Tick(window);
+                Assert.True(table.ItemsSource.Cast<object>().Count() > 20);
+                if (width < 720)
+                {
+                    var scroll = Named<ScrollViewer>(view, "DfmDetailScroll");
+                    scroll.Offset = new Vector(0, scroll.Extent.Height);
+                    Tick(window);
+                    Capture(window, $"dfm-rows-{theme}-{language}-{width}.png");
+                }
+                UiLocalization.Apply(language == "en-US" ? "zh-CN" : "en-US");
+                Tick(window);
+                Assert.Equal(requested, od.Value);
+                app.Documents.NewBlank();
+                Tick(window);
+                await view.CurrentAssessment;
+                Tick(window);
+                Assert.True(Named<TextBlock>(view, "DfmEmpty").IsVisible);
+                Assert.False(Named<Button>(view, "DfmCsv").IsEnabled);
+                Assert.Equal(0, list.ItemCount);
+            }
+            finally
+            {
+                window.Close();
+                DisplayTypography.Configure(new AppSettings());
+                UiLocalization.Apply(UiLocalization.Chinese);
+            }
+        }, CancellationToken.None);
+    }
+
+    [Theory]
     [InlineData("Light", "zh-CN", 1440, 960, 13)]
     [InlineData("Dark", "en-US", 1440, 960, 13)]
     [InlineData("Light", "ja-JP", 680, 760, 18)]
@@ -44,6 +145,8 @@ public sealed class ManufacturabilityPanelLayoutTests
             try
             {
                 window.Show();
+                Tick(window);
+                Named<TabControl>(panel, "ManufacturingPages").SelectedIndex = 1;
                 Tick(window);
                 var report = OpticalManufacturingModel.Evaluate(app.Prescription.GetSurfaces(), new ManufacturabilitySettings());
                 Assert.Equal(report.GeometryMetrics.Count, Named<DataGrid>(panel, "ManufacturingMetrics").ItemsSource.Cast<object>().Count());
@@ -105,6 +208,8 @@ public sealed class ManufacturabilityPanelLayoutTests
             try
             {
                 window.Show(); Tick(window);
+                Named<TabControl>(panel, "ManufacturingPages").SelectedIndex = 1;
+                Tick(window);
                 Named<NumericUpDown>(panel, "MinimumCenterThickness").Value = 20;
                 Named<Button>(panel, "ReevaluateManufacturing").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Tick(window);
@@ -136,12 +241,13 @@ public sealed class ManufacturabilityPanelLayoutTests
         AvaloniaHeadlessPlatform.ForceRenderTimerTick(); Dispatcher.UIThread.RunJobs(); window.UpdateLayout();
     }
 
-    private static void Capture(Window window, string name)
+    private static void Capture(Window window, string name, double scale = 1)
     {
         var directory = Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_MANUFACTURING_CAPTURE_DIR");
         if (string.IsNullOrWhiteSpace(directory)) return;
         Directory.CreateDirectory(directory);
-        using var bitmap = new RenderTargetBitmap(new PixelSize((int)window.Width, (int)window.Height), new Vector(96, 96));
+        using var bitmap = new RenderTargetBitmap(new PixelSize((int)(window.Width * scale), (int)(window.Height * scale)),
+            new Vector(96 * scale, 96 * scale));
         bitmap.Render(window);
         bitmap.Save(Path.Combine(directory, name), PngBitmapEncoderOptions.Default);
     }

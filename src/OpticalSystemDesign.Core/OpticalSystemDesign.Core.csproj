@@ -22,6 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="LensDfm/profiles.json" LogicalName="OpticalSystemDesign.Core.LensDfm.profiles.json" />
     <EmbeddedResource Include="../../third_party/colorimetry/CIE_xyz_1931_2deg.csv" LogicalName="OpticalSystemDesign.Core.Colorimetry.CIE1931.csv" />
     <EmbeddedResource Include="Materials/Data/gradium-catalog.json" LogicalName="OpticalSystemDesign.Core.Materials.Data.gradium-catalog.json" />
     <EmbeddedResource Include="Materials/Data/gradient9-catalog.json" LogicalName="OpticalSystemDesign.Core.Materials.Data.gradient9-catalog.json" />

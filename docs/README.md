@@ -108,6 +108,7 @@
 - [图标风格规范 Word 版](assets/icons/图标风格规范.docx)
 - [Mac OTA](MAC_OTA.md)
 - [可制造性审查与光学制图](MANUFACTURING_DRAWINGS.md)
+- [单透镜可加工性分析引擎（Lens DFM）](LENS_DFM.md)
 - [光学设计报告导出](MARKDOWN_REPORT_EXPORT.md)
 - [斜边图像到 SFR：单色与镜头多波长](MONOCHROME_SLANTED_EDGE_SFR.md)
 - [非序列第二阶段：杂散光基础链路](NONSEQUENTIAL_PHASE2_STRAY_LIGHT.md)

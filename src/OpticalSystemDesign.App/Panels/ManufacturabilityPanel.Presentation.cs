@@ -104,16 +104,16 @@ public sealed partial class ManufacturabilityPanel
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto
         };
         scroll.BindThemeResource(BackgroundProperty, ThemeResourceBindings.SubtleSurface);
-        SizeChanged += (_, _) => ArrangeSections();
-        ArrangeSections();
+        scroll.SizeChanged += (_, _) => ArrangeSections(scroll.Bounds.Size);
+        ArrangeSections(default);
         return scroll;
     }
 
-    private void ArrangeSections()
+    private void ArrangeSections(Size available)
     {
-        var sideBySide = Bounds.Width >= 1120;
-        _statistics.Columns = Bounds.Width < 680 ? 2 : 4;
-        _details.Height = Math.Max(sideBySide ? 400 : 740, Bounds.Height - 420);
+        var sideBySide = available.Width >= 1120;
+        _statistics.Columns = available.Width < 680 ? 2 : 4;
+        _details.Height = Math.Max(sideBySide ? 400 : 740, available.Height - 420);
         _details.ColumnDefinitions = new ColumnDefinitions(sideBySide ? "2.2*,14,1*" : "*");
         _details.RowDefinitions = new RowDefinitions(sideBySide ? "*" : "1.4*,14,1*");
         Grid.SetColumn(_findingsCard, sideBySide ? 2 : 0);
