@@ -100,6 +100,8 @@ public interface INonSequentialDocumentService
 
     NonSequentialConversionResultDto ConvertFromSequential();
 
+    NonSequentialConversionResultDto ConvertFromSequential(long expectedRevision);
+
     Task<NonSequentialMeshImportResultDto> ImportStlAsync(
         string path,
         NonSequentialMeshImportOptionsDto options,

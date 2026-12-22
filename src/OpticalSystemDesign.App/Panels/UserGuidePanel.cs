@@ -343,7 +343,11 @@ public sealed partial class UserGuidePanel : UserControl
             S("两种模式", "Two modes", "2 つのモード",
                 "顺序模式按表面次序追迹，适合成像镜头；非序列模式按对象与相交路径追迹，适合杂散光、照明、探测器和多路径系统。切换模式不会把一种模型自动转换成另一种模型。",
                 "Sequential mode traces ordered surfaces and is suited to imaging lenses. Non-sequential mode traces objects and intersection paths for stray light, illumination, detectors, and multipath systems. Switching modes does not automatically convert one model into the other.",
-                "シーケンシャルモードは面順に追跡し結像レンズ向けです。ノンシーケンシャルモードはオブジェクトと交差経路を追跡し、迷光、照明、検出器、多経路系向けです。モード切替でモデルは自動変換されません。"));
+                "シーケンシャルモードは面順に追跡し結像レンズ向けです。ノンシーケンシャルモードはオブジェクトと交差経路を追跡し、迷光、照明、検出器、多経路系向けです。モード切替でモデルは自動変換されません。"),
+            S("转换为非序列", "Convert to Non-Sequential", "ノンシーケンシャルに変換",
+                "在顺序模式选择“设置 → 转换为非序列”。当前结构会生成一个保留逐面数据的光学组件和一个像面探测器，成功后自动打开非序列场景。已有场景需确认替换，可撤销。追迹前请添加光源。顺序镜头仍保留，修改后需重新转换。",
+                "In sequential mode, choose Settings → Convert to Non-Sequential. The active configuration opens as an optical assembly with individual interface data and an image detector. Replacing an existing scene requires confirmation and can be undone. Add a source before tracing. The original lens is preserved. Convert again after editing it.",
+                "シーケンシャルモードで「設定 → ノンシーケンシャルに変換」を選びます。現在の構成から各面の情報を保持した光学アセンブリと像面検出器を作成し、シーンを開きます。既存シーンの置換には確認が必要で、元に戻せます。追跡前に光源を追加してください。元のレンズは保持され、編集後は再変換が必要です。"));
 
         yield return Chapter("projects", "工程与数据", "Projects and Data", "プロジェクトとデータ", "新建、打开、保存与恢复", "Create, Open, Save, and Recover", "新規作成、開く、保存、復元",
             "管理原生工程、光学快照、商业格式导入和未保存恢复。", "Manage native projects, optical snapshots, commercial imports, and unsaved recovery.", "ネイティブプロジェクト、光学スナップショット、商用形式のインポート、未保存データの復元を管理します。",
@@ -691,6 +695,7 @@ public sealed partial class UserGuidePanel : UserControl
             ["show-non-sequential-objects"] = T("非序列对象数据", "Non-Sequential Object Data", "ノンシーケンシャルオブジェクトデータ"),
             ["enter-sequential-mode"] = T("进入顺序模式", "Enter Sequential Mode", "シーケンシャルモードへ"),
             ["enter-non-sequential-mode"] = T("进入非序列模式", "Enter Non-Sequential Mode", "ノンシーケンシャルモードへ"),
+            ["convert-to-non-sequential"] = T("转换为非序列", "Convert to Non-Sequential", "ノンシーケンシャルに変換"),
             ["show-system"] = T("系统属性", "System Properties", "システムプロパティ"),
             ["display-settings"] = T("显示格式设置", "Display Format Settings", "表示形式設定"),
             ["compute-settings"] = T("计算设置", "Compute Settings", "計算設定"),

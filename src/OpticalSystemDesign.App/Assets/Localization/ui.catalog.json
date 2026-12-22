@@ -12324,10 +12324,10 @@
     "Japanese": "読み取り専用グラフです。完全なデータは解析結果のデータページで確認できます。"
   },
   {
-    "Source": "只读图表；可在分析结果的数据页查看完整系数表。",
-    "Chinese": "只读图表；可在分析结果的数据页查看完整系数表。",
-    "English": "Read-only plot; the complete coefficient table is available on the analysis Data tab.",
-    "Japanese": "読み取り専用グラフです。完全な係数表は解析結果のデータページで確認できます。"
+    "Source": "滚轮缩放，Shift 加滚轮横向缩放，Ctrl 加滚轮纵向缩放。左键拖动平移，双击复位。",
+    "Chinese": "滚轮缩放，Shift 加滚轮横向缩放，Ctrl 加滚轮纵向缩放。左键拖动平移，双击复位。",
+    "English": "Use the wheel to zoom, Shift+wheel for horizontal zoom and Ctrl+wheel for vertical zoom. Drag with the left button to pan and double-click to reset.",
+    "Japanese": "ホイールで拡大・縮小、Shift＋ホイールで横方向、Ctrl＋ホイールで縦方向に拡大・縮小します。左ドラッグで移動し、ダブルクリックで元に戻します。"
   },
   {
     "Source": "只读图表；可在分析结果的数据页查看完整采样数据。",
@@ -33856,6 +33856,66 @@
     "Chinese": "路径筛选（空=全部到达功率）",
     "English": "Path filter (empty = all arrivals)",
     "Japanese": "経路フィルター (空欄＝全到達光)"
+  },
+  {
+    "Source": "转换为非序列",
+    "Chinese": "转换为非序列",
+    "English": "Convert to Non-Sequential",
+    "Japanese": "ノンシーケンシャルに変換"
+  },
+  {
+    "Source": "将当前顺序镜头转换为非序列场景",
+    "Chinese": "将当前顺序镜头转换为非序列场景",
+    "English": "Convert the current sequential lens to a non-sequential scene",
+    "Japanese": "現在のシーケンシャルレンズをノンシーケンシャルシーンに変換"
+  },
+  {
+    "Source": "正在将镜头转换为非序列场景…",
+    "Chinese": "正在将镜头转换为非序列场景…",
+    "English": "Converting the lens to a non-sequential scene…",
+    "Japanese": "レンズをノンシーケンシャルシーンに変換しています…"
+  },
+  {
+    "Source": "替换非序列场景",
+    "Chinese": "替换非序列场景",
+    "English": "Replace Non-Sequential Scene",
+    "Japanese": "ノンシーケンシャルシーンの置換"
+  },
+  {
+    "Source": "替换并转换",
+    "Chinese": "替换并转换",
+    "English": "Replace and Convert",
+    "Japanese": "置換して変換"
+  },
+  {
+    "Source": "转换将替换现有非序列场景及其中的光源和探测器。顺序镜头保持不变，替换后可撤销。",
+    "Chinese": "转换将替换现有非序列场景及其中的光源和探测器。顺序镜头保持不变，替换后可撤销。",
+    "English": "Conversion will replace the existing non-sequential scene, including its sources and detectors. The sequential lens will remain unchanged. You can undo the replacement.",
+    "Japanese": "既存のノンシーケンシャルシーンは光源と検出器を含めて置き換えられます。シーケンシャルレンズは変更されません。置換は元に戻せます。"
+  },
+  {
+    "Source": "已生成光学组件和像面探测器。追迹前请添加与物方介质匹配的光源。",
+    "Chinese": "已生成光学组件和像面探测器。追迹前请添加与物方介质匹配的光源。",
+    "English": "Optical assembly and image detector created. Before tracing, add a source that matches the object-space medium.",
+    "Japanese": "光学アセンブリと像面検出器を作成しました。追跡前に物体側の媒質に合う光源を追加してください。"
+  },
+  {
+    "Source": "转换不会推断光源；请添加与物方介质一致的光源后再追迹。",
+    "Chinese": "转换不会推断光源；请添加与物方介质一致的光源后再追迹。",
+    "English": "Sources are not inferred. Add a source that matches the object-space medium before tracing.",
+    "Japanese": "光源は自動生成されません。追跡前に物体側の媒質に合う光源を追加してください。"
+  },
+  {
+    "Source": "镜头或非序列场景已更改，请重新转换。",
+    "Chinese": "镜头或非序列场景已更改，请重新转换。",
+    "English": "The lens or non-sequential scene has changed. Please run the conversion again.",
+    "Japanese": "レンズまたはノンシーケンシャルシーンが変更されました。もう一度変換してください。"
+  },
+  {
+    "Source": "完整转换需要至少两个实体光学界面。",
+    "Chinese": "完整转换需要至少两个实体光学界面。",
+    "English": "Conversion requires at least two physical optical interfaces.",
+    "Japanese": "変換には少なくとも 2 つの実体光学面が必要です。"
   },
   {
     "Source": "转换前波长编号",

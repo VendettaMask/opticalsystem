@@ -206,6 +206,128 @@ public sealed class AnalysisResponsivePlotTests
     }
 
     [Fact]
+    public async Task SeidelZoomAnchorsEachAxisAndSupportsDragAndDoubleClick()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(AnalysisResponsivePlotTests));
+        await session.Dispatch(() =>
+        {
+            using var application = WorkbenchApplication.Create();
+            ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light");
+            DiagramSheetLayout.Configure(new() { DiagramAspectRatio = DiagramSheetLayout.Wide });
+            var source = View(AnalysisPresentationKind.SeidelDiagram);
+            var series = Enumerable.Range(0, 7).Select(c => new AnalysisSeriesDto("表面", "像差",
+                Enumerable.Range(0, 37).Select(i => new AnalysisPointDto(i,
+                    c == 6 ? 1e-7 : (c == 0 ? 4 : 0.025 / c) * Math.Sin((i + 1) * (c + 1)))).ToArray(),
+                AnalysisSeriesKind.Bar, ColorIndex: c)).ToArray();
+            var rows = Enumerable.Range(0, 37).Select(i =>
+            {
+                var label = i switch { 36 => "总和", 35 => "像面", 20 => "光阑", _ => (i + 1).ToString() };
+                return (IReadOnlyList<string>)new[] { label }.Concat(series.Select(s =>
+                    s.Points[i].Y.ToString("F6", System.Globalization.CultureInfo.InvariantCulture))).ToArray();
+            }).ToArray();
+            var view = source with
+            {
+                Name = "赛德尔图", Series = series,
+                Rows = [new("波长", "0.266"), new("最大像差范围", "4.417"), new("网格线间隔", "0.01")],
+                PlotOptions = new AnalysisPlotOptionsDto(YMinimum: -4.417, YMaximum: 4.417),
+                Table = new AnalysisTableDto(source.Table!.Columns, rows)
+            };
+            var tabs = Build(view, application);
+            tabs.SelectedIndex = 0;
+            var window = new Window { Width = 1600, Height = 950, Content = tabs };
+            try
+            {
+                window.Show();
+                Render(window);
+                var page = Assert.Single(tabs.GetVisualDescendants().OfType<UniformDiagramPage>());
+                var plot = Assert.IsType<SeidelDiagramControl>(page.Plot);
+                Assert.Equal("0.000000", rows[0][7]);
+                Assert.Equal(1e-7, plot.Coefficient(0, 6));
+                var full = new Rect(0, 0, 1, 1);
+                Point At(double x, double y) => plot.TranslatePoint(new Point(
+                    plot.PlotBounds.Left + x * plot.PlotBounds.Width,
+                    plot.PlotBounds.Top + y * plot.PlotBounds.Height), window)!.Value;
+                void Wheel(double x, double y, double delta, RawInputModifiers modifiers = RawInputModifiers.None)
+                {
+                    var point = At(x, y);
+                    window.MouseMove(point);
+                    window.MouseWheel(point, new Vector(0, delta), modifiers);
+                    Render(window);
+                }
+
+                Wheel(0.35, 1.03, 2); // Legend
+                Assert.Equal(full, plot.Viewport);
+                Wheel(0.35, 0.7, 3);
+                var zoomed = plot.Viewport;
+                Assert.True(zoomed.Width < 1 && zoomed.Height < 1);
+                Assert.Equal(0.35, zoomed.X + 0.35 * zoomed.Width, 5);
+                Assert.Equal(0.7, zoomed.Y + 0.7 * zoomed.Height, 5);
+                Wheel(0.35, 0.7, -3);
+                Assert.Equal(full, plot.Viewport);
+                Wheel(0.55, 0.5, 8, RawInputModifiers.Shift);
+                var horizontal = plot.Viewport;
+                Assert.InRange(horizontal.Width, 0.1, 0.3);
+                Assert.Equal(1, horizontal.Height);
+                Assert.Equal(0.55, horizontal.X + 0.55 * horizontal.Width, 5);
+                Wheel(0.55, 0.5, 25, RawInputModifiers.Control);
+                var both = plot.Viewport;
+                Assert.Equal(horizontal.X, both.X);
+                Assert.Equal(horizontal.Width, both.Width);
+                Assert.InRange(both.Height, 0.001, 0.01);
+                Assert.Equal(0.5, both.Center.Y, 6);
+                Capture(window, "seidel-zoom.png");
+                if (Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_ANALYSIS_FIT_CAPTURE_DIR") is { Length: > 0 })
+                {
+                    using var image = ExportImageFrame.CaptureConfigured(page);
+                    ExportImageAssertions.HasCompleteBorder(image);
+                }
+
+                Wheel(0.55, 0.5, 55, RawInputModifiers.Control);
+                Assert.InRange(plot.Viewport.Height * plot.MaximumAberration, 1e-7, 1e-6);
+                Capture(window, "seidel-small.png");
+                Wheel(0.55, 0.5, -55, RawInputModifiers.Control);
+                Assert.Equal(both.Height, plot.Viewport.Height, 10);
+
+                var start = At(0.6, 0.4);
+                var end = At(0.4, 0.55);
+                window.MouseMove(start);
+                window.MouseDown(start, MouseButton.Left);
+                window.MouseMove(end, RawInputModifiers.LeftMouseButton);
+                window.MouseUp(end, MouseButton.Left);
+                Render(window);
+                var moved = plot.Viewport;
+                Assert.Equal(both.X + 0.2 * both.Width, moved.X, 5);
+                Assert.Equal(both.Y - 0.15 * both.Height, moved.Y, 6);
+                window.MouseMove(start);
+                window.Width = 1050;
+                Render(window);
+                Assert.Equal(moved, plot.Viewport);
+                page.ValidateForExport();
+                Wheel(0.5, 0.2, 100, RawInputModifiers.Control);
+                Assert.True(plot.Viewport.Bottom < 0.5); // Baseline outside the visible range
+                Assert.Equal(1e-8, plot.Viewport.Height);
+                var reset = At(0.25, 0.25);
+                window.MouseMove(reset);
+                for (var i = 0; i < 2; i++)
+                {
+                    window.MouseDown(reset, MouseButton.Left);
+                    window.MouseUp(reset, MouseButton.Left);
+                }
+                Render(window);
+                Assert.Equal(full, plot.Viewport);
+                Assert.Equal(4.417, plot.MaximumAberration);
+                Assert.Same(view.Table, plot.Table);
+                Capture(window, "seidel-reset.png");
+            }
+            finally
+            {
+                window.Close();
+                DiagramSheetLayout.Configure(new());
+            }
+        }, CancellationToken.None);
+    }
+
+    [Fact]
     public async Task DataAndReportTabsScrollWithinTheAvailableHeight()
     {
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(AnalysisResponsivePlotTests));

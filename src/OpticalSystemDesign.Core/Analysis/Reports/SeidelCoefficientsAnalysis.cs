@@ -254,8 +254,7 @@ public sealed class SeidelDiagramAnalysis : BaseAnalysis
         var maximum = _maximumAberration;
         if (maximum == 0)
         {
-            // Include the displayed table values as well as unrounded series values:
-            // the desktop bars currently use the table's printed coefficients.
+            // Keep the automatic range valid for both the unrounded bars and the printed table.
             var peak = series.SelectMany(item => item.Points)
                 .Select(point => point.Y)
                 .Concat(rows.SelectMany(row => row.Skip(1)).Select(value =>

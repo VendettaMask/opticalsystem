@@ -68,10 +68,11 @@ public sealed class SettingsRibbonTests
                     var tabs = Ribbon();
                     Assert.Equal(1, tabs.SelectedIndex);
                     var buttons = tabs.GetVisualDescendants().OfType<Button>().Where(b => b.Classes.Contains("ribbon-command")).ToArray();
-                    string[] ids = ["enter-sequential-mode", "enter-non-sequential-mode", "show-system", "compute-settings", "folder-locations",
+                    string[] ids = ["enter-sequential-mode", "enter-non-sequential-mode", "convert-to-non-sequential",
+                        "show-system", "compute-settings", "folder-locations",
                         "show-lens-editor", "show-multiconfig", "scale-lens", "display-settings", "performance-test", "language"];
                     Assert.Equal(ids.Select(id => "ribbon-" + id), buttons.Select(AutomationProperties.GetAutomationId));
-                    Assert.Equal(new[] { !sequential, sequential, true, true, true, sequential, sequential, sequential,
+                    Assert.Equal(new[] { !sequential, sequential, sequential, true, true, true, sequential, sequential, sequential,
                         true, sequential, theme != "Isekai" }, buttons.Select(b => b.IsEffectivelyEnabled));
                     foreach (var b in buttons)
                     {
@@ -135,19 +136,20 @@ public sealed class SettingsRibbonTests
                     Ribbon().SelectedIndex = 1;
                     Tick();
                     var first = Commands(true);
-                    CheckComputeSettings(first[3], true);
+                    CheckComputeSettings(first[4], true);
+                    if (language != "zh-CN") Assert.NotEqual("转换为非序列", UiLocalization.Text("转换为非序列"));
                     var positions = first.Select(b => (b.TranslatePoint(default, main), b.Bounds.Size)).ToArray();
                     var labels = first.Select(AutomationProperties.GetName).ToArray();
                     var icons = first.Select(b => b.GetVisualDescendants().OfType<LocalIcon>().Single().IconName).ToArray();
                     Click(first[1]);
                     await AwaitMode(OpticalWorkbenchMode.NonSequential);
                     var second = Commands(false);
-                    CheckComputeSettings(second[3], false);
+                    CheckComputeSettings(second[4], false);
                     Assert.Equal(labels, second.Select(AutomationProperties.GetName));
                     Assert.Equal(icons, second.Select(b => b.GetVisualDescendants().OfType<LocalIcon>().Single().IconName));
                     Assert.Equal(positions, second.Select(b => (b.TranslatePoint(default, main), b.Bounds.Size)));
-                    Assert.Equal(UiLocalization.Text("场景设置"), ToolTip.GetTip(second[2]));
-                    Click(second[2]);
+                    Assert.Equal(UiLocalization.Text("场景设置"), ToolTip.GetTip(second[3]));
+                    Click(second[3]);
                     Tick();
                     Assert.Contains(main.GetVisualDescendants(), c => c is NonSequentialModePanel);
                     Click(second[0]);
@@ -169,6 +171,126 @@ public sealed class SettingsRibbonTests
             finally
             {
                 Environment.SetEnvironmentVariable(settingsRoot, previousRoot);
+                ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light");
+                UiLocalization.Apply(UiLocalization.Chinese);
+                DisplayTypography.Configure(new AppSettings());
+            }
+        }, CancellationToken.None);
+    }
+
+    [Fact]
+    public async Task ConvertLensOpensTheSceneOnlyOnSuccessAndProtectsExistingObjects()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(SettingsRibbonTests));
+        await session.Dispatch(async () =>
+        {
+            using var files = new CameraSensorFileTests.TemporaryFiles();
+            using var app = WorkbenchApplication.Create("cooke", files.Path("glass"));
+            const string root = "OPTICAL_SYSTEM_DESIGN_SETTINGS_DIRECTORY";
+            var previous = Environment.GetEnvironmentVariable(root);
+            Environment.SetEnvironmentVariable(root, files.Path("settings"));
+            try
+            {
+                var settings = new AppSettings { WindowWidth = 1600, WindowHeight = 900, Language = "zh-CN" };
+                var main = new MainWindow(settings, app, new WorkspaceSessionStore(files.Path("layouts")));
+                var ready = false;
+                main.StartupCompleted += (_, _) => ready = true;
+                void Tick()
+                {
+                    Dispatcher.UIThread.RunJobs();
+                    main.UpdateLayout();
+                    AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+                }
+                async Task Until(Func<bool> condition)
+                {
+                    for (var i = 0; i < 500; i++)
+                    {
+                        await Task.Delay(10);
+                        Tick();
+                        if (condition() && !WindowLoadingOperations.IsRunning(main)) return;
+                    }
+                    Assert.Fail($"Conversion did not settle: {app.Modes.CurrentMode}, {main.OwnedWindows.FirstOrDefault()?.Title}");
+                }
+                void Click(Window window, string id)
+                {
+                    var button = window.GetVisualDescendants().OfType<Button>()
+                        .Single(b => AutomationProperties.GetAutomationId(b) == id);
+                    Assert.True(button.IsEffectivelyEnabled);
+                    button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                }
+                static void Capture(Window window, string file)
+                {
+                    if (Environment.GetEnvironmentVariable("OPTICAL_SETTINGS_CAPTURE") is not { } directory) return;
+                    using var frame = window.CaptureRenderedFrame();
+                    Assert.NotNull(frame);
+                    frame.Save(Path.Combine(directory, file + ".png"), PngBitmapEncoderOptions.Default);
+                }
+                async Task<Window> ConfirmReplacement()
+                {
+                    Click(main, "ribbon-convert-to-non-sequential");
+                    await Until(() => main.OwnedWindows.Count > 0);
+                    var dialog = Assert.Single(main.OwnedWindows);
+                    Assert.Equal("nsc-conversion-confirmation", AutomationProperties.GetAutomationId(dialog));
+                    dialog.UpdateLayout();
+                    Tick();
+                    Capture(dialog, "replace-scene");
+                    return dialog;
+                }
+                try
+                {
+                    main.Show();
+                    await Until(() => ready);
+                    main.GetVisualDescendants().OfType<TabControl>().Single(t => t.Classes.Contains("ribbon-tabs")).SelectedIndex = 1;
+                    Tick();
+                    var original = app.Prescription.GetSurfaces().Select(s => (s.Number, s.Radius, s.Thickness)).ToArray();
+                    Click(main, "ribbon-convert-to-non-sequential");
+                    await Until(() => app.Modes.CurrentMode == OpticalWorkbenchMode.NonSequential);
+                    Assert.Contains(main.GetVisualDescendants(), c => c is NonSequentialObjectEditorPanel);
+                    Capture(main, "converted-scene");
+                    Assert.True(app.Documents.GetSnapshot().IsDirty);
+                    Assert.Contains("光源", app.Documents.GetSnapshot().Status);
+                    var converted = app.NonSequential.GetDocument();
+                    Assert.Equal(new[] { NonSequentialObjectKind.OpticalAssembly, NonSequentialObjectKind.DetectorRectangle },
+                        converted.Objects.Select(o => o.Kind));
+                    Assert.Equal(original, app.Prescription.GetSurfaces().Select(s => (s.Number, s.Radius, s.Thickness)));
+                    var source = app.NonSequential.AddObject(NonSequentialObjectKind.SourceRay);
+                    Click(main, "ribbon-enter-sequential-mode");
+                    await Until(() => app.Modes.CurrentMode == OpticalWorkbenchMode.Sequential);
+                    var before = app.Documents.GetSnapshot();
+                    Click(await ConfirmReplacement(), "nsc-conversion-cancel");
+                    await Until(() => main.OwnedWindows.Count == 0);
+                    Assert.Equal(before, app.Documents.GetSnapshot());
+                    Assert.Equal(OpticalWorkbenchMode.Sequential, app.Modes.CurrentMode);
+                    Assert.Contains(app.NonSequential.GetDocument().Objects, o => o.Id == source);
+                    Click(await ConfirmReplacement(), "nsc-conversion-replace");
+                    await Until(() => app.Modes.CurrentMode == OpticalWorkbenchMode.NonSequential);
+                    Assert.DoesNotContain(app.NonSequential.GetDocument().Objects, o => o.Id == source);
+                    Assert.True(app.Documents.Undo());
+                    Assert.Contains(app.NonSequential.GetDocument().Objects, o => o.Id == source);
+                    Assert.True(app.Documents.Redo());
+                    Assert.Equal(2, app.NonSequential.GetDocument().Objects.Count);
+
+                    Click(main, "ribbon-enter-sequential-mode");
+                    await Until(() => app.Modes.CurrentMode == OpticalWorkbenchMode.Sequential);
+                    app.Prescription.UpdateSurface(app.Prescription.GetSurfaces()[1] with { Thickness = -1 });
+                    var invalidState = app.Documents.GetSnapshot();
+                    var ids = app.NonSequential.GetDocument().Objects.Select(o => o.Id).ToArray();
+                    Click(await ConfirmReplacement(), "nsc-conversion-replace");
+                    await Until(() => main.OwnedWindows.Any(w => w.Title == "操作失败"));
+                    Assert.Equal(OpticalWorkbenchMode.Sequential, app.Modes.CurrentMode);
+                    Assert.Equal(invalidState, app.Documents.GetSnapshot());
+                    Assert.Equal(ids, app.NonSequential.GetDocument().Objects.Select(o => o.Id));
+                }
+                finally
+                {
+                    foreach (var dialog in main.OwnedWindows.ToArray()) dialog.Close();
+                    app.Documents.NewBlank();
+                    main.Close();
+                }
+            }
+            finally
+            {
+                Environment.SetEnvironmentVariable(root, previous);
                 ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light");
                 UiLocalization.Apply(UiLocalization.Chinese);
                 DisplayTypography.Configure(new AppSettings());

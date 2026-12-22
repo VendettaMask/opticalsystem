@@ -307,15 +307,19 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
             Runtime.ReplaceNonSequentialDocument(document, "已更新非序列波长表。");
         });
 
-    public NonSequentialConversionResultDto ConvertFromSequential() => MutateTransactional(
+    public NonSequentialConversionResultDto ConvertFromSequential() => ConvertFromSequential(Workspace.Revision);
+
+    public NonSequentialConversionResultDto ConvertFromSequential(long expectedRevision) => MutateTransactional(
         WorkspaceChangeCategory.NonSequential,
         () =>
         {
+            if (Workspace.Revision != expectedRevision)
+                throw new InvalidOperationException("镜头或非序列场景已更改，请重新转换。");
             // Build and validate the whole replacement before publishing any scene state.
             var converted = Core.NonSequential.SequentialOpticalAssemblyConverter.Convert(
                 Runtime.CurrentOptic, Runtime.CurrentNonSequentialDocument.TraceSettings);
             ValidateMaterials(converted);
-            Runtime.ReplaceNonSequentialDocument(converted, "已完整转换顺序光学组件，保留所有介质界面、逐面口径及镀膜。");
+            Runtime.ReplaceNonSequentialDocument(converted, "已生成光学组件和像面探测器。追迹前请添加与物方介质匹配的光源。");
             return new NonSequentialConversionResultDto(converted.Objects.Count,
                 ["转换不会推断光源；请添加与物方介质一致的光源后再追迹。"]);
         });

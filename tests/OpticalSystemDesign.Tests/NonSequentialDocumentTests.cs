@@ -315,6 +315,51 @@ public sealed class NonSequentialDocumentTests
     }
 
     [Fact]
+    public async Task ConvertedAssemblyFreezesTheActiveConfigurationAndSurvivesProjectReopen()
+    {
+        using var files = new CameraSensorFileTests.TemporaryFiles();
+        using var application = WorkbenchApplication.Create("cooke");
+        var firstThickness = application.Prescription.GetSurfaces()[1].Thickness;
+        var second = application.MultiConfiguration.Add();
+        application.MultiConfiguration.SetThickness(second, 1, firstThickness + 0.25);
+        application.MultiConfiguration.Activate(second);
+        application.NonSequential.ConvertFromSequential(application.Events.Revision);
+        void CheckAssembly()
+        {
+            var scene = application.NonSequential.GetDocument();
+            var assembly = Assert.IsType<OpticalSystemDesign.Application.Contracts.OpticalAssemblyParameters>(
+                Assert.Single(scene.Objects, o => o.Kind == ContractKind.OpticalAssembly).Parameters).Assembly;
+            Assert.Equal(firstThickness + 0.25, assembly.Interfaces[1].VertexZMillimeters - assembly.Interfaces[0].VertexZMillimeters, 9);
+            Assert.Equal(application.Prescription.GetSurfaces().Count - 2, assembly.Interfaces.Count);
+            Assert.Contains(scene.Objects, o => o.Kind == ContractKind.DetectorRectangle);
+        }
+        CheckAssembly();
+        application.MultiConfiguration.Activate(0);
+        Assert.Equal(firstThickness, application.Prescription.GetSurfaces()[1].Thickness);
+        CheckAssembly();
+        var file = files.Path("converted.staropt");
+        await application.Documents.SaveAsync(file);
+        application.Documents.NewBlank();
+        await application.Documents.OpenAsync(file);
+        Assert.Equal(2, application.MultiConfiguration.GetRows().Count);
+        CheckAssembly();
+    }
+
+    [Fact]
+    public void SequentialConversionRejectsAnEditMadeAfterSceneConfirmation()
+    {
+        using var application = WorkbenchApplication.Create("cooke");
+        var revision = application.Events.Revision;
+        var source = application.NonSequential.AddObject(ContractKind.SourceRay);
+        var before = application.Documents.GetSnapshot();
+        Assert.Throws<InvalidOperationException>(() => application.NonSequential.ConvertFromSequential(revision));
+        Assert.Equal(before, application.Documents.GetSnapshot());
+        Assert.Equal(source, Assert.Single(application.NonSequential.GetDocument().Objects).Id);
+        Assert.True(application.Documents.Undo());
+        Assert.Empty(application.NonSequential.GetDocument().Objects);
+    }
+
+    [Fact]
     public void ExplicitSequentialConversionCreatesIndependentLensAndDetectorWithoutSource()
     {
         using var application = WorkbenchApplication.Create("cooke");

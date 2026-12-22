@@ -90,6 +90,8 @@ public sealed partial class MainWindow
             "模式",
             () => SwitchWorkbenchModeAsync(OpticalWorkbenchMode.NonSequential),
             () => AlreadyActive(OpticalWorkbenchMode.NonSequential));
+        _actions.Register("convert-to-non-sequential", "将当前顺序镜头转换为非序列场景", "模式",
+            ConvertSequentialLensAsync, RequiresSequential);
         _actions.Register("show-system", "显示系统属性", "面板", () => _panels.Show(WorkspacePanelId.SystemProperties));
         _actions.Register("display-settings", "显示格式设置", "设置", ShowDisplaySettingsAsync);
         _actions.Register("compute-settings", "计算设置", "设置", () =>
@@ -331,6 +333,18 @@ public sealed partial class MainWindow
         return Task.CompletedTask;
     }
 
+    private async Task ConvertSequentialLensAsync()
+    {
+        if (_application.Modes.CurrentMode != OpticalWorkbenchMode.Sequential
+            || !await ConfirmUnsavedToleranceChangesAsync("转换为非序列"))
+            return;
+
+        var result = await SequentialLensConversion.RunAsync(this, _application.NonSequential,
+            _application.Events, _application.Documents, () => _panels.SaveCurrentSessionAsync());
+        if (result is not null && !_closed)
+            ActivateWorkbenchMode(OpticalWorkbenchMode.NonSequential);
+    }
+
     private async Task SwitchWorkbenchModeAsync(OpticalWorkbenchMode mode)
     {
         if (_application.Modes.CurrentMode == mode
@@ -341,6 +355,11 @@ public sealed partial class MainWindow
         }
 
         await _panels.SaveCurrentSessionAsync();
+        ActivateWorkbenchMode(mode);
+    }
+
+    private void ActivateWorkbenchMode(OpticalWorkbenchMode mode)
+    {
         _application.Modes.SwitchTo(mode);
         _settings.WorkbenchMode = mode.ToString();
         _panels.SwitchMode();

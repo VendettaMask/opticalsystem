@@ -203,15 +203,19 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         var down = CommandButton("下移");
         down.Click += (_, _) => WithSelection(row => _service.MoveObject(row.Id, row.Number));
         var convert = CommandButton("从顺序配置转换");
-        convert.Click += (_, _) =>
+        convert.Name = "nsc-convert-from-sequential";
+        convert.Click += async (_, _) =>
         {
+            if (TopLevel.GetTopLevel(this) is not Window owner) return;
             try
             {
-                var result = _service.ConvertFromSequential();
-                _summary.Text = $"已转换 {result.ObjectCount} 个对象。{string.Join(" ", result.Warnings)}";
+                var result = await SequentialLensConversion.RunAsync(owner, _service, _events, _documents);
+                if (result is not null && !_disposed)
+                    _summary.Text = UiLocalization.Format("已转换 {0} 个对象。{1}", result.ObjectCount,
+                        string.Join(" ", result.Warnings.Select(warning => UiLocalization.Text(warning))));
             }
             catch (Exception error) when (error is InvalidOperationException or InvalidDataException or ArgumentException or NotSupportedException)
-            { _summary.Text = error.Message; }
+            { _summary.Text = UiLocalization.Text(error.Message); }
         };
         DropDownIcons.Decorate(add, "action-add");
         DropDownIcons.Decorate(import, "file-import");

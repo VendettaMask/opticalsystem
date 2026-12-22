@@ -29,6 +29,12 @@ public sealed class AccessibilityAndResponsiveLayoutTests
             Control[] controls =
             {
                 new AnalysisPlotControl(),
+                new SeidelDiagramControl
+                {
+                    Table = new AnalysisTableDto(
+                        ["Surface", "Spherical"],
+                        [new[] { "1", "0.125" }])
+                },
                 new OpticSceneControl(),
                 new WavefrontSurfaceControl(),
                 new DrawingPreviewControl()
@@ -62,13 +68,7 @@ public sealed class AccessibilityAndResponsiveLayoutTests
             Control[] controls =
             {
                 new FullFieldAberrationControl { Series = series },
-                new FoucaultPlotControl { Series = series },
-                new SeidelDiagramControl
-                {
-                    Table = new AnalysisTableDto(
-                        ["Surface", "Spherical"],
-                        [new[] { "1", "0.125" }])
-                }
+                new FoucaultPlotControl { Series = series }
             };
 
             foreach (var control in controls)

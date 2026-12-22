@@ -446,6 +446,7 @@ public sealed partial class AnalysisPanel
         return new SeidelDiagramControl
         {
             Table = view.Table,
+            Series = view.Series,
             MaximumAberration = view.PlotOptions.YMaximum is { } maximum && double.IsFinite(maximum) && maximum > 0
                 ? maximum
                 : FindRowNumber(view, "最大像差范围", 0.1),

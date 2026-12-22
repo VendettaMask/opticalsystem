@@ -222,7 +222,8 @@ public sealed partial class MainWindow
         var page = BuildRibbonPage(
             RibbonGroup("工作模式",
                 RibbonButton("enter-sequential-mode", "sequential-mode", "顺序模式"),
-                RibbonButton("enter-non-sequential-mode", "nonsequential-mode", "非序列模式")),
+                RibbonButton("enter-non-sequential-mode", "nonsequential-mode", "非序列模式"),
+                RibbonButton("convert-to-non-sequential", "file-export", "转换为非序列")),
             RibbonGroup("系统",
                 system,
                 RibbonButton("compute-settings", "settings-general", "计算设置"),
