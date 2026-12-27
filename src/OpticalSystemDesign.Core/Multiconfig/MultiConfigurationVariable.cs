@@ -68,7 +68,8 @@ public sealed record MultiConfigurationVariable(int ConfigurationIndex, MultiCon
             var range = Math.Max(Operand.Kind is MultiConfigurationOperandKind.FieldX or MultiConfigurationOperandKind.FieldY ? 10 : 1,
                 2 * Math.Abs(initialValue));
             var minimum = Operand.Kind == MultiConfigurationOperandKind.Wavelength ? .001
-                : Operand.Kind is MultiConfigurationOperandKind.FieldWeight or MultiConfigurationOperandKind.WavelengthWeight or MultiConfigurationOperandKind.ApodizationFactor ? 0 : initialValue - range;
+                : Operand.IsMountDimension || Operand.Kind is MultiConfigurationOperandKind.Pressure
+                    or MultiConfigurationOperandKind.FieldWeight or MultiConfigurationOperandKind.WavelengthWeight or MultiConfigurationOperandKind.ApodizationFactor ? 0 : initialValue - range;
             var maximum = initialValue + range;
             return new DelegateVariable($"配置 {ConfigurationIndex + 1} {MultiConfigurationOperand.Code(Operand.Kind)} {Operand.SurfaceNumber}",
                 () => Operand.Read(optic), value => { Operand.WriteSystemValue(optic, value); changed(); },

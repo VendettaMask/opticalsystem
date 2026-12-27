@@ -111,6 +111,17 @@ public sealed partial class MainWindow
         _panels.Show(WorkspacePanelId.LensEditor);
     }
 
+    private async Task ShowDesignReviewAsync(bool glass)
+    {
+        if (_optimizationProgress.Kind == OperationStatusKind.Running) return;
+        var dialog = new DesignReviewWindow(_application.Optimization, glass);
+        if (await dialog.ShowDialog<bool>(this))
+        {
+            _panels.Show(WorkspacePanelId.LensEditor);
+            _statusText.Text = UiLocalization.Text("已应用选中的光学方案。");
+        }
+    }
+
     private void OpenGlassReplacementTemplate()
     {
         if (_application.Optimization.GetMeritFunction().Count == 0)

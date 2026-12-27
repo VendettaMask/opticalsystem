@@ -16,11 +16,11 @@ public sealed partial class MultiConfiguration
     public bool IsOperandPickupTarget(int configuration, int surface, string property) => _operandPickups.Any(p =>
         p.ConfigurationIndex == configuration && p.Operand.SurfaceNumber == surface && p.Operand.Property == NormalizeProperty(property));
 
-    public void SetOperandPickup(int row, int configuration, int sourceRow, int sourceConfiguration, double scale = 1, double offset = 0)
+    public void SetOperandPickup(int row, int configuration, int sourceRow, int sourceConfiguration, double scale = 1, double offset = 0, bool thermal = false)
     {
         if (row < 1 || row > _operandRows.Count || sourceRow < 1 || sourceRow > _operandRows.Count)
             throw new ArgumentOutOfRangeException(nameof(row));
-        var pickup = new MultiConfigurationPickup(configuration, _operandRows[row - 1], sourceConfiguration, _operandRows[sourceRow - 1], scale, offset);
+        var pickup = new MultiConfigurationPickup(configuration, _operandRows[row - 1], sourceConfiguration, _operandRows[sourceRow - 1], scale, offset, thermal);
         var replacement = _operandPickups.Where(p => p.ConfigurationIndex != configuration || p.Operand != pickup.Operand).Append(pickup).ToArray();
         var variables = _operandVariables.Where(v => v.ConfigurationIndex != configuration || v.Operand != pickup.Operand).ToArray();
         MultiConfigurationPickup.Validate(replacement, _operandRows, Configurations, variables);

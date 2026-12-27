@@ -105,6 +105,9 @@ public partial class WorkbenchRuntime
                         };
                         if (property.Length > 0)
                             VerifyIndependentWrite(optic, number, row.SurfaceNumber, property, row.Kind == ToleranceOperandKind.Thickness);
+                        if (row.Kind == ToleranceOperandKind.Thickness && row.EndSurfaceNumber >= 0
+                            && row.EndSurfaceNumber != row.SurfaceNumber)
+                            VerifyIndependentWrite(optic, number, row.EndSurfaceNumber, "thickness", true);
                     }
 
                     foreach (var definition in CompensationDefinitions(number))

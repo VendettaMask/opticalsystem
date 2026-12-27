@@ -12,6 +12,8 @@ public static partial class ComponentSnapshotFactory
         NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals
     };
 
+    private static readonly JsonSerializerOptions ThermalDataOptions = new() { RespectRequiredConstructorParameters = true };
+
     private static ComponentSnapshot FromCatalogGlass(CatalogGlassMaterial glass)
     {
         if (glass.PropagationModel is not HomogeneousPropagationModel)
@@ -41,12 +43,23 @@ public static partial class ComponentSnapshotFactory
         {
             text["zemaxData"] = JsonSerializer.Serialize(glass.ZemaxData, GlassMetadataOptions);
         }
+        if (glass.SupplementalExpansion is { } alpha) numbers["supplementalExpansion"] = alpha;
+        if (glass.SupplementalThermalData is { } td)
+            text["supplementalTD"] = JsonSerializer.Serialize(td);
 
         return new ComponentSnapshot("catalog_glass", numbers, text);
     }
 
     private static CatalogGlassMaterial ToCatalogGlass(ComponentSnapshot snapshot, string name)
     {
+        ThermalIndexData? supplemental = null;
+        if (snapshot.Text.TryGetValue("supplementalTD", out var td))
+        {
+            var data = JsonSerializer.Deserialize<ThermalIndexData>(td, ThermalDataOptions);
+            if (!Domain.OpticalEnvironment.IsValidTemperature(data.ReferenceCelsius))
+                throw new InvalidDataException("Invalid reference temperature in supplemental glass data.");
+            supplemental = data;
+        }
         return new CatalogGlassMaterial(
             name,
             snapshot.Text["manufacturer"],
@@ -60,6 +73,10 @@ public static partial class ComponentSnapshotFactory
             ReadCoefficients(snapshot.Numbers, "k"),
             zemaxData: snapshot.Text.TryGetValue("zemaxData", out var metadata)
                 ? JsonSerializer.Deserialize<OpticalGlassDefinition>(metadata, GlassMetadataOptions)
-                : null);
+                : null)
+        {
+            SupplementalThermalData = supplemental,
+            SupplementalExpansion = snapshot.Numbers.TryGetValue("supplementalExpansion", out var alpha) ? alpha : null
+        };
     }
 }

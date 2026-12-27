@@ -4,7 +4,16 @@ namespace OpticalSystemDesign.Core.Materials;
 
 public sealed class CatalogGlassMaterial : IMaterial
 {
-    private readonly SpectralValueCache _indexCache = new();
+    private SpectralValueCache _indexCache = new();
+    private CatalogGlassMaterial? _referenceGlass;
+    private IndexEnvironment _environment;
+    private readonly ThermalIndexData? _catalogThermalData;
+    internal ThermalIndexData? SupplementalThermalData { get; init; }
+    internal double? SupplementalExpansion { get; init; }
+    public double? ExpansionPpmPerK => ZemaxData?.ThermalExpansionLow ?? SupplementalExpansion;
+    private ThermalIndexData? ThermalData => _catalogThermalData ?? SupplementalThermalData;
+    public bool HasThermalIndexData => ThermalData is { } td &&
+        (td.D0 != 0 || td.D1 != 0 || td.D2 != 0 || td.E0 != 0 || td.E1 != 0);
     private readonly SpectralValueCache _extinctionCache = new();
     public const string PchipTableFormula = "tabulated nk pchip-clamped/1";
     public const string PchipSellmeierFormula = "formula 2 pchip-k-clamped/1";
@@ -42,6 +51,7 @@ public sealed class CatalogGlassMaterial : IMaterial
         ExtinctionCoefficients = Array.AsReadOnly(extinctionCoefficients?.ToArray() ?? Array.Empty<double>());
         PropagationModel = propagationModel?.Clone() ?? new HomogeneousPropagationModel();
         ZemaxData = zemaxData;
+        _catalogThermalData = ThermalIndexData.Read(zemaxData);
 
         if (RefractiveIndexWavelengthsNanometers.Count != RefractiveIndices.Count)
         {
@@ -99,9 +109,40 @@ public sealed class CatalogGlassMaterial : IMaterial
     public double RefractiveIndex(double wavelengthNanometers)
     {
         if (_indexCache.TryGet(wavelengthNanometers, out var cached)) return cached;
-        var value = EvaluateRefractiveIndex(wavelengthNanometers);
+        var value = _referenceGlass is null
+            ? EvaluateRefractiveIndex(wavelengthNanometers)
+            : EnvironmentalIndex(wavelengthNanometers);
         _indexCache.Store(wavelengthNanometers, value);
         return value;
+    }
+
+    internal CatalogGlassMaterial InEnvironment(IndexEnvironment environment)
+    {
+        var raw = _referenceGlass ?? this;
+        if (!environment.Enabled || environment.Atmospheres == 1
+            && environment.Celsius == (ThermalData?.ReferenceCelsius ?? 20)) return raw;
+        if (_environment == environment) return this;
+        // Never modify a registered glass or share its index cache between environments.
+        var bound = (CatalogGlassMaterial)raw.MemberwiseClone();
+        bound._referenceGlass = raw;
+        bound._environment = environment;
+        bound._indexCache = new();
+        return bound;
+    }
+
+    private double EnvironmentalIndex(double nanometers)
+    {
+        var lambda = nanometers / 1000;
+        var td = ThermalData;
+        var referenceAir = IndexEnvironment.AirIndex(lambda, td?.ReferenceCelsius ?? 20, 1);
+        var systemAir = IndexEnvironment.AirIndex(lambda, _environment.Celsius, _environment.Atmospheres);
+        var referenceNm = nanometers * (systemAir / referenceAir);
+        var n = _referenceGlass!.RefractiveIndex(referenceNm);
+        var delta = td?.AbsoluteChange(n, referenceNm / 1000, _environment.Celsius) ?? 0;
+        var relative = (n * referenceAir + delta) / systemAir;
+        if (!double.IsFinite(relative) || relative <= 0)
+            throw new InvalidOperationException($"Invalid environmental refractive index for {Name} at {nanometers:G8} nm.");
+        return relative;
     }
 
     private double EvaluateRefractiveIndex(double wavelengthNanometers)

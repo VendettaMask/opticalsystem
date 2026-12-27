@@ -285,6 +285,7 @@ public sealed class OptimizationProblem
     public IReadOnlyList<Operand> Operands => _operands;
 
     public bool BatchingEnabled { get; private set; } = true;
+    internal Action? UpdateDependentVariables { get; init; }
 
     public bool SupportsParallelResidualEvaluation => _independentValueEvaluator is not null;
 
@@ -493,6 +494,7 @@ public sealed class OptimizationProblem
     private OptimizationEvaluation EvaluateCurrent()
     {
         Interlocked.Increment(ref _functionEvaluationCount);
+        UpdateDependentVariables?.Invoke();
         using var batch = BatchingEnabled ? MeritFunctionCatalog.BeginEvaluationBatch() : null;
         return BuildEvaluation(_operands.Select(operand => operand.Evaluate()).ToArray());
     }

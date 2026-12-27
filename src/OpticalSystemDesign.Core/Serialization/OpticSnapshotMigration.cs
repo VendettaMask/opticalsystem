@@ -6,6 +6,9 @@ internal static class OpticSnapshotMigration
 {
     public static OpticSnapshot Upgrade(OpticSnapshot snapshot)
     {
+        if (snapshot.SchemaVersion < 18 && (snapshot.ImportedTolerances is { Count: > 0 }
+            || snapshot.Surfaces?.Any(s => s?.ParaxialSolves is not null) == true))
+            throw new InvalidDataException("Imported tolerances and their paraxial solves require snapshot schema 18.");
         if (snapshot.SchemaVersion < 17 && OpticSnapshotValidator.HasParaxialWorkingAperture(snapshot))
             throw new InvalidDataException("Paraxial working F-number aperture requires snapshot schema 17.");
         if (snapshot.SchemaVersion < 16 && snapshot.MeritAnalysisContext?.GeometricImage?.TraceSettings is not null)

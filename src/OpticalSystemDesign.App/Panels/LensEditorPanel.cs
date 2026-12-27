@@ -240,7 +240,7 @@ public sealed partial class LensEditorPanel : UserControl, IDisposable, IDisplay
         };
         if (thermalExpansionColumn.Header is Control thermalExpansionHeader)
         {
-            const string help = "表面/隔圈热膨胀系数，单位 10⁻⁶/°C，可为负。未提供表示源文件没有已验证数据；玻璃目录系数使用 GTCE。此属性尚不驱动温度膨胀追迹。";
+            const string help = "表面/隔圈热膨胀系数，单位 10⁻⁶/°C，可为负。热拾取时空气间隔使用镜筒或隔圈的系数，未指定时按 0 计算。玻璃使用目录 Alpha1。";
             ToolTip.SetTip(thermalExpansionHeader, help);
             AutomationProperties.SetHelpText(thermalExpansionHeader, help);
         }

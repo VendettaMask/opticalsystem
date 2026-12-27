@@ -6,6 +6,25 @@
 
 桌面公差工作流参考公开 Zemax 形态：向导生成、表格编辑、公差报告、验证、双侧灵敏度、确定性 Monte Carlo、统计、定义保存和报告导出。实现为原生托管 CPU，不宣称覆盖全部 Zemax 选项或兼容专有 `.TOL`。
 
+## 导入公差表
+
+顺序 ZMX 文件中的 `TOL` 行按原顺序载入。打开公差数据编辑器和切换文件时均使用当前处方的导入表。没有公差或只含一行全零 `TOFF` 占位符时，编辑器提供一行供手动输入。未知类型、未支持的附加参数或无法定位的面以停用行保留，备注显示原始记录。单表最多 1000 行。
+
+- `TRAD`、`TTHI`、`COMP`、`TEDX/TEDY`、`TSDX/TSDY` 和 `TEZI` 的长度按源文件单位转为 mm。`TETX/TETY` 保持角度制，`TIND`、`TABB`、`TCON` 保持无量纲。
+- `TTHI` 的第二个面号为厚度调整面。若面 3 增厚 0.15 mm、调整面为 5，面 5 的间隔会减小 0.15 mm，像面及调整面以后的表面位置不变。将调整面设为自身或 −1 可关闭联动。
+- `TEDX/TEDY`、`TETX/TETY` 起止面相同表示单面。灵敏度和反向灵敏度分别试算每一行。蒙特卡洛按表中顺序逐行抽样，同一起止面、同一轴、同一类型的重复设置由后一条启用行生效。重复行仍消耗各自的随机数，后续行的抽样顺序不变。完全相同的重复定义仍会触发校验提示。
+- 元件范围应互不相交或完全嵌套，先列外层镜组，再列内层元件和单面。每组以计入厚度误差后的首面顶点为支点，在父组坐标系内先偏心再按局部 X、Y 轴旋转。嵌套时保存各层原始支点，从内到外合成刚体变换。多结构共用同一组制造误差，各自使用实际间隔和支点。见 [OpticStudio 蒙特卡洛嵌套规则](https://ansyshelp.ansys.com/public/Views/Secured/corp/v271/en/OpticStudio_User_Guide/OpticStudio_Help/topics/Nesting_Rules_for_Monte_Carlo_Analysis.html)。
+- `TWAV` 的最小值为检测波长，单位 µm。它影响后续以条纹计量的 `TFRN`、`TIRR`、`TEXI`，直到下一个有效的 `TWAV`。该行不生成独立扰动。`TEZI` 使用实际 RMS 长度。Zernike 的起止项分别取第三和第二个整数。
+
+含导入表或相关近轴求解的工程使用 STAROPT 89 和处方快照 18，保存原始导入定义。独立编辑的方案继续通过“保存公差”写入 `*.startol.json`。包含控制行、单面元件或厚度调整面的方案使用版本 11。
+
+### 扰动和评价
+
+- 每个端点在当前处方快照中按面号定位表面。默认 RMS 光点与波前公差评价使用三环、每环完整六方向的高斯求积，轴上视场也保留全部方向。普通优化向导仍使用原采样设置。
+- 曲率和厚度求解随扰动重新计算。包括基于入瞳直径的 F 数求解、边缘光线斜率求解和 MAZH 高度求解。启用 COMP 时对应厚度由补偿器调节，停用补偿后仍执行原来的 MAZH。因此关闭补偿未必意味着像距固定。
+- 标准 Zernike 面形中的 Z4 离焦项参与近轴光焦度计算。实际光线追迹保留所有指定项。测试波长行 TWAV 与未映射行分开显示。
+- 目录玻璃的所有工作波长均在 0.3–2.5 µm 内且具备色散参数时，用原材料的折射率加上扰动前后模型玻璃的折射率差。模型保留相对部分色散偏差，折射率和阿贝数误差可在同一块玻璃上叠加。超出适用范围时，目录玻璃 TIND 使用常量偏移，TABB 不产生扰动。参见 [Ansys TIND](https://ansyshelp.ansys.com/public/Views/Secured/Zemax/v25101/en/OpticStudio_User_Guide/OpticStudio_Help/topics/TIND_Tolerance_on_Index.html) 和 [Ansys TABB](https://ansyshelp.ansys.com/public/Views/Secured/Zemax/v252/en/OpticStudio_User_Guide/OpticStudio_Help/topics/TABB_Tolerance_on_Abbe.html)。
+
 ## 打开工作区
 
 “公差”功能区提供三个独立按钮。“公差数据编辑器”打开公差操作数表，“公差向导”直接打开生成设置，“公差分析”打开统一运行对话框。运行对话框包含“设置”“评价标准”“补偿”“Monte Carlo”“显示”五页。“公差数据可视化”分组提供公差数据查看器、直方图、良率和公差报告的独立页签。公差数据编辑器负责定义、验证、保存和加载公差。
@@ -257,10 +276,16 @@ RSS 预计变化按每个公差两端变化平方的平均值累加后开方：
 - 装调支持以首面局部坐标设定镜组支点。制造公差的自定义旋转支点与近轴对焦仍待覆盖；
 - `TPAR` 当前覆盖偶次/奇次/Forbes Q 的线性系数表，不覆盖任意几何的额外数据字典；
 - 尚未实现 3 项/5 项多项式灵敏度拟合、缓存复用；
-- 材料公差在参考折射率/Abbe 对附近使用 Abbe 近似；
+- 目录材料的扰动使用模型玻璃的差值，未使用实测熔次数据。
 - 计算只在快照上运行，不修改活动处方。
 
 ## 验证
+
+2026-12-27 的制造示例保留原求解，与 OpticStudio 26.1.0 分别核对关闭补偿和一次 DLS 补偿的全部 48 项正负端点。见[逐项复核记录](../validation/rechecks/2026-12-27/manufacturing-sensitivity-fixed/README.md)。
+
+公差分析的 DLS 补偿在每个启用阶段先执行一轮正交下降，再进入指定的 DLS 循环数。沿每个补偿轴在行程内取样平方评价函数，用抛物线的极小点作为候选位置，仅接受实际改善的试探点。带硬约束的阶段直接使用约束求解器。此流程不改变普通镜头优化、零次补偿和坐标模式搜索。参考 [OpticStudio 公差分析设置](https://ansyshelp.ansys.com/public/Views/Secured/Zemax/v261/en/OpticStudio_User_Guide/OpticStudio_Help/topics/Tolerancing.html)。
+
+修复后用同一批 2,000 组制造误差和 440,000 个面形系数对比 RMS 光斑和像面补偿厚度。以补偿后 RMS 半径不超过 50 µm 为例，两边同样本均通过 1,942 次。独立抽样和补偿位置残差见[蒙特卡洛复核](../validation/rechecks/2026-12-27/manufacturing-monte-carlo-fixed/README.md)。
 
 2026-11-05 的解析面形、采样、机械支点和产品链路见 [面形与机械支点回归](../validation/rechecks/2026-11-05/surface-form-mechanical-pivot/README.md)。
 

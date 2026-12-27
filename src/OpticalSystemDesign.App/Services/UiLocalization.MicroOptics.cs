@@ -4,6 +4,39 @@ internal static partial class UiLocalization
 {
     private static void AddMicroOpticsTexts(Action<string, string, string> add)
     {
+        add("局部精度核验", "Local convergence check", "局所収束チェック");
+        add("RCWA 圆柱法向分解", "RCWA cylinder normals", "RCWA 円柱法線分解");
+        add("圆柱法向分解需要单根圆柱，直径须小于两个周期。", "Use one cylinder with diameter smaller than both periods.", "円柱は 1 本のみ、直径は両方向の周期より小さくしてください。");
+        add("核验起点", "Check start", "検証開始");
+        add("核验终点", "Check end", "検証終了");
+        add("波长步长", "Wavelength step", "波長刻み");
+        add("核验最高阶", "Max check order", "検証最高次数");
+        add("最多 25 点。RCWA 对比三档阶数，FDTD 逐波长核验双网格。未通过点只保留原值。",
+            "Up to 25 points. RCWA compares three orders. FDTD compares two meshes per wavelength. Failed checks retain raw values only.",
+            "最大 25 点。RCWA は 3 段階の次数、FDTD は各波長で 2 種類のメッシュを比較します。不合格の点は生データのみ残ります。");
+        add("核验波段须在 450–750 nm 内，步长 0.001–1 nm，最多三位小数，等距包含两端且不超过 25 点。",
+            "Use 450–750 nm with a 0.001–1 nm step and up to three decimals. Include both endpoints in at most 25 equally spaced points.",
+            "450～750 nm の範囲で刻みを 0.001～1 nm、小数点以下 3 桁以内に設定してください。両端を含め等間隔で最大 25 点です。");
+        add("核验最高阶数须为 3 到 25 的整数。", "Use an integer from 3 to 25 for the highest check order.", "検証最高次数は 3～25 の整数です。");
+        add("二维核验最高 9 阶。具有入射镜面对称性时，多点最高 19 阶，单点最高 25 阶。", "2D checks allow up to order 9. With mirror symmetry under the incident wave, use up to 19 for a band or 25 for one wavelength.", "2 次元検証は最大 9 次です。入射波に対して鏡映対称な場合、複数波長は最大 19 次、単一波長は最大 25 次です。");
+        add("多阶核验超出计算上限，请减少波长点数、层数或最高阶数。", "Order check exceeds the work limit. Reduce wavelength count, layer count or maximum order.", "次数検証の計算上限を超えました。波長点数、層数または最高次数を減らしてください。");
+        add("阶数差异超限", "Order difference too large", "次数間の差が上限超過");
+        add("功率校验未通过", "Power check failed", "パワー検証に失敗");
+        add("分解方法差异超限", "Factorizations disagree", "分解法の差が上限超過");
+        add("直接法 T", "Direct T", "直接法 T");
+        add("直接法 R", "Direct R", "直接法 R");
+        add("分解方法差上限", "Factorization bound", "分解法の差の上限");
+        add("RCWA {0}、{1}、{2} 阶，通过 {3}/{4} 点。原值见数据表。",
+            "RCWA {0}, {1}, {2}. Passed {3}/{4} points. See the table for raw values.",
+            "RCWA {0}、{1}、{2} 次。{3}/{4} 点が合格。生データは表を参照してください。");
+        add("p 阶数差上限", "p order bound", "p 次数差上限");
+        add("s 阶数差上限", "s order bound", "s 次数差上限");
+        add("低阶 T", "Low-order T", "低次 T");
+        add("中阶 T", "Mid-order T", "中次 T");
+        add("高阶 T", "High-order T", "高次 T");
+        add("低阶 R", "Low-order R", "低次 R");
+        add("中阶 R", "Mid-order R", "中次 R");
+        add("高阶 R", "High-order R", "高次 R");
         add("固定宽度", "Pin width", "幅を固定");
         add("{0}   —   {1}   —   Optical System Design", "{0}   —   {1}   —   Optical System Design", "{0}   —   {1}   —   Optical System Design");
         add("XY 周期 · 正入射 · 450–750 nm", "XY periodic · Normal incidence · 450–750 nm", "XY 周期 · 垂直入射 · 450–750 nm");
@@ -68,6 +101,27 @@ internal static partial class UiLocalization
         add("粗网格 R", "Coarse R", "粗格子 R");
         add("截止区", "Near cutoff", "カットオフ付近");
         add("截止未核验", "Cutoff unverified", "カットオフ未検証");
+        add("S4 分解", "S4 formulation", "S4 分解法");
+        add("圆形傅里叶截断", "Circular Fourier truncation", "フーリエ級数の円形打ち切り");
+        add("S4 圆形截断的候选数超限，请检查周期比例。", "Too many candidates for S4 circular truncation. Check the period ratio.", "S4 円形打ち切りの候補数が上限を超えています。周期比を確認してください。");
+        add("S4 分辨率", "S4 resolution", "S4 解像度");
+        add("S4 离散分解要求结构不跨越以首个结构为中心的周期边界。", "For discrete S4 formulations, keep each shape within the cell centered on the first structure.", "S4 離散分解では、最初の構造を中心とする周期セルの境界を各構造が越えないようにしてください。");
+        add("闭式直接法", "Closed form", "解析式");
+        add("闭式 · 法向", "Closed · Normal", "解析式 · 法線");
+        add("闭式 · 矢量", "Closed · Vector", "解析式 · ベクトル");
+        add("闭式 · Jones", "Closed · Jones", "解析式 · Jones");
+        add("FFT · 法向", "FFT · Normal", "FFT · 法線");
+        add("FFT · 矢量", "FFT · Vector", "FFT · ベクトル");
+        add("亚像素平滑", "Subpixel smoothing", "サブピクセル平滑化");
+        add("实验 FMM", "Experimental FMM", "実験的 FMM");
+        add("Lanczos 平滑", "Lanczos smoothing", "Lanczos 平滑化");
+        add("平滑宽度", "Smoothing width", "平滑化幅");
+        add("平滑幂次", "Smoothing power", "平滑化の指数");
+        add("请检查 S4 分解选项、分辨率和 Lanczos 参数。", "Check the S4 formulation, resolution and Lanczos parameters.", "S4 分解法、解像度、Lanczos パラメーターを確認してください。");
+        add("S4 网格需覆盖所有频差并能半格移位，请调整分辨率或阶数。", "Adjust the resolution or order. The S4 grid must cover all frequency differences and support a half-grid shift.", "全周波数差を含み、半周期シフトが可能な S4 格子になるように解像度または次数を調整してください。");
+        add("S4 矢量场为零，请提高分辨率或阶数。", "The S4 vector field is zero. Increase the resolution or order.", "S4 ベクトル場がゼロです。解像度または次数を上げてください。");
+        add("RCWA 功率校验未通过的波长留空。", "Wavelengths that fail the RCWA power check are left blank.", "RCWA のパワー検査に不合格の波長は空欄です。");
+        add("RCWA 截止点未能核验，相关波长留空。", "RCWA wavelengths with unverified diffraction cutoffs are left blank.", "RCWA で回折カットオフを検証できなかった波長は空欄です。");
         add("FDFD 网格 {0} nm    {1}", "FDFD mesh {0} nm    {1}", "FDFD 格子 {0} nm    {1}");
         add("RCWA 阶数 ±{0}    {1}", "RCWA orders ±{0}    {1}", "RCWA 次数 ±{0}    {1}");
         add("二维截止点采用多阶 RCWA 核验，未通过的点留空。原始 FDTD 功率见数据表。", "2D cutoffs use RCWA at multiple orders. Unverified points are blank. See the table for raw FDTD powers.", "2次元のカットオフは複数の次数の RCWA で検証します。未検証の点は空欄です。元の FDTD パワーは表に表示します。");

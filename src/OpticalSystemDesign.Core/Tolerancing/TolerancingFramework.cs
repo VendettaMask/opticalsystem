@@ -322,10 +322,9 @@ public sealed partial class Tolerancing
 
     public double Merit()
     {
-        if (!StrictMerit) return _operands.Sum(operand => operand.Squared());
         using var batch = MeritFunctionCatalog.BeginEvaluationBatch();
         try { return _operands.Sum(operand => operand.Squared()); }
-        catch (OptimizationEvaluationException) { return double.PositiveInfinity; }
+        catch (OptimizationEvaluationException) when (StrictMerit) { return double.PositiveInfinity; }
     }
 
     public double Criterion()
@@ -350,7 +349,10 @@ public sealed partial class Tolerancing
     private OptimizationProblem CreateCompensationProblem(IEnumerable<IOptimizationVariable> compensators,
         IReadOnlyList<Operand>? objectiveOperands = null)
     {
-        var problem = new OptimizationProblem();
+        var problem = new OptimizationProblem
+        {
+            UpdateDependentVariables = _updateSolves is null ? null : () => _updateSolves(true)
+        };
         foreach (var compensator in compensators)
         {
             problem.AddVariable(compensator);
@@ -797,15 +799,11 @@ public sealed class MonteCarlo
             var snapshot = _optic.ToSnapshot();
             try
             {
-                foreach (var perturbation in perturbations)
-                {
-                    cancellationToken.ThrowIfCancellationRequested();
-                    ApplyPerturbation(_optic, perturbation, random);
-                }
+                ApplyTrial(_optic, perturbations, random, cancellationToken);
 
                 cancellationToken.ThrowIfCancellationRequested();
-                var merit = _tolerancing.Merit();
                 var uncompensated = _tolerancing.Evaluate();
+                var merit = uncompensated.Merit;
                 var criterion = uncompensated.Criterion;
                 var compensated = CompensatedEvaluation(
                     compensationIterations,
@@ -889,16 +887,18 @@ public sealed class MonteCarlo
         var optic = Optic.FromSnapshot(nominalSnapshot);
         var tolerancing = workerFactory(optic)
             ?? throw new InvalidOperationException("The tolerancing worker factory returned null.");
-        var random = new Random(DeriveTrialSeed(seed, trial));
-        foreach (var perturbation in tolerancing.TrialPerturbations())
-        {
-            cancellationToken.ThrowIfCancellationRequested();
-            ApplyPerturbation(optic, perturbation, random);
-        }
+        return EvaluateSampledTrial(optic, tolerancing, trial, new Random(DeriveTrialSeed(seed, trial)),
+            iterations, cancellationToken);
+    }
+
+    internal static TolerancingTrialResult EvaluateSampledTrial(Optic optic, Tolerancing tolerancing,
+        int trial, Random random, int iterations, CancellationToken cancellationToken)
+    {
+        ApplyTrial(optic, tolerancing.TrialPerturbations(), random, cancellationToken);
 
         cancellationToken.ThrowIfCancellationRequested();
-        var merit = tolerancing.Merit();
         var uncompensated = tolerancing.Evaluate();
+        var merit = uncompensated.Merit;
         var compensated = tolerancing.EvaluateCompensated(iterations, cancellationToken);
         return new TolerancingTrialResult(trial, merit, compensated.Merit, uncompensated.Criterion,
             compensated.Criterion, uncompensated.Fields, compensated.Fields, compensated.Compensators, compensated.Stages);
@@ -925,10 +925,19 @@ public sealed class MonteCarlo
             throw new ArgumentOutOfRangeException(nameof(compensationIterations));
     }
 
-    private static void ApplyPerturbation(Optic optic, IPerturbation perturbation, Random random)
+    private static void ApplyTrial(Optic optic, IEnumerable<IPerturbation> perturbations, Random random,
+        CancellationToken cancellationToken)
     {
-        if (perturbation is ISampledPerturbation sampled) sampled.Apply(optic, random);
-        else perturbation.Apply(optic);
+        ElementAlignmentDraws? frames = null;
+        foreach (var perturbation in perturbations)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (perturbation is ElementAlignmentPerturbation axis)
+                (frames ??= new()).Add(axis, axis.Draw(random));
+            else if (perturbation is ISampledPerturbation sampled) sampled.Apply(optic, random);
+            else perturbation.Apply(optic);
+        }
+        frames?.Apply(optic);
     }
 
     private ToleranceEvaluation CompensatedEvaluation(

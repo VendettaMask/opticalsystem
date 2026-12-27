@@ -84,6 +84,7 @@ public static partial class SurfaceShapeParameters
     public static int ZemaxParameterNumber(OpticalSurface surface, string parameter)
     {
         _ = Read(surface, parameter);
+        if (parameter == "u0") return 14;
         if (parameter is "r0" or "r1" or "b0" or "t0" or "t1") return AdditionalNativeField(parameter).Number;
         var index = int.Parse(parameter.AsSpan(1), CultureInfo.InvariantCulture);
         return surface.Geometry switch

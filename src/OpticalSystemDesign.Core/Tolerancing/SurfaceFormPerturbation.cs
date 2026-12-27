@@ -255,14 +255,41 @@ public sealed class SurfaceFormPerturbation : IScaledRangePerturbation, ISharedS
                 coefficients[i] *= ZernikeFitEngine.StandardNormalization(_orders[i].N, _orders[i].M);
 
         _original = nominal;
+        // The paraxial solve sees the explicit Z4 power, not the Hessian of
+        // the entire polynomial. Z4 = sqrt(3) (2 rho^2 - 1); normalization
+        // has already been folded into the coefficient above.
+        var defocus = _mode == SurfaceFormMode.StandardZernike ? Array.IndexOf(_orders, (2, 0)) : -1;
+        var quadraticSag = defocus < 0 ? 0 : 2 * coefficients[defocus] / (radius * radius);
         surface.Geometry = new SurfaceFormGeometry(nominal, radius, decenterX, decenterY, extrapolate, power, piston,
-            orders ?? _orders, coefficients);
+            orders ?? _orders, coefficients, quadraticSag);
     }
 
     private OpticalSurface Target(Optic optic) =>
         _surfaceNumber < optic.SurfaceGroup.Items.Count - 1
             ? optic.SurfaceGroup.Items[_surfaceNumber]
             : throw new ArgumentOutOfRangeException(nameof(optic), "A surface form tolerance must target a physical lens surface.");
+
+    internal static IGeometry ParaxialBase(IGeometry geometry, out double quadraticSag)
+    {
+        quadraticSag = 0;
+        while (geometry is SurfaceFormGeometry overlay)
+        {
+            quadraticSag += overlay.QuadraticSag;
+            geometry = overlay.Nominal;
+        }
+        return geometry;
+    }
+
+    internal static void SetBaseRadius(OpticalSurface surface, double radius)
+    {
+        if (surface.Geometry is SurfaceFormGeometry overlay)
+        {
+            surface.Geometry = overlay.Nominal;
+            try { SetBaseRadius(surface, radius); }
+            finally { surface.Geometry = overlay.WithNominal(surface.Geometry); }
+        }
+        else surface.Radius = radius;
+    }
 
     internal static void CopyDeformation(IGeometry deformed, OpticalSurface target)
     {
@@ -276,8 +303,9 @@ public sealed class SurfaceFormPerturbation : IScaledRangePerturbation, ISharedS
 
     private sealed class SurfaceFormGeometry(
         IGeometry nominal, double radius, double decenterX, double decenterY, bool extrapolate, double power, double piston,
-        (int N, int M)[] orders, double[] coefficients) : IGeometry
+        (int N, int M)[] orders, double[] coefficients, double quadraticSag) : IGeometry
     {
+        public double QuadraticSag { get; } = quadraticSag;
         public IGeometry Nominal { get; } = nominal;
         public string Kind => "tolerance_surface_form";
 
@@ -297,7 +325,7 @@ public sealed class SurfaceFormPerturbation : IScaledRangePerturbation, ISharedS
         public IGeometry Clone() => WithNominal(Nominal.Clone());
 
         public IGeometry WithNominal(IGeometry geometry) =>
-            new SurfaceFormGeometry(geometry, radius, decenterX, decenterY, extrapolate, power, piston, orders, coefficients);
+            new SurfaceFormGeometry(geometry, radius, decenterX, decenterY, extrapolate, power, piston, orders, coefficients, QuadraticSag);
 
         private (double Sag, double Dx, double Dy) Deformation(double x, double y)
         {

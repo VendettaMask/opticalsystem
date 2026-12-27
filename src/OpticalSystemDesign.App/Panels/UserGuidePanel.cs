@@ -735,6 +735,8 @@ public sealed partial class UserGuidePanel : UserControl
             ["set-all-radius-variables"] = T("设全部半径变量", "Set All Radius Variables", "全半径を変数に設定"),
             ["set-all-thickness-variables"] = T("设全部厚度变量", "Set All Thickness Variables", "全厚さを変数に設定"),
             ["run-random-perturbation"] = T("随机扰动搜索", "Random Perturbation Search", "ランダム摂動探索"),
+            ["find-best-asphere"] = T("非球面位置推荐", "Find Best Asphere", "最適な非球面位置"),
+            ["smart-glass-substitution"] = T("智能玻璃替换", "Smart Glass Substitution", "ガラス置換の比較"),
             ["glass-replacement-template"] = T("玻璃替换模板", "Glass Replacement Template", "ガラス置換テンプレート"),
             ["open-optical-assembly-lab"] = T("光学装调", "Optical Alignment", "光学組立調整"),
             ["micro-optics-lab"] = T("微纳光学设计", "Micro/Nano Optics", "マイクロ・ナノ光学設計"),

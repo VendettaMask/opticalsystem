@@ -164,16 +164,25 @@ internal sealed class GlassCatalogDatabase
         [JsonIgnore]
         public string ResolvedName { get; set; } = string.Empty;
 
-        public CatalogGlassMaterial CreateMaterial() => new(
-            ResolvedName,
-            Manufacturer,
-            Formula,
-            MinimumMicrometers * 1000.0,
-            MaximumMicrometers * 1000.0,
-            Coefficients,
-            RefractiveIndexMicrometers.Select(value => value * 1000.0).ToArray(),
-            RefractiveIndices,
-            ExtinctionMicrometers.Select(value => value * 1000.0).ToArray(),
-            ExtinctionCoefficients);
+        public CatalogGlassMaterial CreateMaterial()
+        {
+            var match = BundledZemaxGlassCatalogDatabase.MatchingGlass(Manufacturer, Name, Formula, Coefficients);
+            return new(
+                ResolvedName,
+                Manufacturer,
+                Formula,
+                MinimumMicrometers * 1000.0,
+                MaximumMicrometers * 1000.0,
+                Coefficients,
+                RefractiveIndexMicrometers.Select(value => value * 1000.0).ToArray(),
+                RefractiveIndices,
+                ExtinctionMicrometers.Select(value => value * 1000.0).ToArray(),
+                ExtinctionCoefficients)
+            {
+                SupplementalThermalData = ThermalIndexData.Read(match),
+                SupplementalExpansion = match is { IgnoreThermalExpansion: false, ThermalExpansionLow: double alpha }
+                    && double.IsFinite(alpha) ? alpha : null
+            };
+        }
     }
 }

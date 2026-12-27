@@ -1,0 +1,82 @@
+namespace OpticalSystemDesign.App.Services;
+
+internal static partial class UiLocalization
+{
+    private static void AddDesignReviewTexts(Action<string, string, string> add)
+    {
+        add("仅标准和首选玻璃", "Standard and preferred only", "標準・推奨ガラスのみ");
+        add("需要热光及膨胀数据", "Require thermal coefficients", "熱光学・膨張データ必須");
+        add("允许调整两面曲率（±5%）", "Adjust both curvatures (±5%)", "両面の曲率を調整（±5%）");
+        add("开始比较", "Compare", "比較開始");
+        add("应用选中方案", "Apply selection", "選択した案を適用");
+        add("智能玻璃替换", "Smart Glass Substitution", "ガラス置換の比較");
+        add("非球面位置推荐", "Find Best Asphere", "最適な非球面位置");
+        add("玻璃面", "Glass surface", "ガラス面");
+        add("试算上限", "Trial limit", "試行数上限");
+        add("最大去除量 (µm)", "Max removal (µm)", "最大除去量 (µm)");
+        add("迭代次数", "Iterations", "反復回数");
+        add("调焦范围 ±mm", "Refocus ±mm", "焦点調整 ±mm");
+        add("焦距变化上限 (%)", "Max EFL change (%)", "焦点距離の変化上限 (%)");
+        add("最高相对成本", "Max relative cost", "相対コスト上限");
+        add("最低内透过率 (%)", "Min internal T (%)", "内部透過率下限 (%)");
+        add("筛选条件与供货清单", "Filters and supplier list", "絞り込みと供給リスト");
+        add("可粘贴厂商:牌号、库存数量、单价，列间用逗号或制表符分隔。填写后只试算清单中有货的玻璃，单价须同币种、同单位。", "Paste manufacturer:glass, stock count and unit price. Use commas or tabs and a common currency and unit. Only in-stock entries will be tested.", "メーカー:硝種、在庫数、単価をカンマまたはタブ区切りで貼り付けます。通貨と単位を統一してください。入力時はリスト内の在庫品だけを試算します。");
+        add("候选对比", "Candidates", "候補比較");
+        add("排除记录", "Exclusions", "除外理由");
+        add("评估方法", "Method", "評価方法");
+        add("条件已变化，请重新比较。", "Settings changed. Run the comparison again.", "条件が変わりました。再比較してください。");
+        add("没有可替换的目录玻璃。", "No replaceable catalog glass.", "置換できるカタログガラスがありません。");
+        add("正在比较处方副本…", "Comparing prescription copies…", "処方のコピーを比較中…");
+        add("已比较 {0} / {1}", "Compared {0} / {1}", "比較済み {0} / {1}");
+        add("比较完成", "Comparison complete", "比較完了");
+        add("库存 {0}", "Stock {0}", "在庫 {0}");
+        add("候选玻璃", "Candidate glass", "候補ガラス");
+        add("候选面", "Surface", "候補面");
+        add("评分", "Score", "スコア");
+        add("改善 (%)", "Gain (%)", "改善率 (%)");
+        add("内透过率 (%)", "Internal T (%)", "内部透過率 (%)");
+        add("供应", "Supply", "供給");
+        add("相对成本", "Rel. cost", "相対コスト");
+        add("单价", "Unit price", "単価");
+        add("去除量 (µm)", "Removal (µm)", "除去量 (µm)");
+        add("斜率差 (×10⁻³)", "Slope Δ (×10⁻³)", "傾斜差 (×10⁻³)");
+        add("敏感度 (µm)", "Sensitivity (µm)", "感度 (µm)");
+        add("调焦量 (mm)", "Refocus (mm)", "焦点調整 (mm)");
+        add("焦距变化 (%)", "EFL change (%)", "焦点距離変化 (%)");
+        add("原始 RMS {0} µm    同条件基准 {1} µm    {2} 个结构    {3} 个候选，试算 {4} 个，保留 {5} 个", "Original RMS {0} µm    Matched baseline {1} µm    {2} configurations    {3} eligible, {4} tested, {5} retained", "元の RMS {0} µm    同条件基準 {1} µm    {2} 構成    候補 {3} 件、試算 {4} 件、採用 {5} 件");
+        add("没有试算失败的候选。", "No failed trials.", "試算に失敗した候補はありません。");
+        add("改善率相对同条件基准计算。应用后可撤销。", "Gain is measured against the matched baseline. Applying a candidate can be undone.", "同条件の基準から改善率を計算します。適用後も元に戻せます。");
+        add("没有符合条件的玻璃。请检查当前目录、供货清单或筛选上限。", "No eligible glass. Check the catalogs, supplier list and limits.", "対象ガラスがありません。カタログ、供給リスト、制限値を確認してください。");
+        add("未找到满足加工限制且能改善像质的表面。", "No surface improves image quality within the manufacturing limits.", "加工制限内で像質を改善する面はありません。");
+        add("{0}    nd {1}    Vd {2}    内透过率 {3}%    α {4}    dn/dT {5} ppm/K    相对成本 {6}    {7}    单价 {8}", "{0}    nd {1}    Vd {2}    Internal T {3}%    α {4}    dn/dT {5} ppm/K    Rel. cost {6}    {7}    Unit price {8}", "{0}    nd {1}    Vd {2}    内部透過率 {3}%    α {4}    dn/dT {5} ppm/K    相対コスト {6}    {7}    単価 {8}");
+        add("此方案的 RMS 大于基准，应用后像质会下降。", "This choice increases RMS over the baseline and reduces image quality.", "この案は基準より RMS が大きく、像質が下がります。");
+        add("逐结构追迹正权重视场和波长，按每个视场的多色质心计算 RMS 半径。各结构等权。候选不得减少任一视场、波长的有效光线数。", "Each configuration has equal weight. Positive-weight fields and wavelengths use a common polychromatic centroid per field. Trials may not lose valid rays at any field or wavelength.", "各構成は等重みです。正の重みの視野と波長に対し視野ごとの多色重心で RMS 半径を求め、有効光線が減った案を除外します。");
+        add("原始值取自当前处方。基准与候选使用相同的调焦限制和迭代次数。焦距变化取各结构中最大的绝对百分比。调焦范围设为 0 可固定像面。", "The current prescription is the original. Baseline and trials use the same focus range and iteration count. EFL change is the maximum absolute percentage across configurations. Set refocus to 0 to lock the image plane.", "原処方と候補に同じ調整範囲と反復回数を使います。焦点距離変化は全構成の最大絶対変化率です。調整範囲 0 で像面を固定します。");
+        add("在当前玻璃目录中按折射率、色散和材料属性初筛。替换后可微调所选镜片前后可用的球面曲率。原玻璃也进行相同优化。", "Shortlist current catalogs by index, dispersion and material properties. Where allowed, optimize the two spherical curvatures of the selected element for both the original and replacement glass.", "現在のカタログから屈折率、分散、材料特性で絞り込みます。元ガラスと候補で同じ条件で調整可能な前後球面の曲率を最適化します。");
+        add("综合评分按像质 65% 和材料 35% 计算。材料项包括 nd、Vd、内透过率、供应、价格、膨胀和热光特性。高分表示综合代价更低。", "The score uses image quality (65%) and material (35%). Material includes nd, Vd, transmission, availability, cost, expansion and thermo-optic response. Higher scores indicate lower overall penalties.", "評価は像質 65%、材料 35% です。材料では nd、Vd、透過率、供給、価格、膨張、熱光学特性を評価します。高得点ほど総合損失が小さくなります。");
+        add("未输入供货清单时，供应显示目录状态，价格使用相对成本。清单中的库存和单价只用于本次比较。缺失项显示为破折号，设定阈值后缺失项不通过。", "Without a supplier list, use catalog status and relative cost. Entered prices and stock apply to this comparison only. Dashes indicate missing data, which fail any corresponding limit.", "供給リストがない場合はカタログ状態と相対コストを使用します。在庫と単価は今回だけ有効です。欠損値はダッシュ表示で、対応する制限値がある場合は除外します。");
+        add("内透过率按名义中心厚度和波长权重计算。dn/dT 取 20 °C、1 atm 下 d 线相对折射率的中心差分。材料温度项衡量与原玻璃的匹配程度。", "Internal transmission uses nominal thickness and spectral weights. Relative d-line dn/dT uses a central difference at 20 °C and 1 atm. Thermal terms compare against the original glass.", "内部透過率は基準中心厚と波長重みから計算します。dn/dT は 20 °C・1 atm で d 線相対屈折率の中心差分を使います。熱特性は元ガラスとの一致度で評価します。");
+        add("分别将标准空气玻璃界面改为偶次非球面，优化 A4、A6。加工指标采用净口径内最小去除体积球面的最大去除量和最大斜率差。", "Test one standard air-glass interface at a time as an even asphere. Optimize A4 and A6. Report peak removal and slope difference from the minimum-volume removal sphere over the clear aperture.", "空気とガラスの標準境界を一面ずつ偶数次非球面にして A4、A6 を最適化します。有効径内で除去体積を最小にする球面からの最大除去量と傾斜差を表示します。");
+        add("敏感度为单独扰动 A4 使边缘矢高变化 ±1 µm、保持像距时的最大 RMS 增量。评分按像质 75%、去除量 10%、斜率差 5%、敏感度 10% 计算。", "Sensitivity is the worst RMS increase for ±1 µm edge sag from A4 alone at fixed focus. Weights are image quality 75%, removal 10%, slope difference 5% and sensitivity 10%.", "感度は像面固定で A4 のみを変えて端のサグを ±1 µm 変化させた最大 RMS 増分です。重みは像質 75%、除去量 10%、傾斜差 5%、感度 10% です。");
+        add("请检查候选数、迭代次数和筛选范围。", "Check candidate count, iterations and limits.", "候補数、反復回数、制限値を確認してください。");
+        add("请选择有实际像面的顺序成像系统。", "Select a sequential system with a finite image plane.", "有限像面を持つ順次光学系を選択してください。");
+        add("请选取各结构共用的目录玻璃镜片。", "Choose a catalog glass element shared by all configurations.", "全構成で共通のカタログガラスを選択してください。");
+        add("像距受约束，保持固定。", "The image gap is constrained and remains fixed.", "像面間隔は制約があるため固定します。");
+        add("超过最大非球面去除量。", "Removal exceeds the allowed maximum.", "除去量が上限を超えています。");
+        add("与同条件基准相比没有像质收益。", "No gain over the matched baseline.", "同条件基準より改善しません。");
+        add("需要有限中心厚度和有效波长。", "A finite center thickness and positive wavelength weights are required.", "有限中心厚と有効な波長が必要です。");
+        add("原玻璃缺少有效的 F、d、C 线色散数据。", "The original glass has no valid F, d and C dispersion data.", "元のガラスに F、d、C 線の有効な分散データがありません。");
+        add("供货清单每行应为厂商:牌号、库存数量、单价，用逗号或制表符分隔，牌号不能重复。", "Each line needs a unique manufacturer:glass, stock count and price, separated by commas or tabs.", "メーカー:硝種、在庫数、単価をカンマまたはタブで区切り、一行ずつ重複なしで入力してください。");
+        add("有效焦距不可用。", "EFL is unavailable.", "焦点距離を計算できません。");
+        add("需要正权重的视场和波长。", "Positive field and wavelength weights are required.", "正の視野重みと波長重みが必要です。");
+        add("有视场或波长丢失有效光线。", "A field or wavelength lost valid rays.", "一部の視野または波長で有効光線が減少しました。");
+        add("点列半径不可用。", "Spot radius is unavailable.", "スポット半径を計算できません。");
+        add("焦距变化超过上限。", "EFL change exceeds the limit.", "焦点距離の変化が上限を超えています。");
+        add("处方已变化，请重新比较。", "The prescription changed. Compare again.", "処方が変更されました。再比較してください。");
+        add("已应用选中的光学方案。", "Applied the selected design.", "選択した設計を適用しました。");
+        add("S{0}  偶次非球面    A4 {1} mm⁻³    A6 {2} mm⁻⁵    调焦量 {3} mm", "S{0}  Even asphere    A4 {1} mm⁻³    A6 {2} mm⁻⁵    Refocus {3} mm", "S{0}  偶数次非球面    A4 {1} mm⁻³    A6 {2} mm⁻⁵    焦点調整 {3} mm");
+        add("S{0}  优化前 RMS {1} µm    前后半径 {2} / {3} mm    调焦量 {4} mm", "S{0}  Pre-optimization RMS {1} µm    Radii {2} / {3} mm    Refocus {4} mm", "S{0}  最適化前 RMS {1} µm    前後半径 {2} / {3} mm    焦点調整 {4} mm");
+        add("需要无圆锥项、无独立曲率拾取的标准空气玻璃界面。", "Requires a standard air-glass boundary without a conic or independent curvature pickup.", "円錐項と独立曲率ピックアップのない空気とガラスの標準境界が必要です。");
+        add("净口径内表面相交。", "Surfaces intersect within the clear aperture.", "有効径内で面が交差します。");
+    }
+}

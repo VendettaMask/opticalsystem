@@ -52,6 +52,12 @@ public sealed class Optic
 
     public string SystemNotes { get => _state.SystemNotes; set => _state.SystemNotes = value; }
 
+    public IReadOnlyList<ImportedToleranceRow> ImportedTolerances
+    {
+        get => _state.ImportedTolerances;
+        internal set => _state.ImportedTolerances = Array.AsReadOnly(value.ToArray());
+    }
+
     public IReadOnlyList<string> ImportVariableWarnings
     {
         get => _state.ImportVariableWarnings;
@@ -577,7 +583,8 @@ public sealed class Optic
     public OpticSnapshot ToSnapshot()
     {
         return new OpticSnapshot(
-            SchemaVersion: Aperture.Kind == ApertureKind.ParaxialWorkingFNumber ? 17
+            SchemaVersion: ImportedTolerances.Count > 0 || SurfaceGroup.Items.Any(s => s.ParaxialSolves is not null) ? 18
+                : Aperture.Kind == ApertureKind.ParaxialWorkingFNumber ? 17
                 : MeritAnalysisContext?.GeometricImage?.TraceSettings is not null ? 16
                 : OpticSnapshotValidator.DefaultSchemaVersion,
             Name,
@@ -648,7 +655,7 @@ public sealed class Optic
                     surface.Drawing == SurfaceDrawingOptions.Default ? null : surface.Drawing,
                     surface.ShapeVariables.Count == 0 ? null : surface.ShapeVariables.ToArray(),
                     surface.BlockedVariableProperties.Count == 0 ? null : surface.BlockedVariableProperties.ToArray(),
-                    surface.Placement, surface.ReferencedCoating))).ToList(),
+                    surface.Placement, surface.ReferencedCoating, surface.ParaxialSolves))).ToList(),
             Apodization: ComponentSnapshotFactory.FromApodization(Apodization),
             FieldDefinition: FieldDefinition.ToString(),
             ObjectSpaceTelecentric: ObjectSpaceTelecentric,
@@ -686,6 +693,7 @@ public sealed class Optic
                 Environment.PressureAtmospheres),
             GlassCatalogs: GlassCatalogs.ToList(),
             ImportVariableWarnings: ImportVariableWarnings.Count == 0 ? null : ImportVariableWarnings.ToArray(),
+            ImportedTolerances: ImportedTolerances.Count == 0 ? null : ImportedTolerances.ToArray(),
             LensLengthUnit: LensLengthUnit, SystemNotes: string.IsNullOrEmpty(SystemNotes) ? null : SystemNotes,
             MeritAnalysisContext: MeritAnalysisContext);
     }
@@ -784,6 +792,7 @@ public sealed class Optic
         }
 
         ImportVariableWarnings = Array.AsReadOnly((snapshot.ImportVariableWarnings ?? Array.Empty<string>()).ToArray());
+        ImportedTolerances = snapshot.ImportedTolerances ?? [];
         LensLengthUnit = snapshot.LensLengthUnit;
         SystemNotes = snapshot.SystemNotes ?? string.Empty;
         var surfaceSnapshots = snapshot.Surfaces ?? new List<SurfaceSnapshot>();
@@ -801,6 +810,7 @@ public sealed class Optic
                 SemiDiameter = surface.SemiDiameter,
                 ChipZone = surface.ChipZone,
                 MechanicalSemiDiameterSolveCode = surface.MechanicalSemiDiameterSolveCode,
+                ParaxialSolves = surface.ParaxialSolves,
                 Conic = surface.Conic,
                 ThermalExpansionPpmPerC = surface.ThermalExpansionPpmPerC,
                 IsStop = surface.IsStop,
@@ -954,12 +964,18 @@ public sealed class Optic
         public string SystemNotes { get; set; } = string.Empty;
         public LensLengthUnit LensLengthUnit { get; set; }
         public IReadOnlyList<string> ImportVariableWarnings { get; set; } = Array.Empty<string>();
+        public IReadOnlyList<ImportedToleranceRow> ImportedTolerances { get; set; } = [];
         public OpticState(Optic owner, string name)
         {
             Name = name;
             Pickups = new PickupManager(owner);
             Solves = new SolveManager(owner);
             SurfaceGroup = new SurfaceGroup(owner);
+            Environment.PropertyChanged += (_, _) =>
+            {
+                var data = Environment.IndexData;
+                foreach (var surface in SurfaceGroup.Items) surface.SetIndexEnvironment(data);
+            };
         }
 
         public string Name { get; set; }

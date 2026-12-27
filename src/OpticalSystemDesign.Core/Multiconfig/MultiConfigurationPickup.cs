@@ -7,7 +7,8 @@ public sealed record MultiConfigurationPickup(
     int SourceConfigurationIndex,
     MultiConfigurationOperand SourceOperand,
     double Scale = 1,
-    double Offset = 0)
+    double Offset = 0,
+    bool Thermal = false)
 {
     public static void Validate(IReadOnlyList<MultiConfigurationPickup>? pickups,
         IReadOnlyList<MultiConfigurationOperand> rows, IReadOnlyList<Optic> configurations,
@@ -30,6 +31,16 @@ public sealed record MultiConfigurationPickup(
             if (!targets.Add((pickup.ConfigurationIndex, pickup.Operand))) throw new ArgumentException("同一单元格不能定义多个拾取。");
             if (variables?.Any(v => v.ConfigurationIndex == pickup.ConfigurationIndex && v.Operand == pickup.Operand) == true)
                 throw new ArgumentException("多配置拾取目标不能同时是独立变量。");
+            if (pickup.Thermal)
+            {
+                if (pickup.SourceOperand != pickup.Operand || pickup.Scale != 1 || pickup.Offset != 0
+                    || !MultiConfiguration.IsThermalRow(pickup.Operand))
+                    throw new ArgumentException("热拾取只能引用先前结构的同一行，且不使用比例和偏移。");
+                if (pickup.Operand.Kind == MultiConfigurationOperandKind.Thickness
+                    && pickup.Operand.SurfaceNumber == configurations[pickup.ConfigurationIndex].SurfaceGroup.Items.Count - 1)
+                    throw new InvalidOperationException("像面之后没有热膨胀间隔。");
+                if (!pickup.Operand.IsNumeric) continue;
+            }
             MultiConfigurationVariable.EnsureEditable(pickup.Operand, configurations[pickup.ConfigurationIndex]);
             var optic = configurations[pickup.ConfigurationIndex];
             if (pickup.Operand.Kind == MultiConfigurationOperandKind.Thickness && optic.Solves.KeepImageAtBackFocus

@@ -70,6 +70,8 @@ internal static class MeritOperandRowPalette
             => C("tolerance-tilt", "公差 / 倾斜", "#4B9FBA"),
         ToleranceOperandKind.RefractiveIndex or ToleranceOperandKind.AbbeNumber => CategoryFor("INDX"),
         ToleranceOperandKind.Compensator => C("tolerance-compensator", "公差 / 补偿", "#879CA8"),
+        ToleranceOperandKind.TestWavelength => C("tolerance-wavelength", "TWAV", "#609991"),
+        ToleranceOperandKind.Unmapped => CategoryFor(null),
         _ => CategoryFor(null)
     };
 

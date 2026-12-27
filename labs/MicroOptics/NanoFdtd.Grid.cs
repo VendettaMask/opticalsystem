@@ -16,8 +16,16 @@ internal sealed partial class NanoFdtd
 
     private static double OpticalStep(NanoUnitCell cell)
     {
-        double index = cell.Objects.Select(o => o.Material).Append(cell.Scene.BaseMaterial).Distinct()
-            .Max(material => Complex.Sqrt(NanoOpticalConstants.Permittivity(material, FirstNm)).Real);
+        var media = cell.Objects.Select(o => o.Material).Append(cell.Scene.BaseMaterial).Distinct().ToArray();
+        if (cell.Scene.Precision is { } band)
+        {
+            // Relative error in the axial Yee difference symbol is
+            // 1-sinc(pi/N) ~ 0.001 at 40 cells per material wavelength.
+            // This only selects a target. The independent 2h check still applies.
+            return Enumerable.Range(0, band.Count).Select(band.At).Min(nm => nm /
+                (40 * media.Max(m => Complex.Sqrt(NanoOpticalConstants.Permittivity(m, nm)).Real)));
+        }
+        double index = media.Max(material => Complex.Sqrt(NanoOpticalConstants.Permittivity(material, FirstNm)).Real);
         return FirstNm / (12 * index);
     }
 
@@ -57,7 +65,7 @@ internal sealed partial class NanoFdtd
 
     private static double PeriodicSpacing(NanoUnitCell cell, double step)
     {
-        if (cell.Scene.BlochBand == null) return step;
+        if (!cell.Scene.UsesBloch) return step;
         if (!cell.UniformX)
         {
             double n = GridCount(cell.X, step);
@@ -77,7 +85,7 @@ internal sealed partial class NanoFdtd
     {
         var primary = PlanSingle(cell);
         var scene = cell.Scene;
-        if (!scene.CheckMesh) return (primary, null);
+        if (!scene.CheckMesh && scene.Precision == null) return (primary, null);
         double step = primary.Mesh.Step;
         Grid fine = primary, coarse = primary;
         if (scene.AutoMesh && step * 2 <= PeriodicSpacing(cell, scene.MeshStep))
@@ -96,7 +104,7 @@ internal sealed partial class NanoFdtd
                 fine = PlanSingle(new NanoUnitCell(scene with { AutoMesh = false, MeshStep = step / 2 }));
                 fine = fine with { Mesh = fine.Mesh with { Target = primary.Mesh.Target } };
             }
-            catch (InvalidDataException) when (scene.BlochBand != null)
+            catch (InvalidDataException) when (scene.UsesBloch)
             {
                 // A resolved input spacing may not fit another factor of two.
                 // Keep that spacing for the actual result and require a valid
@@ -158,13 +166,13 @@ internal sealed partial class NanoFdtd
     {
         var s = cell.Scene;
         var incident = s.Incident;
-        double Rows(double length) => Math.Ceiling(s.BlochBand == null ? length / dz : GridCount(length, dz));
+        double Rows(double length) => Math.Ceiling(!s.UsesBloch ? length / dz : GridCount(length, dz));
         double nx = cell.UniformX ? 1 : Rows(cell.X);
         double ny = cell.UniformY ? 1 : Rows(cell.Y);
         double dx = cell.UniformX ? dz : cell.X / nx;
         double dy = cell.UniformY ? dz : cell.Y / ny;
         var orders = TraceOrders((int)nx, (int)ny, dx, dy, incident);
-        bool bloch = s.BlochBand != null;
+        bool bloch = s.UsesBloch;
         bool stretch = !bloch && s.IncidenceDegrees != 0 && orders.Count > 1;
         // Attenuation through a stretched z layer scales with normal
         // wavenumber. Extend the absorber at high tilt without stiffening it.

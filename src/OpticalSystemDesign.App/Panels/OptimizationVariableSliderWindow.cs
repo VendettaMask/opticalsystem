@@ -36,6 +36,7 @@ public sealed class OptimizationVariableSliderWindow : Window
         TextWrapping = Avalonia.Media.TextWrapping.Wrap
     };
     private bool _loading;
+    private double _displayedValue;
 
     public OptimizationVariableSliderWindow(IPrescriptionService prescription)
     {
@@ -76,7 +77,6 @@ public sealed class OptimizationVariableSliderWindow : Window
         {
             if (_variablePicker.SelectedItem is VariableChoice choice)
             {
-                _slider.Value = choice.InitialValue;
                 ApplyValue(choice.InitialValue);
             }
         };
@@ -134,13 +134,20 @@ public sealed class OptimizationVariableSliderWindow : Window
         _loading = true;
         try
         {
-            _slider.Minimum = choice.Minimum;
-            _slider.Maximum = choice.Maximum;
-            _slider.TickFrequency = Math.Max(1e-6, (choice.Maximum - choice.Minimum) / 200);
-            _slider.Value = CurrentValue(choice);
+            var current = CurrentValue(choice);
+            var minimum = Math.Min(choice.Minimum, current);
+            var maximum = Math.Max(choice.Maximum, current);
+            // Avalonia coerces Value whenever a bound changes. Install both bounds before
+            // restoring the exact prescription value, even when switching across zero.
+            if (minimum > _slider.Maximum) _slider.Maximum = maximum;
+            _slider.Minimum = minimum;
+            _slider.Maximum = maximum;
+            _slider.TickFrequency = (maximum - minimum) / 200;
+            _slider.Value = current;
+            _displayedValue = current;
             _statusText.Text =
-                $"范围：{NumericDisplayFormatter.Format(choice.Minimum)} ～ " +
-                $"{NumericDisplayFormatter.Format(choice.Maximum)}";
+                $"范围：{NumericDisplayFormatter.Format(minimum)} ～ " +
+                $"{NumericDisplayFormatter.Format(maximum)}";
             UpdateValueText();
         }
         finally
@@ -156,11 +163,32 @@ public sealed class OptimizationVariableSliderWindow : Window
             return;
         }
 
-        var surface = _prescription.GetSurfaces()
-            .First(item => item.Number == choice.SurfaceNumber);
-        _prescription.UpdateSurface(choice.Kind == OptimizationVariableKind.Radius
-            ? surface with { Radius = value }
-            : surface with { Thickness = value });
+        var surface = _prescription.GetSurfaces().FirstOrDefault(item => item.Number == choice.SurfaceNumber);
+        if (surface is null || !double.IsFinite(value)) return;
+        var radius = choice.Kind == OptimizationVariableKind.Radius;
+        var current = radius ? surface.Radius : surface.Thickness;
+        if (current != _displayedValue)
+        {
+            LoadSelectedVariable();
+            return;
+        }
+        // Opening the dialog or pressing Apply/Reset without a change must not create
+        // undo history, break configuration links or refit the prescription.
+        if (value != current)
+        {
+            try
+            {
+                _prescription.UpdateSurface(radius ? surface with { Radius = value } : surface with { Thickness = value });
+            }
+            catch (Exception error) when (error is InvalidOperationException or ArgumentException or NotSupportedException)
+            {
+                LoadSelectedVariable();
+                _statusText.Text = UiLocalization.Text(error.Message);
+                return;
+            }
+        }
+        LoadSelectedVariable();
+        if (current == value || _displayedValue != value) return;
         _statusText.Text =
             $"{choice.DisplayName} 已更新为 {NumericDisplayFormatter.Format(value)} mm。";
         UpdateValueText();
@@ -180,7 +208,7 @@ public sealed class OptimizationVariableSliderWindow : Window
         _valueText.Text = $"{NumericDisplayFormatter.Format(_slider.Value)} mm";
     }
 
-    private static IReadOnlyList<VariableChoice> BuildChoices(
+    internal static IReadOnlyList<VariableChoice> BuildChoices(
         IReadOnlyList<SurfaceRowDto> surfaces)
     {
         if (surfaces.Count < 3)
@@ -193,28 +221,31 @@ public sealed class OptimizationVariableSliderWindow : Window
         foreach (var surface in surfaces.Where(surface =>
                      surface.Number > 0 && surface.Number < lastSurfaceNumber))
         {
-            if (double.IsFinite(surface.Radius))
+            if (double.IsFinite(surface.Radius) && surface.RadiusSolve?.Kind != RadiusSolveKind.Pickup)
             {
                 var span = Math.Max(5, Math.Abs(surface.Radius) * 0.5);
+                var limit = Math.Abs(surface.Radius) > 1_000_000 ? double.MaxValue : 1_000_000;
                 choices.Add(new VariableChoice(
                     surface.Number,
                     OptimizationVariableKind.Radius,
                     $"面 {surface.Number} 半径",
                     surface.Radius,
-                    Math.Max(-1_000_000, surface.Radius - span),
-                    Math.Min(1_000_000, surface.Radius + span)));
+                    Math.Max(-limit, surface.Radius - span),
+                    Math.Min(limit, surface.Radius + span)));
             }
 
-            if (double.IsFinite(surface.Thickness))
+            if (double.IsFinite(surface.Thickness) && surface.ThicknessSolve?.Kind != ThicknessSolveKind.Pickup)
             {
-                var span = Math.Max(2, Math.Abs(surface.Thickness));
+                var thickness = surface.Thickness;
+                var extent = Math.Clamp(Math.Abs(thickness) * 2, 2,
+                    Math.Abs(thickness) > 1_000_000 ? double.MaxValue : 1_000_000);
                 choices.Add(new VariableChoice(
                     surface.Number,
                     OptimizationVariableKind.Thickness,
                     $"面 {surface.Number} 厚度",
                     surface.Thickness,
-                    Math.Max(0.001, surface.Thickness - span),
-                    Math.Min(1_000_000, surface.Thickness + span)));
+                    thickness > 0 ? Math.Min(0.001, thickness) : -extent,
+                    thickness < 0 ? Math.Max(-0.001, thickness) : extent));
             }
         }
 
@@ -248,7 +279,7 @@ public sealed class OptimizationVariableSliderWindow : Window
         return control;
     }
 
-    private sealed record VariableChoice(
+    internal sealed record VariableChoice(
         int SurfaceNumber,
         OptimizationVariableKind Kind,
         string DisplayName,

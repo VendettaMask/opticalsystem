@@ -188,7 +188,7 @@ internal sealed partial class MaterialCatalogService : IMaterialCatalogService
             glass.ZemaxData?.Comment ?? string.Empty,
             glass.ZemaxData?.ExcludeSubstitution ?? false,
             glass.ZemaxData?.MeltFrequency ?? 0,
-            glass.ZemaxData?.ThermalExpansionLow,
+            glass.ExpansionPpmPerK,
             glass.ZemaxData?.ThermalExpansionHigh,
             glass.ZemaxData?.Density,
             glass.ZemaxData?.RelativePartialDispersionDeviation,

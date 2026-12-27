@@ -7,7 +7,7 @@ namespace OpticalSystemDesign.Core.Services;
 
 public static partial class SurfaceShapeParameters
 {
-    public static bool IsAdditionalVariableName(string? key) => key is "r0" or "r1" or "b0" or "t0" or "t1" or "f0" or "f1" or "f2" or "f3" or "f4"
+    public static bool IsAdditionalVariableName(string? key) => key is "u0" or "r0" or "r1" or "b0" or "t0" or "t1" or "f0" or "f1" or "f2" or "f3" or "f4"
         || key is { Length: > 1 } && key[0] is 'p' or 's'
         && int.TryParse(key.AsSpan(1), out var index) && index is >= 0 and < 60 && key == $"{key[0]}{index}";
 
@@ -15,6 +15,7 @@ public static partial class SurfaceShapeParameters
     {
         if (surface.Placement?.Break is not null) foreach (var key in Names('f', 5)) yield return key;
         if (surface.Geometry is TiltedPlaneGeometry) { yield return "t0"; yield return "t1"; }
+        if (surface.Geometry is NormalizedPolynomialGeometry) yield return "u0";
         if (surface.Geometry is not ConcentricZoneGeometry) yield break;
         yield return "r0"; yield return "r1"; yield return "b0";
         if (surface.InteractionModel is not DiffractivePhaseInteractionModel { Profile: DualZoneRadialPhaseProfile phase }) yield break;
@@ -29,6 +30,7 @@ public static partial class SurfaceShapeParameters
             var frame = surface.Placement!.Break!;
             return key switch { "f0" => frame.X, "f1" => frame.Y, "f2" => frame.TiltX, "f3" => frame.TiltY, _ => frame.TiltZ };
         }
+        if (surface.Geometry is NormalizedPolynomialGeometry polynomial) return polynomial.NormalizationRadius;
         if (surface.Geometry is TiltedPlaneGeometry tilted) return key == "t0" ? tilted.TangentX : tilted.TangentY;
         var zones = (ConcentricZoneGeometry)surface.Geometry;
         if (key == "r0") return zones.Outer.Base.Radius;
@@ -41,6 +43,12 @@ public static partial class SurfaceShapeParameters
     private static void WriteAdditional(OpticalSurface surface, string key, double value)
     {
         _ = ReadAdditional(surface, key);
+        if (surface.Geometry is NormalizedPolynomialGeometry polynomial && key == "u0")
+        {
+            surface.Geometry = new NormalizedPolynomialGeometry(surface.Radius, surface.Conic, value,
+                polynomial.Basis, polynomial.TermCount, polynomial.Coefficients);
+            return;
+        }
         if (key[0] == 'f')
         {
             var frame = surface.Placement!.Break!;
@@ -84,6 +92,7 @@ public static partial class SurfaceShapeParameters
 
     private static (bool ExtraData, int Number) AdditionalNativeField(string key) => key switch
     {
+        "u0" => (true, 2),
         "r0" => (false, 1),
         "r1" => (false, 2),
         "b0" => (false, 3),
@@ -95,6 +104,7 @@ public static partial class SurfaceShapeParameters
 
     private static string AdditionalLabel(string key) => key switch
     {
+        "u0" => "Normalization radius",
         "r0" => "Outer zone radius",
         "r1" => "Outer zone conic",
         "b0" => "Zone boundary radius",

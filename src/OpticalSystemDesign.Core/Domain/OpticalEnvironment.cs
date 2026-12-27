@@ -1,3 +1,5 @@
+using OpticalSystemDesign.Core.Materials;
+
 namespace OpticalSystemDesign.Core.Domain;
 
 public sealed class OpticalEnvironment : NotifyObject
@@ -15,14 +17,25 @@ public sealed class OpticalEnvironment : NotifyObject
     public double TemperatureCelsius
     {
         get => _temperatureCelsius;
-        set => SetProperty(ref _temperatureCelsius, double.IsFinite(value) ? value : 20.0);
+        set
+        {
+            if (!IsValidTemperature(value)) throw new ArgumentOutOfRangeException(nameof(TemperatureCelsius));
+            SetProperty(ref _temperatureCelsius, value);
+        }
     }
 
     public double PressureAtmospheres
     {
         get => _pressureAtmospheres;
-        set => SetProperty(
-            ref _pressureAtmospheres,
-            double.IsFinite(value) && value > 0 ? value : 1.0);
+        set
+        {
+            if (!double.IsFinite(value) || value < 0) throw new ArgumentOutOfRangeException(nameof(PressureAtmospheres));
+            SetProperty(ref _pressureAtmospheres, value);
+        }
     }
+
+    public static bool IsValidTemperature(double celsius) =>
+        double.IsFinite(celsius) && IndexEnvironment.AirTemperatureFactor(celsius) > 0;
+
+    internal IndexEnvironment IndexData => new(MatchRefractiveIndexData, TemperatureCelsius, PressureAtmospheres);
 }

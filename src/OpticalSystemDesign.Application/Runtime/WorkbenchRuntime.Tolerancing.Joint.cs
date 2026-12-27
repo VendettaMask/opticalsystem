@@ -171,6 +171,7 @@ public partial class WorkbenchRuntime
             IReadOnlyDictionary<int, Optic> optics)
         {
             var joint = new Tolerancing { CompensationOptimizer = configurations[0].Study.CompensationOptimizer };
+            foreach (var config in configurations) joint.IncludePrescriptionSolves(config.Study);
             CombineObjectives(joint, configurations.Select(config => (config.Number, config.Study)).ToArray(), _mtf);
 
             foreach (var definition in _request.AdditionalCompensators ?? [])

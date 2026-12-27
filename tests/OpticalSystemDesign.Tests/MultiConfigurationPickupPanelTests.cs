@@ -19,6 +19,62 @@ public sealed class MultiConfigurationPickupPanelTests
     public static AppBuilder BuildAvaloniaApp() => MultiConfigurationPanelTests.BuildAvaloniaApp();
 
     [Theory]
+    [InlineData("Light", 680)]
+    [InlineData("Dark", 1050)]
+    public async Task ThermalEditorPreservesInvalidRangeAndCreatesLinkedRows(string theme, int width)
+    {
+        var input = Path.Combine(Path.GetTempPath(), $"thermal-panel-{Guid.NewGuid():N}.zmx");
+        await File.WriteAllTextAsync(input, ThermalConfigurationTests.Fixture("al-base.zmx"));
+        try
+        {
+            using var app = WorkbenchApplication.Create("cooke");
+            await app.Documents.OpenAsync(input);
+            using var session = SafeHeadlessUnitTestSession.StartNew(typeof(MultiConfigurationPickupPanelTests));
+            await session.Dispatch(() =>
+            {
+                ThemeApplicationService.Apply(global::Avalonia.Application.Current!, theme);
+                using var panel = new MultiConfigurationPanel(app.MultiConfiguration, app.Events);
+                var window = new Window { Content = panel, Width = width, Height = 760 };
+                try
+                {
+                    void Tick() { Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
+                    void Click(string name)
+                    {
+                        var button = panel.GetVisualDescendants().OfType<Button>().Single(b => b.Name == name);
+                        Assert.True(button.IsEffectivelyVisible && button.IsEnabled);
+                        button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                        Tick();
+                    }
+                    void Capture(string state)
+                    {
+                        var directory = Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_MCE_CAPTURE_DIR");
+                        if (string.IsNullOrWhiteSpace(directory)) return;
+                        Directory.CreateDirectory(directory);
+                        using var image = window.CaptureRenderedFrame();
+                        Assert.NotNull(image);
+                        image.Save(Path.Combine(directory, $"thermal-{width}-{state}.png"), PngBitmapEncoderOptions.Default);
+                    }
+                    window.Show(); Tick();
+                    Click("ToggleThermalEditor");
+                    var minimum = panel.GetVisualDescendants().OfType<TextBox>().Single(b => b.Name == "ThermalMinimum");
+                    Capture("settings");
+                    minimum.Text = "90"; Click("MakeThermal");
+                    Assert.Empty(app.MultiConfiguration.GetOperandRows());
+                    Assert.Equal("90", minimum.Text);
+                    minimum.Text = "-40"; Tick();
+                    Click("MakeThermal");
+                    Assert.Equal(24, app.MultiConfiguration.GetOperandRows().Count);
+                    Assert.False(minimum.IsEffectivelyVisible);
+                    Assert.Contains(window.GetVisualDescendants().OfType<TextBlock>(), t => t.Text?.EndsWith("  T") == true);
+                    Capture("generated");
+                }
+                finally { window.Close(); }
+            }, CancellationToken.None);
+        }
+        finally { File.Delete(input); }
+    }
+
+    [Theory]
     [InlineData("Light", 1000)]
     [InlineData("Dark", 1000)]
     [InlineData("Light", 680)]

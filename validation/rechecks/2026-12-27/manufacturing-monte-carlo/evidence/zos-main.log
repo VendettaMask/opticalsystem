@@ -1,0 +1,30 @@
+OpticStudio 26.1.0 licensed=True
+Lens 3-1-12-2, TDE=50, LDE=7, fields=4, waves=13
+Before: FNumber, R5=17.447450161295897
+Before gap: MarginalRayHeight, T5=8.46568960611416
+Settings: sampling=3 idx=2 cycles=1 idx=1 runs=12 comp=NONSEQOptimizeAll field=UserDefined output=results.txt
+Run=True err= result=D:\Projects\opticalsystem\artifacts\mfg-monte-carlo-20261227\3-1-12-2\results.txt
+Viewer  files=results.ztd
+Viewer run=True error=
+MC rows=12 cols=50
+values 12x50
+tezi39 12x44
+tezi40 12x44
+tezi41 12x44
+tezi42 12x44
+tezi43 12x44
+Lens 3-1-2000, TDE=50, LDE=7, fields=4, waves=13
+Before: FNumber, R5=17.447450161295897
+Before gap: MarginalRayHeight, T5=8.46568960611416
+Settings: sampling=3 idx=2 cycles=1 idx=1 runs=2000 comp=NONSEQOptimizeAll field=UserDefined output=results.txt
+Run=True err= result=D:\Projects\opticalsystem\artifacts\mfg-monte-carlo-20261227\3-1-2000\results.txt
+Viewer  files=results.ztd
+Viewer run=True error=
+MC rows=2000 cols=50
+values 2000x50
+tezi39 2000x44
+tezi40 2000x44
+tezi41 2000x44
+tezi42 2000x44
+tezi43 2000x44
+*** FRU__delta_init(): Attempt to start when running!

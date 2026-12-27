@@ -48,8 +48,9 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
         Content = "折射率数据与环境匹配",
         IsChecked = true
     };
-    private readonly NumericUpDown _temperatureCelsius = NumberInput(20.0, -273.15, 10_000, 0.1);
-    private readonly NumericUpDown _pressureAtmospheres = NumberInput(1.0, 0.0001, 10_000, 0.1);
+    private readonly NumericUpDown _temperatureCelsius = NumberInput(20.0, -272.48, 10_000, 0.1);
+    private readonly NumericUpDown _pressureAtmospheres = NumberInput(1.0, 0, 10_000, 0.1);
+    private readonly TextBlock _thermalDataNotice = MutedText("", DisplayTypography.RibbonText);
     private readonly ListBox _currentGlassCatalogs = new()
     {
         Height = 130,
@@ -841,7 +842,8 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
                 Form(
                     ("温度 (°C)", _temperatureCelsius),
                     ("压力 (ATM)", _pressureAtmospheres)),
-                MutedText("当前仅保存环境参数，暂不启用温度补偿计算。", DisplayTypography.RibbonText)
+                MutedText("启用后按温度和气压修正相对折射率。0 atm 表示真空。无热拾取时尺寸保持不变。", DisplayTypography.RibbonText),
+                _thermalDataNotice
             }
         };
     }
@@ -996,6 +998,7 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
         _matchRefractiveIndexData.IsChecked = environment.MatchRefractiveIndexData;
         _temperatureCelsius.Value = (decimal)environment.TemperatureCelsius;
         _pressureAtmospheres.Value = (decimal)environment.PressureAtmospheres;
+        UpdateThermalNotice(environment);
         RefreshGlassCatalogs();
         RebuildFieldCards();
         RebuildWavelengthCards();
@@ -1111,6 +1114,17 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
             _matchRefractiveIndexData.IsChecked == true,
             temperature,
             pressure)));
+        UpdateThermalNotice(_prescription.GetEnvironmentSettings());
+    }
+
+    private void UpdateThermalNotice(EnvironmentSettingsDto environment)
+    {
+        _thermalDataNotice.Text = !environment.MatchRefractiveIndexData
+            ? UiLocalization.Text("未启用环境匹配。温度和气压会保存，折射率不作环境修正。")
+            : environment.MaterialsWithoutThermalData.Length > 0
+                ? UiLocalization.Format("以下材料未应用热光系数修正（{0}）。", environment.MaterialsWithoutThermalData)
+                : "";
+        _thermalDataNotice.IsVisible = !string.IsNullOrEmpty(_thermalDataNotice.Text);
     }
 
     private void SetApodizationControls(string kind, double first, double second)

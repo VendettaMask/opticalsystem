@@ -10,9 +10,9 @@ namespace OpticalSystemDesign.App.Laboratories;
 
 internal sealed class NanoSpectrum : NanoDrawing
 {
-    private int? _cursor;
-    internal Action<int>? SelectedWavelength;
-    internal void SetCursor(int? wavelength)
+    private double? _cursor;
+    internal Action<double>? SelectedWavelength;
+    internal void SetCursor(double? wavelength)
     {
         _cursor = wavelength;
         InvalidateVisual();
@@ -21,7 +21,10 @@ internal sealed class NanoSpectrum : NanoDrawing
     private string _placeholder = "";
     internal IReadOnlyList<NanoSpectrumSample> Data { get; private set; } = [];
 
-    internal static string UnresolvedLabel(NanoSpectrumSample sample) => sample.Cutoff != null ? Text("截止未核验") :
+    internal static string UnresolvedLabel(NanoSpectrumSample sample) => sample.OrderReview is { } review
+        ? Text(!review.PowerValid ? "功率校验未通过" : review.OrdersStable ? "分解方法差异超限" : "阶数差异超限") :
+        sample.RcwaPowerInvalid ? Text("功率校验未通过") :
+        sample.Cutoff != null || sample.RcwaCutoffUnresolved ? Text("截止未核验") :
         sample.MeshReview is { TimeStable: true, Consistent: false } ? Text("网格差异超限") : Text("未收敛");
 
     internal void ShowSpectrum(IReadOnlyList<NanoSpectrumSample> samples, double wavelength, string placeholder)
@@ -29,7 +32,7 @@ internal sealed class NanoSpectrum : NanoDrawing
         Data = samples;
         _placeholder = placeholder;
         _cursor = samples.Count > 0 && wavelength >= samples[0].Wavelength && wavelength <= samples[^1].Wavelength
-            ? (int)Math.Round(wavelength) : null;
+            ? samples.MinBy(s => Math.Abs(s.Wavelength - wavelength))!.Wavelength : null;
         _readout = false;
         InvalidateVisual();
     }
@@ -58,17 +61,17 @@ internal sealed class NanoSpectrum : NanoDrawing
         bool legend = w > 325 && h >= 115;
         double top = legend ? 32 : 17;
         var plot = new Rect(57, top, w - 82, h - top - (h >= 142 ? 60 : 23));
-        int start = Data[0].Wavelength, span = Data[^1].Wavelength - start;
-        double X(int nm) => span == 0 ? plot.Center.X : plot.X + plot.Width * (nm - start) / span;
+        double start = Data[0].Wavelength, span = Data[^1].Wavelength - start;
+        double X(double nm) => span == 0 ? plot.Center.X : plot.X + plot.Width * (nm - start) / span;
         double Y(double v) => plot.Bottom - v * plot.Height;
         var grid = new Pen(ThemeBrush(ThemeResourceBindings.PlotGrid), .8);
         var blue = new Pen(Ink(DarkPlot ? "#67BFFF" : "#0751F0"), 2.4);
         var orange = new Pen(Ink(DarkPlot ? "#FFA34E" : "#F67A0F"), 2.3);
         var axis = new Pen(ThemeBrush(ThemeResourceBindings.PlotAxis), 1.2);
-        int ticks = Math.Min(w > 400 ? 6 : 3, span);
+        int ticks = Math.Min(Math.Clamp((int)(plot.Width / (span < Data.Count - 1 ? 72 : 48)), 1, 6), Data.Count - 1);
         for (int i = 0; i <= ticks; i++)
         {
-            int nm = start + (int)Math.Round((double)i * span / Math.Max(1, ticks));
+            double nm = Data[(int)Math.Round((double)i * (Data.Count - 1) / Math.Max(1, ticks))].Wavelength;
             dc.DrawLine(grid, new(X(nm), plot.Y), new(X(nm), plot.Bottom));
             Write(dc, nm.ToString(), X(nm), plot.Bottom + 16, 13, .5);
         }
@@ -81,7 +84,7 @@ internal sealed class NanoSpectrum : NanoDrawing
         }
         dc.DrawLine(axis, plot.TopLeft, plot.BottomLeft);
         dc.DrawLine(axis, plot.BottomLeft, plot.BottomRight);
-        if (_cursor is int selected)
+        if (_cursor is double selected)
             dc.DrawLine(new Pen(Foreground, 1, DashStyle.DashDot), new(X(selected), plot.Y), new(X(selected), plot.Bottom));
         foreach (var pair in new[] { (blue, true), (orange, false) })
         {
@@ -127,9 +130,9 @@ internal sealed class NanoSpectrum : NanoDrawing
                 Write(dc, Text(i == 0 ? "透射率" : "反射率"), x + 29, 13, 13);
             }
         }
-        if (_readout && _cursor is int nmReadout)
+        if (_readout && _cursor is double nmReadout)
         {
-            var p = Data[nmReadout - start];
+            var p = Data.First(s => s.Wavelength == nmReadout);
             bool checkedPoint = p.Cutoff?.Verified == true;
             var box = new Rect(plot.X + 6, plot.Y + 4, checkedPoint ? 292 : 234, 23);
             dc.DrawRectangle(Background, grid, box);

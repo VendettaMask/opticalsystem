@@ -47,7 +47,7 @@ public partial class WorkbenchRuntime
         if (wavelength && _multiConfiguration.OperandRows.Where(row => row.Kind == MultiConfigurationOperandKind.PrimaryWavelength)
             .Any(row => _multiConfiguration.Configurations.Any(optic => row.Read(optic) >= oneBasedTarget)))
             throw new InvalidOperationException("Remove PRWV before deleting a wavelength referenced by the primary-wavelength operand.");
-        if (_multiConfiguration.OperandRows.Any(row => row.IsSystemParameter && !row.IsGlobalParameter && !row.IsSurfaceDrawing && row.SurfaceNumber >= oneBasedTarget
+        if (_multiConfiguration.OperandRows.Any(row => row.IsSystemParameter && !row.IsGlobalParameter && !row.IsSurfaceDrawing && !row.IsMountDimension && row.SurfaceNumber >= oneBasedTarget
             && (row.Kind is MultiConfigurationOperandKind.Wavelength or MultiConfigurationOperandKind.WavelengthWeight) == wavelength))
             throw new InvalidOperationException("删除会改变多配置操作数引用的编号，请先移除相关行。");
     }
@@ -89,11 +89,15 @@ public partial class WorkbenchRuntime
 
     public IReadOnlyList<MultiConfigurationPickup> GetMultiConfigurationPickups() => _multiConfiguration.OperandPickups.ToArray();
 
+    public bool IsThermalThicknessTarget(int surface) => _multiConfiguration.OperandPickups.Any(p =>
+        p.Thermal && p.ConfigurationIndex == _activeConfigurationIndex && p.Operand.SurfaceNumber == surface
+        && p.Operand.Kind == MultiConfigurationOperandKind.Thickness);
+
     public bool IsMultiConfigurationPickupTarget(int surface, string property) =>
         _multiConfiguration.IsOperandPickupTarget(_activeConfigurationIndex, surface, property);
 
-    public void SetMultiConfigurationOperandPickup(int row, int configuration, int sourceRow, int sourceConfiguration, double scale, double offset) =>
-        MutateConfigurationOperands(candidate => candidate.SetOperandPickup(row, configuration, sourceRow, sourceConfiguration, scale, offset));
+    public void SetMultiConfigurationOperandPickup(int row, int configuration, int sourceRow, int sourceConfiguration, double scale, double offset, bool thermal = false) =>
+        MutateConfigurationOperands(candidate => candidate.SetOperandPickup(row, configuration, sourceRow, sourceConfiguration, scale, offset, thermal));
 
     public void ClearMultiConfigurationOperandPickup(int row, int configuration) =>
         MutateConfigurationOperands(candidate => candidate.ClearOperandPickup(row, configuration));
@@ -191,6 +195,19 @@ public partial class WorkbenchRuntime
                     ? NumericDisplayFormatter.Format(optic.Paraxial.EstimateEffectiveFocalLength())
                     : "不可计算"))
             .ToArray();
+    }
+
+    public void MakeThermal(int count, double minimum, double maximum, bool retainExisting, bool sortBySurface)
+    {
+        SyncActiveConfigurationFromCurrent();
+        var candidate = _multiConfiguration.MakeThermal(count, minimum, maximum, retainExisting, sortBySurface, _activeConfigurationIndex);
+        CaptureCurrentState();
+        _multiConfiguration = candidate;
+        if (!retainExisting) _activeConfigurationIndex = 0;
+        CurrentOptic = candidate.Configurations[_activeConfigurationIndex].Clone();
+        SetStatus("热结构已创建。");
+        SurfaceDataChanged?.Invoke(this, EventArgs.Empty);
+        OpticChanged?.Invoke(this, EventArgs.Empty);
     }
 
     public int AddMultiConfiguration()

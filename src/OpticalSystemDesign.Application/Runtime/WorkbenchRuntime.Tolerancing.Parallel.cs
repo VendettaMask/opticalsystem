@@ -22,6 +22,9 @@ public partial class WorkbenchRuntime
         IReadOnlyList<MeritOperandDefinition>? meritDefinitions = null)
     {
         var tolerancing = optic.CreateTolerancing();
+        tolerancing.BindPrescriptionSolves(optic, operands
+            .Where(row => row.Enabled && row.Kind == ToleranceOperandKind.Compensator)
+            .Select(row => row.SurfaceNumber));
         ConfigureToleranceCriterionWorker(optic, tolerancing, criterion, mtfSettings, meritDefinitions);
         ConfigureAdditionalCompensators(optic, tolerancing, algorithm, additionalCompensators);
         foreach (var operand in operands.Where(item => item.Enabled))
@@ -29,6 +32,20 @@ public partial class WorkbenchRuntime
             if (operand.Kind == ToleranceOperandKind.Compensator)
             {
                 tolerancing.AddCompensator(CreateToleranceVariableWorker(optic, operand), ImageCompensationStage(additionalCompensators));
+            }
+            else if (operand.Kind is ToleranceOperandKind.ElementDecenterX or ToleranceOperandKind.ElementDecenterY
+                or ToleranceOperandKind.ElementTiltX or ToleranceOperandKind.ElementTiltY)
+            {
+                var axis = operand.Kind switch
+                {
+                    ToleranceOperandKind.ElementDecenterX => ElementAlignmentAxis.DecenterX,
+                    ToleranceOperandKind.ElementDecenterY => ElementAlignmentAxis.DecenterY,
+                    ToleranceOperandKind.ElementTiltX => ElementAlignmentAxis.TiltX,
+                    _ => ElementAlignmentAxis.TiltY
+                };
+                tolerancing.AddPerturbation(new ElementAlignmentPerturbation(ToleranceOperandName(operand),
+                    operand.SurfaceNumber, operand.EndSurfaceNumber, axis, operand.Minimum, operand.Maximum,
+                    operand.Distribution == ToleranceDistribution.Normal));
             }
             else if (operand.Kind is ToleranceOperandKind.FringePower or ToleranceOperandKind.FringeIrregularity)
             {
@@ -74,6 +91,8 @@ public partial class WorkbenchRuntime
         IReadOnlyList<MeritOperandDefinition>? meritDefinitions = null)
     {
         var tolerancing = optic.CreateTolerancing();
+        tolerancing.BindPrescriptionSolves(optic, compensationIterations > 0 && optic.SurfaceGroup.Items.Count > 1
+            ? [optic.SurfaceGroup.Items[^2].Number] : []);
         ConfigureToleranceCriterionWorker(optic, tolerancing, criterion, mtfSettings, meritDefinitions);
         ConfigureAdditionalCompensators(optic, tolerancing, algorithm, additionalCompensators);
         var target = FindSurface(optic, surfaceNumber);
@@ -167,9 +186,7 @@ public partial class WorkbenchRuntime
                 settings.Frequency, settings.Sampling, settings.Wave).Configure(tolerancing, settings.SeparateFields);
             return;
         }
-        var definitions = (criterion == ToleranceCriterion.RmsWavefront
-                ? MeritFunctionCatalog.CreateDefaultRmsWavefront(optic)
-                : MeritFunctionCatalog.CreateDefaultRmsSpot(optic))
+        var definitions = MeritFunctionCatalog.CreateToleranceRms(optic, criterion == ToleranceCriterion.RmsWavefront)
             .Where(definition => definition.Enabled && Math.Abs(definition.Weight) > 0)
             .ToArray();
         foreach (var definition in definitions)
@@ -234,11 +251,6 @@ public partial class WorkbenchRuntime
                 operand,
                 coordinate => coordinate.RotationYDegrees,
                 (coordinate, value) => coordinate with { RotationYDegrees = value }),
-            ToleranceOperandKind.ElementDecenterX
-                or ToleranceOperandKind.ElementDecenterY
-                or ToleranceOperandKind.ElementTiltX
-                or ToleranceOperandKind.ElementTiltY =>
-                ElementCoordinateVariable(optic, operand),
             ToleranceOperandKind.AsphereCoefficient =>
                 AsphereCoefficientVariable(optic, operand),
             ToleranceOperandKind.RefractiveIndex => GlassVariable(optic, operand, useAbbeNumber: false),
@@ -247,7 +259,7 @@ public partial class WorkbenchRuntime
         };
     }
 
-    private IOptimizationVariable ThicknessVariable(
+    internal static IOptimizationVariable ThicknessVariable(
         Optic optic,
         ToleranceOperandDto operand,
         double minimum,
@@ -255,7 +267,17 @@ public partial class WorkbenchRuntime
         new DelegateVariable(
             ToleranceOperandName(operand),
             () => FindSurface(optic, operand.SurfaceNumber).Thickness,
-            value => SetToleranceThickness(optic, operand.SurfaceNumber, value),
+            value =>
+            {
+                var delta = value - FindSurface(optic, operand.SurfaceNumber).Thickness;
+                SetToleranceThickness(optic, operand.SurfaceNumber, value);
+                if (operand.Kind == ToleranceOperandKind.Thickness && operand.EndSurfaceNumber >= 0
+                    && operand.EndSurfaceNumber != operand.SurfaceNumber)
+                {
+                    var adjust = FindSurface(optic, operand.EndSurfaceNumber);
+                    SetToleranceThickness(optic, adjust.Number, adjust.Thickness - delta);
+                }
+            },
             minimum,
             maximum,
             Math.Max(1e-8, ToleranceStep(operand)));
@@ -285,13 +307,13 @@ public partial class WorkbenchRuntime
             ToleranceOperandName(operand),
             () =>
             {
-                var data = GlassData(FindSurface(optic, operand.SurfaceNumber));
+                var data = ToleranceGlass.Describe(FindSurface(optic, operand.SurfaceNumber).MaterialAfter);
                 return useAbbeNumber ? data.Vd : data.Nd;
             },
             value =>
             {
                 var target = FindSurface(optic, operand.SurfaceNumber);
-                var data = GlassData(target);
+                var data = ToleranceGlass.Describe(target.MaterialAfter);
                 SetToleranceGlass(optic, target, useAbbeNumber ? data.Nd : value, useAbbeNumber ? Math.Max(0.1, value) : data.Vd);
             },
             useAbbeNumber ? 0.1 : 1,
@@ -302,30 +324,14 @@ public partial class WorkbenchRuntime
         optic.SurfaceGroup.Items.FirstOrDefault(surface => surface.Number == surfaceNumber)
         ?? throw new ArgumentOutOfRangeException(nameof(surfaceNumber));
 
-    private static void SetToleranceThickness(Optic optic, int surfaceNumber, double value)
-    {
-        var surface = FindSurface(optic, surfaceNumber);
-        var previous = surface.Thickness;
-        if (value == previous) return;
-        surface.Thickness = value;
-        var delta = surfaceNumber == 0
-            ? (double.IsPositiveInfinity(value) ? 0 : value) - (double.IsPositiveInfinity(previous) ? 0 : previous)
-            : value - previous;
-        // An axial gap moves later surfaces without resetting any manufactured or adjusted pose.
-        foreach (var later in optic.SurfaceGroup.Items.Skip(surfaceNumber + 1))
-        {
-            var coordinate = later.CoordinateSystem;
-            later.CoordinateSystem = coordinate with { Origin = coordinate.Origin with { Z = coordinate.Origin.Z + delta } };
-        }
-    }
+    private static void SetToleranceThickness(Optic optic, int surfaceNumber, double value) =>
+        optic.SurfaceGroup.SetAxialGap(surfaceNumber, value);
 
     private static void SetToleranceGlass(Optic optic, OpticalSurface surface, double nd, double vd)
     {
-        var material = new AbbeMaterial(
-            $"{surface.Material}-TOL",
-            nd,
-            vd,
-            surface.MaterialAfter.PropagationModel);
+        var material = ToleranceGlass.WithParameters(surface.MaterialAfter, nd, vd,
+            optic.Wavelengths.All(w => w.Nanometers is >= 300 and <= 2500));
+        if (ReferenceEquals(material, surface.MaterialAfter)) return;
         surface.MaterialAfter = material;
         var index = optic.SurfaceGroup.Items.IndexOf(surface);
         if (index >= 0 && index + 1 < optic.SurfaceGroup.Items.Count)

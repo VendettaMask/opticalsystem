@@ -9,7 +9,7 @@ public static class ReasonableGlassMetrics
     public static IReadOnlyList<GlassMapCoordinates> CatalogCoordinates(MaterialRegistry registry) =>
         registry.PreferredCatalogGlasses().Select(Coordinates).Where(value => value is not null).Cast<GlassMapCoordinates>().ToArray();
 
-    private static GlassMapCoordinates? Coordinates(CatalogGlassMaterial glass)
+    public static GlassMapCoordinates? Coordinates(CatalogGlassMaterial glass)
     {
         var nominal = glass.ZemaxData;
         var constants = CatalogGlassConstants.Calculate(glass);

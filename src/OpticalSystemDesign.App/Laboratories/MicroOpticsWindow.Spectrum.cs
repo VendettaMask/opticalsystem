@@ -10,17 +10,37 @@ internal sealed partial class MicroOpticsWindow
     private CancellationTokenSource? _spectrumCancellation;
     private Button _stopSpectrum = null!;
     private Button _fdtdButton = null!, _rcwaButton = null!;
+    private static string S4FormName(NanoS4Form form) => form switch
+    {
+        NanoS4Form.Closed => Text("闭式直接法"),
+        NanoS4Form.Normal => Text("闭式 · 法向"),
+        NanoS4Form.Vector => Text("闭式 · 矢量"),
+        NanoS4Form.Jones => Text("闭式 · Jones"),
+        NanoS4Form.Fft => "FFT",
+        NanoS4Form.FftNormal => Text("FFT · 法向"),
+        NanoS4Form.FftVector => Text("FFT · 矢量"),
+        NanoS4Form.FftJones => "FFT · Jones",
+        NanoS4Form.Subpixel => Text("亚像素平滑"),
+        NanoS4Form.Experimental => Text("实验 FMM"),
+        _ => throw new ArgumentOutOfRangeException(nameof(form))
+    };
+
+    private string RcwaLabel => _scene.Precision?.CircularNormals == true ? Text("RCWA 圆柱法向分解") :
+        _scene.S4 is { } options ? $"RCWA · {S4FormName(options.Form)}" + (options.Lanczos ? " · Lanczos" : "") +
+            (options.Circular ? " · " + Text("圆形傅里叶截断") : "") : "RCWA";
+    private string RcwaOrder(int m) => _scene.RcwaOptions.Circular ? $"M={m}" : $"±{m}";
     private string SolverLabel
     {
         get
         {
-            if (_scene.Solver == NanoSolver.Rcwa) return $"RCWA ±{_scene.FourierOrder}";
+            if (_scene.Solver == NanoSolver.Rcwa)
+                return $"{RcwaLabel} {RcwaOrder(_scene.Precision?.HighestOrder ?? _scene.FourierOrder)}";
             try
             {
                 var mesh = NanoSpectrumSolver.PlanMesh(_scene);
                 string mode = _scene.AutoMesh ? Text("自动细化网格") : Text("网格间距");
                 string step = mesh.CoarseStep is double coarse ? $"{coarse:G5} → {mesh.Step:G5}" : $"{mesh.Step:G5}";
-                string method = _scene.BlochBand == null ? "FDTD" : "Bloch FDTD";
+                string method = _scene.BlochBand == null && _scene.Precision == null ? "FDTD" : "Bloch FDTD";
                 return $"{method} · {mode} Z {step} nm · {_scene.TimeWindowFs:G5} fs" +
                     (_scene.SubpixelInterfaces ? " · " + Text("亚网格材料边界") : "") +
                     (mesh.Limited ? " · " + Text("受计算量限制，未达到目标间距。") : "");
@@ -28,7 +48,9 @@ internal sealed partial class MicroOpticsWindow
             catch (InvalidDataException) { return "FDTD"; } // The calculation reports the full diagnostic.
         }
     }
-    private string ModeLabel => _scene.Solver == NanoSolver.Fdtd && _scene.BlochBand is { } band
+    private string ModeLabel => _scene.Precision is { } local
+        ? $"{SolverLabel} · {Text("局部精度核验")} · θ {_scene.IncidenceDegrees:G6}°  φ {_scene.AzimuthDegrees:G6}° · {local.FirstNm}–{local.LastNm} nm · Δλ {local.StepNm} nm"
+        : _scene.Solver == NanoSolver.Fdtd && _scene.BlochBand is { } band
         ? $"{SolverLabel} · θ {_scene.IncidenceDegrees:G6}°  φ {_scene.AzimuthDegrees:G6}° · {band.FirstNm}–{band.LastNm} nm"
         : SolverLabel + " · " + (_scene.IncidenceDegrees == 0
         ? Text("XY 周期 · 正入射 · 450–750 nm")
@@ -104,10 +126,10 @@ internal sealed partial class MicroOpticsWindow
             var progress = new Progress<NanoProgress>(p =>
             {
                 if (!Current() || _inGrating || cancellation.IsCancellationRequested) return;
-                int percent = 100 * p.Completed / p.Total;
+                int percent = (int)(100L * p.Completed / p.Total);
                 if (percent <= last) return;
                 last = percent;
-                string detail = p.Wavelength is int nm
+                string detail = p.FourierOrder is int order ? $"  ·  {p.Wavelength} nm  ·  RCWA {RcwaOrder(order)}" : p.Wavelength is double nm
                     ? $"  ·  {nm} nm  ·  {(p.IsS ? "s" : "p")}  ·  {p.ElapsedFs:F0} fs" : "";
                 _message.Text = $"{Text("正在计算光谱…")}  {percent}%{detail}";
             });
@@ -142,17 +164,31 @@ internal sealed partial class MicroOpticsWindow
     private static bool IsPulseColumn(string? key) => key is "Method" or "PulseT" or "PulseR" or "PulseCheck";
     private static bool IsMeshColumn(string? key) => key is "CoarseT" or "CoarseR" or "PowerChange" or "MeshCheck";
     private static bool IsPolarizedMeshColumn(string? key) => key is "PPowerChange" or "SPowerChange";
+    private static bool IsDirectColumn(string? key) => key is "DirectT" or "DirectR" or "DirectChange";
+    private static bool IsOrderColumn(string? key) => IsDirectColumn(key) ||
+        key is "OrderP" or "OrderS" or "LowT" or "MiddleT" or "HighT" or "LowR" or "MiddleR" or "HighR";
 
-    private static string SpectrumStatus(NanoSpectrumSample[] samples)
+    private string SpectrumStatus(NanoSpectrumSample[] samples)
     {
+        if (samples.FirstOrDefault(s => s.OrderReview != null)?.OrderReview is { } order)
+            return string.Format(Text("RCWA {0}、{1}、{2} 阶，通过 {3}/{4} 点。原值见数据表。"),
+                RcwaOrder(order.LowOrder), RcwaOrder(order.MiddleOrder), RcwaOrder(order.HighOrder),
+                samples.Count(s => s.Resolved), samples.Length);
         if (samples.FirstOrDefault()?.MeshReview is { } mesh)
         {
             int verified = samples.Count(s => s.MeshReview!.Consistent && s.Cutoff == null);
             int cutoff = samples.Count(s => s.Cutoff != null);
             var message = string.Format(Text("双网格 {0} → {1} nm，通过 {2}/{3} 点。详情见数据表。"),
                 mesh.CoarseStepNm.ToString("G5"), mesh.FineStepNm.ToString("G5"), verified, samples.Length - cutoff);
-            return cutoff == 0 ? message : message + " " + Text("截止点另行核验，计算方法见表。");
+            if (cutoff == 0) return message;
+            if (samples.All(s => s.Cutoff?.Verified != true))
+                return (cutoff == samples.Length ? "" : message + " ") +
+                    Text("截止附近未能核验，相关波长留空。原始 FDTD 功率见数据表。");
+            return message + " " + Text("截止点另行核验，计算方法见表。");
         }
+        if (samples.Any(s => s.RcwaCutoffUnresolved))
+            return Text("RCWA 截止点未能核验，相关波长留空。");
+        if (samples.Any(s => s.RcwaPowerInvalid)) return Text("RCWA 功率校验未通过的波长留空。");
         bool complete = samples.All(s => s.Resolved);
         if (samples.Any(s => s.Cutoff?.VerifiedFourierOrder != null))
             return "二维截止点采用多阶 RCWA 核验，未通过的点留空。原始 FDTD 功率见数据表。";
@@ -172,12 +208,17 @@ internal sealed partial class MicroOpticsWindow
         _spectrum.ShowSpectrum(samples, _scene.Wavelength, status);
         _expandedSpectrum.ShowSpectrum(samples, _scene.Wavelength, status);
         bool mesh = samples.Any(s => s.MeshReview != null);
-        bool bloch = _scene.Solver == NanoSolver.Fdtd && _scene.BlochBand != null;
+        var firstReview = samples.FirstOrDefault(s => s.OrderReview != null)?.OrderReview;
+        bool orders = firstReview != null;
+        bool rcwaGap = samples.Any(s => s.RcwaCutoffUnresolved || s.RcwaPowerInvalid);
+        bool bloch = _scene.Solver == NanoSolver.Fdtd && (_scene.BlochBand != null || _scene.Precision != null);
         bool reviewed = mesh || samples.Any(s => s.Cutoff != null || (bloch && !s.Resolved));
         foreach (var column in _previewTable.Columns.OfType<DataGridTextColumn>())
             if (column.Binding is Avalonia.Data.Binding binding)
             {
-                if (IsPulseColumn(binding.Path)) column.IsVisible = reviewed;
+                if (IsPulseColumn(binding.Path)) column.IsVisible = reviewed || ((orders || rcwaGap) && binding.Path == "Method");
+                if (IsOrderColumn(binding.Path))
+                    column.IsVisible = orders && (!IsDirectColumn(binding.Path) || firstReview?.Direct != null);
                 if (IsMeshColumn(binding.Path)) column.IsVisible = mesh;
                 if (IsPolarizedMeshColumn(binding.Path)) column.IsVisible = mesh && bloch;
                 if (binding.Path?.StartsWith("BlochReview.", StringComparison.Ordinal) == true)
@@ -185,12 +226,13 @@ internal sealed partial class MicroOpticsWindow
                 if (binding.Path?.StartsWith("Polarized.", StringComparison.Ordinal) == true)
                     column.IsVisible = samples.Any(s => s.Polarized != null);
             }
-        _previewTable.ItemsSource = !reviewed && samples.All(s => s.Resolved) ? samples : samples.Select(s => new
+        _previewTable.ItemsSource = !orders && !reviewed && samples.All(s => s.Resolved) ? samples : samples.Select(s => new
         {
             s.Wavelength,
             Polarized = s.Resolved ? s.Polarized : null,
             s.OriginalSample().BlochReview,
             Method = !s.Resolved ? NanoSpectrum.UnresolvedLabel(s) :
+                s.OrderReview is { } o ? $"{RcwaLabel} {RcwaOrder(o.HighOrder)}" :
                 s.Cutoff?.VerifiedFourierOrder is int order ? $"RCWA ±{order}" : s.Cutoff?.VerifiedStepNm is double step
                 ? $"FDFD {step:G4} nm" : bloch ? "Bloch FDTD" : _scene.Solver == NanoSolver.Fdtd ? "FDTD" : "RCWA",
             Transmission = s.Resolved ? s.Transmission : (double?)null,
@@ -209,6 +251,17 @@ internal sealed partial class MicroOpticsWindow
             PowerChange = s.MeshReview?.MaximumPowerChange,
             PPowerChange = s.MeshReview?.PPowerChange,
             SPowerChange = s.MeshReview?.SPowerChange,
+            OrderP = s.OrderReview?.PPowerChange,
+            OrderS = s.OrderReview?.SPowerChange,
+            LowT = s.OrderReview?.Low.Transmission,
+            MiddleT = s.OrderReview?.Middle.Transmission,
+            HighT = s.OrderReview?.High.Transmission,
+            LowR = s.OrderReview?.Low.Reflection,
+            MiddleR = s.OrderReview?.Middle.Reflection,
+            HighR = s.OrderReview?.High.Reflection,
+            DirectT = s.OrderReview?.Direct?.Transmission,
+            DirectR = s.OrderReview?.Direct?.Reflection,
+            DirectChange = s.OrderReview?.DirectPowerChange,
             MeshCheck = s.MeshReview == null ? "" : s.Cutoff != null ? Text("截止区") :
                 s.Resolved ? Text("通过") : NanoSpectrum.UnresolvedLabel(s)
         }).ToArray();

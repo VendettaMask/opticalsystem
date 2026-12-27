@@ -45,7 +45,8 @@ public sealed partial class MultiConfigurationPanel
             Name = "MultiConfigurationMatrixHeader",
             Orientation = Orientation.Horizontal,
             Margin = new Thickness(0, 2, 0, 6),
-            Children = { properties, configurations, ActionButton("新增配置", "action-add", "AddMatrixConfiguration", () => _configurations.Add()) }
+            Children = { properties, configurations, ActionButton("新增配置", "action-add", "AddMatrixConfiguration", () => _configurations.Add()),
+                ActionButton("创建热结构", "action-add", "ToggleThermalEditor", () => _thermalEditor.IsVisible = !_thermalEditor.IsVisible) }
         };
     }
 
@@ -112,27 +113,31 @@ public sealed partial class MultiConfigurationPanel
         if (enabled) ToolTip.SetTip(button, caption);
     }
 
-    private DataGridColumn MatrixColumn(int index, int activeIndex)
+    private DataGridColumn MatrixColumn(int index, int activeIndex, int count, bool thermalMatrix)
     {
+        // Keep the last solve marker clear of the overlay scrollbar on narrow grids.
+        int gutter = thermalMatrix && index == count - 1 ? 16 : 0;
         var header = new TextBlock { Text = $"结构 {index + 1}{(index == activeIndex ? "*" : "")}" };
         ToolTip.SetTip(header, "双击列标题激活结构");
         return new DataGridTemplateColumn
         {
             Header = header,
             Tag = index,
-            Width = new DataGridLength(_configurations.GetNavigationState().Count <= 2 ? 176 : 132),
+            Width = new DataGridLength((count <= 2 ? 176 : 132) + gutter),
             IsReadOnly = true,
             CellTemplate = new FuncDataTemplate<OperandDisplay>((row, _) =>
             {
                 if (row is null) return new Border();
                 var text = new TextBlock { VerticalAlignment = VerticalAlignment.Center, TextAlignment = TextAlignment.Right };
                 text.Bind(TextBlock.TextProperty, new Binding($"Values[{index}]"));
+                if (row.Row?.TextValues is null && index < row.NumericValues.Count)
+                    ToolTip.SetTip(text, row.NumericValues[index].ToString("G17", CultureInfo.InvariantCulture));
                 var cell = new Border
                 {
                     Name = $"MultiConfigurationCell-{row.Code}-{row.Surface}-{index + 1}",
                     DataContext = row,
                     Child = text,
-                    Padding = new Thickness(6, 2),
+                    Padding = new Thickness(6, 2, 6 + gutter, 2),
                     BorderThickness = new Thickness(2),
                     HorizontalAlignment = HorizontalAlignment.Stretch
                 };

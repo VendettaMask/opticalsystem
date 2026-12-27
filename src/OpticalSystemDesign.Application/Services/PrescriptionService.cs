@@ -134,7 +134,15 @@ internal sealed partial class PrescriptionService : WorkbenchServiceBase, IPresc
             return new EnvironmentSettingsDto(
                 environment.MatchRefractiveIndexData,
                 environment.TemperatureCelsius,
-                environment.PressureAtmospheres);
+                environment.PressureAtmospheres)
+            {
+                MaterialsWithoutThermalData = string.Join("、", Runtime.CurrentOptic.SurfaceGroup.Items
+                    .SelectMany(surface => new[] { surface.MaterialBefore, surface.MaterialAfter })
+                    .SelectMany(material => material is UniaxialMaterial crystal
+                        ? new[] { crystal.Ordinary, crystal.Extraordinary } : new[] { material })
+                    .Where(material => material is not (AirMaterial or CatalogGlassMaterial { HasThermalIndexData: true }))
+                    .Select(material => material.Name).Distinct(StringComparer.OrdinalIgnoreCase))
+            };
         }
     }
 
@@ -283,7 +291,14 @@ internal sealed partial class PrescriptionService : WorkbenchServiceBase, IPresc
                 target.SemiDiameter = surface.SemiDiameter;
             }
             if (!mceConic) target.Conic = surface.Conic;
-            if (surface.ChipZone is { } chipZone) target.ChipZone = chipZone;
+            if (surface.ChipZone is { } chipZone)
+            {
+                Runtime.EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.ChipZone, surface.Number, chipZone);
+                target.ChipZone = chipZone;
+            }
+            if (surface.ThermalExpansionPpmPerC is { } tce && tce != target.ThermalExpansionPpmPerC
+                && Runtime.IsThermalThicknessTarget(surface.Number))
+                throw new InvalidOperationException("请在热拾取的源配置中修改镜筒或隔圈的 TCE。");
             if (surface.ThermalExpansionPpmPerC is { } thermalExpansion)
                 target.ThermalExpansionPpmPerC = thermalExpansion;
             if (surface.IsStop)
@@ -475,8 +490,14 @@ internal sealed partial class PrescriptionService : WorkbenchServiceBase, IPresc
 
     public void UpdateEnvironmentSettings(EnvironmentSettingsDto settings)
     {
+        ArgumentNullException.ThrowIfNull(settings);
+        if (!OpticalEnvironment.IsValidTemperature(settings.TemperatureCelsius)
+            || !double.IsFinite(settings.PressureAtmospheres) || settings.PressureAtmospheres < 0)
+            throw new ArgumentOutOfRangeException(nameof(settings));
         MutateTransactional(WorkspaceChangeCategory.SystemSettings, () =>
         {
+            Runtime.EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.Temperature, 0, settings.TemperatureCelsius);
+            Runtime.EnsureSystemOperandEditAllowed(MultiConfigurationOperandKind.Pressure, 0, settings.PressureAtmospheres);
             var environment = Runtime.CurrentOptic.Environment;
             Runtime.CaptureCurrentState();
             environment.MatchRefractiveIndexData = settings.MatchRefractiveIndexData;

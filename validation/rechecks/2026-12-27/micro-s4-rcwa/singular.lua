@@ -1,0 +1,17 @@
+for _,unit in ipairs({1,1000}) do
+local S=S4.NewSimulation()
+S:SetLattice({500/unit,0},{0,500/unit})
+S:SetLatticeTruncation('Parallelogramic')
+S:SetNumG(25)
+S:AddMaterial('air',{1,0})
+S:AddMaterial('glass',{2.1383987537054705,0})
+S:AddLayer('top',0,'air')
+S:AddLayer('pillar',40/unit,'air')
+S:SetLayerPatternCircle('pillar','glass',{0,0},95/unit)
+S:AddLayer('base',300/unit,'glass')
+S:AddLayer('bottom',0,'air')
+S:UseDiscretizedEpsilon(false)
+S:SetFrequency(unit/500)
+S:SetExcitationPlanewave({0,0},{0,0},{1,0})
+print(unit,S:GetPowerFlux('top',0))
+end

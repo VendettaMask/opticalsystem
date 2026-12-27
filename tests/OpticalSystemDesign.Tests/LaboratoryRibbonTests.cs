@@ -23,6 +23,174 @@ public sealed class LaboratoryRibbonTests
         .UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
 
     [Fact]
+    public async Task MicroOpticsS4ControlsApplySelectedFormAndDisableIgnoredOptions()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(LaboratoryRibbonTests));
+        await session.Dispatch(async () =>
+        {
+            var lab = new MicroOpticsWindow();
+            try
+            {
+                lab.Show();
+                await lab.SpectrumCalculation;
+                T Find<T>(string key) where T : Control =>
+                    lab.GetVisualDescendants().OfType<T>().Single(c => c.Name == "nano-" + key);
+                void Click(string key) => Find<Button>(key).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert.Single(lab.GetVisualDescendants().OfType<TabControl>(), t => t.Classes.Contains("ribbon-tabs")).SelectedIndex = 4;
+                Dispatcher.UIThread.RunJobs();
+                Click("tool-region");
+                Dispatcher.UIThread.RunJobs();
+                Find<CheckBox>("precision").IsChecked = true;
+                Find<TextBox>("precision-order").Text = "3";
+                var form = Find<ComboBox>("s4-form");
+                Assert.Equal(10, form.ItemCount);
+                Assert.False(Find<TextBox>("s4-resolution").IsEnabled);
+                var lanczos = Find<CheckBox>("s4-lanczos");
+                lanczos.IsChecked = true;
+                foreach (var value in new[] { NanoS4Form.Subpixel, NanoS4Form.Experimental })
+                {
+                    form.SelectedIndex = (int)value;
+                    Assert.False(lanczos.IsEnabled);
+                    Assert.False(lanczos.IsChecked);
+                    Assert.False(Find<TextBox>("s4-width").IsEnabled);
+                }
+                form.SelectedIndex = (int)NanoS4Form.FftJones;
+                Assert.True(Find<TextBox>("s4-resolution").IsEnabled);
+                Find<CheckBox>("s4-circular").IsChecked = true;
+                lanczos.IsChecked = true;
+                Find<TextBox>("s4-width").Text = "1.25";
+                Find<TextBox>("s4-power").Text = "2";
+                lab.WindowState = WindowState.Normal;
+                foreach (var (width, height) in new[] { (1586, 992), (1280, 800) })
+                {
+                    lab.Width = width;
+                    lab.Height = height;
+                    Dispatcher.UIThread.RunJobs();
+                    lab.UpdateLayout();
+                    Find<TextBox>("s4-power").BringIntoView();
+                    Dispatcher.UIThread.RunJobs();
+                    lab.UpdateLayout();
+                    AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+                    var power = Find<TextBox>("s4-power");
+                    Assert.True(power.Bounds.Width > 0 && power.Bounds.Height > 0);
+                    Assert.True(form.Bounds.Width > 1.5 * power.Bounds.Width);
+                    var bottom = power.TranslatePoint(new Point(0, power.Bounds.Height), lab)!.Value.Y;
+                    Assert.True(bottom <= Find<Button>("apply").TranslatePoint(default, lab)!.Value.Y + 1);
+                    if (Environment.GetEnvironmentVariable("OPTICAL_LAB_CAPTURE") is not { } dir) continue;
+                    using var frame = lab.CaptureRenderedFrame();
+                    Assert.NotNull(frame);
+                    frame.Save(Path.Combine(dir, $"s4-options-{width}.png"), PngBitmapEncoderOptions.Default);
+                }
+                Click("tool-rcwa");
+                await lab.SpectrumCalculation;
+                Dispatcher.UIThread.RunJobs();
+                Assert.Equal(new NanoS4Options(NanoS4Form.FftJones, 8, true, 1.25, 2, true), lab.Scene.S4);
+                Assert.NotNull(Assert.Single(Find<NanoSpectrum>("spectrum").Data).OrderReview!.Direct);
+                Click("tool-region");
+                Dispatcher.UIThread.RunJobs();
+                Assert.Equal((int)NanoS4Form.FftJones, Find<ComboBox>("s4-form").SelectedIndex);
+                Assert.True(Find<CheckBox>("s4-circular").IsChecked);
+                Assert.True(Find<CheckBox>("s4-lanczos").IsChecked);
+                Assert.Equal("1.25", Find<TextBox>("s4-width").Text);
+            }
+            finally { lab.Close(); }
+        }, CancellationToken.None);
+    }
+
+    [Fact]
+    public async Task MicroOpticsPrecisionRoundTripsFractionalWavelengthThroughPlotAndTable()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(LaboratoryRibbonTests));
+        await session.Dispatch(async () =>
+        {
+            var lab = new MicroOpticsWindow();
+            try
+            {
+                lab.Show();
+                await lab.SpectrumCalculation;
+                T Find<T>(string key) where T : Control => lab.GetVisualDescendants().OfType<T>().Single(c => c.Name == "nano-" + key);
+                void Render()
+                {
+                    Dispatcher.UIThread.RunJobs();
+                    lab.UpdateLayout();
+                    AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+                }
+                void Click(string key) => Find<Button>(key).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert.Single(lab.GetVisualDescendants().OfType<TabControl>(), t => t.Classes.Contains("ribbon-tabs")).SelectedIndex = 4;
+                Render();
+                Click("tool-region");
+                Render();
+                Find<CheckBox>("precision").IsChecked = true;
+                Assert.True(Find<CheckBox>("circular-normals").IsEnabled);
+                Find<CheckBox>("circular-normals").IsChecked = true;
+                Find<TextBox>("precision-order").Text = "4";
+                Click("tool-rcwa");
+                await lab.SpectrumCalculation;
+                Render();
+                Assert.NotNull(Assert.Single(Find<NanoSpectrum>("spectrum").Data).OrderReview!.Direct);
+                Click("output-tab-1");
+                Render();
+                Assert.Contains(Find<DataGrid>("preview-table").Columns,
+                    c => c.IsVisible && Equals(c.Header, UiLocalization.Text("分解方法差上限")));
+                var menu = Assert.IsType<MenuFlyout>(Find<Button>("tool-examples").Flyout);
+                menu.Items.OfType<MenuItem>().Single(m => m.Name == "nano-example-plate").RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                await lab.SpectrumCalculation;
+                Render();
+                Click("tool-region");
+                Render();
+                Find<CheckBox>("precision").IsChecked = true;
+                Assert.False(Find<CheckBox>("bloch").IsEnabled);
+                Assert.False(Find<CheckBox>("circular-normals").IsEnabled);
+                Find<TextBox>("precision-first").Text = "573";
+                Find<TextBox>("precision-last").Text = "573.5";
+                Find<TextBox>("precision-step").Text = "0.25";
+                Find<TextBox>("time-fs").Text = "100";
+                Click("tool-rcwa");
+                await lab.SpectrumCalculation;
+                Render();
+                var data = Find<NanoSpectrum>("spectrum").Data;
+                Assert.Equal(3, data.Count);
+                Assert.True(data[1].OrderReview!.Consistent);
+                Click("output-tab-1");
+                Render();
+                var table = Find<DataGrid>("preview-table");
+                Assert.Contains(table.Columns, c => c.IsVisible && Equals(c.Header, UiLocalization.Text("高阶 T")));
+                Assert.DoesNotContain(table.Columns, c => c.IsVisible && Equals(c.Header, UiLocalization.Text("分解方法差上限")));
+                Click("output-tab-3");
+                Render();
+                var selector = Find<ComboBox>("angle-wavelength");
+                selector.SelectedIndex = 1;
+                Assert.Equal(573.25, selector.SelectedItem);
+                Click("tool-solver");
+                await lab.SpectrumCalculation;
+                Render();
+                Click("output-tab-0");
+                Render();
+                Assert.Equal(3, Find<NanoSpectrum>("spectrum").Data.Count);
+                Assert.All(Find<NanoSpectrum>("spectrum").Data, s =>
+                {
+                    Assert.NotNull(s.OriginalSample().BlochReview);
+                    Assert.NotNull(s.MeshReview);
+                    Assert.Null(s.OrderReview);
+                });
+                Click("output-tab-1");
+                Render();
+                Assert.DoesNotContain(table.Columns, c => c.IsVisible && Equals(c.Header, UiLocalization.Text("高阶 T")));
+                Assert.Contains(table.Columns, c => c.IsVisible && Equals(c.Header, UiLocalization.Text("粗网格 T")));
+                Click("tool-region");
+                Render();
+                Find<CheckBox>("precision").IsChecked = false;
+                Click("tool-rcwa");
+                await lab.SpectrumCalculation;
+                Render();
+                Assert.Null(lab.Scene.Precision);
+                Assert.Equal(301, Find<NanoSpectrum>("spectrum").Data.Count);
+            }
+            finally { lab.Close(); }
+        }, CancellationToken.None);
+    }
+
+    [Fact]
     public async Task MicroOpticsMeshReviewRunsFromTheInspectorAndClearsOnSolverChange()
     {
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(LaboratoryRibbonTests));

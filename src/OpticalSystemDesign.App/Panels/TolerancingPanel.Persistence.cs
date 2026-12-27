@@ -5,7 +5,8 @@ namespace OpticalSystemDesign.App.Panels;
 public sealed partial class TolerancingPanel
 {
     internal ToleranceFileDto BuildStudyFile() => new(
-        HasBoundMeritTables(_meritTable, _stageObjectives) ? 10
+        _operands.Any(row => RequiresVersion11(row.Kind, row.SurfaceNumber, row.EndSurfaceNumber)) ? 11
+            : HasBoundMeritTables(_meritTable, _stageObjectives) ? 10
             : UsesSystemMerit((ToleranceCriterion)_criterion.SelectedIndex, _stageObjectives) ? 9
             : _stageObjectives is { Count: > 0 } ? 8
             : _configurationSettings is not null || _additionalCompensators.Any(row => row.Configuration != 0) ? 7
@@ -20,11 +21,19 @@ public sealed partial class TolerancingPanel
         _maxDegreeOfParallelism, _worstSensitivityCount, _showMonteCarloTrials,
         _mtfSettings, _compensationAlgorithm, _additionalCompensators, _configurationSettings, _stageObjectives, _meritTable);
 
+    private static bool RequiresVersion11(ToleranceOperandKind kind, int first, int last) =>
+        kind is ToleranceOperandKind.TestWavelength or ToleranceOperandKind.Unmapped
+        || kind == ToleranceOperandKind.Thickness && last >= 0 && last != first
+        || kind is (ToleranceOperandKind.ElementDecenterX or ToleranceOperandKind.ElementDecenterY
+            or ToleranceOperandKind.ElementTiltX or ToleranceOperandKind.ElementTiltY) && first == last;
+
     internal ToleranceFileDto ParseStudyFile(string json)
     {
         var document = System.Text.Json.JsonSerializer.Deserialize<ToleranceFileDto>(json, ToleranceJsonOptions);
-        if (document is null || document.SchemaVersion is < 1 or > 10 || document.Operands is null)
+        if (document is null || document.SchemaVersion is < 1 or > 11 || document.Operands is null)
             throw new InvalidDataException("不支持的公差文件版本或操作数表缺失。");
+        if (document.SchemaVersion < 11 && document.Operands.Any(row => RequiresVersion11(row.Kind, row.SurfaceNumber, row.EndSurfaceNumber)))
+            throw new InvalidDataException("导入的公差控制行、厚度调整面或单面元件公差需要版本 11 公差文件。");
         if (document.SchemaVersion < 10 && HasBoundMeritTables(document.MeritTable, document.StageObjectives))
             throw new InvalidDataException("独立评价表需要版本 10 公差文件。");
         if (document.SchemaVersion < 9 && UsesSystemMerit(document.Criterion, document.StageObjectives))

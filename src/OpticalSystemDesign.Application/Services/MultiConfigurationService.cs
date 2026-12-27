@@ -70,23 +70,31 @@ internal sealed class MultiConfigurationService : WorkbenchServiceBase, IMultiCo
             var variables = Runtime.GetMultiConfigurationVariables().ToHashSet();
             var pickups = Runtime.GetMultiConfigurationPickups().ToDictionary(p => (p.ConfigurationIndex, p.Operand));
             var rowNumbers = context.OperandRows.Select((row, index) => (row, index)).ToDictionary(p => p.row, p => p.index + 1);
+            (bool ExtraData, int? Number) Field(MultiConfigurationOperand row)
+            {
+                if (row.Kind != MultiConfigurationOperandKind.ShapeCoefficient || row.Parameter is null) return default;
+                try { return SurfaceShapeParameters.ZemaxVariableField(context.Configurations[0].SurfaceGroup.Items[row.SurfaceNumber], row.Parameter); }
+                catch (NotSupportedException) { return default; }
+            }
             return context.OperandRows.Select((row, index) => new MultiConfigurationOperandRowDto(index + 1,
                 (MultiConfigurationParameterKind)row.Kind, row.SurfaceNumber, row.IsNumeric ? context.Configurations.Select(row.Read).ToArray() : [],
                 context.Configurations.Select((_, configuration) => variables.Contains(new(configuration, row))).ToArray(),
                 context.Configurations.Select((_, configuration) => pickups.TryGetValue((configuration, row), out var pickup)
-                    ? new MultiConfigurationPickupDto(rowNumbers[pickup.SourceOperand], pickup.SourceConfigurationIndex, pickup.Scale, pickup.Offset) : null).ToArray(), row.Parameter)
+                    ? new MultiConfigurationPickupDto(rowNumbers[pickup.SourceOperand], pickup.SourceConfigurationIndex, pickup.Scale, pickup.Offset, pickup.Thermal) : null).ToArray(), row.Parameter)
             {
                 TextValues = row.IsNumeric ? null : context.Configurations.Select(row.ReadText).ToArray(),
                 Units = row.IsSystemParameter ? context.Configurations.Select(optic => row.Kind switch
                 {
+                    MultiConfigurationOperandKind.Temperature => "°C",
+                    MultiConfigurationOperandKind.Pressure => "atm",
+                    MultiConfigurationOperandKind.ChipZone or MultiConfigurationOperandKind.MechanicalSemiDiameter => "mm",
                     MultiConfigurationOperandKind.Wavelength => "µm",
                     MultiConfigurationOperandKind.FieldX or MultiConfigurationOperandKind.FieldY =>
                         optic.FieldDefinition == FieldDefinitionKind.Angle ? "°" : "mm",
                     _ => ""
                 }).ToArray() : null,
-                ParameterNumber = row.Kind == MultiConfigurationOperandKind.ShapeCoefficient
-                        && row.Parameter is { Length: > 1 } parameter && parameter[0] is 'f' or 't'
-                        && int.TryParse(parameter.AsSpan(1), out var parameterIndex) ? parameterIndex + 1 : null
+                ParameterNumber = Field(row).Number,
+                IsExtraData = Field(row).ExtraData
             }).ToArray();
         }
     }
@@ -141,7 +149,7 @@ internal sealed class MultiConfigurationService : WorkbenchServiceBase, IMultiCo
         {
             if (expectedRevision != Workspace.Revision) throw new InvalidOperationException("工程已变化，请刷新多配置行表后重试。");
             if (pickup is null) Runtime.ClearMultiConfigurationOperandPickup(oneBasedRow, configurationIndex);
-            else Runtime.SetMultiConfigurationOperandPickup(oneBasedRow, configurationIndex, pickup.SourceRow, pickup.SourceConfigurationIndex, pickup.Scale, pickup.Offset);
+            else Runtime.SetMultiConfigurationOperandPickup(oneBasedRow, configurationIndex, pickup.SourceRow, pickup.SourceConfigurationIndex, pickup.Scale, pickup.Offset, pickup.Thermal);
         });
 
     public IReadOnlyList<MultiConfigurationRowDto> GetRows()
@@ -157,6 +165,13 @@ internal sealed class MultiConfigurationService : WorkbenchServiceBase, IMultiCo
                 row.EffectiveFocalLength)).ToArray();
         }
     }
+
+    public void MakeThermal(int count, double minimum, double maximum, bool retainExisting, bool sortBySurface, long expectedRevision) =>
+        MutateTransactional(WorkspaceChangeCategory.Configuration, () =>
+        {
+            if (expectedRevision != Workspace.Revision) throw new InvalidOperationException("工程已变化，请刷新多配置行表后重试。");
+            Runtime.MakeThermal(count, minimum, maximum, retainExisting, sortBySurface);
+        });
 
     public int Add() => MutateTransactional(
         WorkspaceChangeCategory.Configuration,

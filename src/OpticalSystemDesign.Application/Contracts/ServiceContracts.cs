@@ -324,6 +324,10 @@ public sealed record LocalOptimizationPreviewDto(int TargetCount, int VariableCo
 
 public interface IOptimizationService
 {
+    IReadOnlyList<DesignGlassTargetDto> GetDesignGlassTargets() => [];
+    Task<DesignReviewDto> CompareDesignsAsync(DesignRequestDto request, IProgress<(int Done, int Total)>? progress = null,
+        CancellationToken cancellationToken = default) => throw new NotSupportedException();
+    void ApplyDesign(DesignReviewDto review, int candidateIndex) => throw new NotSupportedException();
     IReadOnlyList<ConstructionHologramDto> GetConstructionHolograms() => [];
     Task BindConstructionHologramAsync(int surfaceNumber, string firstPath, string secondPath, int order, long expectedRevision,
         CancellationToken cancellationToken = default) => throw new NotSupportedException();
@@ -378,6 +382,7 @@ public interface IOptimizationService
 
 public interface ITolerancingService
 {
+    IReadOnlyList<ToleranceOperandDto> GetImportedOperands();
     void SaveMeritSettings(int fileNumber, TolerancingRequestDto request);
     ToleranceMeritTableDto CaptureMeritTable(string name);
     ToleranceValidationResultDto ValidateStudy(TolerancingRequestDto request);
@@ -392,6 +397,7 @@ public interface ITolerancingService
 
 public interface IMultiConfigurationService
 {
+    void MakeThermal(int count, double minimum, double maximum, bool retainExisting, bool sortBySurface, long expectedRevision);
     MultiConfigurationNavigationDto GetNavigationState();
     IReadOnlyList<double> GetApertureValues();
     IReadOnlyList<MultiConfigurationThicknessRowDto> GetThicknessDifferences();

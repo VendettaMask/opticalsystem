@@ -430,7 +430,8 @@ internal sealed partial class MicroOpticsWindow
                         Name = "nano-check-mesh",
                         Content = Text("双网格收敛核验"),
                         Margin = PropertyMargin,
-                        IsChecked = m.CheckMesh
+                        IsChecked = m.CheckMesh || m.Precision != null,
+                        IsEnabled = m.Precision == null
                     };
                     ToolTip.SetTip(subpixel, Text("按网格内材料占比计算色散响应。关闭后使用原始点采样。"));
                     ToolTip.SetTip(checkMesh, Text("运行两次 FDTD，逐偏振比较透射和反射功率，允许差值为 1 个百分点。"));
@@ -446,7 +447,7 @@ internal sealed partial class MicroOpticsWindow
                         MeshStep = Read("step"),
                         AutoMesh = autoMesh.IsChecked == true,
                         SubpixelInterfaces = subpixel.IsChecked == true,
-                        CheckMesh = checkMesh.IsChecked == true
+                        CheckMesh = m.Precision != null ? m.CheckMesh : checkMesh.IsChecked == true
                     };
                     void UpdatePreview()
                     {
@@ -473,10 +474,86 @@ internal sealed partial class MicroOpticsWindow
                     _readInspector = ReadMesh;
                     break;
                 case "region":
+                    var precision = new CheckBox
+                    {
+                        Name = "nano-precision",
+                        Content = Text("局部精度核验"),
+                        Margin = PropertyMargin,
+                        IsChecked = m.Precision != null
+                    };
+                    target.Children.Add(precision);
+                    var centre = Math.Round(Math.Clamp(m.Wavelength, NanoSpectrumSolver.FirstNm, NanoSpectrumSolver.LastNm), 3);
+                    Box("precision-first", "核验起点", m.Precision?.FirstNm ?? centre);
+                    Box("precision-last", "核验终点", m.Precision?.LastNm ?? centre);
+                    Box("precision-step", "波长步长", m.Precision?.StepNm ?? .25);
+                    Box("precision-order", "核验最高阶", m.Precision?.HighestOrder ?? (m.MaxFourierOrder == 25 ? 25 : 9), false);
+                    var normals = new CheckBox
+                    {
+                        Name = "nano-circular-normals",
+                        Content = Text("RCWA 圆柱法向分解"),
+                        Margin = PropertyMargin,
+                        IsChecked = m.Precision?.CircularNormals == true
+                    };
+                    ToolTip.SetTip(normals, Text("圆柱法向分解需要单根圆柱，直径须小于两个周期。"));
+                    target.Children.Add(normals);
+                    var precisionHelp = Label("最多 25 点。RCWA 对比三档阶数，FDTD 逐波长核验双网格。未通过点只保留原值。");
+                    precisionHelp.Margin = new(15, 5);
+                    target.Children.Add(precisionHelp);
                     Section("RCWA"); Box("order", "傅里叶阶数", m.FourierOrder, false);
                     var range = Label(m.MaxFourierOrder == 25 ? "一维光栅可选 1–25 阶。" : "可选 1–5 阶。");
                     range.Margin = new(15, 5);
                     target.Children.Add(range);
+                    var s4 = m.RcwaOptions;
+                    var forms = new ComboBox
+                    {
+                        Name = "nano-s4-form", ItemsSource = Enum.GetValues<NanoS4Form>().Select(S4FormName).ToArray(),
+                        SelectedIndex = (int)s4.Form, Padding = new Thickness(6, 1),
+                        HorizontalAlignment = HorizontalAlignment.Stretch, MinWidth = 0, Height = 29,
+                        VerticalContentAlignment = VerticalAlignment.Center
+                    };
+                    var formRow = new Grid { RowDefinitions = new RowDefinitions("Auto,Auto"), Margin = PropertyMargin };
+                    Avalonia.Automation.AutomationProperties.SetName(forms, Text("S4 分解"));
+                    formRow.Children.Add(Caption("S4 分解"));
+                    Grid.SetRow(forms, 1);
+                    formRow.Children.Add(forms);
+                    _propertyRows.Add(formRow);
+                    target.Children.Add(formRow);
+                    var circular = new CheckBox
+                    {
+                        Name = "nano-s4-circular", Content = Text("圆形傅里叶截断"),
+                        Margin = PropertyMargin, IsChecked = s4.Circular,
+                        IsEnabled = m.MaxFourierOrder != 25 && m.Structures.Length != 0
+                    };
+                    target.Children.Add(circular);
+                    Box("s4-resolution", "S4 分辨率", s4.Resolution, false);
+                    var lanczos = new CheckBox
+                    {
+                        Name = "nano-s4-lanczos", Content = Text("Lanczos 平滑"),
+                        Margin = PropertyMargin, IsChecked = s4.Lanczos
+                    };
+                    target.Children.Add(lanczos);
+                    Box("s4-width", "平滑宽度", s4.Width, false);
+                    Box("s4-power", "平滑幂次", s4.Power, false);
+                    bool syncing = false;
+                    void ToggleS4()
+                    {
+                        if (syncing || forms.SelectedIndex < 0) return;
+                        syncing = true;
+                        var selected = new NanoS4Options((NanoS4Form)forms.SelectedIndex);
+                        normals.IsChecked = normals.IsEnabled && selected.Form == NanoS4Form.Normal;
+                        _fields["s4-resolution"].IsEnabled = selected.HasGrid;
+                        lanczos.IsEnabled = selected.SupportsLanczos;
+                        if (!lanczos.IsEnabled) lanczos.IsChecked = false;
+                        _fields["s4-width"].IsEnabled = _fields["s4-power"].IsEnabled = lanczos.IsChecked == true;
+                        syncing = false;
+                    }
+                    forms.SelectionChanged += (_, _) => ToggleS4();
+                    normals.IsCheckedChanged += (_, _) =>
+                    {
+                        if (!syncing && normals.IsEnabled && normals.IsVisible)
+                            forms.SelectedIndex = (int)(normals.IsChecked == true ? NanoS4Form.Normal : NanoS4Form.Closed);
+                    };
+                    lanczos.IsCheckedChanged += (_, _) => ToggleS4();
                     Section("FDTD"); Box("margin", "边距", m.Margin);
                     Box("time-fs", "时长 (fs)", m.TimeWindowFs, false);
                     var bloch = new CheckBox
@@ -500,16 +577,46 @@ internal sealed partial class MicroOpticsWindow
                     Box("bloch-last", "终止波长", m.BlochBand?.LastNm ?? nm);
                     var first = _fields["bloch-first"];
                     var last = _fields["bloch-last"];
-                    void ToggleBand() => first.IsEnabled = last.IsEnabled = extend.IsEnabled = bloch.IsChecked == true;
+                    void ToggleBand()
+                    {
+                        bool local = precision.IsChecked == true;
+                        foreach (var key in new[] { "precision-first", "precision-last", "precision-step", "precision-order" })
+                            _fields[key].IsEnabled = local;
+                        precisionHelp.IsVisible = local;
+                        normals.IsVisible = local;
+                        normals.IsEnabled = NanoPrecisionBand.SupportsCircularNormals(m);
+                        ToggleS4();
+                        range.IsVisible = !local;
+                        _fields["order"].IsEnabled = bloch.IsEnabled = !local;
+                        first.IsEnabled = last.IsEnabled = extend.IsEnabled = !local && bloch.IsChecked == true;
+                    }
+                    precision.IsCheckedChanged += (_, _) => ToggleBand();
                     bloch.IsCheckedChanged += (_, _) => ToggleBand();
                     ToggleBand();
                     help = "逐波长模式固定入射角。起止波长相同可只算一点。自动延长时，每个偏振最多计算到初始时长的 6 倍。";
                     _readInspector = () =>
                     {
-                        double order = Read("order");
+                        bool local = precision.IsChecked == true;
+                        double highest = local ? Read("precision-order") : 9;
+                        if (highest != Math.Truncate(highest) || highest is < 3 or > 25)
+                            throw new InvalidDataException("核验最高阶数须为 3 到 25 的整数。");
+                        double order = local ? m.FourierOrder : Read("order");
                         if (order < 1 || order > m.MaxFourierOrder || order != Math.Truncate(order))
                             throw new InvalidDataException(m.MaxFourierOrder == 25
                                 ? "一维光栅的 RCWA 傅里叶阶数须为 1 到 25。" : "RCWA 傅里叶阶数须为 1 到 5。");
+                        int S4Integer(string key)
+                        {
+                            var x = Read(key);
+                            if (x != Math.Truncate(x) || x < 1 || x > int.MaxValue)
+                                throw new InvalidDataException("请检查 S4 分解选项、分辨率和 Lanczos 参数。");
+                            return (int)x;
+                        }
+                        var selected = new NanoS4Options((NanoS4Form)forms.SelectedIndex,
+                            _fields["s4-resolution"].IsEnabled ? S4Integer("s4-resolution") : 8,
+                            lanczos.IsChecked == true, lanczos.IsChecked == true ? Read("s4-width") : 1,
+                            lanczos.IsChecked == true ? S4Integer("s4-power") : 1,
+                            circular.IsEnabled && circular.IsChecked == true);
+                        bool legacyNormals = local && normals.IsEnabled && selected == new NanoS4Options(NanoS4Form.Normal);
                         int Wavelength(string id)
                         {
                             var value = Read(id);
@@ -522,8 +629,11 @@ internal sealed partial class MicroOpticsWindow
                             FourierOrder = (int)order,
                             Margin = Read("margin"),
                             TimeWindowFs = Read("time-fs"),
-                            Solver = bloch.IsChecked == true && m.BlochBand == null ? NanoSolver.Fdtd : m.Solver,
-                            BlochBand = bloch.IsChecked == true
+                            Precision = local ? new(Read("precision-first"), Read("precision-last"), Read("precision-step"), (int)highest)
+                            { CircularNormals = legacyNormals } : null,
+                            S4 = legacyNormals || selected == new NanoS4Options() ? null : selected,
+                            Solver = !local && bloch.IsChecked == true && m.BlochBand == null ? NanoSolver.Fdtd : m.Solver,
+                            BlochBand = local ? m.BlochBand : bloch.IsChecked == true
                                 ? new(Wavelength("bloch-first"), Wavelength("bloch-last"), extend.IsChecked == true) : null
                         };
                     };

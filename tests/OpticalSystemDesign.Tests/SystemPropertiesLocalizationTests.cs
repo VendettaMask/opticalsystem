@@ -49,7 +49,7 @@ public sealed class SystemPropertiesLocalizationTests
                 foreach (var source in new[] { "删除此视场", "删除此波长", "X 相位 / °", "Y 相位 / °",
                              "CODA 始终使用所填 Jones 输入；RRET 使用参考轴。照度偏振计算遵循非偏振开关。",
                              "当前列表按从上到下的顺序解析未指定厂商的玻璃名称；至少保留一个目录。",
-                             "当前仅保存环境参数，暂不启用温度补偿计算。" })
+                             "启用后按温度和气压修正相对折射率。0 atm 表示真空。无热拾取时尺寸保持不变。" })
                 {
                     Assert.DoesNotContain(source, displayed);
                     Assert.Contains(UiLocalization.Text(source), displayed);
@@ -59,6 +59,16 @@ public sealed class SystemPropertiesLocalizationTests
                 Assert.Contains("删除此视场", Text(panel));
                 Assert.Contains("删除此波长", Text(panel));
                 Assert.Equal(revision, application.Events.Revision);
+
+                const string disabled = "未启用环境匹配。温度和气压会保存，折射率不作环境修正。";
+                application.Prescription.UpdateEnvironmentSettings(new(false, 80, 0));
+                panel.RefreshDisplaySettings();
+                Tick(window);
+                Assert.Contains(disabled, Text(panel));
+                application.Prescription.UpdateEnvironmentSettings(new(true, 80, 0));
+                panel.RefreshDisplaySettings();
+                Tick(window);
+                Assert.DoesNotContain(disabled, Text(panel));
             }
             finally { window.Close(); UiLocalization.Apply(UiLocalization.Chinese); }
         }, CancellationToken.None);

@@ -37,6 +37,12 @@ public sealed partial class MultiConfigurationPanel
                 PickupNumber(_pickupScale.Text, "比例"), PickupNumber(_pickupOffset.Text, "偏移")), _operandRevision);
         });
         apply.Classes.Add("accent"); fields.Children.Add(apply);
+        fields.Children.Add(ActionButton("热拾取", "action-accept", "ApplyThermalPickup", () =>
+        {
+            var (row, configuration) = PickupTarget();
+            _configurations.SetOperandPickup(row, configuration,
+                new(row, PositiveInteger(_pickupSourceConfiguration.Text, "源配置号") - 1, Thermal: true), _operandRevision);
+        }));
         fields.Children.Add(ActionButton("移除拾取", "action-remove", "ClearMultiConfigurationPickup", () =>
         {
             var (row, configuration) = PickupTarget();
@@ -53,7 +59,7 @@ public sealed partial class MultiConfigurationPanel
             Header = "拾取设置（P）",
             Name = "MultiConfigurationPickupEditor",
             HorizontalContentAlignment = HorizontalAlignment.Stretch,
-            Content = new StackPanel { Children = { fields, hint } }
+            Content = new StackPanel { Children = { fields, hint, new TextBlock { Text = "T = 热拾取。只需指定前面的源配置，按同一行和温差计算。", TextWrapping = TextWrapping.Wrap } } }
         };
     }
 

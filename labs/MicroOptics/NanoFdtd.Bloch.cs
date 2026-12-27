@@ -31,12 +31,12 @@ internal sealed partial class NanoFdtd
             {
                 double delta = t - 6 * width;
                 return Math.Abs(delta) > 6 * width ? 0 :
-                    Math.Exp(-.5 * Math.Pow(delta / width, 2)) * Phase(-_omega * delta);
+                    Math.Exp(-.5 * Math.Pow(delta / width, 2)) * Phase(-_timeOmega * delta);
             }
 
             var front = new Fields[size];
             var back = new Fields[size];
-            var offset = Phase(-.5 * _omega * dt);
+            var offset = Phase(-.5 * _timeOmega * dt);
             // Advance along k + time. H[k] needs old E[k..k+1], D[k]
             // needs new H[k-1..k]. Process smaller times first on a diagonal
             // so that no neighbour is overwritten before its last read.
@@ -56,7 +56,7 @@ internal sealed partial class NanoFdtd
                 for (int t = 0; t < length; t++)
                 {
                     double time = (first + t) * dt;
-                    phases[t] = Phase(_omega * ((first + t + 1) * dt));
+                    phases[t] = Phase(_timeOmega * ((first + t + 1) * dt));
                     currents[t] = time <= 12 * width ? Dipole((first + t + 1) * dt) - Dipole(time) : 0;
                 }
                 int planes = _grid.Nz - 1;
@@ -142,7 +142,7 @@ internal sealed partial class NanoFdtd
             return Square(f.Ex) + Square(f.Ey) + Square(f.Hx) + Square(f.Hy);
         }
 
-        internal static DiffractionPower[] Solve(NanoUnitCell cell, Grid grid, int nm, bool s, int[] checkpoints,
+        internal static DiffractionPower[] Solve(NanoUnitCell cell, Grid grid, double nm, bool s, int[] checkpoints,
             Action<int>? progress, CancellationToken token, out NanoBlochWindow review)
         {
             var ray = cell.Scene.Incident;
@@ -232,10 +232,12 @@ internal sealed partial class NanoFdtd
         return ends;
     }
 
-    private static NanoSpectrumSample[] ScanBloch(NanoUnitCell cell, NanoBlochBand band, Grid fine, Grid? coarse,
+    private static NanoSpectrumSample[] ScanBloch(NanoUnitCell cell, Grid fine, Grid? coarse,
         IProgress<NanoProgress>? progress, CancellationToken token)
     {
-        int count = band.LastNm - band.FirstNm + 1;
+        var band = cell.Scene.BlochBand;
+        var precision = cell.Scene.Precision;
+        int count = precision?.Count ?? (band!.LastNm - band.FirstNm + 1);
         var samples = new NanoSpectrumSample[count];
         int done = 0;
         const int total = 1000000;
@@ -245,13 +247,13 @@ internal sealed partial class NanoFdtd
         double cursor = 0;
         for (int j = 0; j < count; j++)
         {
-            int nm = band.FirstNm + j;
+            double nm = precision?.At(j) ?? band!.FirstNm + j;
             (NanoSpectrumSample Sample, DiffractionPower[][] Power) Compute(Grid grid)
             {
                 double part = total * Work(grid) / (2 * count * length);
                 var powers = new DiffractionPower[2][];
                 var windows = new NanoBlochWindow[2];
-                var checkpoints = BlochCheckpoints(grid.Mesh.Steps, band.AutoExtend);
+                var checkpoints = BlochCheckpoints(grid.Mesh.Steps, precision != null || band!.AutoExtend);
                 for (int pol = 0; pol < 2; pol++)
                 {
                     token.ThrowIfCancellationRequested();
@@ -300,7 +302,7 @@ internal sealed partial class NanoFdtd
             };
         }
         token.ThrowIfCancellationRequested();
-        if (fine.Orders.Count > 1 && (cell.Scene.IncidenceDegrees != 0 || (!cell.UniformX && !cell.UniformY)))
+        if (fine.Orders.Count > 1 && (precision != null || cell.Scene.IncidenceDegrees != 0 || (!cell.UniformX && !cell.UniformY)))
             ReviewCutoffs(cell, fine, samples, token);
         if (reviews != null)
             for (int j = 0; j < count; j++)

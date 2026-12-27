@@ -31,12 +31,15 @@ public sealed record NanoBlochWindow(int Steps, double DurationFs, double Initia
     double FieldChange, double PowerChange, bool Stable);
 public sealed record NanoBlochReview(int RequestedSteps, NanoBlochWindow P, NanoBlochWindow S);
 
-public sealed record NanoSpectrumSample(int Wavelength, double Transmission, double Reflection, double PowerBalance,
+public sealed record NanoSpectrumSample(double Wavelength, double Transmission, double Reflection, double PowerBalance,
     bool Resolved = true)
 {
     public IReadOnlyList<NanoDiffractionOrder> Orders { get; private init; } = [];
     public NanoCutoffReview? Cutoff { get; internal init; }
     public NanoMeshReview? MeshReview { get; internal init; }
+    public NanoOrderReview? OrderReview { get; internal init; }
+    public bool RcwaCutoffUnresolved { get; internal init; }
+    public bool RcwaPowerInvalid { get; internal init; }
     public NanoPolarizedFlux? Polarized { get; internal init; }
     public NanoBlochReview? BlochReview { get; internal init; }
     // A scan can include frequency-domain checks. This returns the original
@@ -47,6 +50,7 @@ public sealed record NanoSpectrumSample(int Wavelength, double Transmission, dou
 
     public NanoSpectrumSample WithDetectors(NanoScene scene) => WithOrders(scene, Orders) with
     {
+        OrderReview = OrderReview?.WithDetectors(scene),
         Cutoff = Cutoff is { } check ? check with { Pulse = check.Pulse.WithDetectors(scene) } : null,
         MeshReview = MeshReview is { } mesh ? mesh with
         {
@@ -62,14 +66,16 @@ public sealed record NanoSpectrumSample(int Wavelength, double Transmission, dou
         Transmission.Equals(other.Transmission) && Reflection.Equals(other.Reflection) &&
         PowerBalance.Equals(other.PowerBalance) && Resolved == other.Resolved && Cutoff == other.Cutoff &&
         MeshReview == other.MeshReview && Polarized == other.Polarized && BlochReview == other.BlochReview &&
-        Orders.SequenceEqual(other.Orders);
+        OrderReview == other.OrderReview && RcwaCutoffUnresolved == other.RcwaCutoffUnresolved &&
+        RcwaPowerInvalid == other.RcwaPowerInvalid && Orders.SequenceEqual(other.Orders);
     public override int GetHashCode() => HashCode.Combine(Wavelength, Transmission, Reflection, PowerBalance,
-        Resolved, Cutoff, MeshReview, HashCode.Combine(Polarized, BlochReview));
+        Resolved, Cutoff, MeshReview, HashCode.Combine(Polarized, BlochReview, OrderReview, RcwaCutoffUnresolved, RcwaPowerInvalid));
 }
 
 public readonly record struct NanoProgress(int Completed, int Total)
 {
-    public int? Wavelength { get; init; }
+    public double? Wavelength { get; init; }
+    public int? FourierOrder { get; init; }
     public bool IsS { get; init; }
     public double ElapsedFs { get; init; }
 }
@@ -84,7 +90,7 @@ public static class NanoSpectrumSolver
 
     public static NanoMeshPlan PlanMesh(NanoScene scene) => NanoFdtd.Plan(new NanoUnitCell(scene)).Mesh;
 
-    internal static NanoSpectrumSample Combine(NanoScene scene, int nm, DiffractionPower[][] powers, bool resolved)
+    internal static NanoSpectrumSample Combine(NanoScene scene, double nm, DiffractionPower[][] powers, bool resolved)
     {
         var orders = powers[0].Zip(powers[1], (a, b) => new NanoDiffractionOrder(a.M, a.N, a.Direction,
             .5 * (a.Transmission + b.Transmission), .5 * (a.Reflection + b.Reflection), false, false)).ToArray();
@@ -103,6 +109,7 @@ public static class NanoSpectrumSolver
         var cell = new NanoUnitCell(scene);
         return solver switch
         {
+            NanoSolver.Rcwa when scene.Precision is { } band => band.Scan(cell, progress, cancellation),
             NanoSolver.Rcwa => new NanoRcwa(cell, order ?? scene.FourierOrder).Scan(progress, cancellation),
             NanoSolver.Fdtd => NanoFdtd.Scan(cell, progress, cancellation),
             _ => throw new ArgumentOutOfRangeException(nameof(solver))

@@ -1,0 +1,122 @@
+OpticStudio 26.1.0 licensed=True
+Lens 3-0, TDE=50, LDE=7, fields=4, waves=13
+Settings: sampling=3 idx=2 cycles=0 idx=0 runs=0 comp=None field=UserDefined output=results.txt
+Run=True err= result=D:\Projects\opticalsystem\artifacts\mfg-48-20261227\3-0\results.txt
+Viewer run=True error=
+Sensitivity criteria=1,rows=48 comps=1
+Criterion RMSSpotRadius 0.0013495748995210148 operands=48
+Lens 3-1, TDE=50, LDE=7, fields=4, waves=13
+Settings: sampling=3 idx=2 cycles=1 idx=1 runs=0 comp=NONSEQOptimizeAll field=UserDefined output=results.txt
+Run=True err= result=D:\Projects\opticalsystem\artifacts\mfg-48-20261227\3-1\results.txt
+Viewer run=True error=
+Sensitivity criteria=1,rows=48 comps=1
+Criterion RMSSpotRadius 0.0013302245864819421 operands=48
+Lens 6-1, TDE=50, LDE=7, fields=4, waves=13
+Settings: sampling=6 idx=5 cycles=1 idx=1 runs=0 comp=NONSEQOptimizeAll field=UserDefined output=results.txt
+Run=True err= result=D:\Projects\opticalsystem\artifacts\mfg-48-20261227\6-1\results.txt
+Viewer run=True error=
+Sensitivity criteria=1,rows=48 comps=1
+Criterion RMSSpotRadius 0.0013302096915826218 operands=48
+Lens 9-1, TDE=50, LDE=7, fields=4, waves=13
+Settings: sampling=9 idx=8 cycles=1 idx=1 runs=0 comp=NONSEQOptimizeAll field=UserDefined output=results.txt
+Run=True err= result=D:\Projects\opticalsystem\artifacts\mfg-48-20261227\9-1\results.txt
+Viewer run=True error=
+Sensitivity criteria=1,rows=48 comps=1
+Criterion RMSSpotRadius 0.0013302096913538877 operands=48
+Lens 3-3, TDE=50, LDE=7, fields=4, waves=13
+Settings: sampling=3 idx=2 cycles=3 idx=3 runs=0 comp=NONSEQOptimizeAll field=UserDefined output=results.txt
+Run=True err= result=D:\Projects\opticalsystem\artifacts\mfg-48-20261227\3-3\results.txt
+Viewer run=True error=
+Sensitivity criteria=1,rows=48 comps=1
+Criterion RMSSpotRadius 0.0013302245803150309 operands=48
+OpticStudio 26.1.0 licensed=True
+Lens 3-1-fixed, TDE=50, LDE=7, fields=4, waves=13
+Before: FNumber, R5=17.447450161295897
+After: Fixed, R5=17.447450161295897
+Settings: sampling=3 idx=2 cycles=1 idx=1 runs=0 comp=NONSEQOptimizeAll field=UserDefined output=results.txt
+Run=True err= result=D:\Projects\opticalsystem\artifacts\mfg-48-20261227\3-1-fixed\results.txt
+Viewer run=True error=
+Sensitivity criteria=1,rows=48 comps=1
+Criterion RMSSpotRadius 0.0013302245864819421 operands=48
+Lens 3-0-fixed, TDE=50, LDE=7, fields=4, waves=13
+Before: FNumber, R5=17.447450161295897
+After: Fixed, R5=17.447450161295897
+Settings: sampling=3 idx=2 cycles=1 idx=1 runs=0 comp=None field=UserDefined output=results.txt
+Run=True err= result=D:\Projects\opticalsystem\artifacts\mfg-48-20261227\3-0-fixed\results.txt
+Viewer run=True error=
+Sensitivity criteria=1,rows=48 comps=1
+Criterion RMSSpotRadius 0.0013495748995210148 operands=48
+Lens 3-3-fixed, TDE=50, LDE=7, fields=4, waves=13
+Before: FNumber, R5=17.447450161295897
+After: Fixed, R5=17.447450161295897
+Settings: sampling=3 idx=2 cycles=3 idx=3 runs=0 comp=NONSEQOptimizeAll field=UserDefined output=results.txt
+Run=True err= result=D:\Projects\opticalsystem\artifacts\mfg-48-20261227\3-3-fixed\results.txt
+Viewer run=True error=
+Sensitivity criteria=1,rows=48 comps=1
+Criterion RMSSpotRadius 0.0013302245803150309 operands=48
+Lens 6-1-fixed, TDE=50, LDE=7, fields=4, waves=13
+Before: FNumber, R5=17.447450161295897
+After: Fixed, R5=17.447450161295897
+Settings: sampling=6 idx=5 cycles=1 idx=1 runs=0 comp=NONSEQOptimizeAll field=UserDefined output=results.txt
+Run=True err= result=D:\Projects\opticalsystem\artifacts\mfg-48-20261227\6-1-fixed\results.txt
+Viewer run=True error=
+Sensitivity criteria=1,rows=48 comps=1
+Criterion RMSSpotRadius 0.0013302096915826218 operands=48
+OpticStudio 26.1.0 licensed=True
+Lens 3-0-both, TDE=50, LDE=7, fields=4, waves=13
+Before: FNumber, R5=17.447450161295897
+After: Fixed, R5=17.447450161295897
+Before gap: MarginalRayHeight, T5=8.46568960611416
+After gap: Fixed, T5=8.46568960611416
+Settings: sampling=3 idx=2 cycles=0 idx=0 runs=0 comp=None field=UserDefined output=results.txt
+Run=True err= result=D:\Projects\opticalsystem\artifacts\mfg-48-20261227\3-0-both\results.txt
+Viewer run=True error=
+Sensitivity criteria=1,rows=48 comps=1
+Criterion RMSSpotRadius 0.0013495748995210148 operands=48
+Lens 3-1-both, TDE=50, LDE=7, fields=4, waves=13
+Before: FNumber, R5=17.447450161295897
+After: Fixed, R5=17.447450161295897
+Before gap: MarginalRayHeight, T5=8.46568960611416
+After gap: Fixed, T5=8.46568960611416
+Settings: sampling=3 idx=2 cycles=1 idx=1 runs=0 comp=NONSEQOptimizeAll field=UserDefined output=results.txt
+Run=True err= result=D:\Projects\opticalsystem\artifacts\mfg-48-20261227\3-1-both\results.txt
+Viewer run=True error=
+Sensitivity criteria=1,rows=48 comps=1
+Criterion RMSSpotRadius 0.0013302245864819421 operands=48
+Lens 3-0-gap, TDE=50, LDE=7, fields=4, waves=13
+Before: FNumber, R5=17.447450161295897
+Before gap: MarginalRayHeight, T5=8.46568960611416
+After gap: Fixed, T5=8.46568960611416
+Settings: sampling=3 idx=2 cycles=1 idx=1 runs=0 comp=None field=UserDefined output=results.txt
+Run=True err= result=D:\Projects\opticalsystem\artifacts\mfg-48-20261227\3-0-gap\results.txt
+Viewer run=True error=
+Sensitivity criteria=1,rows=48 comps=1
+Criterion RMSSpotRadius 0.0013495748995210148 operands=48
+Lens 3-1-gap, TDE=50, LDE=7, fields=4, waves=13
+Before: FNumber, R5=17.447450161295897
+Before gap: MarginalRayHeight, T5=8.46568960611416
+After gap: Fixed, T5=8.46568960611416
+Settings: sampling=3 idx=2 cycles=1 idx=1 runs=0 comp=NONSEQOptimizeAll field=UserDefined output=results.txt
+Run=True err= result=D:\Projects\opticalsystem\artifacts\mfg-48-20261227\3-1-gap\results.txt
+Viewer run=True error=
+Sensitivity criteria=1,rows=48 comps=1
+Criterion RMSSpotRadius 0.0013302245864819421 operands=48
+OpticStudio 26.1.0 licensed=True
+Lens 3-1-tiny, TDE=50, LDE=7, fields=4, waves=13
+Before: FNumber, R5=17.447450161295897
+Before gap: MarginalRayHeight, T5=8.46568960611416
+Settings: sampling=3 idx=2 cycles=1 idx=1 runs=0 comp=NONSEQOptimizeAll field=UserDefined output=results.txt
+Run=True err= result=D:\Projects\opticalsystem\artifacts\mfg-48-20261227\3-1-tiny\results.txt
+Viewer run=True error=
+Sensitivity criteria=1,rows=48 comps=1
+Criterion RMSSpotRadius 0.0013302245864819421 operands=48
+Lens 3-1-both-tiny, TDE=50, LDE=7, fields=4, waves=13
+Before: FNumber, R5=17.447450161295897
+After: Fixed, R5=17.447450161295897
+Before gap: MarginalRayHeight, T5=8.46568960611416
+After gap: Fixed, T5=8.46568960611416
+Settings: sampling=3 idx=2 cycles=1 idx=1 runs=0 comp=NONSEQOptimizeAll field=UserDefined output=results.txt
+Run=True err= result=D:\Projects\opticalsystem\artifacts\mfg-48-20261227\3-1-both-tiny\results.txt
+Viewer run=True error=
+Sensitivity criteria=1,rows=48 comps=1
+Criterion RMSSpotRadius 0.0013302245864819421 operands=48

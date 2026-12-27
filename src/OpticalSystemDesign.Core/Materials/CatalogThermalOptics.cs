@@ -24,16 +24,15 @@ public static class CatalogThermalOptics
         var td = data.ThermalCoefficients;
         var lambdaSquared = Math.Pow(wavelengthNanometers / 1000, 2);
         var denominator = lambdaSquared - Math.Sign(td[5]) * td[5] * td[5];
-        var temperatureFactor = 1 + (td[6] - 15) * 3.4785e-3;
+        var temperatureFactor = IndexEnvironment.AirTemperatureFactor(td[6]);
         if (Math.Abs(denominator) <= 1e-12 || temperatureFactor <= 0) return false;
 
         // TD describes the absolute index change. At ΔT=0, only D0 and E0
         // contribute. Convert that derivative back to the index relative to air.
         // Air dispersion and thermal scaling follow the AGF/Kohlrausch convention.
-        var airAt15 = (6432.8 + 2949810 * lambdaSquared / (146 * lambdaSquared - 1)
-            + 25540 * lambdaSquared / (41 * lambdaSquared - 1)) * 1e-8;
+        var airAt15 = IndexEnvironment.AirRefractivityAt15(lambdaSquared);
         var airIndex = 1 + airAt15 / temperatureFactor;
-        var airDerivative = -airAt15 * 3.4785e-3 / (temperatureFactor * temperatureFactor);
+        var airDerivative = -airAt15 * IndexEnvironment.AirTemperatureCoefficient / (temperatureFactor * temperatureFactor);
         var absoluteDerivative = (relativeIndex * relativeIndex - 1) / (2 * relativeIndex)
             * (td[0] + td[3] / denominator);
         relativeIndexDerivative = (absoluteDerivative - relativeIndex * airDerivative) / airIndex;

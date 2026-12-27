@@ -25,7 +25,7 @@ internal sealed partial class TolerancingService
 
     private static TolerancingRequestDto FreezeRequest(TolerancingRequestDto request) => request with
     {
-        Operands = request.Operands?.ToArray(),
+        Operands = request.Operands is null ? null : ResolveControlRows(request.Operands).ToArray(),
         StageObjectives = request.StageObjectives?.Select(stage =>
             stage is null ? stage! : stage with { MeritTable = FreezeMeritTable(stage.MeritTable) }).ToArray(),
         MeritTable = FreezeMeritTable(request.MeritTable),

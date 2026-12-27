@@ -208,7 +208,7 @@ internal static class MeritOperandReferenceCatalog
         "SAGX" or "SAGY" => "调用表面几何矢高函数，取净半口径处的 +X 或 +Y 点；超出几何定义域时明确报错。",
         "NORX" or "NORY" or "NORZ" => "在 Data1/2 的 X/Y 坐标计算局部 +Z 朝向单位法线；Data3(Global)=0 返回局部分量，=1 转换到 GlobalReferenceSurfaceNumber 指定的参考面坐标系，与 GLC/RAG 系列一致。",
         "NORD" => "从给定 X/Y 处沿 +Z 朝向的单位法线与下一面求交，计入表面坐标变换；无有效前向交点时明确报错。",
-        "TCVA" => "读取镜头数据中的表面/隔圈 TCE，单位 10⁻⁶/°C，可为负。未知值明确报错；新建面默认 0，旧文件缺项和未验证的 ZMX 数据保留为未知。玻璃目录 Alpha1 使用 GTCE；此属性尚不驱动温度膨胀追迹。",
+        "TCVA" => "读取镜头数据中的表面/隔圈 TCE，单位 10⁻⁶/°C，可为负。未知值明确报错；新建面默认 0，旧文件缺项保留为未知。热拾取用此系数计算镜筒或隔圈膨胀，未指定时按 0 计算。玻璃目录 Alpha1 使用 GTCE。",
         "TCGT" => LowerBoundary("表面/隔圈 TCE（10⁻⁶/°C）；缺失数据时报错，玻璃目录值使用 GTCE"),
         "TCLT" => UpperBoundary("表面/隔圈 TCE（10⁻⁶/°C）；缺失数据时报错，玻璃目录值使用 GTCE"),
         "GTCE" => "读取指定表面之后玻璃目录的 Alpha1 热膨胀系数；缺少目录值时报错，不用零替代。",

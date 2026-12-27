@@ -69,7 +69,7 @@ public partial class WorkbenchRuntime
             _ => null
         }).Where(name => name is not null).Cast<string>().Distinct().ToArray();
         foreach (var property in properties)
-            if (property != "material" && IsMultiConfigurationPickupTarget(surface.Number, property))
+            if (IsMultiConfigurationPickupTarget(surface.Number, property))
                 throw new InvalidOperationException("该参数由多配置拾取控制，请编辑源单元格或移除拾取。");
         if (propertyNames.Contains(nameof(OpticalSurface.Material))) ApplyMaterial(surface, surface.Material);
         if (propertyNames.Contains(nameof(OpticalSurface.IsStop)) && surface.IsStop)

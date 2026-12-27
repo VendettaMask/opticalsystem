@@ -24,11 +24,18 @@ internal sealed partial class NanoFdtd
             // needed to distinguish an isolated notch from a shifted one.
             double width = Math.Max(2, Math.Min(cutoff, LastNm) * Math.Min(cutoff, LastNm) / duration);
             if (cutoff < FirstNm - width || cutoff > LastNm + width) continue;
-            for (int nm = Math.Max(FirstNm, (int)Math.Ceiling(cutoff - width - 1e-9));
-                nm <= Math.Min(LastNm, cutoff + width + 1e-9); nm++) near.Add(nm);
+            for (int i = 0; i < samples.Length; i++)
+                if (Math.Abs(samples[i].Wavelength - cutoff) <= width + 1e-9) near.Add(i);
         }
-        near.RemoveWhere(nm => nm < samples[0].Wavelength || nm > samples[^1].Wavelength);
         if (near.Count == 0) return;
+        // Precision mode certifies the two Bloch meshes themselves. A modal
+        // substitution cannot establish convergence of their outgoing ports.
+        if (cell.Scene.Precision != null)
+        {
+            foreach (int i in near)
+                samples[i] = samples[i] with { Resolved = false, Cutoff = new(samples[i], null) };
+            return;
+        }
 
         if (!cell.UniformX && !cell.UniformY)
         {
@@ -52,10 +59,10 @@ internal sealed partial class NanoFdtd
             }
         }
 
-        foreach (int nm in near.Order())
+        foreach (int i in near.Order())
         {
             token.ThrowIfCancellationRequested();
-            int i = nm - samples[0].Wavelength;
+            int nm = (int)samples[i].Wavelength;
             var pulse = samples[i];
             samples[i] = pulse with { Resolved = false, Cutoff = new(pulse, null) };
             if (meshes.Count < 2) continue;
@@ -114,10 +121,10 @@ internal sealed partial class NanoFdtd
                 solvers.Add(order, solver = NanoRcwa.CutoffBasis(cell, order));
             return solver.Orders(nm, token);
         }
-        foreach (int nm in near.Order())
+        foreach (int i in near.Order())
         {
             token.ThrowIfCancellationRequested();
-            int i = nm - samples[0].Wavelength;
+            int nm = (int)samples[i].Wavelength;
             var pulse = samples[i];
             samples[i] = pulse with { Resolved = false, Cutoff = new(pulse, null) };
             if (!fits) continue;
@@ -146,25 +153,25 @@ internal sealed partial class NanoFdtd
         }
     }
 
-    private static bool StableOrders(DiffractionPower[][] a, DiffractionPower[][] b)
+    private static bool StableOrders(DiffractionPower[][] a, DiffractionPower[][] b) =>
+        OrderChange(a[0], b[0]) <= .01 && OrderChange(a[1], b[1]) <= .01;
+
+    internal static double OrderChange(DiffractionPower[] a, DiffractionPower[] b, bool requirePassive = true)
     {
-        for (int pol = 0; pol < 2; pol++)
+        if (a.Length != b.Length || a.Length == 0) return double.PositiveInfinity;
+        double before = 0, after = 0;
+        var change = new PowerChange();
+        for (int j = 0; j < a.Length; j++)
         {
-            if (a[pol].Length != b[pol].Length || a[pol].Length == 0) return false;
-            double before = 0, after = 0;
-            var change = new PowerChange();
-            for (int j = 0; j < a[pol].Length; j++)
-            {
-                var x = a[pol][j]; var y = b[pol][j];
-                if (x.M != y.M || x.N != y.N || x.Transmission < 0 || y.Transmission < 0 ||
-                    x.Reflection < 0 || y.Reflection < 0) return false;
-                before += x.Transmission + x.Reflection;
-                after += y.Transmission + y.Reflection;
-                change.Add(y.Transmission - x.Transmission, y.Reflection - x.Reflection);
-            }
-            if (!(before <= 1 + 1e-7 && after <= 1 + 1e-7 && change.Maximum <= .01)) return false;
+            var x = a[j]; var y = b[j];
+            if (x.M != y.M || x.N != y.N || x.Transmission < 0 || y.Transmission < 0 ||
+                x.Reflection < 0 || y.Reflection < 0) return double.PositiveInfinity;
+            before += x.Transmission + x.Reflection;
+            after += y.Transmission + y.Reflection;
+            change.Add(y.Transmission - x.Transmission, y.Reflection - x.Reflection);
         }
-        return true;
+        if (!double.IsFinite(before) || !double.IsFinite(after)) return double.PositiveInfinity;
+        return !requirePassive || (before <= 1 + 1e-7 && after <= 1 + 1e-7) ? change.Maximum : double.PositiveInfinity;
     }
 
     private static bool Consistent(NanoDiffractionOrder[] a, NanoDiffractionOrder[] b)

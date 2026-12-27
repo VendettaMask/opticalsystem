@@ -37,7 +37,14 @@ public sealed record OpticSnapshot(
     OpticalSystemDesign.Core.Domain.LensLengthUnit LensLengthUnit = default,
     string? SystemNotes = null,
     [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
-    MeritAnalysisContext? MeritAnalysisContext = null);
+    MeritAnalysisContext? MeritAnalysisContext = null,
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    IReadOnlyList<ImportedToleranceRow>? ImportedTolerances = null);
+
+/// <summary>Original tolerance table in imported surface numbering and internal units.
+/// Unmapped records retain the input text for review and are never executed.</summary>
+public sealed record ImportedToleranceRow(string Code, int First, int Second, double Minimum, double Maximum,
+    int Third, string? UnmappedSource = null);
 
 public sealed record PolarizationSnapshot(bool Unpolarized, double Jx, double Jy,
     double XPhaseDegrees, double YPhaseDegrees, string ReferenceAxis);
@@ -177,7 +184,9 @@ public sealed record SurfaceSnapshot(
     [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     Coordinates.SequentialSurfacePlacement? Placement = null,
     [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
-    string? ReferencedCoating = null);
+    string? ReferencedCoating = null,
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    Domain.SurfaceParaxialSolves? ParaxialSolves = null);
 
 public sealed record CoordinateSystemSnapshot(
     double OriginX,

@@ -913,34 +913,37 @@ public static partial class MeritFunctionCatalog
     }
 
     public static IReadOnlyList<MeritOperandDefinition> CreateDefaultRmsSpot(Optic optic)
-    {
-        return CreateFromWizard(optic, new MeritFunctionWizardSettings(
-            MeritImageQuality.RmsSpot,
-            MeritPupilSampling.GaussianQuadrature,
-            PupilRings: 3,
-            PupilArms: 6,
-            PupilObscuration: 0,
-            WeightScale: 1,
-            UseAllWavelengths: true,
-            IncludeCommonOperands: false));
-    }
+        => CreateDefaultRms(optic, MeritImageQuality.RmsSpot, fullPupil: false);
 
     public static IReadOnlyList<MeritOperandDefinition> CreateDefaultRmsWavefront(Optic optic)
+        => CreateDefaultRms(optic, MeritImageQuality.RmsWavefront, fullPupil: false);
+
+    // A tolerance can break both axial and meridional symmetry after the merit
+    // function is built. Keep the same full circular quadrature for every trial.
+    public static IReadOnlyList<MeritOperandDefinition> CreateToleranceRms(Optic optic, bool wavefront)
+        => CreateDefaultRms(optic, wavefront ? MeritImageQuality.RmsWavefront : MeritImageQuality.RmsSpot, fullPupil: true);
+
+    private static IReadOnlyList<MeritOperandDefinition> CreateDefaultRms(
+        Optic optic, MeritImageQuality quality, bool fullPupil)
     {
         return CreateFromWizard(optic, new MeritFunctionWizardSettings(
-            MeritImageQuality.RmsWavefront,
+            quality,
             MeritPupilSampling.GaussianQuadrature,
             PupilRings: 3,
             PupilArms: 6,
             PupilObscuration: 0,
             WeightScale: 1,
             UseAllWavelengths: true,
-            IncludeCommonOperands: false));
+            IncludeCommonOperands: false), fullPupil);
     }
 
     public static IReadOnlyList<MeritOperandDefinition> CreateFromWizard(
         Optic optic,
         MeritFunctionWizardSettings settings)
+        => CreateFromWizard(optic, settings, fullPupil: false);
+
+    private static IReadOnlyList<MeritOperandDefinition> CreateFromWizard(
+        Optic optic, MeritFunctionWizardSettings settings, bool fullPupil)
     {
         var rings = Math.Clamp(settings.PupilRings, 1, 20);
         var arms = Math.Clamp(settings.PupilArms, 3, 36);
@@ -994,7 +997,9 @@ public static partial class MeritFunctionCatalog
         {
             var field = optic.Fields[fieldIndex];
             var normalizedField = FieldCoordinates.Normalize(optic.Fields, field.X, field.Y);
-            var pupilSamples = CreateWizardOperandPupilSamples(pupilPrototype, normalizedField);
+            var pupilSamples = fullPupil
+                ? NormalizePupilSamples(CreateWizardPupilSamples(pupilPrototype, 37))
+                : CreateWizardOperandPupilSamples(pupilPrototype, normalizedField);
             operands.Add(new MeritOperandDefinition
             {
                 Enabled = false,

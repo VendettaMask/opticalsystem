@@ -1,5 +1,11 @@
 # Project collaboration instructions
 
+## 项目核心限制 · 微纳光学求解器（2026-12-27，用户明确指定）
+
+- 微纳光学求解器的全部数值实现及后续精度修复必须直接复用或按参考源码迁移，禁止自研、另写近似算法或在参考实现缺失时静默退回自研算法。RCWA 采用 S4，FDTD 采用 Meep。用户另行指定参考实现时遵循其最新指示。
+- 先核对参考版本、源码和许可，记录上游文件、函数及迁移对应关系。保留原有数学处理、材料、边界条件、偏振、归一化和收敛逻辑。工程适配限于必要的语言与平台移植、数据转换、界面接入、运行管理和验证。缺少参考源码时先补齐来源，无法取得时明确报告缺口。
+- 用相同物理输入和离散参数逐项对照原版，分别报告移植一致性和数值收敛性。不得用缓存答案、按算例修正、修改验收口径或放宽阈值代替精度改进。
+
 - User one-click startup clarification (2026-12-03): keep the existing `D:\optical system design\opticalsystem\Run-OpticalSystemDesign.cmd` as the single double-click entry for automatic build/start. Do not add alternate launcher wrappers, desktop or Start-menu shortcuts unless later explicitly requested. The active source is `D:\optical system design\opticalsystem`; use the normal Release output and preserve all build-failure/source-change guards. A launch failure must leave readable diagnostics; successful launch closes the console normally.
 
 - User extension decision (2026-12-01): UDOC may use this product's own documented external-program API and recompiled client executables; direct binary compatibility with existing proprietary ZOS-API EXEs is not required. Preserve actual bidirectional optical queries, isolated candidate state, ordered 1001-slot returns, cancellation/timeouts and explicit local program binding. Do not describe a native product API as the original vendor server. Extended ZPL language is assigned STAROPT 48 / snapshot schema 15; preserve the concurrent NSC detector-mirroring STAROPT 47 gate.

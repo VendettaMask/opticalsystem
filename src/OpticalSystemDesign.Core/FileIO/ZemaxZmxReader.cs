@@ -59,12 +59,19 @@ internal static partial class ZemaxZmxReader
         var rows = new List<MultiConfigurationOperand>();
         var variables = new List<MultiConfigurationVariable>();
         var links = new HashSet<MultiConfigurationLinkOverride>();
-        foreach (var group in document.ConfigurationOperands.Where(operand => operand.Command is "THIC" or "CRVT" or "CONN" or "SDIA" or "PRAM" or "EDVA" or "GLSS"
+        var thermal = new List<MultiConfigurationPickup>();
+        bool thermalTable = document.ConfigurationOperands.Any(a => a.SolveCode == 5);
+        foreach (var group in document.ConfigurationOperands.Where(operand => operand.Command is "THIC" or "CRVT" or "CONN" or "SDIA" or "PRAM" or "EDVA" or "GLSS" or "TEMP" or "PRES" or "MCSD" or "CHZN"
                      or "XFIE" or "YFIE" or "FLWT" or "WAVE" or "WLWT" or "FVDX" or "FVDY" or "FVCX" or "FVCY" or "PRWV" or "STPS" or "FLTP" or "AFOC" or "TELE" or "APDF" or "APDT" or "SATP" or "SDRW" or "SRTS")
                      .GroupBy(operand => (operand.Command, operand.Target, operand.AuxiliaryIndex)))
         {
+            // Multiple ordered PRES/TEMP rows describe local cells, not duplicate global operands.
+            if (group.Key.Command is "TEMP" or "PRES" && group.GroupBy(a => a.ConfigurationIndex).Any(g => g.Count() > 1))
+                continue;
             var systemKind = group.Key.Command switch
             {
+                "TEMP" => MultiConfigurationOperandKind.Temperature,
+                "PRES" => MultiConfigurationOperandKind.Pressure,
                 "XFIE" => (MultiConfigurationOperandKind?)MultiConfigurationOperandKind.FieldX,
                 "YFIE" => MultiConfigurationOperandKind.FieldY,
                 "FLWT" => MultiConfigurationOperandKind.FieldWeight,
@@ -97,6 +104,8 @@ internal static partial class ZemaxZmxReader
                 "CRVT" => new(MultiConfigurationOperandKind.Curvature, surface),
                 "CONN" => new(MultiConfigurationOperandKind.Conic, surface),
                 "SDIA" => new(MultiConfigurationOperandKind.SemiDiameter, surface),
+                "MCSD" => new(MultiConfigurationOperandKind.MechanicalSemiDiameter, surface),
+                "CHZN" => new(MultiConfigurationOperandKind.ChipZone, surface),
                 "GLSS" => new(MultiConfigurationOperandKind.Material, surface),
                 _ when systemKind.HasValue => new(systemKind.Value, surface),
                 _ => VariableParameterBinding(source.Type, group.Key.AuxiliaryIndex + 1, group.Key.Command == "EDVA") is { } binding
@@ -121,6 +130,8 @@ internal static partial class ZemaxZmxReader
             }
             catch (Exception exception) when (exception is ArgumentException or InvalidOperationException or NotSupportedException)
             {
+                if (group.Any(a => a.SolveCode == 5))
+                    throw new NotSupportedException($"Unsupported thermal binding {group.Key.Command} on S{group.Key.Target}.", exception);
                 foreach (var operand in group.Where(operand => operand.SolveCode == 1))
                     ImportVariableWarning(configurations[operand.ConfigurationIndex], source, group.Key.Command, group.Key.AuxiliaryIndex + 1, exception.Message);
                 continue;
@@ -135,13 +146,21 @@ internal static partial class ZemaxZmxReader
                 else variables.Add(new MultiConfigurationVariable(operand.ConfigurationIndex, row!));
             foreach (var operand in group.Where(operand => operand.SolveCode is not (0 or 1)))
             {
+                if (operand.SolveCode == 5 || thermalTable && operand is { Command: "GLSS", SolveCode: 2 }
+                    && operand.SourceRow == rows.Count)
+                {
+                    if (operand.ReferenceConfiguration < 0 || operand.ReferenceConfiguration >= operand.ConfigurationIndex)
+                        throw new InvalidDataException("Invalid thermal reference configuration.");
+                    thermal.Add(new(operand.ConfigurationIndex, row!, operand.ReferenceConfiguration, row!, Thermal: true));
+                    continue;
+                }
                 ImportVariableWarning(configurations[operand.ConfigurationIndex], source, group.Key.Command, group.Key.AuxiliaryIndex + 1,
                     $"multi-configuration solve {operand.SolveCode} has no verified native mapping; stored value retained");
                 foreach (var optic in configurations) BlockTraceVariables(optic);
             }
         }
         foreach (var operand in document.ConfigurationOperands.Where(operand => operand.SolveCode == 1
-                     && operand.Command is not ("THIC" or "CRVT" or "CONN" or "SDIA" or "PRAM" or "EDVA" or "XFIE" or "YFIE" or "FLWT" or "WAVE" or "WLWT" or "FVDX" or "FVDY" or "FVCX" or "FVCY" or "PRWV" or "STPS" or "FLTP" or "AFOC" or "TELE" or "APDF" or "APDT" or "SATP" or "SDRW" or "SRTS")))
+                     && operand.Command is not ("THIC" or "CRVT" or "CONN" or "SDIA" or "PRAM" or "EDVA" or "TEMP" or "PRES" or "CHZN" or "MCSD" or "XFIE" or "YFIE" or "FLWT" or "WAVE" or "WLWT" or "FVDX" or "FVDY" or "FVCX" or "FVCY" or "PRWV" or "STPS" or "FLTP" or "AFOC" or "TELE" or "APDF" or "APDT" or "SATP" or "SDRW" or "SRTS")))
         {
             var source = document.Surfaces.FirstOrDefault(surface => surface.Number == operand.Target) ?? document.Surfaces[0];
             ImportVariableWarning(configurations[operand.ConfigurationIndex], source, operand.Command, operand.AuxiliaryIndex + 1,
@@ -156,10 +175,17 @@ internal static partial class ZemaxZmxReader
         }
         foreach (var link in new MultiConfiguration(configurations).BrokenLinks) links.Add(link);
         var pickups = ImportParameterPickups(document, sourceSurfaceNumbers, configurations, rows, links);
+        pickups.AddRange(thermal);
         // A ZMX prescription does not request the workbench's default back-focus rule.
         // Keep its stored image thickness when introducing the live pickup graph.
         if (pickups.Count > 0) foreach (var optic in configurations) optic.Solves.KeepImageAtBackFocus = false;
         rows = OrderPickupRows(rows, pickups);
+        if (thermal.Count != 0)
+        {
+            var resolved = new MultiConfiguration(configurations, links.ToArray(), rows, variables, pickups);
+            for (int index = 0; index < configurations.Count; index++)
+                configurations[index].ApplySnapshot(resolved.Configurations[index].ToSnapshot());
+        }
         return (rows, variables.Distinct().ToArray(), links.ToArray(), pickups);
     }
 
@@ -189,7 +215,8 @@ internal static partial class ZemaxZmxReader
         };
         optic.SystemNotes = document.Notes.ToString().TrimEnd();
         optic.Materials.SetPreferredGlassCatalogs(document.GlassCatalogs);
-        var configuredSurfaces = ConfigureSurfaces(document, configurationIndex);
+        var localPressures = ConfigureEnvironment(document, configurationIndex, optic.Environment);
+        var configuredSurfaces = ConfigureSurfaces(document, configurationIndex, localPressures);
         foreach (var ignored in configuredSurfaces.Where(surface => surface.IsIgnoredSurface))
         {
             var original = document.Surfaces.First(surface => surface.Number == ignored.Number);
@@ -208,6 +235,7 @@ internal static partial class ZemaxZmxReader
             .Where(IsImportedSurface)
             .Select(surface => surface.Number).ToArray();
         importedSourceNumbers = Array.AsReadOnly(sourceSurfaceNumbers);
+        optic.ImportedTolerances = ReadTolerances(document, sourceSurfaceNumbers);
         foreach (var operand in document.ConfigurationOperands.Where(operand => operand.ConfigurationIndex == configurationIndex
             && operand.Command is "SDRW" or "SRTS"))
         {
@@ -390,6 +418,11 @@ internal static partial class ZemaxZmxReader
             {
                 case "UNIT":
                     ReadUnit(document, tokens);
+                    break;
+                case "TOL":
+                    if (document.Tolerances.Count >= 1000 || line.Length > 4096)
+                        throw new InvalidDataException("ZMX tolerance table exceeds the supported row or record size.");
+                    document.Tolerances.Add(line);
                     break;
                 case "NOTE" when current is null && tokens.Length >= 2:
                     if (tokens[1] == "4") document.Notes.AppendLine();
@@ -905,6 +938,8 @@ internal static partial class ZemaxZmxReader
                 case "EDVA":
                 case "CONN":
                 case "SDIA":
+                case "CHZN":
+                case "MCSD":
                 case "NCOM":
                 case "MCOM":
                 case "LTTL":
@@ -1016,7 +1051,7 @@ internal static partial class ZemaxZmxReader
                     break;
                 case "MAZH":
                     RequireSurface(current, command).MarginalRayHeightSolve = new ZemaxMarginalRayHeightSolve(
-                        RequiredDouble(tokens, 1, command),
+                        ScaleLength(document, RequiredDouble(tokens, 1, command)),
                         tokens.Length > 2 ? RequiredDouble(tokens, 2, command) : 0);
                     break;
                 case "CONI":
@@ -1056,6 +1091,12 @@ internal static partial class ZemaxZmxReader
                     floating.CircularObscuration = false;
                     floating.SpiderArms = 0;
                     floating.RectangularAperture = false;
+                    break;
+                case "OEMA":
+                    RequireSurface(current, command).ChipZone = ScaleLength(document, RequiredDouble(tokens, 1, command));
+                    break;
+                case "TCED":
+                    RequireSurface(current, command).ThermalExpansion = RequiredDouble(tokens, 1, command);
                     break;
                 case "MEMA":
                     ReadMechanicalSemiDiameter(document, RequireSurface(current, command), tokens);
@@ -1133,36 +1174,56 @@ internal static partial class ZemaxZmxReader
             central.S + (near.S - central.S) / parabasalZone);
     }
 
-    private static Dictionary<int, double> ConfigureAirPressures(ZemaxDocument document, int configurationIndex)
+    private static Dictionary<int, double> ConfigureEnvironment(ZemaxDocument document, int configurationIndex,
+        OpticalEnvironment environment)
     {
         var pressures = new Dictionary<int, double>();
         var operands = document.ConfigurationOperands.Where(item => item.ConfigurationIndex == configurationIndex).ToArray();
-        var finalPressure = operands.LastOrDefault(item => item.Command == "PRES");
-        if (finalPressure is null)
-            return pressures;
-
         var temperature = 20d;
-        if (document.EnvironmentRecord is { } environment)
+        var pressure = 1d;
+        if (document.EnvironmentRecord is { } record)
         {
-            if (environment.Length > 3 && RequiredInt(environment, 3, "ENVD") == 0)
-                return pressures;
-            temperature = RequiredDouble(environment, 1, "ENVD");
+            temperature = RequiredDouble(record, 1, "ENVD");
+            pressure = RequiredDouble(record, 2, "ENVD");
+            var match = record.Length > 3 ? RequiredInt(record, 3, "ENVD") : 1;
+            if (match is not (0 or 1) || !OpticalEnvironment.IsValidTemperature(temperature)
+                || !double.IsFinite(pressure) || pressure < 0)
+                throw new InvalidDataException("Invalid ENVD temperature, pressure or index adjustment flag.");
+            environment.MatchRefractiveIndexData = match == 1;
         }
-        if (ReadPressure(finalPressure) != 1 || temperature != 20
-            || operands.Any(item => item.Command == "TEMP" && (!TryParseDouble(item.Value, out var value) || value != 20)))
-            throw new NotSupportedException("Zemax PRES requires a 20 °C, 1 atm system reference and fixed 20 °C temperatures.");
-
-        // The last pressure is global. A GLSS row uses the preceding pressure
-        // in its own configuration, even if the glass column is empty.
-        var localPressure = 1d;
+        // TEMP/PRES are ordered per configuration. Only the last of each is global.
+        var finalPressure = operands.LastOrDefault(item => item.Command == "PRES");
+        var finalTemperature = operands.LastOrDefault(item => item.Command == "TEMP");
+        environment.TemperatureCelsius = finalTemperature is null ? temperature : ReadTemperature(finalTemperature);
+        environment.PressureAtmospheres = finalPressure is null ? pressure : ReadPressure(finalPressure);
+        double? localPressure = null;
+        double? localTemperature = null;
         foreach (var operand in operands)
         {
+            if (operand.Command is "PRES" or "TEMP" && operand.SolveCode != 0)
+                throw new NotSupportedException("Only fixed TEMP and PRES values can be imported.");
             if (operand.Command == "PRES")
-                localPressure = ReadPressure(operand);
+                localPressure = ReferenceEquals(operand, finalPressure) ? null : ReadPressure(operand);
+            else if (operand.Command == "TEMP")
+                localTemperature = ReferenceEquals(operand, finalTemperature) ? null : ReadTemperature(operand);
             else if (operand.Command == "GLSS")
-                pressures[operand.Target] = localPressure;
+            {
+                if (localTemperature.HasValue && localTemperature != environment.TemperatureCelsius)
+                    throw new NotSupportedException("Different local surface temperatures are not supported.");
+                if (localPressure.HasValue) pressures[operand.Target] = localPressure.Value;
+                else pressures.Remove(operand.Target);
+            }
         }
+        if (pressures.Count > 0 && document.EnvironmentRecord is not null && pressure != environment.PressureAtmospheres)
+            throw new NotSupportedException("Mixed local pressures require matching ENVD and final PRES system pressure.");
         return pressures;
+
+        static double ReadTemperature(ZemaxConfigurationOperand operand)
+        {
+            if (!TryParseDouble(operand.Value, out var value) || !OpticalEnvironment.IsValidTemperature(value))
+                throw new InvalidDataException("Invalid TEMP temperature in degrees Celsius.");
+            return value;
+        }
 
         static double ReadPressure(ZemaxConfigurationOperand operand)
         {
@@ -1174,14 +1235,13 @@ internal static partial class ZemaxZmxReader
 
     private static IReadOnlyList<ZemaxSurface> ConfigureSurfaces(
         ZemaxDocument document,
-        int configurationIndex)
+        int configurationIndex, IReadOnlyDictionary<int, double> airPressures)
     {
         var configuredStop = document.ConfigurationDouble("STPS", 0, configurationIndex);
         if (configuredStop.HasValue && (!double.IsFinite(configuredStop.Value)
             || configuredStop.Value != Math.Truncate(configuredStop.Value)
             || !document.Surfaces.Skip(1).SkipLast(1).Any(s => s.Number == configuredStop.Value && !s.IsIgnoredSurface)))
             throw new InvalidDataException("STPS requires an existing non-object, non-image surface number.");
-        var airPressures = ConfigureAirPressures(document, configurationIndex);
         var configuredSurfaces = document.Surfaces.Select(source =>
         {
             var material = document.ConfigurationText("GLSS", source.Number, configurationIndex)
@@ -1223,7 +1283,7 @@ internal static partial class ZemaxZmxReader
                     && operand.Target == source.Number && operand.ConfigurationIndex == configurationIndex)?.SolveCode is { } conicSolve
                     ? conicSolve == 1 : source.ConicVariable,
                 Material = string.IsNullOrWhiteSpace(material) ? "Air" : material,
-                AirPressureAtmospheres = airPressures.GetValueOrDefault(source.Number, 1),
+                AirPressureAtmospheres = airPressures.TryGetValue(source.Number, out var localPressure) ? localPressure : null,
                 RefractiveIndex = source.RefractiveIndex,
                 AbbeNumber = source.AbbeNumber,
                 SemiDiameter = ScaleConfiguredOptionalLength(document, document.ConfigurationDouble("SDIA", source.Number, configurationIndex),
@@ -1255,7 +1315,9 @@ internal static partial class ZemaxZmxReader
                 SemiDiameterSolveCode = document.ConfigurationDouble("SDIA", source.Number, configurationIndex).HasValue ? 1 : source.SemiDiameterSolveCode,
                 SemiDiameterPickupSource = source.SemiDiameterPickupSource,
                 SemiDiameterPickupScale = source.SemiDiameterPickupScale,
-                MechanicalSemiDiameter = source.MechanicalSemiDiameter,
+                ThermalExpansion = source.ThermalExpansion,
+                ChipZone = ScaleConfiguredLength(document, document.ConfigurationDouble("CHZN", source.Number, configurationIndex), source.ChipZone) ?? 0,
+                MechanicalSemiDiameter = ScaleConfiguredOptionalLength(document, document.ConfigurationDouble("MCSD", source.Number, configurationIndex), source.MechanicalSemiDiameter),
                 MechanicalSemiDiameterSolveCode = source.MechanicalSemiDiameterSolveCode,
                 IsStop = configuredStop.HasValue
                     ? source.Number == (int)Math.Round(configuredStop.Value)
@@ -1594,7 +1656,9 @@ internal static partial class ZemaxZmxReader
             // surfaces can carry a fixed DIAM without defining a floating stop.
             var hasOpticalInteraction = isReflective || !string.Equals(previousMaterial.Name, materialAfter.Name,
                 StringComparison.OrdinalIgnoreCase) || previousMaterial is AirMaterial incidentAir
-                && materialAfter is AirMaterial outgoingAir && incidentAir.PressureAtmospheres != outgoingAir.PressureAtmospheres;
+                && materialAfter is AirMaterial outgoingAir && optic.Environment.MatchRefractiveIndexData
+                && (incidentAir.LocalPressure ?? optic.Environment.PressureAtmospheres)
+                    != (outgoingAir.LocalPressure ?? optic.Environment.PressureAtmospheres);
             var hasOpticalPower = !referencePlane && HasSurfacePower(source)
                 && (hasOpticalInteraction || interaction is ParaxialLensInteractionModel);
             var physicalAperture = referencePlane ? null : CreatePhysicalAperture(source, semiDiameter,
@@ -1602,7 +1666,14 @@ internal static partial class ZemaxZmxReader
             var surface = new OpticalSurface
             {
                 Number = index,
-                ThermalExpansionPpmPerC = null,
+                ParaxialSolves = source.CurvatureSolve is null && source.MarginalRayHeightSolve is null ? null
+                    : new SurfaceParaxialSolves(
+                        source.CurvatureSolve is { Code: 11 } f ? f.Value : null,
+                        source.CurvatureSolve is { Code: 2 } slope ? slope.Value : null,
+                        source.MarginalRayHeightSolve?.Height,
+                        source.MarginalRayHeightSolve?.PupilZone ?? 0),
+                ThermalExpansionPpmPerC = source.ThermalExpansion,
+                ChipZone = source.ChipZone,
                 Label = SurfaceLabel(source, index, sourceSurfaces),
                 Radius = legacyRadius,
                 Thickness = thickness,
@@ -2195,61 +2266,66 @@ internal static partial class ZemaxZmxReader
                 continue;
             }
 
-            double height;
-            double slope;
-            if (Math.Abs(solve.PupilZone) <= 1e-15)
-            {
-                if (optic.SurfaceGroup.Items.Take(surfaceIndex + 1).Any(s => s.Geometry is MixedGroupGeometry))
-                    (height, slope) = MixedMarginalRay(optic, surfaceIndex, wavelength);
-                else
-                {
-                    var marginal = optic.Paraxial.MarginalRay(wavelength);
-                    height = marginal.Heights[surfaceIndex][0];
-                    slope = marginal.Slopes[surfaceIndex][0];
-                }
-            }
-            else
-            {
-                var bundle = optic.SequentialRayTracer.RayGenerator.GenerateGeneric(
-                    0,
-                    0,
-                    0,
-                    solve.PupilZone,
-                    wavelength,
-                    aimAtStop: true);
-                var history = optic.SequentialRayTracer.Trace(bundle).RayHistories.Single();
-                if (surfaceIndex >= history.Count)
-                {
-                    throw new InvalidDataException(
-                        $"Zemax MAZH solve on surface {source.Number} could not trace its pupil-zone ray.");
-                }
-
-                var sample = history[surfaceIndex];
-                var localPosition = optic.SurfaceGroup.Items[surfaceIndex]
-                    .CoordinateSystem.ToLocalPoint(sample.Position);
-                var localDirection = optic.SurfaceGroup.Items[surfaceIndex]
-                    .CoordinateSystem.ToLocalDirection(sample.Direction);
-                height = localPosition.Y;
-                slope = localDirection.Y / Math.Max(1e-30, localDirection.Z);
-            }
-
-            if (!double.IsFinite(slope) || Math.Abs(slope) <= 1e-15)
-            {
-                throw new InvalidDataException(
-                    $"Zemax MAZH solve on surface {source.Number} has zero marginal-ray slope.");
-            }
-
-            var solvedThickness = (solve.Height - height) / slope;
-            if (!double.IsFinite(solvedThickness))
-            {
-                throw new InvalidDataException(
-                    $"Zemax MAZH solve on surface {source.Number} produced a non-finite thickness.");
-            }
-
-            source.Thickness = solvedThickness;
+            source.Thickness = SolveMarginalHeight(optic, surfaceIndex, solve, wavelength);
             var converted = ConvertSurfaces(optic, configuredSurfaces, glassCatalogs);
             InstallConvertedSurfaces(optic, converted);
         }
+    }
+
+    private static double SolveMarginalHeight(Optic optic, int surfaceIndex,
+        ZemaxMarginalRayHeightSolve solve, double wavelength)
+    {
+        double height;
+        double slope;
+        if (Math.Abs(solve.PupilZone) <= 1e-15)
+        {
+            if (optic.SurfaceGroup.Items.Take(surfaceIndex + 1).Any(s => s.Geometry is MixedGroupGeometry))
+                (height, slope) = MixedMarginalRay(optic, surfaceIndex, wavelength);
+            else
+            {
+                var marginal = optic.Paraxial.MarginalRay(wavelength);
+                height = marginal.Heights[surfaceIndex][0];
+                slope = marginal.Slopes[surfaceIndex][0];
+            }
+        }
+        else
+        {
+            var bundle = optic.SequentialRayTracer.RayGenerator.GenerateGeneric(
+                0,
+                0,
+                0,
+                solve.PupilZone,
+                wavelength,
+                aimAtStop: true);
+            var history = optic.SequentialRayTracer.Trace(bundle).RayHistories.Single();
+            if (surfaceIndex >= history.Count)
+            {
+                throw new InvalidDataException(
+                    $"Zemax MAZH solve on surface {optic.SurfaceGroup.Items[surfaceIndex].Number} could not trace its pupil-zone ray.");
+            }
+
+            var sample = history[surfaceIndex];
+            var localPosition = optic.SurfaceGroup.Items[surfaceIndex]
+                .CoordinateSystem.ToLocalPoint(sample.Position);
+            var localDirection = optic.SurfaceGroup.Items[surfaceIndex]
+                .CoordinateSystem.ToLocalDirection(sample.Direction);
+            height = localPosition.Y;
+            slope = localDirection.Y / Math.Max(1e-30, localDirection.Z);
+        }
+
+        if (!double.IsFinite(slope) || Math.Abs(slope) <= 1e-15)
+        {
+            throw new InvalidDataException(
+                $"Zemax MAZH solve on surface {optic.SurfaceGroup.Items[surfaceIndex].Number} has zero marginal-ray slope.");
+        }
+
+        var solvedThickness = (solve.Height - height) / slope;
+        if (!double.IsFinite(solvedThickness))
+        {
+            throw new InvalidDataException(
+                $"Zemax MAZH solve on surface {optic.SurfaceGroup.Items[surfaceIndex].Number} produced a non-finite thickness.");
+        }
+        return solvedThickness;
     }
 
     private static void ConfigureMeritFunction(Optic optic, ZemaxDocument document, IReadOnlyList<ZemaxSurface> configuredSurfaces)
@@ -2545,7 +2621,9 @@ internal static partial class ZemaxZmxReader
             configurationIndex,
             value,
             auxiliaryIndex,
-            tokens.Count > 4 ? RequiredInt(tokens, 4, command) : 0));
+            tokens.Count > 4 ? RequiredInt(tokens, 4, command) : 0,
+            tokens.Count > 7 && int.TryParse(tokens[7], out var reference) ? reference - 1 : -1,
+            tokens.Count > 8 && int.TryParse(tokens[8], out var row) ? row : 0));
         document.ConfigurationCount = Math.Max(document.ConfigurationCount, requiredConfigurationCount);
     }
 
@@ -2706,8 +2784,8 @@ internal static partial class ZemaxZmxReader
         IReadOnlyList<string> glassCatalogs)
     {
         var material = NormalizeMaterial(surface.Material);
-        if (surface.AirPressureAtmospheres != 1 && material.Equals("Air", StringComparison.OrdinalIgnoreCase))
-            return new AirMaterial(surface.AirPressureAtmospheres);
+        if (surface.AirPressureAtmospheres is { } pressure && material.Equals("Air", StringComparison.OrdinalIgnoreCase))
+            return new AirMaterial(pressure);
         return ResolveGlass(optic, material, glassCatalogs);
     }
 
@@ -2975,6 +3053,7 @@ internal static partial class ZemaxZmxReader
     {
         public IReadOnlyDictionary<string, string>? EmbeddedAssets { get; init; }
         public string Name { get; set; } = "Imported Zemax ZMX";
+        public List<string> Tolerances { get; } = [];
         public StringBuilder Notes { get; } = new();
         public bool SequentialModeSeen { get; set; }
         public bool InConfigurationTable { get; set; }
@@ -3085,10 +3164,12 @@ internal static partial class ZemaxZmxReader
         public double Conic { get; set; }
         public string Material { get; set; } = "Air";
         public string? CoatingName { get; set; }
-        public double AirPressureAtmospheres { get; set; } = 1;
+        public double? AirPressureAtmospheres { get; set; }
         public double? RefractiveIndex { get; set; }
         public double? AbbeNumber { get; set; }
         public double? SemiDiameter { get; set; }
+        public double? ThermalExpansion { get; set; }
+        public double ChipZone { get; set; }
         public double? MechanicalSemiDiameter { get; set; }
         public int MechanicalSemiDiameterSolveCode { get; set; }
         public double? MinimumAperture { get; set; }
@@ -3146,7 +3227,9 @@ internal static partial class ZemaxZmxReader
         int ConfigurationIndex,
         string Value,
         int AuxiliaryIndex,
-        int SolveCode);
+        int SolveCode,
+        int ReferenceConfiguration,
+        int SourceRow);
     private sealed record ParsedField(
         double X,
         double Y,

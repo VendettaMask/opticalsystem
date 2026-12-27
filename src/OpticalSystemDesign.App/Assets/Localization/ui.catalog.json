@@ -630,6 +630,12 @@
     "Japanese": "CAD出力完了：{0}（{1}部品、{2}三角形、{3} KB）{4}"
   },
   {
+    "Source": "CHZN · 崩边余量",
+    "Chinese": "CHZN · 崩边余量",
+    "English": "CHZN · Chip zone",
+    "Japanese": "CHZN · チップゾーン"
+  },
+  {
     "Source": "CODA 始终使用所填 Jones 输入；RRET 使用参考轴。照度偏振计算遵循非偏振开关。",
     "Chinese": "CODA 始终使用所填 Jones 输入；RRET 使用参考轴。照度偏振计算遵循非偏振开关。",
     "English": "CODA always uses the entered Jones input; RRET uses the reference axis. Polarized irradiance calculations follow the unpolarized setting.",
@@ -898,6 +904,18 @@
     "Chinese": "FFT PSF截面图",
     "English": "FFT PSF Cross Section",
     "Japanese": "FFT PSF 断面図"
+  },
+  {
+    "Source": "FFT · 法向",
+    "Chinese": "FFT · 法向",
+    "English": "FFT · Normal",
+    "Japanese": "FFT · 法線"
+  },
+  {
+    "Source": "FFT · 矢量",
+    "Chinese": "FFT · 矢量",
+    "English": "FFT · Vector",
+    "Japanese": "FFT · ベクトル"
   },
   {
     "Source": "FFT 线/边缘扩散",
@@ -1308,6 +1326,12 @@
     "Japanese": "Lambertian方向散乱"
   },
   {
+    "Source": "Lanczos 平滑",
+    "Chinese": "Lanczos 平滑",
+    "English": "Lanczos smoothing",
+    "Japanese": "Lanczos 平滑化"
+  },
+  {
     "Source": "LaunchedRays",
     "Chinese": "发射光线数",
     "English": "Launched rays",
@@ -1354,6 +1378,12 @@
     "Chinese": "M=材料ID；默认H/L取当前高/低折射率材料",
     "English": "M=material ID; H/L default to the current high/low-index materials",
     "Japanese": "M=材料ID。既定のH/Lは現在の高・低屈折率材料です"
+  },
+  {
+    "Source": "MCSD · 机械半口径",
+    "Chinese": "MCSD · 机械半口径",
+    "English": "MCSD · Mechanical semi-diameter",
+    "Japanese": "MCSD · 機械半径"
   },
   {
     "Source": "MECS / MECT（Moore-Elliott 对比度）",
@@ -1632,6 +1662,12 @@
     "Japanese": "PNG 画像"
   },
   {
+    "Source": "PRES · 气压（atm）",
+    "Chinese": "PRES · 气压（atm）",
+    "English": "PRES · Pressure (atm)",
+    "Japanese": "PRES · 気圧（atm）"
+  },
+  {
     "Source": "PRWV · 主波长号",
     "Chinese": "PRWV · 主波长号",
     "English": "PRWV · Primary wavelength number",
@@ -1782,6 +1818,12 @@
     "Japanese": "QUICK · 選別後に改良"
   },
   {
+    "Source": "RCWA {0}、{1}、{2} 阶，通过 {3}/{4} 点。原值见数据表。",
+    "Chinese": "RCWA {0}、{1}、{2} 阶，通过 {3}/{4} 点。原值见数据表。",
+    "English": "RCWA {0}, {1}, {2}. Passed {3}/{4} points. See the table for raw values.",
+    "Japanese": "RCWA {0}、{1}、{2} 次。{3}/{4} 点が合格。生データは表を参照してください。"
+  },
+  {
     "Source": "RCWA 傅里叶阶数须为 1 到 5。",
     "Chinese": "RCWA 傅里叶阶数须为 1 到 5。",
     "English": "Use an RCWA Fourier order from 1 to 5.",
@@ -1794,16 +1836,34 @@
     "Japanese": "RCWA の光学厚さが大きすぎます。波長と寸法の単位を確認してください。"
   },
   {
+    "Source": "RCWA 功率校验未通过的波长留空。",
+    "Chinese": "RCWA 功率校验未通过的波长留空。",
+    "English": "Wavelengths that fail the RCWA power check are left blank.",
+    "Japanese": "RCWA のパワー検査に不合格の波長は空欄です。"
+  },
+  {
     "Source": "RCWA 功率校验未通过，请检查结构和傅里叶阶数。",
     "Chinese": "RCWA 功率校验未通过，请检查结构和傅里叶阶数。",
     "English": "RCWA power check failed. Check the structure and Fourier order.",
     "Japanese": "RCWA パワー検査に失敗しました。構造とフーリエ次数を確認してください。"
   },
   {
+    "Source": "RCWA 圆柱法向分解",
+    "Chinese": "RCWA 圆柱法向分解",
+    "English": "RCWA cylinder normals",
+    "Japanese": "RCWA 円柱法線分解"
+  },
+  {
     "Source": "RCWA 层本征模未收敛，请检查材料和傅里叶阶数。",
     "Chinese": "RCWA 层本征模未收敛，请检查材料和傅里叶阶数。",
     "English": "RCWA layer modes did not converge. Check materials and Fourier order.",
     "Japanese": "RCWA の層の固有モードが収束しませんでした。材料とフーリエ次数を確認してください。"
+  },
+  {
+    "Source": "RCWA 截止点未能核验，相关波长留空。",
+    "Chinese": "RCWA 截止点未能核验，相关波长留空。",
+    "English": "RCWA wavelengths with unverified diffraction cutoffs are left blank.",
+    "Japanese": "RCWA で回折カットオフを検証できなかった波長は空欄です。"
   },
   {
     "Source": "RCWA 矩阵接近奇异，请检查周期和傅里叶阶数。",
@@ -2014,6 +2074,42 @@
     "Chinese": "S2 面形偏差",
     "English": "S2 Surface-form Error",
     "Japanese": "S2 面形状誤差"
+  },
+  {
+    "Source": "S4 分解",
+    "Chinese": "S4 分解",
+    "English": "S4 formulation",
+    "Japanese": "S4 分解法"
+  },
+  {
+    "Source": "S4 分辨率",
+    "Chinese": "S4 分辨率",
+    "English": "S4 resolution",
+    "Japanese": "S4 解像度"
+  },
+  {
+    "Source": "S4 圆形截断的候选数超限，请检查周期比例。",
+    "Chinese": "S4 圆形截断的候选数超限，请检查周期比例。",
+    "English": "Too many candidates for S4 circular truncation. Check the period ratio.",
+    "Japanese": "S4 円形打ち切りの候補数が上限を超えています。周期比を確認してください。"
+  },
+  {
+    "Source": "S4 矢量场为零，请提高分辨率或阶数。",
+    "Chinese": "S4 矢量场为零，请提高分辨率或阶数。",
+    "English": "The S4 vector field is zero. Increase the resolution or order.",
+    "Japanese": "S4 ベクトル場がゼロです。解像度または次数を上げてください。"
+  },
+  {
+    "Source": "S4 离散分解要求结构不跨越以首个结构为中心的周期边界。",
+    "Chinese": "S4 离散分解要求结构不跨越以首个结构为中心的周期边界。",
+    "English": "For discrete S4 formulations, keep each shape within the cell centered on the first structure.",
+    "Japanese": "S4 離散分解では、最初の構造を中心とする周期セルの境界を各構造が越えないようにしてください。"
+  },
+  {
+    "Source": "S4 网格需覆盖所有频差并能半格移位，请调整分辨率或阶数。",
+    "Chinese": "S4 网格需覆盖所有频差并能半格移位，请调整分辨率或阶数。",
+    "English": "Adjust the resolution or order. The S4 grid must cover all frequency differences and support a half-grid shift.",
+    "Japanese": "全周波数差を含み、半周期シフトが可能な S4 格子になるように解像度または次数を調整してください。"
   },
   {
     "Source": "SATP · 系统孔径类型",
@@ -2316,6 +2412,18 @@
     "Japanese": "面局所 XYZ"
   },
   {
+    "Source": "S{0}  优化前 RMS {1} µm    前后半径 {2} / {3} mm    调焦量 {4} mm",
+    "Chinese": "S{0}  优化前 RMS {1} µm    前后半径 {2} / {3} mm    调焦量 {4} mm",
+    "English": "S{0}  Pre-optimization RMS {1} µm    Radii {2} / {3} mm    Refocus {4} mm",
+    "Japanese": "S{0}  最適化前 RMS {1} µm    前後半径 {2} / {3} mm    焦点調整 {4} mm"
+  },
+  {
+    "Source": "S{0}  偶次非球面    A4 {1} mm⁻³    A6 {2} mm⁻⁵    调焦量 {3} mm",
+    "Chinese": "S{0}  偶次非球面    A4 {1} mm⁻³    A6 {2} mm⁻⁵    调焦量 {3} mm",
+    "English": "S{0}  Even asphere    A4 {1} mm⁻³    A6 {2} mm⁻⁵    Refocus {3} mm",
+    "Japanese": "S{0}  偶数次非球面    A4 {1} mm⁻³    A6 {2} mm⁻⁵    焦点調整 {3} mm"
+  },
+  {
     "Source": "S{0} {1} · z={2} mm · SD={3} / 机械半径={4} mm · 旋转={5}° · {6} → {7} · {8} · {9}",
     "Chinese": "S{0} {1} · z={2} mm · SD={3} / 机械半径={4} mm · 旋转={5}° · {6} → {7} · {8} · {9}",
     "English": "S{0} {1} · z={2} mm · SD={3} / mechanical radius={4} mm · rotation={5}° · {6} → {7} · {8} · {9}",
@@ -2340,6 +2448,12 @@
     "Japanese": "S{0} 非球面：z=c·r²/[1+√(1-(1+k)c²r²)]{1}。r、z は mm、c=1/R（R∞ のとき c=0）。"
   },
   {
+    "Source": "T = 热拾取。只需指定前面的源配置，按同一行和温差计算。",
+    "Chinese": "T = 热拾取。只需指定前面的源配置，按同一行和温差计算。",
+    "English": "T = thermal pickup. Choose an earlier configuration. The same row is scaled by the temperature difference.",
+    "Japanese": "T = 熱ピックアップ。先行する基準構成を指定すると、同じ行と温度差から計算します。"
+  },
+  {
     "Source": "T · 环曲面",
     "Chinese": "T · 环曲面",
     "English": "T · Toroidal",
@@ -2356,6 +2470,12 @@
     "Chinese": "TELE · 物方远心",
     "English": "TELE · Object-space telecentric",
     "Japanese": "TELE · 物体側テレセントリック"
+  },
+  {
+    "Source": "TEMP · 温度（°C）",
+    "Chinese": "TEMP · 温度（°C）",
+    "English": "TEMP · Temperature (°C)",
+    "Japanese": "TEMP · 温度（°C）"
   },
   {
     "Source": "TEXI (双程条纹)",
@@ -3396,6 +3516,12 @@
     "Japanese": "p 格子差上限"
   },
   {
+    "Source": "p 阶数差上限",
+    "Chinese": "p 阶数差上限",
+    "English": "p order bound",
+    "Japanese": "p 次数差上限"
+  },
+  {
     "Source": "r {0} · t {1} mm",
     "Chinese": "r {0} · t {1} mm",
     "English": "r {0} · t {1} mm",
@@ -3418,6 +3544,12 @@
     "Chinese": "s 网格差上限",
     "English": "s mesh Δ bound",
     "Japanese": "s 格子差上限"
+  },
+  {
+    "Source": "s 阶数差上限",
+    "Chinese": "s 阶数差上限",
+    "English": "s order bound",
+    "Japanese": "s 次数差上限"
   },
   {
     "Source": "{0}\n{1}\n恢复到编辑器，不覆盖原实验文件。未完成的厚度输入也会保留。",
@@ -3466,6 +3598,12 @@
     "Chinese": "{0}\n评估使用独立的波段、步长和角度，不替代原设计的密集验收。",
     "English": "{0}\nEvaluation uses independent bands, steps and angles and does not replace dense design acceptance.",
     "Japanese": "{0}\n評価は独立した帯域・刻み・角度を使用し、元設計の高密度検証を置き換えません。"
+  },
+  {
+    "Source": "{0}    nd {1}    Vd {2}    内透过率 {3}%    α {4}    dn/dT {5} ppm/K    相对成本 {6}    {7}    单价 {8}",
+    "Chinese": "{0}    nd {1}    Vd {2}    内透过率 {3}%    α {4}    dn/dT {5} ppm/K    相对成本 {6}    {7}    单价 {8}",
+    "English": "{0}    nd {1}    Vd {2}    Internal T {3}%    α {4}    dn/dT {5} ppm/K    Rel. cost {6}    {7}    Unit price {8}",
+    "Japanese": "{0}    nd {1}    Vd {2}    内部透過率 {3}%    α {4}    dn/dT {5} ppm/K    相対コスト {6}    {7}    単価 {8}"
   },
   {
     "Source": "{0}    θ {1}°  φ {2}°    {3}  {4} – {5} W/m²    {6}  {7}",
@@ -4782,6 +4920,12 @@
     "Japanese": "不透明面：ρを反射し残りを吸収。表面反射を置換しFresnelを重ねません。"
   },
   {
+    "Source": "与同条件基准相比没有像质收益。",
+    "Chinese": "与同条件基准相比没有像质收益。",
+    "English": "No gain over the matched baseline.",
+    "Japanese": "同条件基準より改善しません。"
+  },
+  {
     "Source": "与当前场景一致",
     "Chinese": "与当前场景一致",
     "English": "Matches the current scene",
@@ -4918,6 +5062,18 @@
     "Chinese": "中间阶段验收，不代表原规格合格",
     "English": "Intermediate-stage acceptance, not original qualification",
     "Japanese": "中間段階の検証・元の仕様への適合ではありません"
+  },
+  {
+    "Source": "中阶 R",
+    "Chinese": "中阶 R",
+    "English": "Mid-order R",
+    "Japanese": "中次 R"
+  },
+  {
+    "Source": "中阶 T",
+    "Chinese": "中阶 T",
+    "English": "Mid-order T",
+    "Japanese": "中次 T"
   },
   {
     "Source": "临时外径仅用于本次分析，清空可恢复处方值。",
@@ -5166,6 +5322,12 @@
     "Japanese": "2次元のカットオフは複数の次数の RCWA で検証します。未検証の点は空欄です。元の FDTD パワーは表に表示します。"
   },
   {
+    "Source": "二维核验最高 9 阶。具有入射镜面对称性时，多点最高 19 阶，单点最高 25 阶。",
+    "Chinese": "二维核验最高 9 阶。具有入射镜面对称性时，多点最高 19 阶，单点最高 25 阶。",
+    "English": "2D checks allow up to order 9. With mirror symmetry under the incident wave, use up to 19 for a band or 25 for one wavelength.",
+    "Japanese": "2 次元検証は最大 9 次です。入射波に対して鏡映対称な場合、複数波長は最大 19 次、単一波長は最大 25 次です。"
+  },
+  {
     "Source": "二维热力图",
     "Chinese": "二维热力图",
     "English": "2D Heatmap",
@@ -5212,6 +5374,12 @@
     "Chinese": "二阶矩半宽 Y (mm)",
     "English": "Second-moment half-width Y (mm)",
     "Japanese": "二次モーメント半幅 Y (mm)"
+  },
+  {
+    "Source": "亚像素平滑",
+    "Chinese": "亚像素平滑",
+    "English": "Subpixel smoothing",
+    "Japanese": "サブピクセル平滑化"
   },
   {
     "Source": "亚波长 · 400 nm",
@@ -5368,6 +5536,12 @@
     "Chinese": "仅柱侧面发射",
     "English": "Emit from lateral surface only",
     "Japanese": "円柱側面からのみ放射"
+  },
+  {
+    "Source": "仅标准和首选玻璃",
+    "Chinese": "仅标准和首选玻璃",
+    "English": "Standard and preferred only",
+    "Japanese": "標準・推奨ガラスのみ"
   },
   {
     "Source": "仅正面",
@@ -5578,6 +5752,12 @@
     "Chinese": "以下指数",
     "English": "Lower Exponent",
     "Japanese": "下限指数"
+  },
+  {
+    "Source": "以下材料未应用热光系数修正（{0}）。",
+    "Chinese": "以下材料未应用热光系数修正（{0}）。",
+    "English": "No intrinsic thermo-optic correction for {0}.",
+    "Japanese": "次の材料には熱光学係数による補正が適用されません（{0}）。"
   },
   {
     "Source": "以主光线为傍轴参考",
@@ -5902,6 +6082,18 @@
     "Chinese": "低折射率 / 第一膜料",
     "English": "Low Index / First Film Material",
     "Japanese": "低屈折率 / 第1膜材料"
+  },
+  {
+    "Source": "低阶 R",
+    "Chinese": "低阶 R",
+    "English": "Low-order R",
+    "Japanese": "低次 R"
+  },
+  {
+    "Source": "低阶 T",
+    "Chinese": "低阶 T",
+    "English": "Low-order T",
+    "Japanese": "低次 T"
   },
   {
     "Source": "体散射次数",
@@ -6258,10 +6450,22 @@
     "Japanese": "例：SEQ(Q1,H3,R3,D8)"
   },
   {
+    "Source": "供应",
+    "Chinese": "供应",
+    "English": "Supply",
+    "Japanese": "供給"
+  },
+  {
     "Source": "供应商",
     "Chinese": "供应商",
     "English": "Vendor",
     "Japanese": "供給元"
+  },
+  {
+    "Source": "供货清单每行应为厂商:牌号、库存数量、单价，用逗号或制表符分隔，牌号不能重复。",
+    "Chinese": "供货清单每行应为厂商:牌号、库存数量、单价，用逗号或制表符分隔，牌号不能重复。",
+    "English": "Each line needs a unique manufacturer:glass, stock count and price, separated by commas or tabs.",
+    "Japanese": "メーカー:硝種、在庫数、単価をカンマまたはタブで区切り、一行ずつ重複なしで入力してください。"
   },
   {
     "Source": "依赖的第 {0} 行没有可用数值。",
@@ -6654,6 +6858,12 @@
     "Japanese": "保持して閉じる"
   },
   {
+    "Source": "保留所有配置作为基准",
+    "Chinese": "保留所有配置作为基准",
+    "English": "Keep all configurations as references",
+    "Japanese": "全構成を基準として保持"
+  },
+  {
     "Source": "保留方案数",
     "Chinese": "保留方案数",
     "English": "Retained Candidates",
@@ -6738,6 +6948,12 @@
     "Japanese": "候補形状検査"
   },
   {
+    "Source": "候选对比",
+    "Chinese": "候选对比",
+    "English": "Candidates",
+    "Japanese": "候補比較"
+  },
+  {
     "Source": "候选已应用，可在主窗口撤销。重新打开设计页可使用更新后的场景。",
     "Chinese": "候选已应用，可在主窗口撤销。重新打开设计页可使用更新后的场景。",
     "English": "Candidate applied; undo is available in the main window. Reopen the design page to use the updated scene.",
@@ -6754,6 +6970,12 @@
     "Chinese": "候选未通过全部目标；已保留实际结果。",
     "English": "The candidate did not meet all targets; actual results were retained.",
     "Japanese": "候補は全目標に適合しませんでした。実際の結果は保持しました。"
+  },
+  {
+    "Source": "候选玻璃",
+    "Chinese": "候选玻璃",
+    "English": "Candidate glass",
+    "Japanese": "候補ガラス"
   },
   {
     "Source": "候选竞争（兼容）",
@@ -6778,6 +7000,12 @@
     "Chinese": "候选重生",
     "English": "Candidate Rebirth",
     "Japanese": "候補再生成"
+  },
+  {
+    "Source": "候选面",
+    "Chinese": "候选面",
+    "English": "Surface",
+    "Japanese": "候補面"
   },
   {
     "Source": "值",
@@ -7440,6 +7668,12 @@
     "Japanese": "画質と合格基準"
   },
   {
+    "Source": "像距受约束，保持固定。",
+    "Chinese": "像距受约束，保持固定。",
+    "English": "The image gap is constrained and remains fixed.",
+    "Japanese": "像面間隔は制約があるため固定します。"
+  },
+  {
     "Source": "像面",
     "Chinese": "像面",
     "English": "Image",
@@ -7576,6 +7810,12 @@
     "Chinese": "允许移动像面",
     "English": "Allow Image Motion",
     "Japanese": "像面の移動を許可"
+  },
+  {
+    "Source": "允许调整两面曲率（±5%）",
+    "Chinese": "允许调整两面曲率（±5%）",
+    "English": "Adjust both curvatures (±5%)",
+    "Japanese": "両面の曲率を調整（±5%）"
   },
   {
     "Source": "允许镜面轴向微调",
@@ -9708,6 +9948,18 @@
     "Japanese": "内蔵テストチャート"
   },
   {
+    "Source": "内透过率 (%)",
+    "Chinese": "内透过率 (%)",
+    "English": "Internal T (%)",
+    "Japanese": "内部透過率 (%)"
+  },
+  {
+    "Source": "内透过率按名义中心厚度和波长权重计算。dn/dT 取 20 °C、1 atm 下 d 线相对折射率的中心差分。材料温度项衡量与原玻璃的匹配程度。",
+    "Chinese": "内透过率按名义中心厚度和波长权重计算。dn/dT 取 20 °C、1 atm 下 d 线相对折射率的中心差分。材料温度项衡量与原玻璃的匹配程度。",
+    "English": "Internal transmission uses nominal thickness and spectral weights. Relative d-line dn/dT uses a central difference at 20 °C and 1 atm. Thermal terms compare against the original glass.",
+    "Japanese": "内部透過率は基準中心厚と波長重みから計算します。dn/dT は 20 °C・1 atm で d 線相対屈折率の中心差分を使います。熱特性は元ガラスとの一致度で評価します。"
+  },
+  {
     "Source": "内部透过率 vs. 波长",
     "Chinese": "内部透过率 vs. 波长",
     "English": "Internal Transmittance vs. Wavelength",
@@ -9790,6 +10042,12 @@
     "Chinese": "净口径",
     "English": "Clear Semi-Diameter",
     "Japanese": "有効半径"
+  },
+  {
+    "Source": "净口径内表面相交。",
+    "Chinese": "净口径内表面相交。",
+    "English": "Surfaces intersect within the clear aperture.",
+    "Japanese": "有効径内で面が交差します。"
   },
   {
     "Source": "净口径最大倾角",
@@ -10176,6 +10434,12 @@
     "Japanese": "ビームスプリッター {0} の面番号"
   },
   {
+    "Source": "分别将标准空气玻璃界面改为偶次非球面，优化 A4、A6。加工指标采用净口径内最小去除体积球面的最大去除量和最大斜率差。",
+    "Chinese": "分别将标准空气玻璃界面改为偶次非球面，优化 A4、A6。加工指标采用净口径内最小去除体积球面的最大去除量和最大斜率差。",
+    "English": "Test one standard air-glass interface at a time as an even asphere. Optimize A4 and A6. Report peak removal and slope difference from the minimum-volume removal sphere over the clear aperture.",
+    "Japanese": "空気とガラスの標準境界を一面ずつ偶数次非球面にして A4、A6 を最適化します。有効径内で除去体積を最小にする球面からの最大除去量と傾斜差を表示します。"
+  },
+  {
     "Source": "分布",
     "Chinese": "分布",
     "English": "Distribution",
@@ -10392,6 +10656,18 @@
     "Japanese": "視野ごとの合否判定"
   },
   {
+    "Source": "分解方法差上限",
+    "Chinese": "分解方法差上限",
+    "English": "Factorization bound",
+    "Japanese": "分解法の差の上限"
+  },
+  {
+    "Source": "分解方法差异超限",
+    "Chinese": "分解方法差异超限",
+    "English": "Factorizations disagree",
+    "Japanese": "分解法の差が上限超過"
+  },
+  {
     "Source": "分解：{0}    最大项：{1}",
     "Chinese": "分解：{0}    最大项：{1}",
     "English": "Decomposition: {0}    Maximum term: {1}",
@@ -10456,6 +10732,12 @@
     "Chinese": "创建归档",
     "English": "Create Archive",
     "Japanese": "アーカイブを作成"
+  },
+  {
+    "Source": "创建热结构",
+    "Chinese": "创建热结构",
+    "English": "Make Thermal",
+    "Japanese": "熱解析の設定"
   },
   {
     "Source": "初始相位 (°)",
@@ -10872,6 +11154,12 @@
     "Japanese": "パワー差上限"
   },
   {
+    "Source": "功率校验未通过",
+    "Chinese": "功率校验未通过",
+    "English": "Power check failed",
+    "Japanese": "パワー検証に失敗"
+  },
+  {
     "Source": "功能大类 › 操作数族 › 具体操作数",
     "Chinese": "功能大类 › 操作数族 › 具体操作数",
     "English": "Category › Operand Family › Operand",
@@ -11128,6 +11416,12 @@
     "Chinese": "单 ROI 诊断",
     "English": "Single-ROI Diagnostics",
     "Japanese": "単一ROI診断"
+  },
+  {
+    "Source": "单价",
+    "Chinese": "单价",
+    "English": "Unit price",
+    "Japanese": "単価"
   },
   {
     "Source": "单位",
@@ -11496,10 +11790,22 @@
     "Japanese": "元の外径 (mm)"
   },
   {
+    "Source": "原始 RMS {0} µm    同条件基准 {1} µm    {2} 个结构    {3} 个候选，试算 {4} 个，保留 {5} 个",
+    "Chinese": "原始 RMS {0} µm    同条件基准 {1} µm    {2} 个结构    {3} 个候选，试算 {4} 个，保留 {5} 个",
+    "English": "Original RMS {0} µm    Matched baseline {1} µm    {2} configurations    {3} eligible, {4} tested, {5} retained",
+    "Japanese": "元の RMS {0} µm    同条件基準 {1} µm    {2} 構成    候補 {3} 件、試算 {4} 件、採用 {5} 件"
+  },
+  {
     "Source": "原始值",
     "Chinese": "原始值",
     "English": "Raw value",
     "Japanese": "元の値"
+  },
+  {
+    "Source": "原始值取自当前处方。基准与候选使用相同的调焦限制和迭代次数。焦距变化取各结构中最大的绝对百分比。调焦范围设为 0 可固定像面。",
+    "Chinese": "原始值取自当前处方。基准与候选使用相同的调焦限制和迭代次数。焦距变化取各结构中最大的绝对百分比。调焦范围设为 0 可固定像面。",
+    "English": "The current prescription is the original. Baseline and trials use the same focus range and iteration count. EFL change is the maximum absolute percentage across configurations. Set refocus to 0 to lock the image plane.",
+    "Japanese": "原処方と候補に同じ調整範囲と反復回数を使います。焦点距離変化は全構成の最大絶対変化率です。調整範囲 0 で像面を固定します。"
   },
   {
     "Source": "原始大小（100%）",
@@ -11622,6 +11928,12 @@
     "Japanese": "原版の既定フローと README の目標は出典を区別します。予算は現在の設定を参照し、設計の達成を意味しません。"
   },
   {
+    "Source": "原玻璃缺少有效的 F、d、C 线色散数据。",
+    "Chinese": "原玻璃缺少有效的 F、d、C 线色散数据。",
+    "English": "The original glass has no valid F, d and C dispersion data.",
+    "Japanese": "元のガラスに F、d、C 線の有効な分散データがありません。"
+  },
+  {
     "Source": "原生 C# CPU 适配 · 非官方成功处方 · 每次上限 4000 次评价 / 1 分钟",
     "Chinese": "原生 C# CPU 适配 · 非官方成功处方 · 每次上限 4000 次评价 / 1 分钟",
     "English": "Native C# CPU adaptation · Not an official solution · Limit: 4000 evaluations / 1 minute per run",
@@ -11710,6 +12022,12 @@
     "Chinese": "原验收规格",
     "English": "Original acceptance specification",
     "Japanese": "元の検証仕様"
+  },
+  {
+    "Source": "去除量 (µm)",
+    "Chinese": "去除量 (µm)",
+    "English": "Removal (µm)",
+    "Japanese": "除去量 (µm)"
   },
   {
     "Source": "参与膜厚优化",
@@ -12468,6 +12786,12 @@
     "Japanese": "実験入力を無効にすると現在の経路を選択できます。"
   },
   {
+    "Source": "取消保留会用当前配置重建整张表。空气间隔按镜筒或隔圈 TCE 计算。热光修正由系统选项中的折射率环境匹配控制。",
+    "Chinese": "取消保留会用当前配置重建整张表。空气间隔按镜筒或隔圈 TCE 计算。热光修正由系统选项中的折射率环境匹配控制。",
+    "English": "Clearing Keep rebuilds the table from the active configuration. Set the barrel or spacer TCE for each air gap. Index matching in System Options controls thermo-optic corrections.",
+    "Japanese": "保持を外すと現在の構成から表全体を再作成します。空気間隔には鏡筒またはスペーサーの TCE を設定します。熱光学補正はシステム設定の屈折率環境補正に従います。"
+  },
+  {
     "Source": "取消勾选只保留探测器结果。追加追迹、路径分析和相机分析需要光线数据库。",
     "Chinese": "取消勾选只保留探测器结果。追加追迹、路径分析和相机分析需要光线数据库。",
     "English": "Clear to keep only detector results. Appending traces, path analysis and camera analysis require a ray database.",
@@ -12682,6 +13006,12 @@
     "Chinese": "可用玻璃库",
     "English": "Available Glass Catalogs",
     "Japanese": "利用可能なガラスカタログ"
+  },
+  {
+    "Source": "可粘贴厂商:牌号、库存数量、单价，列间用逗号或制表符分隔。填写后只试算清单中有货的玻璃，单价须同币种、同单位。",
+    "Chinese": "可粘贴厂商:牌号、库存数量、单价，列间用逗号或制表符分隔。填写后只试算清单中有货的玻璃，单价须同币种、同单位。",
+    "English": "Paste manufacturer:glass, stock count and unit price. Use commas or tabs and a common currency and unit. Only in-stock entries will be tested.",
+    "Japanese": "メーカー:硝種、在庫数、単価をカンマまたはタブ区切りで貼り付けます。通貨と単位を統一してください。入力時はリスト内の在庫品だけを試算します。"
   },
   {
     "Source": "可见",
@@ -13146,6 +13476,12 @@
     "Japanese": "両面設計を有効化"
   },
   {
+    "Source": "启用后按温度和气压修正相对折射率。0 atm 表示真空。无热拾取时尺寸保持不变。",
+    "Chinese": "启用后按温度和气压修正相对折射率。0 atm 表示真空。无热拾取时尺寸保持不变。",
+    "English": "Adjust relative indices for temperature and pressure. Use 0 atm for vacuum. Dimensions stay fixed without thermal pickups.",
+    "Japanese": "温度と気圧に応じて相対屈折率を補正します。0 atm は真空です。熱ピックアップがない場合、寸法は変わりません。"
+  },
+  {
     "Source": "启用噪声与非均匀性",
     "Chinese": "启用噪声与非均匀性",
     "English": "Enable Noise and Nonuniformity",
@@ -13608,6 +13944,12 @@
     "Japanese": "円偏光、ゼロ電場、無効光線の方位は未定義のため空白です。"
   },
   {
+    "Source": "圆形傅里叶截断",
+    "Chinese": "圆形傅里叶截断",
+    "English": "Circular Fourier truncation",
+    "Japanese": "フーリエ級数の円形打ち切り"
+  },
+  {
     "Source": "圆柱",
     "Chinese": "圆柱",
     "English": "Cylinder",
@@ -13624,6 +13966,12 @@
     "Chinese": "圆柱体光源",
     "English": "Volume cylinder source",
     "Japanese": "円柱体積光源"
+  },
+  {
+    "Source": "圆柱法向分解需要单根圆柱，直径须小于两个周期。",
+    "Chinese": "圆柱法向分解需要单根圆柱，直径须小于两个周期。",
+    "English": "Use one cylinder with diameter smaller than both periods.",
+    "Japanese": "円柱は 1 本のみ、直径は両方向の周期より小さくしてください。"
   },
   {
     "Source": "圆环面",
@@ -13684,6 +14032,12 @@
     "Chinese": "在完整图上拖框，或填写原始像素坐标。每个 ROI 只放一条斜边，避开棋盘交点、邻边和遮挡；近竖直或近水平偏角须满足原估计器条件。选框不会缩放测量数据。",
     "English": "Drag a box on the complete image or enter original pixel coordinates. Put one slanted edge in each ROI, avoiding checkerboard corners, adjacent edges and occlusion. Near-vertical or near-horizontal angles must satisfy the estimator. Selection does not rescale measurement data.",
     "Japanese": "完全画像上で枠を描くか元の画素座標を入力してください。各ROIには傾斜エッジを1本だけ含め、交点・隣接エッジ・遮蔽を避けます。垂直・水平付近の角度は推定器の条件に従います。選択枠は測定データを拡大縮小しません。"
+  },
+  {
+    "Source": "在当前玻璃目录中按折射率、色散和材料属性初筛。替换后可微调所选镜片前后可用的球面曲率。原玻璃也进行相同优化。",
+    "Chinese": "在当前玻璃目录中按折射率、色散和材料属性初筛。替换后可微调所选镜片前后可用的球面曲率。原玻璃也进行相同优化。",
+    "English": "Shortlist current catalogs by index, dispersion and material properties. Where allowed, optimize the two spherical curvatures of the selected element for both the original and replacement glass.",
+    "Japanese": "現在のカタログから屈折率、分散、材料特性で絞り込みます。元ガラスと候補で同じ条件で調整可能な前後球面の曲率を最適化します。"
   },
   {
     "Source": "在报告中列出 Monte Carlo 试验",
@@ -14214,6 +14568,12 @@
     "Japanese": "処方"
   },
   {
+    "Source": "处方已变化，请重新比较。",
+    "Chinese": "处方已变化，请重新比较。",
+    "English": "The prescription changed. Compare again.",
+    "Japanese": "処方が変更されました。再比較してください。"
+  },
+  {
     "Source": "处方迁移不满足原任务权限或几何",
     "Chinese": "处方迁移不满足原任务权限或几何",
     "English": "Transfer violates original permissions or geometry",
@@ -14566,6 +14926,12 @@
     "Chinese": "多重结构",
     "English": "Multi-Configuration",
     "Japanese": "マルチコンフィグレーション"
+  },
+  {
+    "Source": "多阶核验超出计算上限，请减少波长点数、层数或最高阶数。",
+    "Chinese": "多阶核验超出计算上限，请减少波长点数、层数或最高阶数。",
+    "English": "Order check exceeds the work limit. Reduce wavelength count, layer count or maximum order.",
+    "Japanese": "次数検証の計算上限を超えました。波長点数、層数または最高次数を減らしてください。"
   },
   {
     "Source": "多项式 n",
@@ -15138,6 +15504,12 @@
     "Japanese": "実際の面光源追跡による効率、像面重心および RMS 寸法"
   },
   {
+    "Source": "实验 FMM",
+    "Chinese": "实验 FMM",
+    "English": "Experimental FMM",
+    "Japanese": "実験的 FMM"
+  },
+  {
     "Source": "实验保存失败：",
     "Chinese": "实验保存失败：",
     "English": "Experiment save failed: ",
@@ -15694,6 +16066,12 @@
     "Chinese": "导入标签 PNG / 材质场景 JSON",
     "English": "Import Label PNG / Material Scene JSON",
     "Japanese": "ラベルPNG / 材質シーンJSONを読み込む"
+  },
+  {
+    "Source": "导入的公差控制行、厚度调整面或单面元件公差需要版本 11 公差文件。",
+    "Chinese": "导入的公差控制行、厚度调整面或单面元件公差需要版本 11 公差文件。",
+    "English": "Imported controls, adjustment surfaces and single-surface element tolerances require tolerance file version 11.",
+    "Japanese": "公差制御行、厚さ調整面、単一面の要素公差にはバージョン 11 の公差ファイルが必要です。"
   },
   {
     "Source": "导入绝对 QE 曲线",
@@ -16318,6 +16696,12 @@
     "Chinese": "局部球心位置",
     "English": "Local sphere center",
     "Japanese": "局所球心位置"
+  },
+  {
+    "Source": "局部精度核验",
+    "Chinese": "局部精度核验",
+    "English": "Local convergence check",
+    "Japanese": "局所収束チェック"
   },
   {
     "Source": "局部网格",
@@ -16950,6 +17334,12 @@
     "Japanese": "{0} 段階の調整をインポートしました。システム評価値の合格上限を設定してください。"
   },
   {
+    "Source": "已导入 {0} 行公差数据，未映射并停用 {1} 行。",
+    "Chinese": "已导入 {0} 行公差数据，未映射并停用 {1} 行。",
+    "English": "Imported {0} tolerance rows. {1} unmapped rows disabled.",
+    "Japanese": "公差データ {0} 行を読み込み、未対応の {1} 行を無効にしました。"
+  },
+  {
     "Source": "已导入 {0}：{1} 顶点，{2} 三角形。{3}",
     "Chinese": "已导入 {0}：{1} 顶点，{2} 三角形。{3}",
     "English": "Imported {0}: {1} vertices, {2} triangles. {3}",
@@ -16972,6 +17362,12 @@
     "Chinese": "已应用公差脚本",
     "English": "Tolerance script applied",
     "Japanese": "公差スクリプトを適用済み"
+  },
+  {
+    "Source": "已应用选中的光学方案。",
+    "Chinese": "已应用选中的光学方案。",
+    "English": "Applied the selected design.",
+    "Japanese": "選択した設計を適用しました。"
   },
   {
     "Source": "已应用非序列场景设置。",
@@ -17134,6 +17530,12 @@
     "Chinese": "已框选 ({0}, {1})，{2} × {3} px；选择边缘方向后添加或更新 ROI。",
     "English": "Selected ({0}, {1}), {2} × {3} px; choose edge direction to add or update ROI.",
     "Japanese": "({0}, {1})、{2} × {3} pxを選択しました。エッジ方向を指定してROIを追加・更新してください。"
+  },
+  {
+    "Source": "已比较 {0} / {1}",
+    "Chinese": "已比较 {0} / {1}",
+    "English": "Compared {0} / {1}",
+    "Japanese": "比較済み {0} / {1}"
   },
   {
     "Source": "已求值",
@@ -17448,6 +17850,18 @@
     "Japanese": "平滑化半径"
   },
   {
+    "Source": "平滑宽度",
+    "Chinese": "平滑宽度",
+    "English": "Smoothing width",
+    "Japanese": "平滑化幅"
+  },
+  {
+    "Source": "平滑幂次",
+    "Chinese": "平滑幂次",
+    "English": "Smoothing power",
+    "Japanese": "平滑化の指数"
+  },
+  {
     "Source": "平环起始半径",
     "Chinese": "平环起始半径",
     "English": "Flat rim start",
@@ -17566,6 +17980,12 @@
     "Chinese": "库中已有同名文件，请重命名后再导入。",
     "English": "This name is in use. Rename the file before importing.",
     "Japanese": "同名のファイルがあります。名前を変更してください。"
+  },
+  {
+    "Source": "库存 {0}",
+    "Chinese": "库存 {0}",
+    "English": "Stock {0}",
+    "Japanese": "在庫 {0}"
   },
   {
     "Source": "库存目录加载失败：{0}",
@@ -17778,6 +18198,12 @@
     "Japanese": "設定を適用"
   },
   {
+    "Source": "应用选中方案",
+    "Chinese": "应用选中方案",
+    "English": "Apply selection",
+    "Japanese": "選択した案を適用"
+  },
+  {
     "Source": "应用通过验证的候选",
     "Chinese": "应用通过验证的候选",
     "English": "Apply Validated Candidate",
@@ -17910,6 +18336,12 @@
     "Japanese": "テスト開始"
   },
   {
+    "Source": "开始比较",
+    "Chinese": "开始比较",
+    "English": "Compare",
+    "Japanese": "比較開始"
+  },
+  {
     "Source": "开始自主设计",
     "Chinese": "开始自主设计",
     "English": "Start Autonomous Design",
@@ -18010,12 +18442,6 @@
     "Chinese": "当前交互模型：{0}",
     "English": "Current interaction model: {0}",
     "Japanese": "現在の相互作用モデル：{0}"
-  },
-  {
-    "Source": "当前仅保存环境参数，暂不启用温度补偿计算。",
-    "Chinese": "当前仅保存环境参数，暂不启用温度补偿计算。",
-    "English": "Environment parameters are saved only; temperature compensation is not enabled.",
-    "Japanese": "環境パラメーターは保存のみ行い、温度補償計算は有効になりません。"
   },
   {
     "Source": "当前优化变量：{0}。\n预计生成 {1} 行评价函数。\n当前组合：{2} · RMS · {3}。\n操作数：{4}。\n每个视场/波长使用{5}{6}–{7} 个光瞳采样点。",
@@ -20316,6 +20742,12 @@
     "Japanese": "材料の体積比から分散応答を計算します。オフでは点サンプリングを使います。"
   },
   {
+    "Source": "按表面排序",
+    "Chinese": "按表面排序",
+    "English": "Sort by surface",
+    "Japanese": "面順で並べ替え"
+  },
+  {
     "Source": "按计划跳过恢复",
     "Chinese": "按计划跳过恢复",
     "English": "Recovery Skipped by Plan",
@@ -20380,6 +20812,12 @@
     "Chinese": "排名",
     "English": "Rank",
     "Japanese": "順位"
+  },
+  {
+    "Source": "排除记录",
+    "Chinese": "排除记录",
+    "English": "Exclusions",
+    "Japanese": "除外理由"
   },
   {
     "Source": "掠射",
@@ -21054,6 +21492,18 @@
     "Japanese": "面プロパティを折りたたむ"
   },
   {
+    "Source": "改善 (%)",
+    "Chinese": "改善 (%)",
+    "English": "Gain (%)",
+    "Japanese": "改善率 (%)"
+  },
+  {
+    "Source": "改善率相对同条件基准计算。应用后可撤销。",
+    "Chinese": "改善率相对同条件基准计算。应用后可撤销。",
+    "English": "Gain is measured against the matched baseline. Applying a candidate can be undone.",
+    "Japanese": "同条件の基準から改善率を計算します。適用後も元に戻せます。"
+  },
+  {
     "Source": "改用活动评价表",
     "Chinese": "改用活动评价表",
     "English": "Use active merit table",
@@ -21070,6 +21520,18 @@
     "Chinese": "放大光阑",
     "English": "Inspect stop",
     "Japanese": "絞りを拡大"
+  },
+  {
+    "Source": "敏感度 (µm)",
+    "Chinese": "敏感度 (µm)",
+    "English": "Sensitivity (µm)",
+    "Japanese": "感度 (µm)"
+  },
+  {
+    "Source": "敏感度为单独扰动 A4 使边缘矢高变化 ±1 µm、保持像距时的最大 RMS 增量。评分按像质 75%、去除量 10%、斜率差 5%、敏感度 10% 计算。",
+    "Chinese": "敏感度为单独扰动 A4 使边缘矢高变化 ±1 µm、保持像距时的最大 RMS 增量。评分按像质 75%、去除量 10%、斜率差 5%、敏感度 10% 计算。",
+    "English": "Sensitivity is the worst RMS increase for ±1 µm edge sag from A4 alone at fixed focus. Weights are image quality 75%, removal 10%, slope difference 5% and sensitivity 10%.",
+    "Japanese": "感度は像面固定で A4 のみを変えて端のサグを ±1 µm 変化させた最大 RMS 増分です。重みは像質 75%、除去量 10%、傾斜差 5%、感度 10% です。"
   },
   {
     "Source": "散射",
@@ -21498,6 +21960,12 @@
     "Japanese": "斜入射は方向のみ計算します。スカラー効率は垂直入射に限ります。"
   },
   {
+    "Source": "斜率差 (×10⁻³)",
+    "Chinese": "斜率差 (×10⁻³)",
+    "English": "Slope Δ (×10⁻³)",
+    "Japanese": "傾斜差 (×10⁻³)"
+  },
+  {
     "Source": "斜率截面",
     "Chinese": "斜率截面",
     "English": "Slope cross section",
@@ -21580,6 +22048,12 @@
     "Chinese": "斯特列尔比",
     "English": "Strehl Ratio",
     "Japanese": "ストレール比"
+  },
+  {
+    "Source": "新增温度点",
+    "Chinese": "新增温度点",
+    "English": "New temperatures",
+    "Japanese": "追加温度点数"
   },
   {
     "Source": "新增行",
@@ -22716,6 +23190,12 @@
     "Japanese": "初期構造ラボ"
   },
   {
+    "Source": "智能玻璃替换",
+    "Chinese": "智能玻璃替换",
+    "English": "Smart Glass Substitution",
+    "Japanese": "ガラス置換の比較"
+  },
+  {
     "Source": "暂不支持",
     "Chinese": "暂不支持",
     "English": "Unsupported",
@@ -22992,10 +23472,22 @@
     "Japanese": "ノンシーケンシャルシーンを置き換え"
   },
   {
+    "Source": "最低内透过率 (%)",
+    "Chinese": "最低内透过率 (%)",
+    "English": "Min internal T (%)",
+    "Japanese": "内部透過率下限 (%)"
+  },
+  {
     "Source": "最低峰值透过率 (%)",
     "Chinese": "最低峰值透过率 (%)",
     "English": "Minimum Peak Transmittance (%)",
     "Japanese": "最低ピーク透過率 (%)"
+  },
+  {
+    "Source": "最低温度（°C）",
+    "Chinese": "最低温度（°C）",
+    "English": "Min. temperature (°C)",
+    "Japanese": "最低温度（°C）"
   },
   {
     "Source": "最低通光",
@@ -23038,6 +23530,12 @@
     "Chinese": "最多 ",
     "English": "up to ",
     "Japanese": "最大 "
+  },
+  {
+    "Source": "最多 25 点。RCWA 对比三档阶数，FDTD 逐波长核验双网格。未通过点只保留原值。",
+    "Chinese": "最多 25 点。RCWA 对比三档阶数，FDTD 逐波长核验双网格。未通过点只保留原值。",
+    "English": "Up to 25 points. RCWA compares three orders. FDTD compares two meshes per wavelength. Failed checks retain raw values only.",
+    "Japanese": "最大 25 点。RCWA は 3 段階の次数、FDTD は各波長で 2 種類のメッシュを比較します。不合格の点は生データのみ残ります。"
   },
   {
     "Source": "最多保留分支",
@@ -23164,6 +23662,12 @@
     "Chinese": "最大厚度",
     "English": "Maximum thickness",
     "Japanese": "最大厚"
+  },
+  {
+    "Source": "最大去除量 (µm)",
+    "Chinese": "最大去除量 (µm)",
+    "English": "Max removal (µm)",
+    "Japanese": "最大除去量 (µm)"
   },
   {
     "Source": "最大口径：",
@@ -23700,6 +24204,18 @@
     "Japanese": "最長波長（nm）"
   },
   {
+    "Source": "最高温度（°C）",
+    "Chinese": "最高温度（°C）",
+    "English": "Max. temperature (°C)",
+    "Japanese": "最高温度（°C）"
+  },
+  {
+    "Source": "最高相对成本",
+    "Chinese": "最高相对成本",
+    "English": "Max relative cost",
+    "Japanese": "相対コスト上限"
+  },
+  {
     "Source": "有光焦度面半径绝对值",
     "Chinese": "有光焦度面半径绝对值",
     "English": "Powered surface |R|",
@@ -23772,6 +24288,12 @@
     "Japanese": "有効焦点距離 EFL / mm"
   },
   {
+    "Source": "有效焦距不可用。",
+    "Chinese": "有效焦距不可用。",
+    "English": "EFL is unavailable.",
+    "Japanese": "焦点距離を計算できません。"
+  },
+  {
     "Source": "有效焦距状态",
     "Chinese": "有效焦距状态",
     "English": "EFL status",
@@ -23806,6 +24328,12 @@
     "Chinese": "有未应用的更改",
     "English": "Unapplied changes",
     "Japanese": "未適用の変更あり"
+  },
+  {
+    "Source": "有视场或波长丢失有效光线。",
+    "Chinese": "有视场或波长丢失有效光线。",
+    "English": "A field or wavelength lost valid rays.",
+    "Japanese": "一部の視野または波長で有効光線が減少しました。"
   },
   {
     "Source": "有遮挡的开度",
@@ -23868,6 +24396,12 @@
     "Japanese": "構成は未切り替え：{0}"
   },
   {
+    "Source": "未启用环境匹配。温度和气压会保存，折射率不作环境修正。",
+    "Chinese": "未启用环境匹配。温度和气压会保存，折射率不作环境修正。",
+    "English": "Environment matching is off. Temperature and pressure are saved without adjusting refractive indices.",
+    "Japanese": "環境補正は無効です。温度と気圧は保存され、屈折率は補正されません。"
+  },
+  {
     "Source": "未完成核对的开度数",
     "Chinese": "未完成核对的开度数",
     "English": "Unverified openings",
@@ -23922,6 +24456,12 @@
     "Japanese": "近軸条件を満たす初期処方がないため元の処方を保持"
   },
   {
+    "Source": "未找到满足加工限制且能改善像质的表面。",
+    "Chinese": "未找到满足加工限制且能改善像质的表面。",
+    "English": "No surface improves image quality within the manufacturing limits.",
+    "Japanese": "加工制限内で像質を改善する面はありません。"
+  },
+  {
     "Source": "未提供光谱",
     "Chinese": "未提供光谱",
     "English": "No spectrum provided",
@@ -23944,6 +24484,12 @@
     "Chinese": "未收敛时自动延长时窗",
     "English": "Extend until settled",
     "Japanese": "未収束時に時間窓を自動延長"
+  },
+  {
+    "Source": "未映射（见备注）",
+    "Chinese": "未映射（见备注）",
+    "English": "Unmapped (see comment)",
+    "Japanese": "未対応（コメント参照）"
   },
   {
     "Source": "未注册的老国标字段：{0}",
@@ -24016,6 +24562,12 @@
     "Chinese": "未设置限值",
     "English": "No acceptance limit",
     "Japanese": "合格限界未設定"
+  },
+  {
+    "Source": "未输入供货清单时，供应显示目录状态，价格使用相对成本。清单中的库存和单价只用于本次比较。缺失项显示为破折号，设定阈值后缺失项不通过。",
+    "Chinese": "未输入供货清单时，供应显示目录状态，价格使用相对成本。清单中的库存和单价只用于本次比较。缺失项显示为破折号，设定阈值后缺失项不通过。",
+    "English": "Without a supplier list, use catalog status and relative cost. Entered prices and stock apply to this comparison only. Dashes indicate missing data, which fail any corresponding limit.",
+    "Japanese": "供給リストがない場合はカタログ状態と相対コストを使用します。在庫と単価は今回だけ有効です。欠損値はダッシュ表示で、対応する制限値がある場合は除外します。"
   },
   {
     "Source": "未达标",
@@ -24474,6 +25026,12 @@
     "Japanese": "ウエスト半径 (mm)"
   },
   {
+    "Source": "条件已变化，请重新比较。",
+    "Chinese": "条件已变化，请重新比较。",
+    "English": "Settings changed. Run the comparison again.",
+    "Japanese": "条件が変わりました。再比較してください。"
+  },
+  {
     "Source": "条件已改变，请重新生成全幅实验。",
     "Chinese": "条件已改变，请重新生成全幅实验。",
     "English": "Conditions changed; regenerate the full-frame experiment.",
@@ -24864,6 +25422,36 @@
     "Japanese": "ベルチャックの接触径と芯取り方法を確認してください。"
   },
   {
+    "Source": "核验最高阶",
+    "Chinese": "核验最高阶",
+    "English": "Max check order",
+    "Japanese": "検証最高次数"
+  },
+  {
+    "Source": "核验最高阶数须为 3 到 25 的整数。",
+    "Chinese": "核验最高阶数须为 3 到 25 的整数。",
+    "English": "Use an integer from 3 to 25 for the highest check order.",
+    "Japanese": "検証最高次数は 3～25 の整数です。"
+  },
+  {
+    "Source": "核验波段须在 450–750 nm 内，步长 0.001–1 nm，最多三位小数，等距包含两端且不超过 25 点。",
+    "Chinese": "核验波段须在 450–750 nm 内，步长 0.001–1 nm，最多三位小数，等距包含两端且不超过 25 点。",
+    "English": "Use 450–750 nm with a 0.001–1 nm step and up to three decimals. Include both endpoints in at most 25 equally spaced points.",
+    "Japanese": "450～750 nm の範囲で刻みを 0.001～1 nm、小数点以下 3 桁以内に設定してください。両端を含め等間隔で最大 25 点です。"
+  },
+  {
+    "Source": "核验终点",
+    "Chinese": "核验终点",
+    "English": "Check end",
+    "Japanese": "検証終了"
+  },
+  {
+    "Source": "核验起点",
+    "Chinese": "核验起点",
+    "English": "Check start",
+    "Japanese": "検証開始"
+  },
+  {
     "Source": "根据当前视场、波长和光瞳采样生成可直接执行的评价函数。",
     "Chinese": "根据当前视场、波长和光瞳采样生成可直接执行的评价函数。",
     "English": "Generate a ready-to-use merit function from the current fields, wavelengths and pupil sampling.",
@@ -25132,6 +25720,12 @@
     "Chinese": "检测口径覆盖",
     "English": "Test aperture coverage",
     "Japanese": "検査径範囲"
+  },
+  {
+    "Source": "检测波长 (µm)",
+    "Chinese": "检测波长 (µm)",
+    "English": "Test wavelength (µm)",
+    "Japanese": "検査波長 (µm)"
   },
   {
     "Source": "检测设备 NA",
@@ -25776,6 +26370,12 @@
     "Japanese": "性能テストを実行中…"
   },
   {
+    "Source": "正在比较处方副本…",
+    "Chinese": "正在比较处方副本…",
+    "English": "Comparing prescription copies…",
+    "Japanese": "処方のコピーを比較中…"
+  },
+  {
     "Source": "正在生成 STEP CAD 模型…",
     "Chinese": "正在生成 STEP CAD 模型…",
     "English": "Generating STEP CAD model…",
@@ -26112,6 +26712,12 @@
     "Japanese": "このレポートは保存済みの証拠を表示します。再計算や検証結果の変更は行いません。"
   },
   {
+    "Source": "此方案的 RMS 大于基准，应用后像质会下降。",
+    "Chinese": "此方案的 RMS 大于基准，应用后像质会下降。",
+    "English": "This choice increases RMS over the baseline and reduces image quality.",
+    "Japanese": "この案は基準より RMS が大きく、像質が下がります。"
+  },
+  {
     "Source": "此旧版拾取含当前不支持的参数，保持原设置。可选择固定或变量后重新设置。",
     "Chinese": "此旧版拾取含当前不支持的参数，保持原设置。可选择固定或变量后重新设置。",
     "English": "This legacy pickup contains unsupported parameters; original settings are retained. Select fixed or variable to redefine it.",
@@ -26388,6 +26994,12 @@
     "Japanese": "尺度：{0}"
   },
   {
+    "Source": "比较完成",
+    "Chinese": "比较完成",
+    "English": "Comparison complete",
+    "Japanese": "比較完了"
+  },
+  {
     "Source": "比较实光线交点与面形矢高，识别超半球分支",
     "Chinese": "比较实光线交点与面形矢高，识别超半球分支",
     "English": "Compare the real-ray intercept with surface sag to detect the hyperhemispheric branch",
@@ -26592,6 +27204,12 @@
     "Japanese": "表示できる評価結果がありません"
   },
   {
+    "Source": "没有可替换的目录玻璃。",
+    "Chinese": "没有可替换的目录玻璃。",
+    "English": "No replaceable catalog glass.",
+    "Japanese": "置換できるカタログガラスがありません。"
+  },
+  {
     "Source": "没有可用的探测器。",
     "Chinese": "没有可用的探测器。",
     "English": "No enabled detector is available.",
@@ -26640,6 +27258,12 @@
     "Japanese": "正の周期解がありません。目標角と次数の符号を確認してください。"
   },
   {
+    "Source": "没有符合条件的玻璃。请检查当前目录、供货清单或筛选上限。",
+    "Chinese": "没有符合条件的玻璃。请检查当前目录、供货清单或筛选上限。",
+    "English": "No eligible glass. Check the catalogs, supplier list and limits.",
+    "Japanese": "対象ガラスがありません。カタログ、供給リスト、制限値を確認してください。"
+  },
+  {
     "Source": "没有符合条件的项目",
     "Chinese": "没有符合条件的项目",
     "English": "No matching checks",
@@ -26656,6 +27280,12 @@
     "Chinese": "没有识别到可评估的玻璃元件",
     "English": "No glass elements available for assessment",
     "Japanese": "評価できるガラス素子がありません"
+  },
+  {
+    "Source": "没有试算失败的候选。",
+    "Chinese": "没有试算失败的候选。",
+    "English": "No failed trials.",
+    "Japanese": "試算に失敗した候補はありません。"
   },
   {
     "Source": "没有需要恢复的工程副本。",
@@ -26920,6 +27550,12 @@
     "Chinese": "波长模式已改变，请重新生成斜边。",
     "English": "Wavelength mode changed; regenerate the slanted edge.",
     "Japanese": "波長モードが変更されました。傾斜エッジを再生成してください。"
+  },
+  {
+    "Source": "波长步长",
+    "Chinese": "波长步长",
+    "English": "Wavelength step",
+    "Japanese": "波長刻み"
   },
   {
     "Source": "波长编号",
@@ -27600,6 +28236,12 @@
     "Japanese": "「更新を確認」から Mac の更新を取得し、ダウンロード後にインストールして再起動できます。"
   },
   {
+    "Source": "点列半径不可用。",
+    "Chinese": "点列半径不可用。",
+    "English": "Spot radius is unavailable.",
+    "Japanese": "スポット半径を計算できません。"
+  },
+  {
     "Source": "点列图",
     "Chinese": "点列图",
     "English": "Spot Diagram",
@@ -27654,10 +28296,22 @@
     "Japanese": "熱応力感度"
   },
   {
+    "Source": "热拾取",
+    "Chinese": "热拾取",
+    "English": "Thermal pickup",
+    "Japanese": "熱ピックアップ"
+  },
+  {
     "Source": "热数据需核对：目录参考温度、d 谱线下 dn/dT={0}/K；已保留原始 TD 数据，未缩放或修正。",
     "Chinese": "热数据需核对：目录参考温度、d 谱线下 dn/dT={0}/K；已保留原始 TD 数据，未缩放或修正。",
     "English": "Thermal data needs review: dn/dT={0}/K at the catalog reference temperature and d line; original TD data is retained without rescaling or correction.",
     "Japanese": "熱データの確認が必要：カタログ基準温度・d線でdn/dT={0}/Kです。元のTDデータは再スケーリング・修正せず保持しています。"
+  },
+  {
+    "Source": "热结构已创建。",
+    "Chinese": "热结构已创建。",
+    "English": "Thermal configurations created.",
+    "Japanese": "熱構成を作成しました。"
   },
   {
     "Source": "热膨胀系数",
@@ -27700,6 +28354,24 @@
     "Chinese": "焦距 mm",
     "English": "Focal Length mm",
     "Japanese": "焦点距離 mm"
+  },
+  {
+    "Source": "焦距变化 (%)",
+    "Chinese": "焦距变化 (%)",
+    "English": "EFL change (%)",
+    "Japanese": "焦点距離変化 (%)"
+  },
+  {
+    "Source": "焦距变化上限 (%)",
+    "Chinese": "焦距变化上限 (%)",
+    "English": "Max EFL change (%)",
+    "Japanese": "焦点距離の変化上限 (%)"
+  },
+  {
+    "Source": "焦距变化超过上限。",
+    "Chinese": "焦距变化超过上限。",
+    "English": "EFL change exceeds the limit.",
+    "Japanese": "焦点距離の変化が上限を超えています。"
   },
   {
     "Source": "焦距容差 %",
@@ -28212,6 +28884,12 @@
     "Japanese": "ガラス品種  {0}"
   },
   {
+    "Source": "玻璃面",
+    "Chinese": "玻璃面",
+    "English": "Glass surface",
+    "Japanese": "ガラス面"
+  },
+  {
     "Source": "玻璃：",
     "Chinese": "玻璃：",
     "English": "Glass:",
@@ -28384,6 +29062,12 @@
     "Chinese": "生成条件：空间频率必须大于 0，且 X/Y 权重至少一项大于 0。",
     "English": "Generation requires spatial frequency > 0 and at least one X/Y weight > 0.",
     "Japanese": "生成には空間周波数 > 0、かつX/Y重みの少なくとも一方 > 0が必要です。"
+  },
+  {
+    "Source": "生成热结构",
+    "Chinese": "生成热结构",
+    "English": "Generate configurations",
+    "Japanese": "熱構成を生成"
   },
   {
     "Source": "生成物方棋盘像",
@@ -28806,6 +29490,18 @@
     "Japanese": "直径全体の加工代です。片側はその半分です。"
   },
   {
+    "Source": "直接法 R",
+    "Chinese": "直接法 R",
+    "English": "Direct R",
+    "Japanese": "直接法 R"
+  },
+  {
+    "Source": "直接法 T",
+    "Chinese": "直接法 T",
+    "English": "Direct T",
+    "Japanese": "直接法 T"
+  },
+  {
     "Source": "直方图",
     "Chinese": "直方图",
     "English": "Histogram",
@@ -28924,6 +29620,12 @@
     "Chinese": "相对强度截止值",
     "English": "Relative intensity cutoff",
     "Japanese": "相対強度の打切り値"
+  },
+  {
+    "Source": "相对成本",
+    "Chinese": "相对成本",
+    "English": "Rel. cost",
+    "Japanese": "相対コスト"
   },
   {
     "Source": "相对截断阈值",
@@ -29940,6 +30642,12 @@
     "Japanese": "フィルターは解析セッションの検出器と経路統計に適用されます。レイアウトと ID で読み出す分岐には影響しません。"
   },
   {
+    "Source": "筛选条件与供货清单",
+    "Chinese": "筛选条件与供货清单",
+    "English": "Filters and supplier list",
+    "Japanese": "絞り込みと供給リスト"
+  },
+  {
     "Source": "筛选表达式",
     "Chinese": "筛选表达式",
     "English": "Filter Expression",
@@ -30874,6 +31582,12 @@
     "Chinese": "综合评估",
     "English": "Overall assessment",
     "Japanese": "総合評価"
+  },
+  {
+    "Source": "综合评分按像质 65% 和材料 35% 计算。材料项包括 nd、Vd、内透过率、供应、价格、膨胀和热光特性。高分表示综合代价更低。",
+    "Chinese": "综合评分按像质 65% 和材料 35% 计算。材料项包括 nd、Vd、内透过率、供应、价格、膨胀和热光特性。高分表示综合代价更低。",
+    "English": "The score uses image quality (65%) and material (35%). Material includes nd, Vd, transmission, availability, cost, expansion and thermo-optic response. Higher scores indicate lower overall penalties.",
+    "Japanese": "評価は像質 65%、材料 35% です。材料では nd、Vd、透過率、供給、価格、膨張、熱光学特性を評価します。高得点ほど総合損失が小さくなります。"
   },
   {
     "Source": "绿 QE (0–1)",
@@ -32286,6 +33000,12 @@
     "Japanese": "面/番号"
   },
   {
+    "Source": "表面/隔圈热膨胀系数，单位 10⁻⁶/°C，可为负。热拾取时空气间隔使用镜筒或隔圈的系数，未指定时按 0 计算。玻璃使用目录 Alpha1。",
+    "Chinese": "表面/隔圈热膨胀系数，单位 10⁻⁶/°C，可为负。热拾取时空气间隔使用镜筒或隔圈的系数，未指定时按 0 计算。玻璃使用目录 Alpha1。",
+    "English": "Surface or spacer TCE in 10⁻⁶/°C. Negative values are allowed. Thermal pickups use barrel or spacer TCE for air gaps (default 0) and catalog Alpha1 for glass.",
+    "Japanese": "面またはスペーサーの膨張係数（10⁻⁶/°C）。負の値も指定できます。空気間隔は鏡筒またはスペーサーの係数（既定値 0）、ガラスはカタログの Alpha1 を使います。"
+  },
+  {
     "Source": "表面{0}含非居中圆形孔径，当前老国标透镜图不能将其简化为圆形D0。",
     "Chinese": "表面{0}含非居中圆形孔径，当前老国标透镜图不能将其简化为圆形D0。",
     "English": "Surface {0} has a non-centered circular aperture. The current legacy GB lens drawing cannot simplify it to circular D0.",
@@ -33642,6 +34362,12 @@
     "Japanese": "評価データ出力完了：{0}"
   },
   {
+    "Source": "评估方法",
+    "Chinese": "评估方法",
+    "English": "Method",
+    "Japanese": "評価方法"
+  },
+  {
     "Source": "评估规则",
     "Chinese": "评估规则",
     "English": "Assessment rules",
@@ -33654,6 +34380,12 @@
     "Japanese": "評価角度 {0}"
   },
   {
+    "Source": "评分",
+    "Chinese": "评分",
+    "English": "Score",
+    "Japanese": "スコア"
+  },
+  {
     "Source": "诊断",
     "Chinese": "诊断",
     "English": "Diagnostics",
@@ -33664,6 +34396,12 @@
     "Chinese": "诊断日志：",
     "English": "Diagnostic log: ",
     "Japanese": "診断ログ："
+  },
+  {
+    "Source": "试算上限",
+    "Chinese": "试算上限",
+    "English": "Trial limit",
+    "Japanese": "試行数上限"
   },
   {
     "Source": "试验",
@@ -34056,6 +34794,12 @@
     "Japanese": "有効な整数を入力してください"
   },
   {
+    "Source": "请填写有效温度。",
+    "Chinese": "请填写有效温度。",
+    "English": "Enter a valid temperature.",
+    "Japanese": "有効な温度を入力してください。"
+  },
+  {
     "Source": "请处理预览中的阻塞行。",
     "Chinese": "请处理预览中的阻塞行。",
     "English": "Resolve the blocking lines in the preview.",
@@ -34080,6 +34824,18 @@
     "Japanese": "全画面実験のパラメータを確認してください。"
   },
   {
+    "Source": "请检查 S4 分解选项、分辨率和 Lanczos 参数。",
+    "Chinese": "请检查 S4 分解选项、分辨率和 Lanczos 参数。",
+    "English": "Check the S4 formulation, resolution and Lanczos parameters.",
+    "Japanese": "S4 分解法、解像度、Lanczos パラメーターを確認してください。"
+  },
+  {
+    "Source": "请检查候选数、迭代次数和筛选范围。",
+    "Chinese": "请检查候选数、迭代次数和筛选范围。",
+    "English": "Check candidate count, iterations and limits.",
+    "Japanese": "候補数、反復回数、制限値を確認してください。"
+  },
+  {
     "Source": "请检查基底、光源、监视器与仿真区域参数。",
     "Chinese": "请检查基底、光源、监视器与仿真区域参数。",
     "English": "Check the substrate, source, monitors and simulation region.",
@@ -34102,6 +34858,12 @@
     "Chinese": "请检查机械尺寸、半视场、反射率和像素数。",
     "English": "Check dimensions, half field, reflectance and pixels.",
     "Japanese": "寸法、半画角、反射率、画素数を確認してください。"
+  },
+  {
+    "Source": "请检查热结构数量和最低、最高温度。",
+    "Chinese": "请检查热结构数量和最低、最高温度。",
+    "English": "Check the temperature count and range.",
+    "Japanese": "温度点数と温度範囲を確認してください。"
   },
   {
     "Source": "请检查白点。",
@@ -34218,6 +34980,12 @@
     "Japanese": "割り当てる評価表の名前を入力してください。"
   },
   {
+    "Source": "请选取各结构共用的目录玻璃镜片。",
+    "Chinese": "请选取各结构共用的目录玻璃镜片。",
+    "English": "Choose a catalog glass element shared by all configurations.",
+    "Japanese": "全構成で共通のカタログガラスを選択してください。"
+  },
+  {
     "Source": "请选择一个对象执行此操作。",
     "Chinese": "请选择一个对象执行此操作。",
     "English": "Select one object for this action.",
@@ -34252,6 +35020,12 @@
     "Chinese": "请选择归档目标。",
     "English": "Choose an archive destination.",
     "Japanese": "アーカイブの保存先を選択してください。"
+  },
+  {
+    "Source": "请选择有实际像面的顺序成像系统。",
+    "Chinese": "请选择有实际像面的顺序成像系统。",
+    "English": "Select a sequential system with a finite image plane.",
+    "Japanese": "有限像面を持つ順次光学系を選択してください。"
   },
   {
     "Source": "请选择有效的光学表面。",
@@ -34408,6 +35182,18 @@
     "Chinese": "调整后偏差",
     "English": "Adjusted deviation",
     "Japanese": "調整後の偏差"
+  },
+  {
+    "Source": "调焦范围 ±mm",
+    "Chinese": "调焦范围 ±mm",
+    "English": "Refocus ±mm",
+    "Japanese": "焦点調整 ±mm"
+  },
+  {
+    "Source": "调焦量 (mm)",
+    "Chinese": "调焦量 (mm)",
+    "English": "Refocus (mm)",
+    "Japanese": "焦点調整 (mm)"
   },
   {
     "Source": "谱系与失败",
@@ -34690,6 +35476,12 @@
     "Chinese": "超过 {0}°，需要专用工装或非传统加工路线。",
     "English": "Above {0}°; special tooling or a non-conventional process is needed.",
     "Japanese": "{0}° を超えています。専用治具または特殊な加工工程が必要です。"
+  },
+  {
+    "Source": "超过最大非球面去除量。",
+    "Chinese": "超过最大非球面去除量。",
+    "English": "Removal exceeds the allowed maximum.",
+    "Japanese": "除去量が上限を超えています。"
   },
   {
     "Source": "距离 (mm)",
@@ -35550,6 +36342,12 @@
     "Japanese": "反復"
   },
   {
+    "Source": "迭代次数",
+    "Chinese": "迭代次数",
+    "English": "Iterations",
+    "Japanese": "反復回数"
+  },
+  {
     "Source": "追加细化使用选中方案的原目标和新预算；不改变原实验。",
     "Chinese": "追加细化使用选中方案的原目标和新预算；不改变原实验。",
     "English": "Refinement uses the selected candidate's original targets and a new budget; the source run stays unchanged.",
@@ -36094,6 +36892,12 @@
     "Chinese": "逐波长模式固定入射角。起止波长相同可只算一点。自动延长时，每个偏振最多计算到初始时长的 6 倍。",
     "English": "The angle stays fixed. Use equal endpoints for one wavelength. Automatic extension allows up to 6 times the initial duration per polarization.",
     "Japanese": "入射角を固定します。単一波長では開始と終了を同じ値にします。自動延長では偏光ごとに初期時間の6倍まで計算します。"
+  },
+  {
+    "Source": "逐结构追迹正权重视场和波长，按每个视场的多色质心计算 RMS 半径。各结构等权。候选不得减少任一视场、波长的有效光线数。",
+    "Chinese": "逐结构追迹正权重视场和波长，按每个视场的多色质心计算 RMS 半径。各结构等权。候选不得减少任一视场、波长的有效光线数。",
+    "English": "Each configuration has equal weight. Positive-weight fields and wavelengths use a common polychromatic centroid per field. Trials may not lose valid rays at any field or wavelength.",
+    "Japanese": "各構成は等重みです。正の重みの視野と波長に対し視野ごとの多色重心で RMS 半径を求め、有効光線が減った案を除外します。"
   },
   {
     "Source": "逐表面偏振覆盖尚未实现。偏振相关分析使用现有 Jones / Fresnel 模型，不在此提供无效的勾选项。",
@@ -37170,6 +37974,30 @@
     "Japanese": "直方体"
   },
   {
+    "Source": "闭式 · Jones",
+    "Chinese": "闭式 · Jones",
+    "English": "Closed · Jones",
+    "Japanese": "解析式 · Jones"
+  },
+  {
+    "Source": "闭式 · 法向",
+    "Chinese": "闭式 · 法向",
+    "English": "Closed · Normal",
+    "Japanese": "解析式 · 法線"
+  },
+  {
+    "Source": "闭式 · 矢量",
+    "Chinese": "闭式 · 矢量",
+    "English": "Closed · Vector",
+    "Japanese": "解析式 · ベクトル"
+  },
+  {
+    "Source": "闭式直接法",
+    "Chinese": "闭式直接法",
+    "English": "Closed form",
+    "Japanese": "解析式"
+  },
+  {
     "Source": "问号表示原目录未提供该参数。",
     "Chinese": "问号表示原目录未提供该参数。",
     "English": "A question mark means the source catalog does not provide this value.",
@@ -37288,6 +38116,12 @@
     "Chinese": "阵列间距 (mm) Z",
     "English": "Array spacing (mm) Z",
     "Japanese": "アレイ間隔 (mm) Z"
+  },
+  {
+    "Source": "阶数差异超限",
+    "Chinese": "阶数差异超限",
+    "English": "Order difference too large",
+    "Japanese": "次数間の差が上限超過"
   },
   {
     "Source": "阶段",
@@ -37668,6 +38502,30 @@
     "Japanese": "要対応"
   },
   {
+    "Source": "需要无圆锥项、无独立曲率拾取的标准空气玻璃界面。",
+    "Chinese": "需要无圆锥项、无独立曲率拾取的标准空气玻璃界面。",
+    "English": "Requires a standard air-glass boundary without a conic or independent curvature pickup.",
+    "Japanese": "円錐項と独立曲率ピックアップのない空気とガラスの標準境界が必要です。"
+  },
+  {
+    "Source": "需要有限中心厚度和有效波长。",
+    "Chinese": "需要有限中心厚度和有效波长。",
+    "English": "A finite center thickness and positive wavelength weights are required.",
+    "Japanese": "有限中心厚と有効な波長が必要です。"
+  },
+  {
+    "Source": "需要正权重的视场和波长。",
+    "Chinese": "需要正权重的视场和波长。",
+    "English": "Positive field and wavelength weights are required.",
+    "Japanese": "正の視野重みと波長重みが必要です。"
+  },
+  {
+    "Source": "需要热光及膨胀数据",
+    "Chinese": "需要热光及膨胀数据",
+    "English": "Require thermal coefficients",
+    "Japanese": "熱光学・膨張データ必須"
+  },
+  {
     "Source": "需评审",
     "Chinese": "需评审",
     "English": "Review",
@@ -37882,6 +38740,12 @@
     "Chinese": "非球面",
     "English": "Aspheric Surface",
     "Japanese": "非球面"
+  },
+  {
+    "Source": "非球面位置推荐",
+    "Chinese": "非球面位置推荐",
+    "English": "Find Best Asphere",
+    "Japanese": "最適な非球面位置"
   },
   {
     "Source": "非球面参数",
@@ -38638,6 +39502,18 @@
     "Chinese": "高级设置（已启用路径筛选）",
     "English": "Advanced settings (filter active)",
     "Japanese": "詳細設定（経路フィルター有効）"
+  },
+  {
+    "Source": "高阶 R",
+    "Chinese": "高阶 R",
+    "English": "High-order R",
+    "Japanese": "高次 R"
+  },
+  {
+    "Source": "高阶 T",
+    "Chinese": "高阶 T",
+    "English": "High-order T",
+    "Japanese": "高次 T"
   },
   {
     "Source": "高风险",

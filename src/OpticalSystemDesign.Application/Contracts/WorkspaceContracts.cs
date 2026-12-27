@@ -1173,7 +1173,10 @@ public sealed record SystemSettingsDto(
 public sealed record EnvironmentSettingsDto(
     bool MatchRefractiveIndexData,
     double TemperatureCelsius,
-    double PressureAtmospheres);
+    double PressureAtmospheres)
+{
+    public string MaterialsWithoutThermalData { get; init; } = "";
+}
 
 public sealed record PolarizationSettingsDto(bool Unpolarized, double Jx, double Jy,
     double XPhaseDegrees, double YPhaseDegrees, string ReferenceAxis);
@@ -2065,7 +2068,9 @@ public enum ToleranceOperandKind
     IsoPower,
     IsoIrregularityPv,
     IsoRotationalIrregularityPv,
-    IsoIrregularityRms
+    IsoIrregularityRms,
+    TestWavelength,
+    Unmapped
 }
 
 public enum ToleranceDistribution
@@ -2335,12 +2340,17 @@ public enum MultiConfigurationParameterKind
     ApodizationFactor,
     ApertureType,
     HideSurface,
-    SkipRayDrawing
+    SkipRayDrawing,
+    Temperature,
+    Pressure,
+    ChipZone,
+    MechanicalSemiDiameter
 }
 public sealed record MultiConfigurationOperandRowDto(int Number, MultiConfigurationParameterKind Kind, int SurfaceNumber, IReadOnlyList<double> Values, IReadOnlyList<bool> Variables, IReadOnlyList<MultiConfigurationPickupDto?> Pickups, string? Parameter = null)
 {
     public IReadOnlyList<string>? TextValues { get; init; }
     public int? ParameterNumber { get; init; }
+    public bool IsExtraData { get; init; }
     public IReadOnlyList<string>? Units { get; init; }
 
     public bool CanPasteValuesFrom(MultiConfigurationOperandRowDto source) =>
@@ -2351,5 +2361,5 @@ public sealed record MultiConfigurationOperandRowDto(int Number, MultiConfigurat
             ? source.TextValues?.Count == Variables.Count
             : source.Values.Count == Variables.Count);
 }
-public sealed record MultiConfigurationPickupDto(int SourceRow, int SourceConfigurationIndex, double Scale = 1, double Offset = 0);
+public sealed record MultiConfigurationPickupDto(int SourceRow, int SourceConfigurationIndex, double Scale = 1, double Offset = 0, bool Thermal = false);
 public sealed record MultiConfigurationOperandBindingDto(MultiConfigurationParameterKind Kind, int SurfaceNumber, string? Parameter = null);

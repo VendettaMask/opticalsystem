@@ -122,6 +122,10 @@ internal sealed partial class MicroOpticsWindow
             ("DetectedTransmission", "接收 T"), ("DetectedReflection", "接收 R"),
             ("Polarized.PT", "p · T"), ("Polarized.PR", "p · R"),
             ("Polarized.ST", "s · T"), ("Polarized.SR", "s · R"),
+            ("OrderP", "p 阶数差上限"), ("OrderS", "s 阶数差上限"),
+            ("LowT", "低阶 T"), ("MiddleT", "中阶 T"), ("HighT", "高阶 T"),
+            ("LowR", "低阶 R"), ("MiddleR", "中阶 R"), ("HighR", "高阶 R"),
+            ("DirectT", "直接法 T"), ("DirectR", "直接法 R"), ("DirectChange", "分解方法差上限"),
             ("BlochReview.P.DurationFs", "p 总时长 (fs)"), ("BlochReview.S.DurationFs", "s 总时长 (fs)"),
             ("MeshCheck", "网格核验"), ("PowerChange", "功率差上限"),
             ("PPowerChange", "p 网格差上限"), ("SPowerChange", "s 网格差上限"),
@@ -133,11 +137,11 @@ internal sealed partial class MicroOpticsWindow
                 Binding = new Binding(key)
                 {
                     StringFormat = key is "Wavelength" or "Method" or "PulseCheck" or "MeshCheck" ? "{0}" :
-                        key == "PowerChange" || IsPolarizedMeshColumn(key) ? "{0:P3}" : "{0:G6}"
+                        key is "PowerChange" or "OrderP" or "OrderS" or "DirectChange" || IsPolarizedMeshColumn(key) ? "{0:P3}" : "{0:G6}"
                 },
-                IsVisible = !IsPulseColumn(key) && !IsMeshColumn(key) && !IsPolarizedMeshColumn(key) &&
+                IsVisible = !IsPulseColumn(key) && !IsMeshColumn(key) && !IsPolarizedMeshColumn(key) && !IsOrderColumn(key) &&
                     !key.StartsWith("BlochReview.", StringComparison.Ordinal),
-                MinWidth = key is "Method" or "MeshCheck" or "PowerChange" || IsPolarizedMeshColumn(key) ||
+                MinWidth = key is "Method" or "MeshCheck" or "PowerChange" or "OrderP" or "OrderS" or "DirectChange" || IsPolarizedMeshColumn(key) ||
                     key.StartsWith("BlochReview.", StringComparison.Ordinal) ? 144 : 96,
                 Width = new DataGridLength(1, DataGridLengthUnitType.Star)
             });

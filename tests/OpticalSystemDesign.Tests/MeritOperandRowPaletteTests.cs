@@ -81,7 +81,11 @@ public sealed class MeritOperandRowPaletteTests
         }
 
         var kinds = Enum.GetValues<ToleranceOperandKind>();
-        Assert.Equal(6, kinds.Select(k => MeritOperandRowPalette.ToleranceCategoryFor(k).Id).Distinct().Count());
+        var manufacturing = kinds.Where(k => k is not (ToleranceOperandKind.TestWavelength or ToleranceOperandKind.Unmapped));
+        Assert.Equal(6, manufacturing.Select(k => MeritOperandRowPalette.ToleranceCategoryFor(k).Id).Distinct().Count());
+        Assert.Equal("tolerance-wavelength", MeritOperandRowPalette.ToleranceCategoryFor(ToleranceOperandKind.TestWavelength).Id);
+        Assert.Equal(MeritOperandRowPalette.CategoryFor(null), MeritOperandRowPalette.ToleranceCategoryFor(ToleranceOperandKind.Unmapped));
+        Assert.Equal(8, kinds.Select(k => MeritOperandRowPalette.ToleranceCategoryFor(k).Id).Distinct().Count());
         Assert.Equal(kinds.Length, kinds.Select(k => MeritOperandRowPalette.ResolveToleranceVisual(k, light).Background).Distinct().Count());
         foreach (var theme in ThemeRegistry.ConcreteThemes)
             foreach (var kind in kinds)

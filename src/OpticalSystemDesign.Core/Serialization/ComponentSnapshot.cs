@@ -388,7 +388,7 @@ public static partial class ComponentSnapshotFactory
                 new() { ["name"] = crystal.Name }, new() { ["ordinary"] = FromMaterial(crystal.Ordinary), ["extraordinary"] = FromMaterial(crystal.Extraordinary) }),
             GradientIndexMaterial gradient => FromGradientIndex(gradient),
             LocatedGradientIndexMaterial => throw new NotSupportedException("GRIN 的运行时体坐标绑定不能保存为处方材料，请使用原始空间分布材料。"),
-            AirMaterial { PressureAtmospheres: 1 } => ComponentSnapshot.Empty("air"),
+            AirMaterial { LocalPressure: null } => ComponentSnapshot.Empty("air"),
             AirMaterial air => new ComponentSnapshot("pressure_air", new() { ["pressureAtmospheres"] = air.PressureAtmospheres }, new()),
             CatalogGlassMaterial catalog => FromCatalogGlass(catalog),
             TabulatedMaterial table => new ComponentSnapshot("tabulated_index",

@@ -1,0 +1,83 @@
+S4 (Stanford Stratified Structure Solver)
+Copyright (C) 2009-2014, Stanford University. Written by Victor Liu.
+https://github.com/victorliu/S4/tree/7fd00a231610bff51f5c7de5f723e3956eab7453
+Source archive SHA-256 ACA604E727D1DC42029A01B9B3362A9912EE795C7408372FFF9AFF67C9B4D487
+License GPL-2.0-or-later. See S4-LICENSE.txt and the upstream notice below.
+
+2026-12-27 changes by Optical System Design contributors
+Translated to C# for the application's isotropic, rectangular periodic
+unit cells, zero-order plane-wave excitation and two air ports. The code
+uses managed arrays, cancellation and the S4 (Hx, Hy) field convention.
+The application takes dimensions in nm. It reports propagating orders in
+lexicographic order and uses Cartesian X/Y at normal incidence.
+
+Upstream sources and corresponding files under labs/MicroOptics
+* S4/S4.cpp, S4_Lattice_Reciprocate, S4_Simulation_SetBases,
+  Simulation_MakeExcitationPlanewave, Simulation_InitSolution,
+  Simulation_ComputeLayerModes and Simulation_ComputeLayerSolution,
+  S4/gsel.c, Gsel_parallelogramic, Gsel_circular, G_same and Gcmp
+  NanoRcwa.cs and NanoRcwa.LayerModes.cs. The comparator uses .NET sort.
+* S4/rcwa.cpp, MakeKPMatrix, SolveLayerEigensystem_uniform,
+  SolveLayerEigensystem, MultKPMatrix, SolveAll, GetZPoyntingFluxComponents
+  NanoRcwa.LayerModes.cs and NanoRcwa.SolveAll.cs. Two right-hand sides
+  share the same interface matrices and factors. Zero port thickness.
+  Lengths use micrometres. If an air-port longitudinal wavenumber
+  rounds to zero, the same inputs are expressed in grating periods
+  (1D) or nanometres (2D). An unresolved singularity is reported.
+* S4/RNP/LinearSolve.h, TBLAS.h, TLASupport.h, Eigensystems.cpp
+  RcwaMatrix.cs, RcwaMatrix.Modes.cs, RcwaMatrix.Qr.cs. Complex double
+  precision, column-major, right eigenvectors, unblocked Hessenberg
+  reduction, zlahqr_, ztrevc_, zgebal_, zgebak_. The managed build
+  uses the unblocked RNP QR routine at all sizes and LinearSolve on
+  identity matrices in place of external LAPACK inversion. It has no
+  native BLAS/LAPACK dependency. For large bases the independent RHS
+  columns in MultMM and SolveTrM are scheduled in groups of eight.
+  The right application to H and Z in zlahqr_ (Eigensystems.cpp,
+  lines 1260-1273) uses two independent rows per AVX vector where
+  available, with the scalar RNP expression for the tail. See
+  RNP-LICENSE.txt.
+* S4/pattern/pattern.c, Jinc, pattern_get_fourier_transform
+  NanoRcwa.Circular.cs and NanoRcwa.cs (circle and rectangle profiles).
+* S4/pattern/intersection.c, intersection_circle_segment,
+  intersection_area_circle_triangle, convex_polygon_intersection,
+  S4/pattern/predicates.c, orient2d (determinant, axis-aligned case,
+  Jonathan Richard Shewchuk, public domain), and
+  S4/pattern/pattern.c, shape_get_tangent_cross_segment, shape_get_normal,
+  shape_get_intersection_area_quad, pattern_discretize_cell,
+  pattern_generate_flow_field_rect, sparse_linsolve_d and cg
+  NanoS4Flow.cs, NanoS4Flow.Geometry.cs and NanoRcwa.Discrete.cs
+  (rectangular lattice, circles and rectangles, no CHOLMOD).
+* S4/fmm/fmm_closed.cpp, fmm_FFT.cpp, fmm_kottke.cpp,
+  fmm_experimental.cpp, fmm_PolBasisNV.cpp, fmm_PolBasisVL.cpp,
+  fmm_PolBasisJones.cpp, FMMGetEpsilon_* and sym2x2rot,
+  S4/fmm/fmm_common.cpp, GetLanczosSmoothingOrder and
+  GetLanczosSmoothingFactor, S4/RNP/TBLAS.h triangular operations
+  NanoRcwa.LayerModes.cs, NanoRcwa.Discrete.cs, NanoRcwa.Fourier.cs,
+  RcwaMatrix.cs and NanoS4Options.cs (scalar media, real-space
+  discretization, vector, normal and Jones bases, Lanczos smoothing).
+* S4/fmm/fft_iface.cpp, fft_next_fast_size
+  NanoRcwa.Circular.cs.
+* S4/kiss_fft/kiss_fft.c and S4/kiss_fft/tools/kiss_fftnd.c
+  NanoS4Fft.cs (unscaled inverse, rectangular grid, generic butterfly).
+  Copyright (c) 2003-2010, Mark Borgerding.
+  See KISS-FFT-LICENSE.txt for the separate BSD license and notices.
+
+Upstream COPYRIGHT
+/* Copyright (C) 2009-2014, Stanford University
+ * This file is part of S4
+ * Written by Victor Liu (vkl@stanford.edu)
+ *
+ * S4 is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * S4 is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+ */

@@ -177,8 +177,11 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
         }
     }
 
-    public ToleranceValidationResultDto ValidateOperands(IReadOnlyList<ToleranceOperandDto> operands) =>
-        ValidateOperands(operands, null, false);
+    public ToleranceValidationResultDto ValidateOperands(IReadOnlyList<ToleranceOperandDto> operands)
+    {
+        try { return ValidateOperands(ResolveControlRows(operands), null, false); }
+        catch (ArgumentException error) { return new(false, [error.Message]); }
+    }
 
     private ToleranceValidationResultDto ValidateOperands(IReadOnlyList<ToleranceOperandDto> operands,
         Func<int, double>? sharedFringeRadius, bool joint)
@@ -194,6 +197,7 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
             }
             var surfaceCount = Runtime.CurrentOptic.SurfaceGroup.Items.Count;
             var enabled = operands.Where(item => item.Enabled).ToArray();
+            var elementRanges = new HashSet<(int First, int Last)>();
             if (!joint && !enabled.Any(item => item.Kind != ToleranceOperandKind.Compensator))
             {
                 messages.Add("至少需要一个启用的公差操作数。");
@@ -201,7 +205,7 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
 
             foreach (var operand in enabled)
             {
-                if (!Enum.IsDefined(operand.Kind))
+                if (!Enum.IsDefined(operand.Kind) || operand.Kind == ToleranceOperandKind.Unmapped)
                 {
                     messages.Add($"第 {operand.Index} 行的公差类型无效。");
                 }
@@ -214,12 +218,20 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
                     messages.Add($"第 {operand.Index} 行的表面 {operand.SurfaceNumber} 不存在。");
                 }
 
-                if (IsElementOperand(operand.Kind)
-                    && (operand.EndSurfaceNumber <= operand.SurfaceNumber
-                        || operand.EndSurfaceNumber >= surfaceCount))
+                if (IsElementOperand(operand.Kind))
                 {
-                    messages.Add($"第 {operand.Index} 行的元件终止面无效。");
+                    var first = operand.SurfaceNumber;
+                    var last = operand.EndSurfaceNumber;
+                    if (first < 1 || last < first || last >= surfaceCount - 1)
+                        messages.Add($"第 {operand.Index} 行的元件范围无效，请选择物面与像面之间的表面。");
+                    else if (elementRanges.Add((first, last)) && elementRanges.Any(r =>
+                        first <= r.Last && r.First <= last && (first < r.First || last > r.Last)))
+                        messages.Add($"第 {operand.Index} 行的元件范围与已有范围交叉，或外层元件未排在内层之前。");
                 }
+
+                if (operand.Kind == ToleranceOperandKind.Thickness
+                    && (operand.EndSurfaceNumber < -1 || operand.EndSurfaceNumber >= surfaceCount - 1))
+                    messages.Add($"第 {operand.Index} 行的厚度调整面无效。");
 
                 if (!double.IsFinite(operand.Minimum)
                     || !double.IsFinite(operand.Maximum)
@@ -312,6 +324,9 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
                          .GroupBy(item => (
                              item.Kind,
                              item.SurfaceNumber,
+                             // Separate tilt and decenter budgets may act on the same element.
+                             // Retain each distinct interval; identical duplicates remain invalid.
+                             Interval: IsElementOperand(item.Kind) ? (item.Minimum, item.Maximum) : default,
                              EndSurfaceNumber: IsFringeOperand(item.Kind) || item.Kind.SurfaceFormModeFor().HasValue ? -1 : item.EndSurfaceNumber,
                              ParameterIndex: IsFringeOperand(item.Kind) || item.Kind.SurfaceFormModeFor().HasValue ? 0 : item.ParameterIndex))
                          .Where(group => group.Count() > 1))

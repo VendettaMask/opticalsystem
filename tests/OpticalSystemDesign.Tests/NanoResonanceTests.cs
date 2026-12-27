@@ -138,7 +138,7 @@ public sealed class NanoResonanceTests
         var longer = NanoSpectrumSolver.Calculate(scene with { TimeWindowFs = 200 }, NanoSolver.Fdtd);
         foreach (var s in data.Where(s => s.Wavelength is >= 494 and <= 510 or >= 533 and <= 544))
         {
-            var check = longer[s.Wavelength - 450];
+            var check = longer.Single(point => point.Wavelength == s.Wavelength);
             Assert.True(s.Resolved && check.Resolved);
             Assert.Null(s.Cutoff);
             Assert.InRange(Math.Abs(s.Transmission - check.Transmission), 0, .001);
@@ -219,24 +219,30 @@ public sealed class NanoResonanceTests
         Assert.True(cone.DetectedTransmission < cone.Transmission);
         Assert.Equal(5, cone.Cutoff!.VerifiedFourierOrder);
         Assert.Equal(.2, cone.OriginalSample().Transmission);
-        // Full complex basis, independent of the single-mirror reduction.
+        // Preserve the historical full-basis comparison and verify both
+        // polarizations against S4 in nm (micro-s4-rcwa/orders.lua).
         Assert.Equal(.7753322665603155, data[30].Transmission, 8);
+        var power = new NanoRcwa(new NanoUnitCell(Posts), 5).Sample(480).Polarized!;
+        Assert.Equal(.93408636217512786, power.PT, tolerance: 1e-10);
+        Assert.Equal(.065913637824871529, power.PR, tolerance: 1e-10);
+        Assert.Equal(.6165781775549154, power.ST, tolerance: 1e-10);
+        Assert.Equal(.38342182244509249, power.SR, tolerance: 1e-10);
     }
 
     [Theory]
     [InlineData(0, 1, 0)]
     [InlineData(90, 0, 1)]
-    public void MirrorReductionRetainsBothPolarizationsAndTheSignOfTheOpenOrder(double phi, int m, int n)
+    public void AxisAlignedFullBasisRetainsBothPolarizationsAndTheSignOfTheOpenOrder(double phi, int m, int n)
     {
         var scene = Posts with { IncidenceDegrees = -30, AzimuthDegrees = phi };
-        var folded = new NanoRcwa(new NanoUnitCell(scene), 3).Orders(479);
-        var full = new NanoRcwa(new NanoUnitCell(scene with { AzimuthDegrees = phi + 1e-8 }), 3).Orders(479);
+        var aligned = new NanoRcwa(new NanoUnitCell(scene), 3).Orders(479);
+        var tilted = new NanoRcwa(new NanoUnitCell(scene with { AzimuthDegrees = phi + 1e-8 }), 3).Orders(479);
         for (int pol = 0; pol < 2; pol++)
         {
-            Assert.Contains(folded[pol], o => o.M == m && o.N == n);
-            foreach (var order in folded[pol])
+            Assert.Contains(aligned[pol], o => o.M == m && o.N == n);
+            foreach (var order in aligned[pol])
             {
-                var expected = full[pol].Single(o => o.M == order.M && o.N == order.N);
+                var expected = tilted[pol].Single(o => o.M == order.M && o.N == order.N);
                 Assert.Equal(expected.Transmission, order.Transmission, 8);
                 Assert.Equal(expected.Reflection, order.Reflection, 8);
             }

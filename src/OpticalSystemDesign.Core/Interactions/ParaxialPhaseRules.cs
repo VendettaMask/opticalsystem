@@ -17,7 +17,7 @@ internal static class ParaxialPhaseRules
             || obj is not
             {
                 Geometry: PlaneGeometry, InteractionModel: RefractiveReflectiveInteractionModel,
-                IsReflective: false, MaterialAfter: AirMaterial { PressureAtmospheres: 1 }
+                IsReflective: false, MaterialAfter: AirMaterial { IsAtSystemIndex: true }
             })
             return false;
         var axis = new Vector3D(0, 0, 1);

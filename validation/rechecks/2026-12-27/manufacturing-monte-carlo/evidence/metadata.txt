@@ -1,0 +1,100 @@
+0: RmsSpotRadius FieldNumber=0 ConfigurationNumber=0 NominalValue=0.0013302245864819421 SamplingSetting=3 CompensatorSetting=全部优化 (DLS) FieldSetting=用户定义  
+  stats: 2000,mean=0.0028092540717651803,sd=0.00097461798288361965,min=0.0012982149696070663,max=0.0069172063320719276
+1: Unknown Surface=5 Code=0 NominalValue=8.470831408804731 MinimumValue=-0.5 MaximumValue=0.5 CommentField=Default compensator on back focus. 
+  stats: 2000,mean=8.4680489502628777,sd=0.048378273948115037,min=8.3362882082202088,max=8.61096414590937
+2: TRAD Surface=1 Code=0 NominalValue=3.2321529270456542 MinimumValue=-0.02 MaximumValue=0.02 CommentField=Default radius tolerances. 
+  stats: 2000,mean=3.2324038119676173,sd=0.0087906129920216642,min=3.2124933549340029,max=3.2520979404429675
+3: TRAD Surface=2 Code=0 NominalValue=-3.172030191170534 MinimumValue=-0.02 MaximumValue=0.02 CommentField= 
+  stats: 2000,mean=-3.1722256583342046,sd=0.0088008472925506162,min=-3.1917977000371458,max=-3.1520634421075866
+4: TRAD Surface=3 Code=0 NominalValue=-2.6807678875198468 MinimumValue=-0.02 MaximumValue=0.02 CommentField= 
+  stats: 2000,mean=-2.6809220014174073,sd=0.00892190536531167,min=-2.7007582643800805,max=-2.6608333465207652
+5: TRAD Surface=4 Code=0 NominalValue=3.4318171176879759 MinimumValue=-0.02 MaximumValue=0.02 CommentField= 
+  stats: 2000,mean=3.4315966582602475,sd=0.0090536981848308665,min=3.4118857338367747,max=3.451595720025177
+6: TRAD Surface=5 Code=0 NominalValue=17.447450161295897 MinimumValue=-0.02 MaximumValue=0.02 CommentField= 
+  stats: 2000,mean=17.447220994132188,sd=0.0088029368031499449,min=17.427562707927045,max=17.467368115150446
+7: TTHI Surface=1 AdjustSurface=2 NominalValue=0.428571 MinimumValue=-0.02 MaximumValue=0.02 CommentField=Default thickness tolerances. 
+  stats: 2000,mean=0.42843743897334374,sd=0.0087547068598365536,min=0.40862400776837687,max=0.44813854047176666
+8: TTHI Surface=2 AdjustSurface=5 NominalValue=0.2557379946686 MinimumValue=-0.02 MaximumValue=0.02 CommentField= 
+  stats: 2000,mean=0.25594464957713225,sd=0.0087093949778329419,min=0.23576317976175917,max=0.27570802203180877
+9: TTHI Surface=3 AdjustSurface=5 NominalValue=0.21 MinimumValue=-0.02 MaximumValue=0.02 CommentField= 
+  stats: 2000,mean=0.20990816841388771,sd=0.008857276781254848,min=0.19002770459461985,max=0.2299955670447961
+10: TTHI Surface=4 AdjustSurface=5 NominalValue=0.2571426 MinimumValue=-0.02 MaximumValue=0.02 CommentField= 
+  stats: 2000,mean=0.25695455670689188,sd=0.0087787480703864947,min=0.23721658518900796,max=0.27695960664514513
+11: TEDX Surface1=1 Surface2=2 NominalValue=0 MinimumValue=-0.02 MaximumValue=0.02 CommentField=Default element dec/tilt tolerances 1-2. 
+  stats: 2000,mean=7.1200275379604641E-05,sd=0.0089345906743226455,min=-0.019975918467550896,max=0.019982883391951829
+12: TEDY Surface1=1 Surface2=2 NominalValue=0 MinimumValue=-0.02 MaximumValue=0.02 CommentField= 
+  stats: 2000,mean=0.0001438575953090587,sd=0.00863918620554662,min=-0.019970761219866177,max=0.019917784176366672
+13: TETX Surface1=1 Surface2=2 NominalValue=0 MinimumValue=-0.2 MaximumValue=0.2 CommentField= 
+  stats: 2000,mean=-0.0018406261692199481,sd=0.0887411253602781,min=-0.19979242531386182,max=0.19951499569961104
+14: TETY Surface1=1 Surface2=2 NominalValue=0 MinimumValue=-0.2 MaximumValue=0.2 CommentField= 
+  stats: 2000,mean=0.0041855361535971048,sd=0.086581709099884385,min=-0.19977320363399811,max=0.19863387968490287
+15: TEDX Surface1=3 Surface2=5 NominalValue=0 MinimumValue=-0.02 MaximumValue=0.02 CommentField=Default element dec/tilt tolerances 3-5. 
+  stats: 2000,mean=0.00028769598301690255,sd=0.0086574702696108237,min=-0.019886953408927328,max=0.019911869622707381
+16: TEDY Surface1=3 Surface2=5 NominalValue=0 MinimumValue=-0.02 MaximumValue=0.02 CommentField= 
+  stats: 2000,mean=-8.4469470223071737E-05,sd=0.0087797616650564809,min=-0.01997862645759271,max=0.019976063049976418
+17: TETX Surface1=3 Surface2=5 NominalValue=0 MinimumValue=-0.2 MaximumValue=0.2 CommentField= 
+  stats: 2000,mean=0.0035589765787971345,sd=0.090750251546113311,min=-0.19915440275902416,max=0.19880133069721873
+18: TETY Surface1=3 Surface2=5 NominalValue=0 MinimumValue=-0.2 MaximumValue=0.2 CommentField= 
+  stats: 2000,mean=0.00054137655933534366,sd=0.088133004536734241,min=-0.19933942489314579,max=0.1988168022733926
+19: TEDX Surface1=1 Surface2=1 NominalValue=0 MinimumValue=-0.02 MaximumValue=0.02 CommentField=Default surface dec/tilt tolerances 1. 
+  stats: 2000,mean=-9.818863290436744E-05,sd=0.0087332504538438754,min=-0.019981101823396678,max=0.019906997303762872
+20: TEDY Surface1=1 Surface2=1 NominalValue=0 MinimumValue=-0.02 MaximumValue=0.02 CommentField= 
+  stats: 2000,mean=0.00036072783088156004,sd=0.0087324570343388849,min=-0.019930221396072298,max=0.019813027584277478
+21: TETY Surface1=1 Surface2=1 NominalValue=0 MinimumValue=-0.881473531 MaximumValue=0.881473531 CommentField= 
+  stats: 2000,mean=0.0077967081165916472,sd=0.3933848776987941,min=-0.88016983047192743,max=0.87962345864283886
+22: TETY Surface1=1 Surface2=1 NominalValue=0 MinimumValue=-0.2 MaximumValue=0.2 CommentField= 
+  stats: 2000,mean=-0.0012456577306668105,sd=0.087349355193872283,min=-0.19894993419362475,max=0.19981499439755557
+23: TEDX Surface1=2 Surface2=2 NominalValue=0 MinimumValue=-0.02 MaximumValue=0.02 CommentField=Default surface dec/tilt tolerances 2. 
+  stats: 2000,mean=1.500651769748404E-05,sd=0.0089014265307401572,min=-0.019972499282429456,max=0.01999067586379398
+24: TEDY Surface1=2 Surface2=2 NominalValue=0 MinimumValue=-0.02 MaximumValue=0.02 CommentField= 
+  stats: 2000,mean=0.00010264283422207554,sd=0.0088410581594296125,min=-0.0199791694078343,max=0.019817504302015367
+25: TETY Surface1=2 Surface2=2 NominalValue=0 MinimumValue=-0.881473531 MaximumValue=0.881473531 CommentField= 
+  stats: 2000,mean=-0.0030017811366819819,sd=0.39419139235140177,min=-0.87692668062769252,max=0.87552199456891378
+26: TETY Surface1=2 Surface2=2 NominalValue=0 MinimumValue=-0.2 MaximumValue=0.2 CommentField= 
+  stats: 2000,mean=0.0022740363853732451,sd=0.088545212156303066,min=-0.19991229554677009,max=0.19979289831923638
+27: TEDX Surface1=3 Surface2=3 NominalValue=0 MinimumValue=-0.02 MaximumValue=0.02 CommentField=Default surface dec/tilt tolerances 3. 
+  stats: 2000,mean=-3.3328986757912112E-05,sd=0.0088479053524850339,min=-0.019919492607148089,max=0.019943673739077013
+28: TEDY Surface1=3 Surface2=3 NominalValue=0 MinimumValue=-0.02 MaximumValue=0.02 CommentField= 
+  stats: 2000,mean=-0.00017367162504016586,sd=0.0089167131987353872,min=-0.019891214542022081,max=0.019994931783309276
+29: TETY Surface1=3 Surface2=3 NominalValue=0 MinimumValue=-1.03189638 MaximumValue=1.03189638 CommentField= 
+  stats: 2000,mean=-0.014597946602787647,sd=0.45688706400371049,min=-1.0302259200579198,max=1.0294711077557075
+30: TETY Surface1=3 Surface2=3 NominalValue=0 MinimumValue=-0.2 MaximumValue=0.2 CommentField= 
+  stats: 2000,mean=0.00017385261563756616,sd=0.087861999867815538,min=-0.19987893303627627,max=0.19943828632973354
+31: TEDX Surface1=4 Surface2=4 NominalValue=0 MinimumValue=-0.02 MaximumValue=0.02 CommentField=Default surface dec/tilt tolerances 4. 
+  stats: 2000,mean=-0.00013903143526661777,sd=0.0087334121943554912,min=-0.01994309784613886,max=0.019989150502179653
+32: TEDY Surface1=4 Surface2=4 NominalValue=0 MinimumValue=-0.02 MaximumValue=0.02 CommentField= 
+  stats: 2000,mean=0.00030079948296321795,sd=0.0087961215059509015,min=-0.019980751252310709,max=0.019953477621933956
+33: TETY Surface1=4 Surface2=4 NominalValue=0 MinimumValue=-1.03622713 MaximumValue=1.03622713 CommentField= 
+  stats: 2000,mean=0.0013013885800383027,sd=0.45786050629119746,min=-1.0360619332119321,max=1.0308410019383873
+34: TETY Surface1=4 Surface2=4 NominalValue=0 MinimumValue=-0.2 MaximumValue=0.2 CommentField= 
+  stats: 2000,mean=-0.00057540998755543384,sd=0.089157481738500285,min=-0.19957358772160994,max=0.19971801263584385
+35: TEDX Surface1=5 Surface2=5 NominalValue=0 MinimumValue=-0.02 MaximumValue=0.02 CommentField=Default surface dec/tilt tolerances 5. 
+  stats: 2000,mean=3.044734071902768E-05,sd=0.008944033357223909,min=-0.019730160576527853,max=0.019959685477392759
+36: TEDY Surface1=5 Surface2=5 NominalValue=0 MinimumValue=-0.02 MaximumValue=0.02 CommentField= 
+  stats: 2000,mean=8.3149223384978931E-05,sd=0.0086845361010520032,min=-0.019671635035593642,max=0.019907313957830072
+37: TETY Surface1=5 Surface2=5 NominalValue=0 MinimumValue=-1.04248402 MaximumValue=1.04248402 CommentField= 
+  stats: 2000,mean=0.0061566781166377937,sd=0.456545318658325,min=-1.0366685895443901,max=1.0422925457251053
+38: TETY Surface1=5 Surface2=5 NominalValue=0 MinimumValue=-0.2 MaximumValue=0.2 CommentField= 
+  stats: 2000,mean=0.0025887318009215296,sd=0.087202124696788313,min=-0.1997207421633273,max=0.1968154336503487
+39: TEZI Surface=1 MaximumNumber=45 MinimumNumber=2 NominalValue=0 MinimumValue=-6.328E-06 MaximumValue=6.328E-06 CommentField=Default irregularity tolerances. 
+  stats: 2000,mean=6.3279999999999994E-06,sd=6.5625924074588145E-21,min=6.328E-06,max=6.328E-06
+40: TEZI Surface=2 MaximumNumber=45 MinimumNumber=2 NominalValue=0 MinimumValue=-6.328E-06 MaximumValue=6.328E-06 CommentField= 
+  stats: 2000,mean=6.3279999999999994E-06,sd=6.5625924074588145E-21,min=6.328E-06,max=6.328E-06
+41: TEZI Surface=3 MaximumNumber=45 MinimumNumber=2 NominalValue=0 MinimumValue=-6.328E-06 MaximumValue=6.328E-06 CommentField= 
+  stats: 2000,mean=6.3279999999999994E-06,sd=6.5625924074588145E-21,min=6.328E-06,max=6.328E-06
+42: TEZI Surface=4 MaximumNumber=45 MinimumNumber=2 NominalValue=0 MinimumValue=-6.328E-06 MaximumValue=6.328E-06 CommentField= 
+  stats: 2000,mean=6.3279999999999994E-06,sd=6.5625924074588145E-21,min=6.328E-06,max=6.328E-06
+43: TEZI Surface=5 MaximumNumber=45 MinimumNumber=2 NominalValue=0 MinimumValue=-6.328E-06 MaximumValue=6.328E-06 CommentField= 
+  stats: 2000,mean=6.3279999999999994E-06,sd=6.5625924074588145E-21,min=6.328E-06,max=6.328E-06
+44: TIND Surface=1 NominalValue=1.4865610802032982 MinimumValue=-0.001 MaximumValue=0.001 CommentField=Default index tolerances. 
+  stats: 2000,mean=1.4865635350911963,sd=0.00042814178234899759,min=1.4855641439564251,max=1.4875585229016552
+45: TIND Surface=3 NominalValue=1.5814388695121209 MinimumValue=-0.001 MaximumValue=0.001 CommentField= 
+  stats: 2000,mean=1.5814359701892682,sd=0.00043938308601096951,min=1.5804394623848692,max=1.58243655021279
+46: TIND Surface=4 NominalValue=1.6889307984075972 MinimumValue=-0.001 MaximumValue=0.001 CommentField= 
+  stats: 2000,mean=1.6889178390820225,sd=0.00044029120305547086,min=1.6879392649243987,max=1.689924254963235
+47: TABB Surface=1 NominalValue=84.467993934974317 MinimumValue=-0.844679939 MaximumValue=0.844679939 CommentField=Default Abbe tolerances. 
+  stats: 2000,mean=84.465742985100547,sd=0.36393625691639814,min=83.625361912349888,max=85.307362549915624
+48: TABB Surface=3 NominalValue=40.747565947664484 MinimumValue=-0.407475659 MaximumValue=0.407475659 CommentField= 
+  stats: 2000,mean=40.7500448775162,sd=0.18222141846097697,min=40.340739194479028,max=41.1547595722721
+49: TABB Surface=4 NominalValue=31.075450136859107 MinimumValue=-0.310754501 MaximumValue=0.310754501 CommentField= 
+  stats: 2000,mean=31.074384930503921,sd=0.1345038414510859,min=30.764797188280607,max=31.386046411651886

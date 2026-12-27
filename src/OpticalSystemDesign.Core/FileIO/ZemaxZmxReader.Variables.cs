@@ -31,6 +31,7 @@ internal static partial class ZemaxZmxReader
             return (MultiConfigurationOperandKind.GradientIndexCoefficient, number == 2 ? "n0" : number == 3 ? "nr2" : "nr1");
         var parameter = extraData ? type switch
         {
+            "XASPHERE" or "XOSPHERE" or "XPOLYNOM" when number == 2 => "u0",
             "XASPHERE" or "XOSPHERE" or "XPOLYNOM" when number >= 3 => $"c{number - 3}",
             "FZERNSAG" when number >= 3 => $"z{number - 3}",
             "QED_TYPE" when number >= 4 => $"q{number - 4}",
@@ -215,7 +216,7 @@ internal static partial class ZemaxZmxReader
 
     private static List<MultiConfigurationOperand> OrderPickupRows(List<MultiConfigurationOperand> rows, IReadOnlyList<MultiConfigurationPickup> pickups)
     {
-        var dependencies = pickups.Select(pickup => (Source: pickup.SourceOperand, Target: pickup.Operand)).Distinct().ToArray();
+        var dependencies = pickups.Where(p => p.SourceOperand != p.Operand).Select(pickup => (Source: pickup.SourceOperand, Target: pickup.Operand)).Distinct().ToArray();
         var pending = rows.ToDictionary(row => row, row => dependencies.Count(edge => edge.Target == row));
         var positions = rows.Select((row, index) => (row, index)).ToDictionary(item => item.row, item => item.index);
         var ready = new PriorityQueue<MultiConfigurationOperand, int>();

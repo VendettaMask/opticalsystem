@@ -114,6 +114,8 @@ public sealed partial class MainWindow
                             "设全部厚度变量")),
                     RibbonGroup("搜索算法",
                         RibbonButton("run-random-perturbation", "optimization-random-search", "随机扰动搜索"),
+                        RibbonButton("find-best-asphere", "surface-sag-section", "非球面位置推荐"),
+                        RibbonButton("smart-glass-substitution", "glass-replacement", "智能玻璃替换"),
                         RibbonButton(
                             "glass-replacement-template",
                             "glass-replacement",

@@ -23,7 +23,10 @@ public static class StarOptProjectStore
 {
     public const string Extension = ".staropt";
     public const ushort ContainerVersion = 2;
-    public const int ProjectFormatVersion = 87;
+    public const int ProjectFormatVersion = 89;
+    private static bool RequiresThermal88(IReadOnlyList<MultiConfigurationOperand>? rows, IReadOnlyList<MultiConfigurationPickup>? pickups) =>
+        rows?.Any(r => r is { Kind: MultiConfigurationOperandKind.Temperature or MultiConfigurationOperandKind.Pressure }
+            or { IsMountDimension: true }) == true || pickups?.Any(p => p is { Thermal: true }) == true;
     private static bool RequiresFlatLands87(NonSequentialDocument? document) =>
         document?.Objects.Any(o => o.Parameters is OpticalAssemblyParameters { HasFlatLands: true }) == true;
     private static bool RequiresStepOptics86(NonSequentialDocument? document) =>
@@ -92,7 +95,10 @@ public static class StarOptProjectStore
         }
 
         var project = new StarOptProjectSnapshot(
-            RequiresFlatLands87(document.NonSequentialDocument) ? 87
+            configurations.Any(c => c.ImportedTolerances is { Count: > 0 }
+                || c.Surfaces.Any(s => s.ParaxialSolves is not null)) ? 89
+            : RequiresThermal88(document.OperandRows, document.OperandPickups) ? 88
+            : RequiresFlatLands87(document.NonSequentialDocument) ? 87
             : RequiresStepOptics86(document.NonSequentialDocument) ? 86
             : RequiresPhotoluminescence85(document.NonSequentialDocument) ? 85
             : RequiresStepDisplay84(document.NonSequentialDocument) ? 84
@@ -365,6 +371,11 @@ public static class StarOptProjectStore
         var configurations = project.Configurations
             .Select(Optic.FromSnapshot)
             .ToArray();
+        if (project.FormatVersion < 89 && configurations.Any(c => c.ImportedTolerances.Count > 0
+            || c.SurfaceGroup.Items.Any(s => s.ParaxialSolves is not null)))
+            throw new InvalidDataException("Imported tolerances and their paraxial solves require STAROPT version 89.");
+        if (project.FormatVersion < 88 && RequiresThermal88(project.OperandRows, project.OperandPickups))
+            throw new InvalidDataException("Thermal multi-configuration operands require STAROPT version 88.");
         if (project.FormatVersion < 87 && RequiresFlatLands87(project.NonSequentialDocument))
             throw new InvalidDataException("Optical assemblies with flat lands require STAROPT project version 87.");
         if (project.FormatVersion < 86 && RequiresStepOptics86(project.NonSequentialDocument))

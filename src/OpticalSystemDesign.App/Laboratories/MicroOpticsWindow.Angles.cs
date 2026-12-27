@@ -45,7 +45,7 @@ internal sealed partial class MicroOpticsWindow
         _angleSummary.Name = "nano-angle-summary";
         _angleWavelength.SelectionChanged += (_, _) => RefreshAngleReadout();
         _spectrum.SelectedWavelength = _expandedSpectrum.SelectedWavelength =
-            nm => _angleWavelength.SelectedItem = nm;
+            nm => _angleWavelength.SelectedItem = _scene.Precision == null ? (object)(int)nm : nm;
         foreach (var (key, label, minWidth) in new[]
         {
             ("Order", "(m, n)", 62), ("Theta", "θ (°)", 68), ("Phi", "φ (°)", 68),
@@ -85,11 +85,14 @@ internal sealed partial class MicroOpticsWindow
             return;
         }
         var data = _spectrum.Data;
-        int? previous = keepWavelength ? _angleWavelength.SelectedItem as int? : null;
-        _angleWavelength.ItemsSource = data.Select(s => s.Wavelength).ToArray();
+        double? previous = keepWavelength && _angleWavelength.SelectedItem is { } current ? Convert.ToDouble(current) : null;
+        _angleWavelength.ItemsSource = _scene.Precision == null
+            ? data.Select(s => (int)s.Wavelength).ToArray()
+            : data.Select(s => s.Wavelength).ToArray();
         double chosen = previous ?? _scene.Wavelength;
         _angleWavelength.SelectedIndex = chosen >= data[0].Wavelength && chosen <= data[^1].Wavelength
-            ? (int)Math.Round(chosen) - data[0].Wavelength : data.Count == NanoSpectrumSolver.Count ? -1 : 0;
+            ? Enumerable.Range(0, data.Count).MinBy(i => Math.Abs(chosen - data[i].Wavelength))
+            : data.Count == NanoSpectrumSolver.Count ? -1 : 0;
         RefreshAngleReadout();
     }
 

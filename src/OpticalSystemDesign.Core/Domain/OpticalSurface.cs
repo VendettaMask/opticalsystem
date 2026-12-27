@@ -291,6 +291,9 @@ public sealed partial class OpticalSurface : NotifyObject
         set { ArgumentNullException.ThrowIfNull(value); SetProperty(ref _blockedVariableProperties, Array.AsReadOnly(value.Distinct(StringComparer.Ordinal).ToArray())); }
     }
 
+    // Retain dependencies separately from the solved, editable prescription values.
+    public SurfaceParaxialSolves? ParaxialSolves { get; internal set; }
+
     public bool IsPlane => Math.Abs(Radius) < 1e-9;
 
     public IGeometry Geometry
@@ -312,10 +315,20 @@ public sealed partial class OpticalSurface : NotifyObject
         }
     }
 
+    private IndexEnvironment? _indexEnvironment;
+
+    internal void SetIndexEnvironment(IndexEnvironment environment)
+    {
+        if (_indexEnvironment == environment) return;
+        _indexEnvironment = environment;
+        SetProperty(ref _materialBefore, environment.Bind(_materialBefore), nameof(MaterialBefore));
+        SetProperty(ref _materialAfter, environment.Bind(_materialAfter), nameof(MaterialAfter));
+    }
+
     public IMaterial MaterialBefore
     {
         get => _materialBefore;
-        set => SetProperty(ref _materialBefore, value);
+        set => SetProperty(ref _materialBefore, _indexEnvironment?.Bind(value) ?? value);
     }
 
     public IMaterial MaterialAfter
@@ -324,7 +337,7 @@ public sealed partial class OpticalSurface : NotifyObject
         set
         {
             ArgumentNullException.ThrowIfNull(value);
-            if (SetProperty(ref _materialAfter, value))
+            if (SetProperty(ref _materialAfter, _indexEnvironment?.Bind(value) ?? value))
             {
                 SetProperty(
                     ref _material,
@@ -667,6 +680,7 @@ public sealed partial class OpticalSurface : NotifyObject
             Geometry = Geometry.Clone(),
             ShapeVariables = ShapeVariables,
             BlockedVariableProperties = BlockedVariableProperties,
+            ParaxialSolves = ParaxialSolves,
             Placement = Placement,
             MaterialBefore = MaterialBefore.Clone(),
             MaterialAfter = MaterialAfter.Clone(),
@@ -687,6 +701,10 @@ public sealed partial class OpticalSurface : NotifyObject
         return $"{Number}: {Label}";
     }
 }
+
+public sealed record SurfaceParaxialSolves(
+    double? FNumber = null, double? MarginalSlope = null,
+    double? MarginalHeight = null, double PupilZone = 0);
 
 public sealed record SurfaceRayTraceResult(
     RealRay Ray,

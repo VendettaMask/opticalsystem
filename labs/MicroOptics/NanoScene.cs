@@ -50,6 +50,13 @@ public sealed record NanoScene(NanoStructure[] Structures, double BaseX, double 
     // Null keeps the broadband pulse recorded by earlier projects.
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public NanoBlochBand? BlochBand { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NanoPrecisionBand? Precision { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NanoS4Options? S4 { get; init; }
+    [JsonIgnore] public NanoS4Options RcwaOptions => Precision?.CircularNormals == true
+        ? new(NanoS4Form.Normal) : S4 ?? new();
+    internal bool UsesBloch => BlochBand != null || Precision != null;
     public double TimeWindowFs { get; init; } = 600;
     public double IncidenceDegrees { get; init; }
     public double AzimuthDegrees { get; init; }
@@ -77,6 +84,10 @@ public sealed record NanoScene(NanoStructure[] Structures, double BaseX, double 
 
     public NanoScene Validate()
     {
+        Precision?.Validate();
+        S4?.Validate();
+        if (Precision?.CircularNormals == true && S4 != null)
+            throw new InvalidDataException("请检查 S4 分解选项、分辨率和 Lanczos 参数。");
         if (BlochBand is { } band && (band.FirstNm < NanoSpectrumSolver.FirstNm ||
             band.LastNm > NanoSpectrumSolver.LastNm || band.FirstNm > band.LastNm))
             throw new InvalidDataException("Bloch FDTD 波段须为 450–750 nm 内的递增整数，单点可填相同波长。");
@@ -110,6 +121,8 @@ public sealed record NanoScene(NanoStructure[] Structures, double BaseX, double 
         // A second periodic axis turns a linear harmonic list into a square basis.
         if (FourierOrder > 5 && MaxFourierOrder == 25 && next.MaxFourierOrder == 5)
             next = next with { FourierOrder = 5 };
+        if (Precision is { CircularNormals: true } band && !NanoPrecisionBand.SupportsCircularNormals(next))
+            next = next with { Precision = band with { CircularNormals = false } };
         return next.Validate();
     }
 
@@ -124,7 +137,9 @@ public sealed record NanoScene(NanoStructure[] Structures, double BaseX, double 
 public static class NanoSceneFile
 {
     private sealed record FileData(string Format, NanoScene Scene);
-    private const string FormatId = "micro-optics-scene-v4";
+    private const string StandardFormat = "micro-optics-scene-v4";
+    private const string PrecisionFormat = "micro-optics-scene-v5";
+    private const string S4Format = "micro-optics-scene-v6";
     private const int Limit = 256 * 1024;
     private static readonly JsonSerializerOptions Options = new()
     {
@@ -133,12 +148,14 @@ public static class NanoSceneFile
         RespectRequiredConstructorParameters = true,
         Converters = { new JsonStringEnumConverter<NanoShape>(allowIntegerValues: false),
             new JsonStringEnumConverter<NanoSolver>(allowIntegerValues: false),
+            new JsonStringEnumConverter<NanoS4Form>(allowIntegerValues: false),
             new JsonStringEnumConverter<NanoMaterial>(allowIntegerValues: false) }
     };
 
     public static Task SaveAsync(string path, NanoScene scene) =>
         BoundedApplicationFile.WriteAllTextAtomicAsync(path, JsonSerializer.Serialize(
-            new FileData(FormatId, scene.Validate()), Options), Limit, "Micro optics JSON");
+            new FileData(scene.S4 != null ? S4Format : scene.Precision == null ? StandardFormat : PrecisionFormat,
+                scene.Validate()), Options), Limit, "Micro optics JSON");
 
     public static async Task<NanoScene> LoadAsync(string path)
     {
@@ -146,8 +163,10 @@ public static class NanoSceneFile
         try
         {
             var data = JsonSerializer.Deserialize<FileData>(text, Options);
-            if (data is not { Format: FormatId or "micro-optics-scene-v3" or "micro-optics-scene-v2" or "micro-optics-scene-v1", Scene: not null }) throw new JsonException();
-            return (data.Format == FormatId ? data.Scene : data.Scene with { AutoMesh = false }).Validate();
+            if (data is not { Format: S4Format or StandardFormat or PrecisionFormat or "micro-optics-scene-v3" or "micro-optics-scene-v2" or "micro-optics-scene-v1", Scene: not null } ||
+                (data.Format == S4Format) != (data.Scene.S4 != null) ||
+                (data.Format != S4Format && (data.Format == PrecisionFormat) != (data.Scene.Precision != null))) throw new JsonException();
+            return (data.Format is StandardFormat or PrecisionFormat or S4Format ? data.Scene : data.Scene with { AutoMesh = false }).Validate();
         }
         catch (JsonException e) { throw new InvalidDataException("微纳工程文件无效或版本不受支持。", e); }
     }

@@ -52,9 +52,11 @@ public sealed record SequentialLensDocument(string Name, IReadOnlyList<Sequentia
             throw new NotSupportedException("全息构建光路必须保存为 STAROPT 或原生光学快照。");
         if (optic.HasImportedSurfaceTiltDecenter)
             throw new NotSupportedException("此文本导出尚未映射逐面偏心和倾斜（SCBD）。请保存 STAROPT 以保留各面的实际姿态。");
+        if (!retainExtendedGeometry && (optic.Environment.TemperatureCelsius != 20 || optic.Environment.PressureAtmospheres != 1))
+            throw new NotSupportedException("此文本格式不能保存系统温度和气压，请保存 STAROPT 或 ZMX。");
         if (!retainExtendedGeometry && optic.SurfaceGroup.Items.Any(surface =>
-                surface.MaterialBefore is Materials.AirMaterial { PressureAtmospheres: not 1 }
-                || surface.MaterialAfter is Materials.AirMaterial { PressureAtmospheres: not 1 }))
+                surface.MaterialBefore is Materials.AirMaterial { LocalPressure: not null }
+                || surface.MaterialAfter is Materials.AirMaterial { LocalPressure: not null }))
             throw new NotSupportedException("此文本格式尚未映射分段气压，请保存 STAROPT 或 ZMX。");
         if (!retainExtendedGeometry && optic.SurfaceGroup.Items.Any(surface =>
                 surface.Geometry is Geometries.TiltedPlaneGeometry or Geometries.FringeSagGeometry or Geometries.ChebyshevSagGeometry or Geometries.TernaryMirrorArrayGeometry or Geometries.IrregularGeometry or Geometries.GridSagGeometry or Geometries.ConcentricZoneGeometry
@@ -381,11 +383,11 @@ public sealed class ZemaxZmxExporter : IOpticalFormatExporter
         lines.Add($"PWAV {Math.Max(0, primaryIndex) + 1}");
 
         var pressureGroups = optic.SurfaceGroup.Items
-            .Where(surface => !surface.IsReflective && surface.MaterialAfter is Materials.AirMaterial { PressureAtmospheres: not 1 })
+            .Where(surface => !surface.IsReflective && surface.MaterialAfter is Materials.AirMaterial { LocalPressure: not null })
             .GroupBy(surface => ((Materials.AirMaterial)surface.MaterialAfter).PressureAtmospheres)
             .ToArray();
-        if (pressureGroups.Length != 0)
-            lines.Add("ENVD 20 1 1");
+        var environment = optic.Environment;
+        lines.Add($"ENVD {FormatDouble(environment.TemperatureCelsius)} {FormatDouble(environment.PressureAtmospheres)} {(environment.MatchRefractiveIndexData ? 1 : 0)}");
 
         foreach (var surface in SequentialLensDocument.FromOptic(optic, retainExtendedGeometry: true).Surfaces)
         {
@@ -401,9 +403,17 @@ public sealed class ZemaxZmxExporter : IOpticalFormatExporter
                 : opticSurface.InteractionModel is Interactions.DiffractivePhaseInteractionModel ? throw new NotSupportedException("此相位模型的 ZMX 参数尚未映射。")
                 : SurfaceType(opticSurface.Geometry))}");
             lines.Add($"  COMM {surface.Label}");
-            lines.Add($"  CURV {FormatDouble(RadiusToCurvature(surface.Radius))}" + (opticSurface.RadiusVariable ? " 1" : ""));
+            var solves = opticSurface.ParaxialSolves;
+            var curvatureSuffix = opticSurface.RadiusVariable ? " 1"
+                : solves?.FNumber is { } fNumber ? $" 11 {FormatDouble(fNumber)}"
+                : solves?.MarginalSlope is { } slope ? $" 2 {FormatDouble(slope)}" : "";
+            lines.Add($"  CURV {FormatDouble(RadiusToCurvature(surface.Radius))}" + curvatureSuffix);
+            if (opticSurface.ThermalExpansionPpmPerC is { } tce && !surface.IsReflective && opticSurface.MaterialAfter is Materials.AirMaterial)
+                lines.Add($"  TCED {FormatDouble(tce)} 0 0");
             lines.Add($"  DISZ {FormatDistance(surface.Thickness)}");
             if (opticSurface.ThicknessVariable) lines.Add("  VDSZ 0 0");
+            else if (solves?.MarginalHeight is { } height)
+                lines.Add($"  MAZH {FormatDouble(height)} {FormatDouble(solves.PupilZone)}");
             lines.Add(GlassLine(opticSurface));
             var semiDiameterPickup = optic.Pickups.SemiDiameterPickups
                 .LastOrDefault(pickup => pickup.TargetSurface == opticSurface.Number);
@@ -412,6 +422,8 @@ public sealed class ZemaxZmxExporter : IOpticalFormatExporter
                   $"{(opticSurface.SemiDiameterMaximum ? 3 : opticSurface.SemiDiameterFixed ? 1 : 0)} 0 0 1 \"\""
                 : $"  DIAM {FormatDouble(ZemaxSemiDiameter(opticSurface))} 2 " +
                   $"{semiDiameterPickup.SourceSurface} 0 {FormatDouble(semiDiameterPickup.Scale)} \"\"");
+            if (opticSurface.ChipZone > 0)
+                lines.Add($"  OEMA {FormatDouble(opticSurface.ChipZone)} 0 0 0 1 \"\"");
             lines.Add(
                 $"  MEMA {FormatDouble(opticSurface.MechanicalSemiDiameter)} " +
                 $"{opticSurface.MechanicalSemiDiameterSolveCode} 0 0 1 \"\"");
@@ -507,6 +519,14 @@ public sealed class ZemaxZmxExporter : IOpticalFormatExporter
             }
         }
 
+        foreach (var tolerance in optic.ImportedTolerances)
+        {
+            if (tolerance.UnmappedSource is not null || !tolerance.Code.All(char.IsAsciiLetterOrDigit))
+                throw new NotSupportedException("Unmapped tolerance records require STAROPT to retain the original data.");
+            // This writer declares UNIT MM. Imported length limits are already in millimetres.
+            lines.Add(FormattableString.Invariant($"TOL {tolerance.Code} {tolerance.First} {tolerance.Second} {tolerance.Minimum:R} {tolerance.Maximum:R} {tolerance.Third} 0 0 0 0"));
+        }
+
         if (pressureGroups.Length != 0)
         {
             lines.Add("MNUM 1 1");
@@ -516,7 +536,7 @@ public sealed class ZemaxZmxExporter : IOpticalFormatExporter
                 foreach (var surface in group)
                     lines.Add($"GLSS {surface.Number} 1 \"\" 0 0 0 1 1 0 0.0 \"\" 0");
             }
-            lines.Add("PRES 0 1 1 0 0 0 1 1 1 0 0 \"\" 0");
+            lines.Add($"PRES 0 1 {FormatDouble(environment.PressureAtmospheres)} 0 0 0 1 1 1 0 0 \"\" 0");
         }
         return string.Join(Environment.NewLine, lines);
     }

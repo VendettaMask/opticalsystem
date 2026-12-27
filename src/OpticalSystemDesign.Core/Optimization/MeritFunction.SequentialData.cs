@@ -182,7 +182,7 @@ public static partial class MeritFunctionCatalog
     private static double EvaluateGlassThermalExpansion(Optic optic, MeritOperandDefinition definition)
     {
         var material = ResolveSurface(optic, ZemaxIntegerParameter(definition, 0, definition.Surface)).MaterialAfter;
-        return material is CatalogGlassMaterial { ZemaxData.ThermalExpansionLow: { } alpha }
+        return material is CatalogGlassMaterial { ExpansionPpmPerK: { } alpha }
             && double.IsFinite(alpha) ? alpha
             : throw new InvalidOperationException("该玻璃目录没有 Alpha1 热膨胀系数数据。");
     }

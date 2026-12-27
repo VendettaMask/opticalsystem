@@ -41,6 +41,11 @@ public sealed partial class MultiConfiguration
             if (pickups.TryGetValue(cell, out var pickup))
             {
                 var source = new Cell(pickup.SourceConfigurationIndex, pickup.SourceOperand.SurfaceNumber, pickup.SourceOperand.Kind, pickup.SourceOperand.Parameter);
+                if (pickup.Thermal)
+                {
+                    rules.Add(cell, ThermalRule(cell, source, surfaces));
+                    continue;
+                }
                 rules.Add(cell, new(cell, [source], state =>
                 {
                     // Use the formal surface coordinate conversion, including a plane at zero curvature.
@@ -102,7 +107,7 @@ public sealed partial class MultiConfiguration
         // An automatic semi-diameter is a traced output, not an independent scalar input.
         // Reject that dependency until automatic ray-envelope nodes are part of this graph.
         var visitedSources = new HashSet<Cell>();
-        var sourceQueue = new Queue<Cell>(_operandPickups.Select(p => new Cell(p.SourceConfigurationIndex, p.SourceOperand.SurfaceNumber, p.SourceOperand.Kind, p.SourceOperand.Parameter)));
+        var sourceQueue = new Queue<Cell>(_operandPickups.Where(p => !p.Thermal).Select(p => new Cell(p.SourceConfigurationIndex, p.SourceOperand.SurfaceNumber, p.SourceOperand.Kind, p.SourceOperand.Parameter)));
         while (sourceQueue.TryDequeue(out var source))
         {
             if (!visitedSources.Add(source)) continue;
@@ -154,6 +159,21 @@ public sealed partial class MultiConfiguration
                 surface.SemiDiameterMaximum = rule.BaseLink
                     && surfaces[(rule.Sources[0].Configuration, rule.Sources[0].Surface)].SemiDiameterMaximum;
             }
+        }
+        // TCE is a property of the mount at the reference configuration.
+        foreach (var pickup in _operandPickups.Where(p => p.Thermal && p.Operand.Kind == MultiConfigurationOperandKind.Thickness)
+                     .OrderBy(p => p.ConfigurationIndex))
+        {
+            int number = pickup.Operand.SurfaceNumber;
+            surfaces[(pickup.ConfigurationIndex, number)].ThermalExpansionPpmPerC =
+                surfaces[(pickup.SourceConfigurationIndex, number)].ThermalExpansionPpmPerC;
+        }
+        foreach (var pickup in _operandPickups.Where(p => p.Thermal && !p.Operand.IsNumeric)
+                     .OrderBy(p => p.ConfigurationIndex).ThenBy(p => p.Operand.SurfaceNumber))
+        {
+            int number = pickup.Operand.SurfaceNumber;
+            CopyMaterial(surfaces[(pickup.SourceConfigurationIndex, number)], surfaces[(pickup.ConfigurationIndex, number)]);
+            SynchronizeFollowingMedia(Configurations[pickup.ConfigurationIndex], number);
         }
         foreach (var optic in Configurations) optic.SurfaceGroup.Renumber();
     }

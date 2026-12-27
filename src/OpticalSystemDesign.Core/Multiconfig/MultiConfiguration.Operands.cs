@@ -51,6 +51,8 @@ public sealed partial class MultiConfiguration
         var row = _operandRows[oneBasedRow - 1];
         if (row.Kind != MultiConfigurationOperandKind.Material) throw new ArgumentException("请选择材料行。");
         var optic = Configurations[configurationIndex];
+        if (IsOperandPickupTarget(configurationIndex, row.SurfaceNumber, row.Property))
+            throw new InvalidOperationException("材料由多配置拾取控制，请先移除拾取。");
         var surface = FindSurface(optic, row.SurfaceNumber);
         if (surface.InteractionModel is Interactions.CoordinateReferenceInteractionModel)
             throw new InvalidOperationException("坐标间断沿用入射介质，请编辑前一个光学表面的材料。");
@@ -103,7 +105,7 @@ public sealed partial class MultiConfiguration
             ? value == 0 ? 0 : 1 / value : value;
         if (row.Kind == MultiConfigurationOperandKind.Curvature && value != 0 && !double.IsFinite(storedValue))
             throw new ArgumentOutOfRangeException(nameof(value), "曲率倒数超出有限半径范围。");
-        SetProperty(configurationIndex, row.SurfaceNumber, row.Property, storedValue);
+        SetPropertyCore(configurationIndex, row.SurfaceNumber, row.Property, storedValue);
         if (_operandPickups.Count == 0) { optic.Pickups.ApplyAll(); optic.SurfaceGroup.Renumber(); }
         if (configurationIndex == 0 && _operandPickups.Count == 0)
         {
@@ -138,6 +140,6 @@ public sealed partial class MultiConfiguration
         }
         for (var index = 0; index < _operandRows.Count; index++)
             _operandRows[index] = Remap(_operandRows[index]);
-        MultiConfigurationOperand Remap(MultiConfigurationOperand row) => row.IsSystemParameter && !row.IsSurfaceDrawing ? row : row with { SurfaceNumber = remap(row.SurfaceNumber) };
+        MultiConfigurationOperand Remap(MultiConfigurationOperand row) => row.IsSystemParameter && !row.IsSurfaceDrawing && !row.IsMountDimension ? row : row with { SurfaceNumber = remap(row.SurfaceNumber) };
     }
 }

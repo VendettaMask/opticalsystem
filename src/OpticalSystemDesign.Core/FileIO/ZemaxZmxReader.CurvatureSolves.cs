@@ -22,42 +22,79 @@ internal static partial class ZemaxZmxReader
             if (source.CurvatureSolve is not { } solve) continue;
             if (stop < 0 || index <= stop || optic.SurfaceGroup.Items[index].IsReflective
                 || solve.Code == 11 && optic.Aperture.Kind != ApertureKind.EntrancePupilDiameter) continue;
-            var target = solve.Code == 2 ? solve.Value
-                : 1 / (solve.Value * optic.Paraxial.EstimateEntrancePupilDiameter());
-            if (!double.IsFinite(target))
-                throw new InvalidDataException($"Zemax curvature solve on surface {source.Number} has an invalid target.");
-            var current = Metric();
-            // Preserve already solved serialized prescriptions. Re-evaluate
-            // when aperture/configuration changes invalidate their stored value.
-            if (Math.Abs(current - target) <= 1e-12 * Math.Max(Math.Abs(target), 1e-12)) continue;
-            var surface = optic.SurfaceGroup.Items[index];
-            var storedRadius = surface.Radius;
-            double zero;
-            double unit;
-            try
-            {
-                surface.Radius = 0;
-                zero = Metric();
-                surface.Radius = 1;
-                unit = Metric();
-            }
-            finally { surface.Radius = storedRadius; }
-            var response = unit - zero;
-            // A slope solve usually adjusts an already close stored solution.
-            // Solve its increment so subtraction of the large zero-curvature
-            // response does not lose the small aperture-induced correction.
-            var curvature = solve.Code == 2
-                ? (storedRadius == 0 ? 0 : 1 / storedRadius) + (target - current) / response
-                : (target - zero) / response;
-            if (!double.IsFinite(curvature) || response == 0)
-                throw new InvalidDataException($"Zemax curvature solve on surface {source.Number} is singular.");
-            source.Radius = curvature == 0 ? 0 : 1 / curvature;
+            if (SolveRadius(optic, index, solve, wavelength) is not { } radius) continue;
+            source.Radius = radius;
             var converted = ConvertSurfaces(optic, configuredSurfaces, glassCatalogs);
             InstallConvertedSurfaces(optic, converted);
+        }
+    }
 
-            double Metric() => solve.Code == 2
-                ? optic.Paraxial.MarginalRay(wavelength).Slopes[index][0]
-                : optic.Paraxial.EstimateOpticalPower();
+    private static double? SolveRadius(Optic optic, int index, ZemaxCurvatureSolve solve, double wavelength)
+    {
+        var target = solve.Code == 2 ? solve.Value
+            : 1 / (solve.Value * optic.Paraxial.EstimateEntrancePupilDiameter());
+        if (!double.IsFinite(target))
+            throw new InvalidDataException($"Zemax curvature solve on surface {optic.SurfaceGroup.Items[index].Number} has an invalid target.");
+        var current = Metric();
+        // Preserve already solved serialized prescriptions. Re-evaluate
+        // when aperture/configuration changes invalidate their stored value.
+        if (Math.Abs(current - target) <= 1e-12 * Math.Max(Math.Abs(target), 1e-12)) return null;
+        var surface = optic.SurfaceGroup.Items[index];
+        var storedRadius = surface.Radius;
+        double zero;
+        double unit;
+        try
+        {
+            Tolerancing.SurfaceFormPerturbation.SetBaseRadius(surface, 0);
+            zero = Metric();
+            Tolerancing.SurfaceFormPerturbation.SetBaseRadius(surface, 1);
+            unit = Metric();
+        }
+        finally { Tolerancing.SurfaceFormPerturbation.SetBaseRadius(surface, storedRadius); }
+        var response = unit - zero;
+        // A slope solve usually adjusts an already close stored solution.
+        // Solve its increment so subtraction of the large zero-curvature
+        // response does not lose the small aperture-induced correction.
+        var curvature = solve.Code == 2
+            ? (storedRadius == 0 ? 0 : 1 / storedRadius) + (target - current) / response
+            : (target - zero) / response;
+        if (!double.IsFinite(curvature) || response == 0)
+            throw new InvalidDataException($"Zemax curvature solve on surface {optic.SurfaceGroup.Items[index].Number} is singular.");
+        return curvature == 0 ? 0 : 1 / curvature;
+
+        double Metric() => solve.Code == 2
+            ? optic.Paraxial.MarginalRay(wavelength).Slopes[index][0]
+            : optic.Paraxial.EstimateOpticalPower();
+    }
+
+    // Apply the same dependencies to live trial surfaces without rebuilding the
+    // prescription: a rebuild would discard alignment, glass and form errors.
+    internal static void ApplyToleranceSolves(Optic optic, IReadOnlySet<int>? compensatedGaps)
+    {
+        var surfaces = optic.SurfaceGroup.Items;
+        if (!surfaces.Any(s => s.ParaxialSolves is not null)) return;
+        var wavelength = (optic.Wavelengths.FirstOrDefault(w => w.IsPrimary)
+            ?? optic.Wavelengths.First()).Micrometers;
+        var stop = surfaces.ToList().FindIndex(s => s.IsStop);
+        for (var i = 1; i < surfaces.Count - 1; i++)
+        {
+            var surface = surfaces[i];
+            if (surface.ParaxialSolves is not { } settings || surface.IsReflective
+                || surface.RadiusVariable || stop < 0 || i <= stop) continue;
+            var solve = settings.MarginalSlope is { } slope ? new ZemaxCurvatureSolve(2, slope)
+                : settings.FNumber is { } f && optic.Aperture.Kind == ApertureKind.EntrancePupilDiameter
+                    ? new ZemaxCurvatureSolve(11, f) : null;
+            if (solve != null && SolveRadius(optic, i, solve, wavelength) is { } radius)
+                Tolerancing.SurfaceFormPerturbation.SetBaseRadius(surface, radius);
+        }
+
+        for (var i = 0; i < surfaces.Count - 1; i++)
+        {
+            var surface = surfaces[i];
+            if (surface.ParaxialSolves is not { MarginalHeight: { } height } settings
+                || surface.ThicknessVariable || compensatedGaps?.Contains(surface.Number) == true) continue;
+            var gap = SolveMarginalHeight(optic, i, new ZemaxMarginalRayHeightSolve(height, settings.PupilZone), wavelength);
+            optic.SurfaceGroup.SetAxialGap(surface.Number, gap);
         }
     }
 }

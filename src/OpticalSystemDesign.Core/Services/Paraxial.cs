@@ -723,7 +723,8 @@ public sealed partial class Paraxial
             return chebyshevCurvature == 0 ? double.PositiveInfinity : 1 / chebyshevCurvature;
         }
         var radius = surface.IsPlane ? double.PositiveInfinity : surface.Radius;
-        var a2 = surface.Geometry switch
+        var geometry = Tolerancing.SurfaceFormPerturbation.ParaxialBase(surface.Geometry, out var formPower);
+        var a2 = geometry switch
         {
             EvenAsphereGeometry even => even.Coefficients.ElementAtOrDefault(0),
             OddAsphereGeometry odd => odd.Coefficients.ElementAtOrDefault(1),
@@ -733,6 +734,7 @@ public sealed partial class Paraxial
             FringeSagGeometry fringe => fringe.Base.Coefficients.ElementAtOrDefault(0),
             _ => 0
         };
+        a2 += formPower;
         if (a2 == 0) return radius;
         // z = c*r²/2 + A2*r² + O(r⁴). A plane base can still have
         // paraxial power; the higher asphere terms do not change that power.

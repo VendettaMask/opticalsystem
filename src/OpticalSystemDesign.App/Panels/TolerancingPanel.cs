@@ -145,7 +145,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         Content = content;
 
         _events.Changed += OnWorkspaceChanged;
-        AddOperand();
+        LoadInitialOperands();
         AttachDirtyTracking();
         _hasUnsavedChanges = false;
     }
@@ -366,7 +366,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         if (showSuccess && _operationStatus.Kind != OperationStatusKind.Running)
         {
             _operationStatus.MarkSynced("验证通过");
-            _summary.Text = $"验证通过：{_operands.Count(row => row.Enabled && row.Kind != ToleranceOperandKind.Compensator)} 个公差，"
+            _summary.Text = $"验证通过：{_operands.Count(row => row.Enabled && row.Kind is not (ToleranceOperandKind.Compensator or ToleranceOperandKind.TestWavelength))} 个公差，"
                 + $"{_operands.Count(row => row.Enabled && row.Kind == ToleranceOperandKind.Compensator)} 个补偿器。";
         }
 
@@ -593,6 +593,21 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         }
     }
 
+    private void LoadInitialOperands()
+    {
+        var imported = _tolerancing.GetImportedOperands();
+        if (imported.Count == 0)
+        {
+            AddOperand();
+            _summary.Text = "已为当前光学系统创建新的公差数据。";
+            return;
+        }
+        foreach (var row in imported) _operands.Add(new ToleranceOperandEditorRow(row));
+        _operandGrid.SelectedItem = _operands[0];
+        _summary.Text = UiLocalization.Format("已导入 {0} 行公差数据，未映射并停用 {1} 行。",
+            imported.Count, imported.Count(r => r.Kind == ToleranceOperandKind.Unmapped));
+    }
+
     private void ResetToleranceDocument()
     {
         _copiedOperands = [];
@@ -601,7 +616,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         {
             _currentTolerancePath = null;
             _operands.Clear();
-            AddOperand();
+            LoadInitialOperands();
             _criterion.SelectedIndex = 0;
             _trials.Value = 20;
             _seed.Value = 1234;
@@ -617,7 +632,6 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
             _inverseValue = 0.05;
             _distributionOverride = null;
             _operandGrid.SelectedItem = _operands.FirstOrDefault();
-            _summary.Text = "已为当前光学系统创建新的公差数据。";
             _hasUnsavedChanges = false;
         }
         finally
@@ -900,18 +914,22 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         builder.AppendLine("公差操作数:");
         builder.AppendLine();
         builder.AppendLine(FixedColumns("#", "类型", "位置", "最小", "最大", "统计", "检测波长 (µm)", "面形参数", "标注"));
+        double? testWave = null;
         foreach (var operand in operands)
         {
+            if (operand.Kind == ToleranceOperandKind.TestWavelength && operand.Enabled) testWave = operand.Minimum;
             builder.AppendLine(FixedColumns(
                 operand.Index.ToString(),
                 ToleranceOperandEditorRow.CodeFor(operand.Kind),
                 ToleranceLocation(operand),
                 FormatNumber(operand.Minimum),
                 FormatNumber(operand.Maximum),
-                operand.Kind.UsesIsoStatistics() ? ToleranceOperandEditorRow.IsoStatisticsText(operand.IsoStatistics)
+                operand.Kind is ToleranceOperandKind.TestWavelength or ToleranceOperandKind.Unmapped ? "-"
+                    : operand.Kind.UsesIsoStatistics() ? ToleranceOperandEditorRow.IsoStatisticsText(operand.IsoStatistics)
                     : operand.Distribution == ToleranceDistribution.Normal ? "正态" : "均匀",
-                ToleranceOperandEditorRow.UsesFringes(operand.Kind, operand.IsoUnit)
-                    ? FormatNumber(operand.TestWavelengthMicrometers ?? SurfaceFringePerturbation.DefaultTestWavelengthMicrometers)
+                operand.Kind == ToleranceOperandKind.TestWavelength ? FormatNumber(operand.Minimum)
+                    : ToleranceOperandEditorRow.UsesFringes(operand.Kind, operand.IsoUnit)
+                    ? FormatNumber(testWave ?? operand.TestWavelengthMicrometers ?? SurfaceFringePerturbation.DefaultTestWavelengthMicrometers)
                     : "-",
                 operand.Kind switch
                 {
@@ -1069,6 +1087,9 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
 
     private static string ToleranceLocation(ToleranceOperandDto operand) => operand.Kind switch
     {
+        ToleranceOperandKind.TestWavelength => "-",
+        ToleranceOperandKind.Thickness when operand.EndSurfaceNumber >= 0 && operand.EndSurfaceNumber != operand.SurfaceNumber =>
+            $"{operand.SurfaceNumber} → {operand.EndSurfaceNumber}",
         ToleranceOperandKind.ElementDecenterX
             or ToleranceOperandKind.ElementDecenterY
             or ToleranceOperandKind.ElementTiltX
@@ -1189,6 +1210,8 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         ToleranceOperandKind.IsoIrregularityPv => "ISO 总不规则度峰谷值",
         ToleranceOperandKind.IsoRotationalIrregularityPv => "ISO 旋转对称不规则度峰谷值",
         ToleranceOperandKind.IsoIrregularityRms => "ISO 总不规则度 RMS",
+        ToleranceOperandKind.TestWavelength => "检测波长 (µm)",
+        ToleranceOperandKind.Unmapped => "未映射（见备注）",
         _ => kind.ToString()
     };
 

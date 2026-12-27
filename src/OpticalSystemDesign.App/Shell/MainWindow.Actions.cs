@@ -217,6 +217,8 @@ public sealed partial class MainWindow
                 "Greedy Random Perturbation",
                 120,
                 "贪心随机扰动搜索"));
+        _actions.Register("find-best-asphere", "非球面位置推荐", "优化", () => ShowDesignReviewAsync(false));
+        _actions.Register("smart-glass-substitution", "智能玻璃替换", "优化", () => ShowDesignReviewAsync(true));
         _actions.Register(
             "glass-replacement-template",
             "玻璃替换模板",

@@ -15,8 +15,11 @@ public sealed class SurfaceGroup
     public SurfaceGroup(Optic? owner = null)
     {
         _owner = owner;
-        Items.CollectionChanged += (_, _) =>
+        Items.CollectionChanged += (_, change) =>
         {
+            if (_owner is not null && change.NewItems is { } added)
+                foreach (OpticalSurface surface in added)
+                    surface.SetIndexEnvironment(_owner.Environment.IndexData);
             if (!_suppressRenumber)
             {
                 Renumber();
@@ -26,6 +29,23 @@ public sealed class SurfaceGroup
 
     public ObservableCollection<OpticalSurface> Items { get; } = new();
     internal void Rebind(Optic owner) => _owner = owner;
+
+    public void SetAxialGap(int surfaceNumber, double value)
+    {
+        var surface = Items[surfaceNumber];
+        var previous = surface.Thickness;
+        if (value == previous) return;
+        surface.Thickness = value;
+        var delta = surfaceNumber == 0
+            ? (double.IsPositiveInfinity(value) ? 0 : value) - (double.IsPositiveInfinity(previous) ? 0 : previous)
+            : value - previous;
+        // An axial gap moves later surfaces without resetting any manufactured or adjusted pose.
+        foreach (var later in Items.Skip(surfaceNumber + 1))
+        {
+            var coordinate = later.CoordinateSystem;
+            later.CoordinateSystem = coordinate with { Origin = coordinate.Origin with { Z = coordinate.Origin.Z + delta } };
+        }
+    }
 
     public SurfaceTraceData RecordedTrace { get; private set; } = SurfaceTraceData.Empty;
 

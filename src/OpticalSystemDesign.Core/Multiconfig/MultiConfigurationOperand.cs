@@ -31,7 +31,11 @@ public enum MultiConfigurationOperandKind
     ApodizationFactor,
     ApertureType,
     HideSurface,
-    SkipRayDrawing
+    SkipRayDrawing,
+    Temperature,
+    Pressure,
+    ChipZone,
+    MechanicalSemiDiameter
 }
 
 /// <summary>One editor row; numeric or material values belong to the corresponding configuration surfaces.</summary>
@@ -40,6 +44,10 @@ public sealed record MultiConfigurationOperand(MultiConfigurationOperandKind Kin
 {
     public static string Code(MultiConfigurationOperandKind kind) => kind switch
     {
+        MultiConfigurationOperandKind.Temperature => "TEMP",
+        MultiConfigurationOperandKind.Pressure => "PRES",
+        MultiConfigurationOperandKind.ChipZone => "CHZN",
+        MultiConfigurationOperandKind.MechanicalSemiDiameter => "MCSD",
         MultiConfigurationOperandKind.Thickness => "THIC",
         MultiConfigurationOperandKind.Curvature => "CRVT",
         MultiConfigurationOperandKind.Conic => "CONN",
@@ -79,16 +87,20 @@ public sealed record MultiConfigurationOperand(MultiConfigurationOperandKind Kin
     public bool IsSystemParameter => Kind is MultiConfigurationOperandKind.FieldX or MultiConfigurationOperandKind.FieldY
         or MultiConfigurationOperandKind.FieldWeight or MultiConfigurationOperandKind.Wavelength or MultiConfigurationOperandKind.WavelengthWeight
         or MultiConfigurationOperandKind.VignetteDecenterX or MultiConfigurationOperandKind.VignetteDecenterY
-        or MultiConfigurationOperandKind.VignetteCompressionX or MultiConfigurationOperandKind.VignetteCompressionY || IsGlobalParameter || IsSurfaceDrawing;
+        or MultiConfigurationOperandKind.VignetteCompressionX or MultiConfigurationOperandKind.VignetteCompressionY || IsGlobalParameter || IsSurfaceDrawing || IsMountDimension;
 
     [System.Text.Json.Serialization.JsonIgnore]
-    public bool IsGlobalParameter => Kind is MultiConfigurationOperandKind.PrimaryWavelength or MultiConfigurationOperandKind.StopSurface
+    public bool IsGlobalParameter => Kind is MultiConfigurationOperandKind.Temperature or MultiConfigurationOperandKind.Pressure or MultiConfigurationOperandKind.PrimaryWavelength or MultiConfigurationOperandKind.StopSurface
         or MultiConfigurationOperandKind.FieldDefinition or MultiConfigurationOperandKind.AfocalImageSpace
         or MultiConfigurationOperandKind.ObjectSpaceTelecentric or MultiConfigurationOperandKind.ApodizationType
         or MultiConfigurationOperandKind.ApodizationFactor or MultiConfigurationOperandKind.ApertureType;
 
     [System.Text.Json.Serialization.JsonIgnore]
-    public bool IsDiscrete => (IsGlobalParameter && Kind != MultiConfigurationOperandKind.ApodizationFactor) || IsSurfaceDrawing;
+    public bool IsDiscrete => IsGlobalParameter && Kind is not (MultiConfigurationOperandKind.ApodizationFactor
+        or MultiConfigurationOperandKind.Temperature or MultiConfigurationOperandKind.Pressure) || IsSurfaceDrawing;
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool IsMountDimension => Kind is MultiConfigurationOperandKind.ChipZone or MultiConfigurationOperandKind.MechanicalSemiDiameter;
 
     [System.Text.Json.Serialization.JsonIgnore]
     public bool IsSurfaceDrawing => Kind is MultiConfigurationOperandKind.HideSurface or MultiConfigurationOperandKind.SkipRayDrawing;
@@ -116,6 +128,10 @@ public sealed record MultiConfigurationOperand(MultiConfigurationOperandKind Kin
             ValidateSystemTarget(optic);
             return Kind switch
             {
+                MultiConfigurationOperandKind.Temperature => optic.Environment.TemperatureCelsius,
+                MultiConfigurationOperandKind.Pressure => optic.Environment.PressureAtmospheres,
+                MultiConfigurationOperandKind.ChipZone => ValidateSurface(optic).ChipZone,
+                MultiConfigurationOperandKind.MechanicalSemiDiameter => ValidateSurface(optic).MechanicalSemiDiameter,
                 MultiConfigurationOperandKind.FieldX => optic.Fields[SurfaceNumber - 1].X,
                 MultiConfigurationOperandKind.FieldY => optic.Fields[SurfaceNumber - 1].Y,
                 MultiConfigurationOperandKind.FieldWeight => optic.Fields[SurfaceNumber - 1].Weight,
@@ -162,6 +178,9 @@ public sealed record MultiConfigurationOperand(MultiConfigurationOperandKind Kin
     public void ValidateSystemValue(Optic optic, double value)
     {
         ValidateSystemTarget(optic);
+        if (Kind == MultiConfigurationOperandKind.Temperature && !Domain.OpticalEnvironment.IsValidTemperature(value)
+            || (Kind == MultiConfigurationOperandKind.Pressure || IsMountDimension) && value < 0)
+            throw new ArgumentOutOfRangeException(nameof(value), Code(Kind));
         if (IsDiscrete)
         {
             var maximum = Kind switch
@@ -188,6 +207,10 @@ public sealed record MultiConfigurationOperand(MultiConfigurationOperandKind Kin
         ValidateSystemValue(optic, value);
         switch (Kind)
         {
+            case MultiConfigurationOperandKind.Temperature: optic.Environment.TemperatureCelsius = value; break;
+            case MultiConfigurationOperandKind.Pressure: optic.Environment.PressureAtmospheres = value; break;
+            case MultiConfigurationOperandKind.ChipZone: ValidateSurface(optic).ChipZone = value; break;
+            case MultiConfigurationOperandKind.MechanicalSemiDiameter: ValidateSurface(optic).MechanicalSemiDiameter = value; break;
             case MultiConfigurationOperandKind.PrimaryWavelength:
                 for (var i = 0; i < optic.Wavelengths.Count; i++) optic.Wavelengths[i].IsPrimary = i + 1 == value;
                 break;
@@ -234,7 +257,7 @@ public sealed record MultiConfigurationOperand(MultiConfigurationOperandKind Kin
 
     private void ValidateSystemTarget(Optic optic)
     {
-        if (IsSurfaceDrawing) { _ = ValidateSurface(optic); return; }
+        if (IsSurfaceDrawing || IsMountDimension) { _ = ValidateSurface(optic); return; }
         if (IsGlobalParameter)
         {
             if (SurfaceNumber != 0 || Parameter is not null)

@@ -154,7 +154,7 @@ public sealed partial class MultiConfiguration
         if (_operandRows.Any(row => row.Kind == MultiConfigurationOperandKind.StopSurface)
             && Configurations.Any(optic => optic.SurfaceGroup.Items.Single(s => s.IsStop).Number == surfaceNumber))
             throw new InvalidOperationException("The stop surface is referenced by STPS. Remove the operand row before deleting it.");
-        if (_operandRows.Any(row => (!row.IsSystemParameter || row.IsSurfaceDrawing) && row.SurfaceNumber == surfaceNumber))
+        if (_operandRows.Any(row => (!row.IsSystemParameter || row.IsSurfaceDrawing || row.IsMountDimension) && row.SurfaceNumber == surfaceNumber))
             throw new InvalidOperationException("该表面正被多配置操作数行引用，请先移除行引用。");
         var surfaceCount = Configurations[0].SurfaceGroup.Items.Count;
         if (surfaceCount <= 2 || surfaceNumber <= 0 || surfaceNumber >= surfaceCount - 1)
@@ -205,6 +205,12 @@ public sealed partial class MultiConfiguration
     }
 
     public void SetProperty(int configIndex, int surfaceNumber, string property, double value)
+    {
+        if (_operandPickups.Count == 0) SetPropertyCore(configIndex, surfaceNumber, property, value);
+        else ExecutePickupMutation(() => SetPropertyCore(configIndex, surfaceNumber, property, value));
+    }
+
+    private void SetPropertyCore(int configIndex, int surfaceNumber, string property, double value)
     {
         var normalizedProperty = NormalizeProperty(property);
         if (IsOperandPickupTarget(configIndex, surfaceNumber, normalizedProperty))
@@ -454,7 +460,7 @@ public sealed partial class MultiConfiguration
         if (ReferenceEquals(first, second)) return true;
         if (first.GetType() != second.GetType() || !first.Name.Equals(second.Name, StringComparison.OrdinalIgnoreCase)) return false;
         if (first is Materials.AirMaterial air && second is Materials.AirMaterial otherAir)
-            return air.PressureAtmospheres == otherAir.PressureAtmospheres;
+            return air.LocalPressure == otherAir.LocalPressure;
         return SameSnapshot(ComponentSnapshotFactory.FromMaterial(first), ComponentSnapshotFactory.FromMaterial(second));
     }
 
@@ -470,7 +476,7 @@ public sealed partial class MultiConfiguration
     private static string NormalizeProperty(string property)
     {
         var normalized = property?.Trim().ToLowerInvariant();
-        if (normalized is "system:xfie" or "system:yfie" or "system:flwt" or "system:wave" or "system:wlwt"
+        if (normalized is "system:temp" or "system:pres" or "system:chzn" or "system:mcsd" or "system:xfie" or "system:yfie" or "system:flwt" or "system:wave" or "system:wlwt"
             or "system:fvdx" or "system:fvdy" or "system:fvcx" or "system:fvcy" or "system:prwv" or "system:stps"
             or "system:fltp" or "system:afoc" or "system:tele" or "system:apdf" or "system:apdt" or "system:satp" or "system:sdrw" or "system:srts") return normalized;
         if (SurfaceShapeParameters.IsShapeProperty(normalized) || GradientIndexParameters.IsGradientProperty(normalized) || ModelGlassParameters.IsProperty(normalized)) return normalized!;

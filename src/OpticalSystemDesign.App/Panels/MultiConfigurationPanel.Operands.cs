@@ -31,7 +31,7 @@ public sealed partial class MultiConfigurationPanel
     {
         public int ColorIndex => OperandRowColors.Category(Binding?.Kind);
         public string Number => Row?.Number.ToString(CultureInfo.InvariantCulture) ?? "—";
-        public string Surface => Row?.Kind is MultiConfigurationParameterKind.PrimaryWavelength or MultiConfigurationParameterKind.StopSurface or MultiConfigurationParameterKind.FieldDefinition or MultiConfigurationParameterKind.AfocalImageSpace or MultiConfigurationParameterKind.ObjectSpaceTelecentric or MultiConfigurationParameterKind.ApodizationType or MultiConfigurationParameterKind.ApodizationFactor or MultiConfigurationParameterKind.ApertureType
+        public string Surface => Row?.Kind is MultiConfigurationParameterKind.Temperature or MultiConfigurationParameterKind.Pressure or MultiConfigurationParameterKind.PrimaryWavelength or MultiConfigurationParameterKind.StopSurface or MultiConfigurationParameterKind.FieldDefinition or MultiConfigurationParameterKind.AfocalImageSpace or MultiConfigurationParameterKind.ObjectSpaceTelecentric or MultiConfigurationParameterKind.ApodizationType or MultiConfigurationParameterKind.ApodizationFactor or MultiConfigurationParameterKind.ApertureType
             ? "—" : Row?.Kind is MultiConfigurationParameterKind.FieldX or MultiConfigurationParameterKind.FieldY or MultiConfigurationParameterKind.FieldWeight
             or MultiConfigurationParameterKind.VignetteDecenterX or MultiConfigurationParameterKind.VignetteDecenterY or MultiConfigurationParameterKind.VignetteCompressionX or MultiConfigurationParameterKind.VignetteCompressionY
             ? $"F{Row.SurfaceNumber}" : Row?.Kind is MultiConfigurationParameterKind.Wavelength or MultiConfigurationParameterKind.WavelengthWeight
@@ -108,7 +108,11 @@ public sealed partial class MultiConfigurationPanel
             new ParameterChoice(MultiConfigurationParameterKind.ApodizationFactor, "APDF · 变迹因子", Global: true),
             new ParameterChoice(MultiConfigurationParameterKind.ApertureType, "SATP · 系统孔径类型", Global: true),
             new ParameterChoice(MultiConfigurationParameterKind.HideSurface, "SDRW · 隐藏表面"),
-            new ParameterChoice(MultiConfigurationParameterKind.SkipRayDrawing, "SRTS · 跳过绘图节点")
+            new ParameterChoice(MultiConfigurationParameterKind.SkipRayDrawing, "SRTS · 跳过绘图节点"),
+            new ParameterChoice(MultiConfigurationParameterKind.Temperature, "TEMP · 温度（°C）", Global: true),
+            new ParameterChoice(MultiConfigurationParameterKind.Pressure, "PRES · 气压（atm）", Global: true),
+            new ParameterChoice(MultiConfigurationParameterKind.ChipZone, "CHZN · 崩边余量"),
+            new ParameterChoice(MultiConfigurationParameterKind.MechanicalSemiDiameter, "MCSD · 机械半口径")
         };
         _operandKind.SelectionChanged += (_, _) =>
         {
@@ -209,7 +213,7 @@ public sealed partial class MultiConfigurationPanel
             Source = _operandMessage,
             Converter = StringConverters.IsNotNullOrEmpty
         });
-        var header = new StackPanel { Children = { BuildMatrixHeader(), _operandProperties } };
+        var header = new StackPanel { Children = { BuildMatrixHeader(), BuildThermalEditor(), _operandProperties } };
         var root = new DockPanel(); DockPanel.SetDock(header, Avalonia.Controls.Dock.Top); DockPanel.SetDock(_operandMessage, Avalonia.Controls.Dock.Bottom);
         root.Children.Add(header); root.Children.Add(_operandMessage); root.Children.Add(_operandGrid);
         return root;
@@ -228,8 +232,8 @@ public sealed partial class MultiConfigurationPanel
         if (_disposed) return;
         try
         {
-            if (name == "ToggleMultiConfigurationProperties") { action(); return; }
-            if (_pickupDraft && name is not ("ApplyMultiConfigurationPickup" or "ReloadMultiConfigurationValue"))
+            if (name is "ToggleMultiConfigurationProperties" or "ToggleThermalEditor") { action(); return; }
+            if (_pickupDraft && name is not ("ApplyMultiConfigurationPickup" or "ApplyThermalPickup" or "ReloadMultiConfigurationValue"))
                 throw new InvalidOperationException("请先应用拾取设置或还原输入。");
             if (_operandDraft && name is not ("ApplyMultiConfigurationValue" or "ReloadMultiConfigurationValue"))
                 throw new InvalidOperationException("请先应用或还原当前单元格输入。");
@@ -313,17 +317,30 @@ public sealed partial class MultiConfigurationPanel
         _refreshingOperandTable = true;
         _matrixCells.Clear();
         _operandGrid.Columns.Clear();
+        var thermalMatrix = rows.Any(row => row.Pickups.Any(p => p is { Thermal: true }));
         _operandGrid.Columns.Add(new DataGridTextColumn { Header = "Op#", Binding = new Binding(nameof(OperandDisplay.Number)), Width = new DataGridLength(52) });
-        _operandGrid.Columns.Add(new DataGridTextColumn { Header = new TextBlock { Text = $"活动: {state.ActiveIndex + 1}/{state.Count}" }, Binding = new Binding(nameof(OperandDisplay.Code)), Width = new DataGridLength(110) });
+        _operandGrid.Columns.Add(new DataGridTextColumn { Header = new TextBlock { Text = $"活动: {state.ActiveIndex + 1}/{state.Count}" }, Binding = new Binding(nameof(OperandDisplay.Code)), Width = new DataGridLength(thermalMatrix ? 100 : 110) });
         var hasSystemRows = rows.Any(row => row.Units is not null);
         _operandGrid.Columns.Add(new DataGridTextColumn { Header = hasSystemRows ? "表面/编号" : "表面", Binding = new Binding(nameof(OperandDisplay.Surface)), Width = new DataGridLength(74) });
-        for (var i = 0; i < state.Count; i++) _operandGrid.Columns.Add(MatrixColumn(i, state.ActiveIndex));
+        for (var i = 0; i < state.Count; i++) _operandGrid.Columns.Add(MatrixColumn(i, state.ActiveIndex, state.Count, thermalMatrix));
         var aperture = _configurations.GetApertureValues();
         var differences = _configurations.GetThicknessDifferences()
             .Where(row => !rows.Any(binding => binding.Kind == MultiConfigurationParameterKind.Thickness && binding.SurfaceNumber == row.SurfaceNumber))
             .Select(row => new OperandDisplay(null, "THIC", row.Values.Select(v => v.ToString("G12", CultureInfo.InvariantCulture)).ToArray(), row.Values, row.SurfaceNumber));
+        string DisplayValue(double value, bool marked)
+        {
+            var text = value.ToString("G12", CultureInfo.InvariantCulture);
+            if (!thermalMatrix) return text;
+            // Leave room for the solve marker. The editor and tooltip keep full precision.
+            int limit = state.Count <= 2 ? 17 : 13;
+            if (marked) limit -= 2;
+            for (int digits = 11; text.Length > limit && digits >= 4; digits--)
+                text = value.ToString($"G{digits}", CultureInfo.InvariantCulture);
+            return text;
+        }
         var display = rows.Select(row => new OperandDisplay(row, OperandCode(row),
-            row.TextValues?.ToArray() ?? row.Values.Select((value, index) => value.ToString("G12", CultureInfo.InvariantCulture) + (row.Pickups[index] is not null ? "  P" : row.Variables[index] ? "  V" : string.Empty)).ToArray(), row.Values))
+            row.Pickups.Select((pickup, index) => (row.TextValues?[index] ?? DisplayValue(row.Values[index], pickup is not null || row.Variables[index]))
+                + (pickup is { Thermal: true } ? "  T" : pickup is not null ? "  P" : row.Variables[index] ? "  V" : string.Empty)).ToArray(), row.Values))
             .Concat(differences)
             .Prepend(new OperandDisplay(null, "APER", aperture.Select(v => v.ToString("G12", CultureInfo.InvariantCulture)).ToArray(), aperture)).ToArray();
         _operandRevision = _events.Revision;
@@ -386,7 +403,8 @@ public sealed partial class MultiConfigurationPanel
         foreach (var control in _operandBindingControls) ControlAvailability.Set(control, selected.Row is not null,
             editable ? "厚度差异尚未登记为操作数行；可新增相同类型和表面号后设置变量或拾取。" : "APER 为只读系统孔径，请在系统选项中修改。");
         foreach (var control in _operandNumericControls) ControlAvailability.Set(control,
-            selected.Row is not null && selected.Row.Kind != MultiConfigurationParameterKind.Material,
+            selected.Row is not null && (selected.Row.Kind != MultiConfigurationParameterKind.Material
+                || control == _pickupSourceConfiguration || control.Name is "ClearMultiConfigurationPickup" or "ApplyThermalPickup"),
             selected.Row?.Kind == MultiConfigurationParameterKind.Material ? "材料行使用材料名称编辑。" :
             editable ? "厚度差异尚未登记为操作数行；可新增相同类型和表面号后设置变量或拾取。" : "APER 为只读系统孔径，请在系统选项中修改。");
         if (selected.Row?.Kind is MultiConfigurationParameterKind.PrimaryWavelength or MultiConfigurationParameterKind.StopSurface or MultiConfigurationParameterKind.FieldDefinition or MultiConfigurationParameterKind.AfocalImageSpace or MultiConfigurationParameterKind.ObjectSpaceTelecentric or MultiConfigurationParameterKind.ApodizationType or MultiConfigurationParameterKind.ApertureType or MultiConfigurationParameterKind.HideSurface or MultiConfigurationParameterKind.SkipRayDrawing)
@@ -435,6 +453,10 @@ public sealed partial class MultiConfigurationPanel
             MultiConfigurationParameterKind.ApertureType => "SATP",
             MultiConfigurationParameterKind.HideSurface => "SDRW",
             MultiConfigurationParameterKind.SkipRayDrawing => "SRTS",
+            MultiConfigurationParameterKind.Temperature => "TEMP",
+            MultiConfigurationParameterKind.Pressure => "PRES",
+            MultiConfigurationParameterKind.ChipZone => "CHZN",
+            MultiConfigurationParameterKind.MechanicalSemiDiameter => "MCSD",
             MultiConfigurationParameterKind.ShapeCoefficient when selected.Row?.ParameterNumber is { } parameter => $"参数 {parameter}",
             MultiConfigurationParameterKind.ShapeCoefficient or MultiConfigurationParameterKind.GradientIndexCoefficient or MultiConfigurationParameterKind.ModelGlassCoefficient => $"系数 {selected.Binding.Parameter}",
             _ => "半口径（mm）"
@@ -475,7 +497,12 @@ public sealed partial class MultiConfigurationPanel
         MultiConfigurationParameterKind.ApertureType => "SATP",
         MultiConfigurationParameterKind.HideSurface => "SDRW",
         MultiConfigurationParameterKind.SkipRayDrawing => "SRTS",
+        MultiConfigurationParameterKind.Temperature => "TEMP",
+        MultiConfigurationParameterKind.Pressure => "PRES",
+        MultiConfigurationParameterKind.ChipZone => "CHZN",
+        MultiConfigurationParameterKind.MechanicalSemiDiameter => "MCSD",
         MultiConfigurationParameterKind.ModelGlassCoefficient => $"GLAS {row.Parameter}",
+        MultiConfigurationParameterKind.ShapeCoefficient when row.IsExtraData => "EDVA",
         _ => row.ParameterNumber.HasValue ? "PRAM" : $"PRAM {row.Parameter}"
     };
 }

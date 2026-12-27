@@ -10,7 +10,7 @@ namespace OpticalSystemDesign.Core.Serialization;
 public static class OpticSnapshotValidator
 {
     public const int MinimumSupportedSchemaVersion = 1;
-    public const int CurrentSchemaVersion = 17;
+    public const int CurrentSchemaVersion = 18;
     public const int DefaultSchemaVersion = 15;
 
     internal static bool HasParaxialWorkingAperture(OpticSnapshot snapshot) =>
@@ -181,6 +181,16 @@ public static class OpticSnapshotValidator
         }
 
         RequireText(snapshot.Name, "$.name");
+        if (snapshot.SchemaVersion < 18 && snapshot.Surfaces?.Any(s => s?.ParaxialSolves is not null) == true)
+            Invalid("$.schemaVersion", "paraxial solves require schema 18");
+        if (snapshot.ImportedTolerances is { Count: > 0 } tolerances)
+        {
+            if (snapshot.SchemaVersion < 18) Invalid("$.schemaVersion", "imported tolerances require schema 18");
+            if (tolerances.Count > 1000 || tolerances.Any(t => t is null || string.IsNullOrWhiteSpace(t.Code)
+                || t.Code.Length > 32 || t.UnmappedSource?.Length > 4096
+                || !double.IsFinite(t.Minimum) || !double.IsFinite(t.Maximum)))
+                Invalid("$.importedTolerances", "invalid imported tolerance table");
+        }
         if (snapshot.SchemaVersion < 17 && HasParaxialWorkingAperture(snapshot))
             Invalid("$.schemaVersion", "paraxial working F-number aperture requires schema 17");
         if (snapshot.SchemaVersion < 16 && snapshot.MeritAnalysisContext?.GeometricImage?.TraceSettings is not null)
@@ -420,7 +430,9 @@ public static class OpticSnapshotValidator
         }
 
         RequireFinite(environment.TemperatureCelsius, "$.environment.temperatureCelsius");
-        RequireFinitePositive(
+        if (!Domain.OpticalEnvironment.IsValidTemperature(environment.TemperatureCelsius))
+            Invalid("$.environment.temperatureCelsius", "temperature outside the air dispersion model");
+        RequireFiniteNonNegative(
             environment.PressureAtmospheres,
             "$.environment.pressureAtmospheres");
     }
@@ -488,6 +500,14 @@ public static class OpticSnapshotValidator
             RequireFiniteNonNegative(mechanicalSemiDiameter, $"{path}.mechanicalSemiDiameter");
         if (surface.MechanicalSemiDiameterSolveCode < 0)
             Invalid($"{path}.mechanicalSemiDiameterSolveCode", "solve code cannot be negative");
+        if (surface.ParaxialSolves is { } solves)
+        {
+            if (solves.FNumber is { } fNumber && (!double.IsFinite(fNumber) || fNumber == 0 || solves.MarginalSlope.HasValue))
+                Invalid($"{path}.paraxialSolves", "invalid or conflicting curvature solve");
+            if (solves.MarginalSlope is { } slope) RequireFinite(slope, $"{path}.paraxialSolves.marginalSlope");
+            if (solves.MarginalHeight is { } height) RequireFinite(height, $"{path}.paraxialSolves.marginalHeight");
+            RequireFinite(solves.PupilZone, $"{path}.paraxialSolves.pupilZone");
+        }
         RequireFinite(surface.Conic, $"{path}.conic");
         if (surface.ThermalExpansionPpmPerC is { } thermalExpansion)
             RequireFinite(thermalExpansion, $"{path}.thermalExpansionPpmPerC");

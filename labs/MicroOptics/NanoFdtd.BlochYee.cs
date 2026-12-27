@@ -14,7 +14,7 @@ internal sealed partial class NanoFdtd
     {
         private readonly Grid _grid;
         private readonly int _nx, _ny, _row, _plane, _periodX, _parity;
-        private readonly double _omega;
+        private readonly double _omega, _timeOmega;
         private readonly Complex _phaseX, _phaseY;
         private readonly Field[] _ex, _ey, _ez, _hx, _hy, _hz, _dx, _dy, _dz;
         private readonly Field[] _memoryEx, _memoryEy, _memoryHx, _memoryHy;
@@ -27,10 +27,14 @@ internal sealed partial class NanoFdtd
 
         private static Complex Phase(double angle) => Complex.FromPolarCoordinates(1, angle);
 
-        internal BlochYee(NanoUnitCell cell, Grid grid, int nm, bool air, bool s, CancellationToken token)
+        internal BlochYee(NanoUnitCell cell, Grid grid, double nm, bool air, bool s, CancellationToken token)
         {
             _grid = grid;
             _omega = 2 * Math.PI / nm;
+            // Match the leapfrog derivative 2 sin(w' dt/2)/dt to physical w.
+            // The transverse Bloch momentum must still use the physical w.
+            _timeOmega = cell.Scene.Precision == null ? _omega :
+                2 * Math.Asin(.5 * grid.Dt * _omega) / grid.Dt;
             _periodX = air ? 1 : grid.Nx;
             // A mirror can only fold a field in a single symmetry sector.
             // X-normal electric components and tangential magnetic components
@@ -70,19 +74,25 @@ internal sealed partial class NanoFdtd
             _gainH = Enumerable.Range(0, grid.Nz).Select(k => Gain(k + .5)).ToArray();
         }
 
-        private void SetMaterials(NanoUnitCell cell, int nm, CancellationToken token)
+        private void SetMaterials(NanoUnitCell cell, double nm, CancellationToken token)
         {
-            // Sample each oscillator at this frequency. A constant real
-            // permittivity and D conductivity reproduce its complex response
-            // at that frequency only. The material is rebuilt for every nm.
-            var eps = Fits.Select(poles => poles.Aggregate(Complex.One, (sum, pole) =>
-            {
-                double u = pole.Resonance / nm;
-                return sum + pole.Strength / new Complex(1 - u * u, -u * pole.Damping);
-            })).ToArray();
+            // Use the complex table directly for local checks. Retain the
+            // original Lorentz fit for comparison to recorded pulse runs.
+            bool precision = cell.Scene.Precision != null;
+            var eps = precision
+                ? Enum.GetValues<NanoMaterial>().Select(m => NanoOpticalConstants.Permittivity(m, nm)).ToArray()
+                : Fits.Select(poles => poles.Aggregate(Complex.One, (sum, pole) =>
+                {
+                    double u = pole.Resonance / nm;
+                    return sum + pole.Strength / new Complex(1 - u * u, -u * pole.Damping);
+                })).ToArray();
             // D conductivity is a point property on the staggered D edge.
             // Only the real constitutive tensor uses the subpixel average.
-            var loss = eps.Select(z => .5 * _grid.Dt * _omega * z.Imaginary / z.Real).ToArray();
+            // Trapezoidal D loss contributes i*Half*cot(w' dt/2) to the
+            // discrete constitutive ratio. Match the tabulated complex index
+            // at this one frequency. Keep the historical pulse fit unchanged.
+            double scale = precision ? Math.Tan(.5 * _grid.Dt * _timeOmega) : .5 * _grid.Dt * _omega;
+            var loss = eps.Select(z => scale * z.Imaginary / z.Real).ToArray();
             Span<double> fill = stackalloc double[eps.Length];
             double dx = _grid.Mesh.Dx, dy = _grid.Mesh.Dy, dz = _grid.Mesh.Step;
             var geometry = cell.Scene.SubpixelInterfaces ? new NanoYeeGeometry(cell, _grid.Mesh) : null;
