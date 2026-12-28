@@ -571,7 +571,14 @@ public sealed class SensitivityAnalysis
         var snapshot = _optic.ToSnapshot();
         try
         {
-            return CompensatedEvaluation(compensationIterations, cancellationToken);
+            if (!_tolerancing.UseRadialFocus || compensationIterations <= 0)
+                return CompensatedEvaluation(compensationIterations, cancellationToken);
+            var variable = _tolerancing.Compensators.Single();
+            var start = variable.Value;
+            _tolerancing.NominalFocus = null;
+            var evaluation = CompensatedEvaluation(compensationIterations, cancellationToken);
+            _tolerancing.NominalFocus = (compensationIterations, variable.Value - start);
+            return evaluation;
         }
         finally
         {
@@ -878,7 +885,8 @@ public sealed class MonteCarlo
         };
 
         Parallel.For(0, trialCount, options, trial =>
-            results[trial] = EvaluateWorkerTrial(nominalSnapshot, workerFactory, trial, seed, compensationIterations, cancellationToken));
+            results[trial] = EvaluateWorkerTrial(nominalSnapshot, workerFactory, trial, seed, compensationIterations,
+                cancellationToken, _tolerancing.NominalFocus));
         return results;
     }
 
@@ -893,12 +901,14 @@ public sealed class MonteCarlo
     }
 
     private static TolerancingTrialResult EvaluateWorkerTrial(OpticSnapshot nominalSnapshot,
-        Func<Optic, Tolerancing> workerFactory, int trial, int seed, int iterations, CancellationToken cancellationToken)
+        Func<Optic, Tolerancing> workerFactory, int trial, int seed, int iterations, CancellationToken cancellationToken,
+        (int Cycles, double Shift)? nominalFocus = null)
     {
         using var parallelism = ComputationParallelism.SuppressNestedParallelism();
         var optic = Optic.FromSnapshot(nominalSnapshot);
         var tolerancing = workerFactory(optic)
             ?? throw new InvalidOperationException("The tolerancing worker factory returned null.");
+        tolerancing.NominalFocus = nominalFocus;
         return EvaluateSampledTrial(optic, tolerancing, trial, new Random(DeriveTrialSeed(seed, trial)),
             iterations, cancellationToken);
     }
@@ -910,6 +920,9 @@ public sealed class MonteCarlo
     private static TolerancingTrialResult EvaluateTrial(Optic optic, Tolerancing tolerancing,
         IEnumerable<IPerturbation> perturbations, int trial, Random random, int iterations, CancellationToken cancellationToken)
     {
+        // Isolated sample replay does not pass through the sensitivity analysis.
+        if (iterations > 0 && tolerancing.UseRadialFocus && tolerancing.NominalFocus?.Cycles != iterations)
+            new SensitivityAnalysis(optic, tolerancing).EvaluateNominal(iterations, cancellationToken);
         ApplyTrial(optic, perturbations, random, cancellationToken);
         cancellationToken.ThrowIfCancellationRequested();
         var invalid = tolerancing.HigherIsBetter ? double.NegativeInfinity : double.PositiveInfinity;

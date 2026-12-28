@@ -9,6 +9,7 @@ internal static partial class ZemaxZmxReader
     {
         if (document.Tolerances.Count == 0) return [];
         var rows = new List<ImportedToleranceRow>(document.Tolerances.Count);
+        var tables = new Dictionary<string, Tolerancing.UserDefinedDistribution>(StringComparer.Ordinal);
         foreach (var line in document.Tolerances)
         {
             // TOL code Int1 Int2 Min Max Int3 ... . A lone, empty TOFF is the default
@@ -29,7 +30,7 @@ internal static partial class ZemaxZmxReader
             var supported = code switch
             {
                 "TWAV" => first == 0 && second == 0 && third == 0,
-                "STAT" => first is >= 0 and <= 2 && third == 0 && min == 0 && max == 0,
+                "STAT" => first is >= 0 and <= 3 && third == 0 && min == 0 && max == 0,
                 "TEZI" or "TEXI" => true,
                 "TTHI" or "TEDX" or "TEDY" or "TETX" or "TETY" => third == 0,
                 "COMP" or "TRAD" or "TIND" or "TABB" or "TCON" or "TSDX" or "TSDY" or "TFRN" or "TIRR"
@@ -41,7 +42,17 @@ internal static partial class ZemaxZmxReader
             if (!supported || start < 0 || end < 0 || !double.IsFinite(min * scale) || !double.IsFinite(max * scale))
                 rows.Add(new(code, first, second, min, max, third, line));
             else
-                rows.Add(new(code, start, end, min * scale, max * scale, third));
+            {
+                var comment = document.ToleranceComments.GetValueOrDefault(rows.Count, "");
+                Tolerancing.UserDefinedDistribution? table = null;
+                if (code == "STAT" && first == 3 && !tables.TryGetValue(comment, out table)
+                    && document.Surfaces.FirstOrDefault()?.AssetDirectory is { } directory)
+                {
+                    try { tables[comment] = table = Tolerancing.UserDefinedDistribution.Load(comment, directory); }
+                    catch (ArgumentException) { /* Keep the editable row. Validation reports the missing or malformed table. */ }
+                }
+                rows.Add(new(code, start, end, min * scale, max * scale, third, Comment: comment, DistributionTable: table));
+            }
         }
         return rows;
 

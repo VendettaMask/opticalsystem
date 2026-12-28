@@ -188,6 +188,7 @@ public static class OpticSnapshotValidator
             if (snapshot.SchemaVersion < 18) Invalid("$.schemaVersion", "imported tolerances require schema 18");
             if (tolerances.Count > 1000 || tolerances.Any(t => t is null || string.IsNullOrWhiteSpace(t.Code)
                 || t.Code.Length > 32 || t.UnmappedSource?.Length > 4096
+                || t.Comment is null || t.Comment.Length > 4096 || t.Comment.IndexOfAny(['\r', '\n', '\0']) >= 0
                 || !double.IsFinite(t.Minimum) || !double.IsFinite(t.Maximum)))
                 Invalid("$.importedTolerances", "invalid imported tolerance table");
         }

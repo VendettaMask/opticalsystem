@@ -8,6 +8,10 @@ public sealed partial class Tolerancing
     private readonly Dictionary<string, double> _compensatorNominals = new();
     private readonly Dictionary<int, Tolerancing> _stageObjectives = new();
     private Action<bool>? _updateSolves;
+    public bool RadialImageCompensation { get; set; }
+    internal (int Cycles, double Shift)? NominalFocus { get; set; }
+    internal bool UseRadialFocus => RadialImageCompensation && _compensators.Count == 1
+        && _stageObjectives.Count == 0 && !StrictMerit && CompensationOptimizer == "Damped Least Squares";
 
     // A controlled gap is free during compensation. Otherwise the marginal-ray
     // solve continues to determine it at each evaluation.
@@ -80,7 +84,10 @@ public sealed partial class Tolerancing
             throw new ArgumentOutOfRangeException(nameof(iterations), "The total compensation iteration budget was exceeded.");
         if (stages.Length == 1 && stages[0].Key == 1 && afterStage is null && _stageObjectives.Count == 0 && !StrictMerit)
         {
-            OptimizeCompensators(CreateCompensationProblem(), iterations, cancellationToken);
+            var problem = CreateCompensationProblem();
+            var shift = NominalFocus is { } focus && focus.Cycles == iterations ? focus.Shift : 0;
+            if (!UseRadialFocus || !RadialImageFocus.TryOptimize(problem, shift, iterations, cancellationToken))
+                OptimizeCompensators(problem, iterations, cancellationToken);
             cancellationToken.ThrowIfCancellationRequested();
             return Evaluate();
         }

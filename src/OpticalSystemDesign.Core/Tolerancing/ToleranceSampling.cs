@@ -5,9 +5,13 @@ public readonly record struct ToleranceSampling
 {
     private readonly int _sigmaSpan;
     private readonly bool _parabolic;
+    private readonly UserDefinedDistribution? _table;
 
     public static ToleranceSampling Uniform => default;
     public static ToleranceSampling Parabolic => new(0, true);
+    public static ToleranceSampling UserDefined(UserDefinedDistribution table) =>
+        new(table ?? throw new ArgumentNullException(nameof(table)));
+    private ToleranceSampling(UserDefinedDistribution table) => _table = table;
     public static ToleranceSampling Normal(int sigmaSpan = 2) => sigmaSpan is >= 1 and <= 10
         ? new(sigmaSpan, false) : throw new ArgumentOutOfRangeException(nameof(sigmaSpan));
 
@@ -15,6 +19,7 @@ public readonly record struct ToleranceSampling
 
     internal double Draw(Random random, double minimum, double maximum)
     {
+        if (_table is not null) return double.Lerp(minimum, maximum, _table.Quantile(random.NextDouble()));
         // On [-1,1] the parabolic CDF is (1 + x³)/2.
         if (_parabolic)
             return minimum + (maximum - minimum) * (0.5 + 0.5 * Math.Cbrt(2 * random.NextDouble() - 1));

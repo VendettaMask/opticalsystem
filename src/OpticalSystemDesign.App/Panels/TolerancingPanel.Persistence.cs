@@ -1,11 +1,13 @@
 using OpticalSystemDesign.Application.Contracts;
+using OpticalSystemDesign.Core.Tolerancing;
 
 namespace OpticalSystemDesign.App.Panels;
 
 public sealed partial class TolerancingPanel
 {
     internal ToleranceFileDto BuildStudyFile() => new(
-        _operands.Any(row => RequiresVersion13(row.ToDto())) || _distributionOverride == ToleranceDistribution.Parabolic ? 13
+        _operands.Any(row => row.Distribution == ToleranceDistribution.UserDefined) ? 14
+            : _operands.Any(row => RequiresVersion13(row.ToDto())) || _distributionOverride == ToleranceDistribution.Parabolic ? 13
             : _polynomialTerms != 0 ? 12
             : _operands.Any(row => RequiresVersion11(row.Kind, row.SurfaceNumber, row.EndSurfaceNumber)) ? 11
             : HasBoundMeritTables(_meritTable, _stageObjectives) ? 10
@@ -17,12 +19,19 @@ public sealed partial class TolerancingPanel
             || _additionalCompensators.Any(row => row.Pivot is not null) ? 5
             : _operands.Any(row => ToleranceOperandEditorRow.UsesFringes(row.Kind))
             || _additionalCompensators.Any(row => row.Kind.IsElement()) ? 4 : 3,
-        _operands.Select(row => row.ToDto()).ToArray(), (ToleranceCriterion)_criterion.SelectedIndex,
+        _operands.Select(row => SnapshotOperand(row.ToDto())).ToArray(), (ToleranceCriterion)_criterion.SelectedIndex,
         IntValue(_trials, 20), IntValue(_seed, 1234), IntValue(_compensationIterations, 3),
         DoubleValue(_yieldLimit, 0), _analysisMode, _inverseValue, _distributionOverride,
         _maxDegreeOfParallelism, _worstSensitivityCount, _showMonteCarloTrials,
         _mtfSettings, _compensationAlgorithm, _additionalCompensators, _configurationSettings, _stageObjectives, _meritTable,
         _polynomialTerms);
+
+    private ToleranceOperandDto SnapshotOperand(ToleranceOperandDto row)
+    {
+        if (row is not { Enabled: true, Kind: ToleranceOperandKind.Statistics,
+                Distribution: ToleranceDistribution.UserDefined, DistributionTable: null }) return row;
+        return row with { DistributionTable = UserDefinedDistribution.Load(row.Comment.Trim(), Path.GetDirectoryName(_documents.CurrentPath)) };
+    }
 
     private static bool RequiresVersion13(ToleranceOperandDto row) => row.Kind == ToleranceOperandKind.Statistics
         || row.FreezeSolve || row.Distribution == ToleranceDistribution.Parabolic || row.NormalSigmaSpan != 2;
@@ -36,8 +45,13 @@ public sealed partial class TolerancingPanel
     internal ToleranceFileDto ParseStudyFile(string json)
     {
         var document = System.Text.Json.JsonSerializer.Deserialize<ToleranceFileDto>(json, ToleranceJsonOptions);
-        if (document is null || document.SchemaVersion is < 1 or > 13 || document.Operands is null)
+        if (document is null || document.SchemaVersion is < 1 or > 14 || document.Operands is null)
             throw new InvalidDataException("不支持的公差文件版本或操作数表缺失。");
+        if (document.DistributionOverride == ToleranceDistribution.UserDefined)
+            throw new InvalidDataException("自定义 UDD 分布需由 STAT 行指定文件名。");
+        if (document.SchemaVersion < 14 && document.Operands.Any(r =>
+            r.Distribution == ToleranceDistribution.UserDefined || r.DistributionTable is not null))
+            throw new InvalidDataException("自定义 UDD 分布需要版本 14 公差文件。");
         if (document.SchemaVersion < 13 && (document.Operands.Any(RequiresVersion13)
             || document.DistributionOverride == ToleranceDistribution.Parabolic))
             throw new InvalidDataException("STAT、抛物线分布和冻结求解需要版本 13 公差文件。");

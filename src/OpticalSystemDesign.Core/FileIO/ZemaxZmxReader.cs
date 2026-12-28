@@ -424,6 +424,10 @@ internal static partial class ZemaxZmxReader
                         throw new InvalidDataException("ZMX tolerance table exceeds the supported row or record size.");
                     document.Tolerances.Add(line);
                     break;
+                case "TCMM" when document.Tolerances.Count > 0:
+                    if (line.Length > 4096) throw new InvalidDataException("ZMX tolerance comment exceeds 4096 characters.");
+                    document.ToleranceComments[document.Tolerances.Count - 1] = line[4..].Trim();
+                    break;
                 case "NOTE" when current is null && tokens.Length >= 2:
                     if (tokens[1] == "4") document.Notes.AppendLine();
                     else if (tokens[1] == "0")
@@ -3054,6 +3058,7 @@ internal static partial class ZemaxZmxReader
         public IReadOnlyDictionary<string, string>? EmbeddedAssets { get; init; }
         public string Name { get; set; } = "Imported Zemax ZMX";
         public List<string> Tolerances { get; } = [];
+        public Dictionary<int, string> ToleranceComments { get; } = [];
         public StringBuilder Notes { get; } = new();
         public bool SequentialModeSeen { get; set; }
         public bool InConfigurationTable { get; set; }

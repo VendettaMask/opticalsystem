@@ -44,7 +44,8 @@ public sealed record OpticSnapshot(
 /// <summary>Original tolerance table in imported surface numbering and internal units.
 /// Unmapped records retain the input text for review and are never executed.</summary>
 public sealed record ImportedToleranceRow(string Code, int First, int Second, double Minimum, double Maximum,
-    int Third, string? UnmappedSource = null);
+    int Third, string? UnmappedSource = null, string Comment = "",
+    Tolerancing.UserDefinedDistribution? DistributionTable = null);
 
 public sealed record PolarizationSnapshot(bool Unpolarized, double Jx, double Jy,
     double XPhaseDegrees, double YPhaseDegrees, string ReferenceAxis);

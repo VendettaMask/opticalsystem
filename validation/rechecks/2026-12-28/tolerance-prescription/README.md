@@ -1,5 +1,7 @@
 # 序列公差复核 · 2026-12-28
 
+本页保留第一阶段结果。后续已接入 STAT 3 并修改单轴补偿，当前数据和范围见[补偿位置及 UDD 复核](FOCUS-UDD.md)。
+
 以随程序提供的 [Apochromatic for Cost 制造示例](../../../../src/OpticalSystemDesign.App/Assets/SequentialExamples/Manufacturing/Apochromatic_for_Cost_3_TDE_defaults.zmx) 为基础。全处方和单一倾角实验采用不同的公差表及验收线，良率应在各自表内比较。
 
 ## 制造示例
@@ -53,4 +55,4 @@ dotnet build src/OpticalSystemDesign.App/OpticalSystemDesign.App.csproj -c Relea
 & ./validation/rechecks/2026-12-27/manufacturing-monte-carlo-fixed/Recheck.ps1 -Workers 15
 ```
 
-以上数值对照覆盖该制造示例的 RMS 点列半径。其他镜头、MTF、波前和多配置联合良率仍需单独对照。STAT 3 自定义分布保留原始行并阻止计算。间隔预检覆盖轴向厚度，尚未验证倾斜镜片之间的三维机械干涉。
+以上数值对照覆盖该制造示例的 RMS 点列半径。其他镜头、MTF、波前和多配置联合良率仍需单独对照。第一阶段尚未接入 STAT 3。间隔预检覆盖轴向厚度，尚未验证倾斜镜片之间的三维机械干涉。

@@ -36,10 +36,11 @@ internal sealed partial class TolerancingService
                 };
                 if (kind == Kind.Statistics)
                     return new ToleranceOperandDto(index + 1, true, kind, 0, 0, 0,
-                        (ToleranceDistribution)row.First, ParameterIndex: row.Second);
+                        (ToleranceDistribution)row.First, Comment: row.Comment, ParameterIndex: row.Second,
+                        DistributionTable: row.DistributionTable);
                 bool zernike = kind is Kind.StandardZernikeIrregularity or Kind.FringeZernikeIrregularity;
                 return new ToleranceOperandDto(index + 1, kind != Kind.Unmapped, kind, row.First, row.Minimum, row.Maximum,
-                    Comment: row.UnmappedSource ?? (kind == Kind.Unmapped ? row.Code : ""),
+                    Comment: row.UnmappedSource ?? (kind == Kind.Unmapped ? row.Code : row.Comment),
                     EndSurfaceNumber: IsElementOperand(kind) || kind is Kind.Thickness or Kind.Unmapped ? row.Second : -1,
                     ParameterIndex: kind == Kind.Unmapped ? row.Third : 0,
                     MinimumZernikeTerm: zernike ? row.Third : 2, MaximumZernikeTerm: zernike ? row.Second : 11);
@@ -48,7 +49,12 @@ internal sealed partial class TolerancingService
     }
 
     // Re-evaluate ordered TDE controls on each run. Keep their original positions in the editor.
-    internal static IReadOnlyList<ToleranceOperandDto> ResolveControlRows(IReadOnlyList<ToleranceOperandDto> rows)
+    private string? DesignDirectory => string.IsNullOrEmpty(Workspace.CurrentPath) ? null : Path.GetDirectoryName(Workspace.CurrentPath);
+
+    internal static IReadOnlyList<ToleranceOperandDto> ResolveControlRows(IReadOnlyList<ToleranceOperandDto> rows) =>
+        ResolveControls(rows, null);
+
+    private static IReadOnlyList<ToleranceOperandDto> ResolveControls(IReadOnlyList<ToleranceOperandDto> rows, string? directory)
     {
         if (rows.Count > MaximumOperandCount)
             throw new ArgumentException($"公差操作数不能超过 {MaximumOperandCount:N0} 行。");
@@ -58,16 +64,25 @@ internal sealed partial class TolerancingService
         ToleranceOperandDto? statistics = null;
         foreach (var row in rows)
         {
-            if (row.Kind == Kind.Unmapped && row.Comment.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)
+            if (row.Kind == Kind.Unmapped && row.Comment?.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)
                 is [var tol, var code, ..] && tol.Equals("TOL", StringComparison.OrdinalIgnoreCase)
                 && code.Equals("STAT", StringComparison.OrdinalIgnoreCase))
-                throw new ArgumentException($"第 {row.Index} 行的 STAT 格式或自定义分布暂不支持，请先替换该行。");
+                throw new ArgumentException($"第 {row.Index} 行的 STAT 格式无效，请先替换该行。");
             if (row.Kind == Kind.Statistics)
             {
                 if (!row.Enabled) continue;
                 if (!Enum.IsDefined(row.Distribution))
                     throw new ArgumentException($"第 {row.Index} 行的 STAT 分布无效。");
                 statistics = row;
+                if (row.Distribution == ToleranceDistribution.UserDefined)
+                {
+                    var name = row.Comment?.Trim() ?? "";
+                    if (row.DistributionTable?.Name != name)
+                    {
+                        try { statistics = row with { DistributionTable = UserDefinedDistribution.Load(name, directory) }; }
+                        catch (ArgumentException e) { throw new ArgumentException($"第 {row.Index} 行 STAT 3，{e.Message}", e); }
+                    }
+                }
                 continue;
             }
             if (row.Kind == Kind.TestWavelength)
@@ -85,6 +100,8 @@ internal sealed partial class TolerancingService
                 effective = effective with
                 {
                     Distribution = statistics.Distribution,
+                    DistributionTable = statistics.Distribution == ToleranceDistribution.UserDefined
+                        ? statistics.DistributionTable : null,
                     NormalSigmaSpan = statistics.Distribution == ToleranceDistribution.Normal && statistics.ParameterIndex > 0
                         ? Math.Min(statistics.ParameterIndex, 10) : 2
                 };

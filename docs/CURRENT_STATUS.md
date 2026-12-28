@@ -1,5 +1,11 @@
 # 当前实现与验证状态
 
+## 2026-12-29 序列公差的像面补偿与 STAT 3
+
+平面像面的单轴 RMS 补偿已调整名义起点和迭代方式。制造示例与 OpticStudio 26.1.0 逐件对比，2,000 件第 5 面后间隔平均绝对差从 0.337311 降至 0.000917 µm，最大 0.008129 µm。50 µm 验收线两边均通过 1,942 件。独立的 2,000 件单轴实验最大间隔差为 0.001601 µm。
+
+公差表支持 STAT 3 和 TCMM 指定的 UDD 概率表。单项倾角实验使用相同倾角时，两边均通过 691 / 2,000 件。本地独立抽样通过 713 件。详见[复核报告及逐件数据](../validation/rechecks/2026-12-28/tolerance-prescription/FOCUS-UDD.md)与[使用说明](TOLERANCING.md)。
+
 ## 2026-12-28 软件选项主题页
 
 [主题色卡](../validation/rechecks/2026-12-28/software-options-theme/Light-options-theme.png)和下拉框同步选择。光路示意使用候选主题的场景色，导航和页脚沿用当前主题。[窄窗](../validation/rechecks/2026-12-28/software-options-theme/Light-options-theme-compact.png)自动减少列数。点击“确定”应用设置。

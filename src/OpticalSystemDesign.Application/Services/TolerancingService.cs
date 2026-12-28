@@ -179,7 +179,7 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
 
     public ToleranceValidationResultDto ValidateOperands(IReadOnlyList<ToleranceOperandDto> operands)
     {
-        try { return ValidateOperands(ResolveControlRows(operands), null, false); }
+        try { return ValidateOperands(ResolveControls(operands, DesignDirectory), null, false); }
         catch (ArgumentException error) { return new(false, [error.Message]); }
     }
 
@@ -214,6 +214,8 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
                 {
                     messages.Add($"第 {operand.Index} 行的概率分布无效。");
                 }
+                if (operand.Distribution == ToleranceDistribution.UserDefined && operand.DistributionTable is null)
+                    messages.Add($"第 {operand.Index} 行缺少 STAT 3 对应的 UDD 概率表。");
                 if (operand.SurfaceNumber < 0 || operand.SurfaceNumber >= surfaceCount)
                 {
                     messages.Add($"第 {operand.Index} 行的表面 {operand.SurfaceNumber} 不存在。");
@@ -411,7 +413,7 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(request);
-        request = FreezeRequest(request);
+        request = FreezeRequest(request, DesignDirectory);
         lock (Gate)
         {
             if ((request.ConfigurationSettings is null or { Scope: ToleranceConfigurationScope.Current })

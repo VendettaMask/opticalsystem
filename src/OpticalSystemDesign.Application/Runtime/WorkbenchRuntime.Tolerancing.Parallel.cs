@@ -12,11 +12,13 @@ namespace OpticalSystemDesign.Application.Runtime;
 
 public partial class WorkbenchRuntime
 {
-    private static ToleranceSampling Sampling(ToleranceDistribution distribution, int sigmaSpan = 2) => distribution switch
+    private static ToleranceSampling Sampling(ToleranceDistribution distribution, int sigmaSpan = 2,
+        UserDefinedDistribution? table = null) => distribution switch
     {
         ToleranceDistribution.Normal => ToleranceSampling.Normal(sigmaSpan),
         ToleranceDistribution.Uniform => ToleranceSampling.Uniform,
         ToleranceDistribution.Parabolic => ToleranceSampling.Parabolic,
+        ToleranceDistribution.UserDefined when table is not null => ToleranceSampling.UserDefined(table),
         _ => throw new ArgumentOutOfRangeException(nameof(distribution))
     };
 
@@ -60,7 +62,7 @@ public partial class WorkbenchRuntime
                 };
                 tolerancing.AddPerturbation(new ElementAlignmentPerturbation(ToleranceOperandName(operand),
                     operand.SurfaceNumber, operand.EndSurfaceNumber, axis, operand.Minimum, operand.Maximum,
-                    Sampling(operand.Distribution, operand.NormalSigmaSpan)));
+                    Sampling(operand.Distribution, operand.NormalSigmaSpan, operand.DistributionTable)));
             }
             else if (operand.Kind is ToleranceOperandKind.FringePower or ToleranceOperandKind.FringeIrregularity)
             {
@@ -68,13 +70,13 @@ public partial class WorkbenchRuntime
                     ToleranceOperandName(operand), operand.SurfaceNumber,
                     operand.Kind == ToleranceOperandKind.FringePower ? SurfaceFringeMode.Power : SurfaceFringeMode.Irregularity,
                     operand.TestWavelengthMicrometers ?? SurfaceFringePerturbation.DefaultTestWavelengthMicrometers,
-                    operand.Minimum, operand.Maximum, Sampling(operand.Distribution, operand.NormalSigmaSpan)));
+                    operand.Minimum, operand.Maximum, Sampling(operand.Distribution, operand.NormalSigmaSpan, operand.DistributionTable)));
             }
             else if (operand.Kind.SurfaceFormModeFor() is { } formMode)
             {
                 tolerancing.AddPerturbation(new SurfaceFormPerturbation(
                     ToleranceOperandName(operand), operand.SurfaceNumber, formMode,
-                    operand.Maximum, Sampling(operand.Distribution, operand.NormalSigmaSpan),
+                    operand.Maximum, Sampling(operand.Distribution, operand.NormalSigmaSpan, operand.DistributionTable),
                     operand.MinimumZernikeTerm, operand.MaximumZernikeTerm, operand.IsoUnit,
                     operand.TestWavelengthMicrometers ?? SurfaceFringePerturbation.DefaultTestWavelengthMicrometers,
                     operand.IsoStatistics));
@@ -86,10 +88,15 @@ public partial class WorkbenchRuntime
                     CreateToleranceVariableWorker(optic, operand),
                     operand.Minimum,
                     operand.Maximum,
-                    Sampling(operand.Distribution, operand.NormalSigmaSpan)));
+                    Sampling(operand.Distribution, operand.NormalSigmaSpan, operand.DistributionTable)));
             }
         }
 
+        var surfaces = optic.SurfaceGroup.Items;
+        tolerancing.RadialImageCompensation = criterion == ToleranceCriterion.RmsSpotRadius
+            && surfaces.Count > 1 && surfaces[^1].Geometry is OpticalSystemDesign.Core.Geometries.PlaneGeometry
+            && operands.Any(row => row.Enabled && row.Kind == ToleranceOperandKind.Compensator
+                && row.SurfaceNumber == surfaces[^2].Number);
         return tolerancing;
     }
 

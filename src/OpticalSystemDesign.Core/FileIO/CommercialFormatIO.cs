@@ -525,6 +525,11 @@ public sealed class ZemaxZmxExporter : IOpticalFormatExporter
                 throw new NotSupportedException("Unmapped tolerance records require STAROPT to retain the original data.");
             // This writer declares UNIT MM. Imported length limits are already in millimetres.
             lines.Add(FormattableString.Invariant($"TOL {tolerance.Code} {tolerance.First} {tolerance.Second} {tolerance.Minimum:R} {tolerance.Maximum:R} {tolerance.Third} 0 0 0 0"));
+            if (!string.IsNullOrWhiteSpace(tolerance.Comment))
+            {
+                if (tolerance.Comment.Any(c => c is '\r' or '\n' or '\0')) throw new InvalidDataException("Invalid TCMM text.");
+                lines.Add($"TCMM {tolerance.Comment}");
+            }
         }
 
         if (pressureGroups.Length != 0)

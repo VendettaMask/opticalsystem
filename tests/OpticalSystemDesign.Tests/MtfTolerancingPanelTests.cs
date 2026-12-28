@@ -722,6 +722,14 @@ public sealed class MtfTolerancingPanelTests
                 Assert.Equal(study.Operands, restored.Operands);
                 Assert.True(restored.Operands[1].FreezeSolve);
                 Assert.Throws<InvalidDataException>(() => panel.ParseStudyFile(JsonSerializer.Serialize(study with { SchemaVersion = 12 })));
+                var distribution = new OpticalSystemDesign.Core.Tolerancing.UserDefinedDistribution("offline.udd", "0 0\n1 1");
+                rows[0] = new ToleranceOperandEditorRow(new(1, true, ToleranceOperandKind.Statistics, 0, 0, 0,
+                    ToleranceDistribution.UserDefined, Comment: distribution.Name, DistributionTable: distribution));
+                var custom = panel.BuildStudyFile();
+                Assert.Equal(14, custom.SchemaVersion);
+                Assert.Equal(distribution, panel.ParseStudyFile(JsonSerializer.Serialize(custom)).Operands[0].DistributionTable);
+                Assert.Contains("UDD", radius.StatisticsCell.Label);
+                Assert.Throws<InvalidDataException>(() => panel.ParseStudyFile(JsonSerializer.Serialize(custom with { SchemaVersion = 13 })));
             }
             finally { window.Close(); }
         }, CancellationToken.None);

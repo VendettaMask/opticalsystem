@@ -28,7 +28,8 @@ public sealed class TolerancePrescriptionTests
         await app.Documents.OpenAsync(path);
         var rows = app.Tolerancing.GetImportedOperands();
         Assert.Equal(Kind.Statistics, rows[0].Kind);
-        Assert.Equal(Kind.Unmapped, rows[^1].Kind);
+        Assert.Equal(Kind.Statistics, rows[^1].Kind);
+        Assert.Equal(ToleranceDistribution.UserDefined, rows[^1].Distribution);
         Assert.Contains("STAT", Assert.Single(app.Tolerancing.ValidateOperands(rows).Messages));
         var resolved = TolerancingService.ResolveControlRows(rows.Take(7).ToArray());
         Assert.Equal(new[] { 2, 5, 7 }, resolved.Select(r => r.Index));

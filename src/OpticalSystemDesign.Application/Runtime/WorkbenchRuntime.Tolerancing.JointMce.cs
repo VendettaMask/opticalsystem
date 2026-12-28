@@ -74,7 +74,7 @@ public partial class WorkbenchRuntime
                 || snapshot.OperandRows[row.Row - 1] != new MultiConfigurationOperand(MultiConfigurationOperandKind.Thickness, row.SurfaceNumber))
                 throw new ArgumentException($"{label} 的配置或厚度行引用无效。");
             if (row.SurfaceNumber <= 0 || row.SurfaceNumber >= optics[row.Configuration - 1].SurfaceGroup.Items.Count - 1
-                || row.Stage is < 1 or > 8 || !Enum.IsDefined(row.Distribution)
+                || row.Stage is < 1 or > 8 || !Enum.IsDefined(row.Distribution) || row.Distribution == ToleranceDistribution.UserDefined
                 || !double.IsFinite(row.Minimum) || !double.IsFinite(row.Maximum) || row.Minimum > row.Maximum
                 || (row.Compensator && (row.Minimum >= row.Maximum || row.Minimum > 0 || row.Maximum < 0)))
                 throw new ArgumentException($"{label} 的表面、上下限、分布或阶段无效。");

@@ -13,7 +13,7 @@ internal sealed partial class TolerancingService
     {
         try
         {
-            request = FreezeRequest(request);
+            request = FreezeRequest(request, DesignDirectory);
             if (request.ConfigurationSettings is { Scope: not ToleranceConfigurationScope.Current })
             {
                 JointToleranceSnapshot snapshot;

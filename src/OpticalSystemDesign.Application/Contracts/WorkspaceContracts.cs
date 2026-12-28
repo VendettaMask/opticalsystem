@@ -2078,7 +2078,8 @@ public enum ToleranceDistribution
 {
     Normal,
     Uniform,
-    Parabolic
+    Parabolic,
+    UserDefined
 }
 
 public enum ToleranceCriterion
@@ -2161,7 +2162,8 @@ public sealed record ToleranceOperandDto(
     IsoSurfaceFormUnit IsoUnit = IsoSurfaceFormUnit.Nanometers,
     IsoSurfaceFormStatistics IsoStatistics = IsoSurfaceFormStatistics.AtMaximum,
     int NormalSigmaSpan = 2,
-    bool FreezeSolve = false);
+    bool FreezeSolve = false,
+    UserDefinedDistribution? DistributionTable = null);
 
 public sealed record ToleranceWizardSettingsDto(
     int StartSurface,

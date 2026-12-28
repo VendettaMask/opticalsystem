@@ -16,6 +16,7 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
     private bool _freezeSolve;
     private string? _inheritedStatistics;
     private readonly int _normalSigmaSpan;
+    private readonly UserDefinedDistribution? _distributionTable;
     private string _comment = string.Empty;
     private int _endSurfaceNumber;
     private int _parameterIndex;
@@ -36,6 +37,7 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
         Distribution = source.Distribution;
         FreezeSolve = source.FreezeSolve;
         _normalSigmaSpan = source.NormalSigmaSpan;
+        _distributionTable = source.DistributionTable;
         Comment = source.Comment;
         EndSurfaceNumber = source.EndSurfaceNumber;
         ParameterIndex = source.ParameterIndex;
@@ -69,6 +71,8 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
             {
                 if (value.SurfaceFormModeFor().HasValue) Minimum = -Maximum;
                 if (value.UsesIsoUnits()) Distribution = ToleranceDistribution.Normal;
+                if (value != ToleranceOperandKind.Statistics && Distribution == ToleranceDistribution.UserDefined)
+                    Distribution = ToleranceDistribution.Normal;
                 if (value == ToleranceOperandKind.FringeZernikeIrregularity)
                 {
                     MaximumZernikeTerm = Math.Min(MaximumZernikeTerm, OpticalSystemDesign.Core.Analysis.ZernikeFitEngine.MaximumFringeTerm);
@@ -244,6 +248,7 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
     {
         ToleranceDistribution.Uniform => "均匀",
         ToleranceDistribution.Parabolic => "抛物线",
+        ToleranceDistribution.UserDefined => "自定义 UDD",
         ToleranceDistribution.Normal when span.HasValue => $"正态 ±{(span > 0 ? Math.Min(span.Value, 10) : 2)}σ",
         _ => "正态"
     };
@@ -299,7 +304,8 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
         EndSurfaceNumber,
         ParameterIndex,
         UsesFringes(Kind, IsoUnit) ? TestWavelengthMicrometers : null,
-        MinimumZernikeTerm, MaximumZernikeTerm, IsoUnit, IsoStatistics, _normalSigmaSpan, FreezeSolve);
+        MinimumZernikeTerm, MaximumZernikeTerm, IsoUnit, IsoStatistics, _normalSigmaSpan, FreezeSolve,
+        Distribution == ToleranceDistribution.UserDefined && _distributionTable?.Name == Comment.Trim() ? _distributionTable : null);
 
     internal static bool UsesFringes(ToleranceOperandKind kind, IsoSurfaceFormUnit unit = IsoSurfaceFormUnit.Nanometers) =>
         kind is ToleranceOperandKind.FringePower or ToleranceOperandKind.FringeIrregularity
@@ -377,6 +383,11 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
     private static bool TryParseDistribution(string? text, out ToleranceDistribution distribution)
     {
         var normalized = (text ?? string.Empty).Trim();
+        if (normalized is "自定义 UDD" or "自定义" || normalized.Equals("UDD", StringComparison.OrdinalIgnoreCase))
+        {
+            distribution = ToleranceDistribution.UserDefined;
+            return true;
+        }
         if (normalized == "抛物线")
         {
             distribution = ToleranceDistribution.Parabolic;

@@ -16,6 +16,7 @@ internal sealed partial class TolerancingService
     private const int SystemMeritSampleSchemaVersion = 4;
     private const int BoundMeritSampleSchemaVersion = 5;
     private const int PrescriptionSampleSchemaVersion = 6;
+    private const int UserDistributionSampleSchemaVersion = 7;
     private const long MaximumSampleBytes = BoundedApplicationFile.MaximumExportBytes;
     private static readonly JsonSerializerOptions SampleJson = new()
     {
@@ -24,9 +25,9 @@ internal sealed partial class TolerancingService
         Converters = { new JsonStringEnumConverter() }
     };
 
-    private static TolerancingRequestDto FreezeRequest(TolerancingRequestDto request) => request with
+    private static TolerancingRequestDto FreezeRequest(TolerancingRequestDto request, string? directory = null) => request with
     {
-        Operands = request.Operands is null ? null : ResolveControlRows(request.Operands).ToArray(),
+        Operands = request.Operands is null ? null : ResolveControls(request.Operands, directory).ToArray(),
         StageObjectives = request.StageObjectives?.Select(stage =>
             stage is null ? stage! : stage with { MeritTable = FreezeMeritTable(stage.MeritTable) }).ToArray(),
         MeritTable = FreezeMeritTable(request.MeritTable),
@@ -77,7 +78,9 @@ internal sealed partial class TolerancingService
         }), SelectWorstTrial(request, trials), JsonSerializer.Serialize(snapshot, SampleJson));
 
     private static int SampleVersion(TolerancingRequestDto request, bool joint) =>
-        request.Operands?.Any(r => r.FreezeSolve || r.NormalSigmaSpan != 2 || r.Distribution == ToleranceDistribution.Parabolic) == true
+        request.Operands?.Any(r => r.Distribution == ToleranceDistribution.UserDefined) == true
+            ? UserDistributionSampleSchemaVersion
+        : request.Operands?.Any(r => r.FreezeSolve || r.NormalSigmaSpan != 2 || r.Distribution == ToleranceDistribution.Parabolic) == true
             ? PrescriptionSampleSchemaVersion
         : HasBoundMeritTables(request) ? BoundMeritSampleSchemaVersion
             : UsesSystemMerit(request) ? SystemMeritSampleSchemaVersion

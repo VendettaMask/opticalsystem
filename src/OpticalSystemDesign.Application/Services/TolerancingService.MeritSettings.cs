@@ -9,7 +9,7 @@ internal sealed partial class TolerancingService
     public void SaveMeritSettings(int fileNumber, TolerancingRequestDto request)
     {
         ArgumentNullException.ThrowIfNull(request);
-        request = FreezeRequest(request);
+        request = FreezeRequest(request, DesignDirectory);
         lock (Gate)
         {
             if (request.ConfigurationSettings is { Scope: not ToleranceConfigurationScope.Current })

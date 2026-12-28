@@ -42,7 +42,8 @@ public sealed partial class TolerancingPanel
     {
         var picker = new ComboBox
         {
-            ItemsSource = Enum.GetValues<T>(),
+            ItemsSource = Enum.GetValues<T>().Where(v => v is not ToleranceDistribution.UserDefined
+                || row.Kind == ToleranceOperandKind.Statistics).ToArray(),
             MinWidth = 0,
             Classes = { OperandRowAppearance.TypeEditorClass },
             Background = Brushes.Transparent,
@@ -97,8 +98,11 @@ public sealed partial class TolerancingPanel
                         return Choice<IsoSurfaceFormStatistics>(row, nameof(row.IsoStatistics), ToleranceOperandEditorRow.IsoStatisticsText);
                     if (kind == ToleranceOperandKind.IsoPower)
                         return new TextBlock { Text = "截断正态", VerticalAlignment = VerticalAlignment.Center };
-                    return Choice<ToleranceDistribution>(row, nameof(row.Distribution),
+                    var picker = Choice<ToleranceDistribution>(row, nameof(row.Distribution),
                         value => ToleranceOperandEditorRow.DistributionName(value));
+                    if (kind == ToleranceOperandKind.Statistics)
+                        ToolTip.SetTip(picker, "自定义分布在备注中填写 .UDD 文件名，正态分布在参数列填写 σ 倍数。");
+                    return picker;
                 })
             };
             cell.Bind(ContentControl.ContentProperty, new Binding(nameof(row.StatisticsCell)) { Source = row });

@@ -534,7 +534,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
             {
                 rows = rows.Select(row => row.Kind == ToleranceOperandKind.Compensator || row.Kind.UsesIsoUnits()
                     ? row
-                    : row with { Distribution = distribution, NormalSigmaSpan = 2,
+                    : row with { Distribution = distribution, DistributionTable = null, NormalSigmaSpan = 2,
                         ParameterIndex = row.Kind == ToleranceOperandKind.Statistics ? 2 : row.ParameterIndex }).ToArray();
             }
 
