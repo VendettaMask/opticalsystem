@@ -14,6 +14,76 @@ namespace OpticalSystemDesign.Tests;
 public sealed partial class OperandInsertionMenuTests
 {
     [Fact]
+    public async Task MeritClipboardShortcutsPreserveReferencesAndLeaveCellEditingAlone()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(OperandInsertionMenuTests));
+        await session.Dispatch(() =>
+        {
+            using var app = WorkbenchApplication.Create("cooke");
+            app.Optimization.SetMeritFunction([
+                new(1, true, "EFFL", 0, 1, 0, 0, 0, 0, 0, 10, 1, 0, 0, "A"),
+                new(2, true, "FNUM", 0, 1, 0, 0, 0, 0, 0, 2, 1, 0, 0, "B"),
+                new(3, false, "DIFF", 1, 1, 2, 0, 0, 0, 0, 0, 1, 0, 0, "C", ZemaxInt1: 1, ZemaxInt2: 2)
+            ]);
+            using var panel = new OptimizationPanel(app.Prescription, app.Optimization, app.Events);
+            var window = new Window { Content = panel, Width = 1250, Height = 510 };
+            void Shortcut(Key key)
+            {
+                var mod = OperatingSystem.IsMacOS() ? RawInputModifiers.Meta : RawInputModifiers.Control;
+                window.KeyPress(key, mod, PhysicalKey.None, null);
+                window.KeyRelease(key, mod, PhysicalKey.None, null);
+                Layout(window);
+            }
+            try
+            {
+                window.Show(); Layout(window);
+                var grid = panel.GetVisualDescendants().OfType<DataGrid>().Single();
+                var initial = app.Optimization.GetMeritFunction();
+                var revision = app.Events.Revision;
+                SelectRow(window, grid, 2);
+                Shortcut(Key.V);
+                Assert.Equal(revision, app.Events.Revision);
+                SelectRow(window, grid, 0, RawInputModifiers.Control);
+                Assert.Equal(2, grid.SelectedItems.Count);
+                Shortcut(Key.C);
+                Assert.Equal(revision, app.Events.Revision);
+                SelectRow(window, grid, 1);
+                Shortcut(Key.V);
+                var rows = app.Optimization.GetMeritFunction();
+                Assert.Equal(new[] { "A", "B", "A", "C", "C" }, rows.Select(row => row.Comment));
+                Assert.Equal(3, rows[3].ZemaxInt1);
+                Assert.Equal(2, rows[3].ZemaxInt2);
+                Assert.Equal(2, grid.SelectedItems.Count);
+                Assert.True(app.Documents.Undo()); Layout(window);
+                Assert.Equal(initial, app.Optimization.GetMeritFunction());
+
+                SelectRow(window, grid, 1);
+                Shortcut(Key.C);
+                SelectRow(window, grid, 0);
+                grid.CurrentColumn = grid.Columns.Single(c => Equals(c.Header, UiLocalization.Text("目标")));
+                grid.Focus();
+                Assert.True(grid.BeginEdit()); Layout(window);
+                var editor = grid.GetVisualDescendants().OfType<TextBox>().Single(t => t.IsFocused);
+                editor.SelectAll();
+                Shortcut(Key.C);
+                Shortcut(Key.V);
+                Assert.True(editor.IsFocused);
+                Assert.Equal(3, app.Optimization.GetMeritFunction().Count);
+                grid.CancelEdit(); Layout(window);
+                var menu = RightClick(window, grid, 0);
+                Assert.Equal(Key.V, Command(menu, "粘贴").InputGesture!.Key);
+                Choose(window, menu, "粘贴");
+                Assert.Equal(new[] { "A", "B", "B", "C" }, app.Optimization.GetMeritFunction().Select(r => r.Comment));
+                Choose(window, RightClick(window, grid, 0), "复制");
+                SelectRow(window, grid, 3);
+                Shortcut(Key.V);
+                Assert.Equal(new[] { "A", "B", "B", "C", "A" }, app.Optimization.GetMeritFunction().Select(r => r.Comment));
+            }
+            finally { window.Close(); }
+        }, CancellationToken.None);
+    }
+
+    [Fact]
     public async Task MeritBatchUsesSelectionOrderInTheTableAndRemapsInternalAndExternalReferences()
     {
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(OperandInsertionMenuTests));

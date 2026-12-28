@@ -15,6 +15,7 @@ public sealed class FullFieldAberrationControl : Control, IReadOnlyChartAutomati
     public FullFieldAberrationControl()
     {
         ScientificColorMaps.Track(this);
+        DisplayTypography.TrackAnalysisAxes(this);
         ClipToBounds = true;
         AutomationProperties.SetName(this, "全视场像差图");
         AutomationProperties.SetHelpText(this, "只读图表；可在分析结果的数据页查看完整数据。");
@@ -69,6 +70,18 @@ public sealed class FullFieldAberrationControl : Control, IReadOnlyChartAutomati
         var gridPen = new Pen(new SolidColorBrush(ThemeColor(ThemeResourceBindings.PlotGrid, Color.FromRgb(224, 224, 224))), 1);
         var axisPen = new Pen(ThemeBrush(ThemeResourceBindings.PlotAxis, new SolidColorBrush(Color.FromRgb(35, 35, 35))), 1);
         const int tickCount = 6;
+        var ink = ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black);
+        var axes = new PlotAxisLabels(
+            AnalysisAxisFormatting.FormatLabel(Series.XAxisLabel, Series.XQuantity, Series.XUnit),
+            AnalysisAxisFormatting.FormatLabel(Series.YAxisLabel, Series.YQuantity, Series.YUnit), ink, ink);
+        for (var index = 0; index <= tickCount; index++)
+        {
+            var fraction = index / (double)tickCount;
+            axes.AddX(fraction, FormatTick(FieldCenterX - xHalf + 2 * xHalf * fraction));
+            axes.AddY(fraction, FormatTick(FieldCenterY - yHalf + 2 * yHalf * fraction));
+        }
+        var offset = DisplayTypography.Scale(33);
+        plot = axes.Fit(plot, Bounds.Size, offset, 0, keepAspect: true);
 
         double MapX(double x) => plot.Left + ((x - FieldCenterX + xHalf) / (2 * xHalf) * plot.Width);
         double MapY(double y) => plot.Bottom - ((y - FieldCenterY + yHalf) / (2 * yHalf) * plot.Height);
@@ -80,35 +93,10 @@ public sealed class FullFieldAberrationControl : Control, IReadOnlyChartAutomati
             var y = plot.Bottom - (fraction * plot.Height);
             context.DrawLine(gridPen, new Point(x, plot.Top), new Point(x, plot.Bottom));
             context.DrawLine(gridPen, new Point(plot.Left, y), new Point(plot.Right, y));
-
-            var xValue = FieldCenterX - xHalf + (2 * xHalf * fraction);
-            var xText = CreateText(FormatTick(xValue), 9.5, ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
-            context.DrawText(xText, new Point(x - (xText.Width / 2), plot.Bottom + 7));
-            var yValue = FieldCenterY - yHalf + (2 * yHalf * fraction);
-            var yText = CreateText(FormatTick(yValue), 9.5, ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
-            context.DrawText(yText, new Point(plot.Left - yText.Width - 8, y - (yText.Height / 2)));
         }
 
         context.DrawRectangle(null, axisPen, plot);
-        var xLabel = CreateText(
-            AnalysisAxisFormatting.FormatLabel(Series.XAxisLabel, Series.XQuantity, Series.XUnit),
-            12.5,
-            ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
-        xLabel.MaxTextWidth = Math.Max(1, plot.Width);
-        context.DrawText(xLabel, new Point(plot.Center.X - (xLabel.Width / 2), plot.Bottom + DisplayTypography.Scale(33)));
-        var yLabel = CreateText(
-            AnalysisAxisFormatting.FormatLabel(Series.YAxisLabel, Series.YQuantity, Series.YUnit),
-            12.5,
-            ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
-        yLabel.MaxTextWidth = Math.Max(1, plot.Height);
-        var yCenter = new Point(DisplayTypography.Scale(20), plot.Center.Y);
-        using (context.PushTransform(Matrix.CreateRotation(-Math.PI / 2, yCenter)))
-        {
-            context.DrawText(
-                yLabel,
-                new Point(yCenter.X - (yLabel.Width / 2), yCenter.Y - (yLabel.Height / 2)));
-        }
-
+        axes.Draw(context, plot, Bounds.Width, offset);
         var values = Series.Points
             .Where(point => point.Value.HasValue && double.IsFinite(point.Value.Value))
             .Select(point => point.Value!.Value)
@@ -165,16 +153,5 @@ public sealed class FullFieldAberrationControl : Control, IReadOnlyChartAutomati
     private static string FormatTick(double value)
     {
         return Math.Abs(value) < 1e-10 ? "0" : value.ToString("0.##", CultureInfo.InvariantCulture);
-    }
-
-    private static FormattedText CreateText(string text, double size, IBrush brush)
-    {
-        return new FormattedText(
-            text,
-            CultureInfo.CurrentCulture,
-            FlowDirection.LeftToRight,
-            DisplayTypography.Typeface(),
-            DisplayTypography.Scale(size),
-            brush);
     }
 }

@@ -4,6 +4,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Shapes;
 using Avalonia.Headless;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -23,7 +24,8 @@ public sealed class CompactRibbonTests
 {
     public static AppBuilder BuildAvaloniaApp()
     {
-        var capture = !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_TOOLBAR_CAPTURE_DIR"));
+        var capture = !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_TOOLBAR_CAPTURE_DIR"))
+            || !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("OPTICAL_RIBBON_PAN_CAPTURE"));
         var builder = AppBuilder.Configure<global::OpticalSystemDesign.App.App>();
         if (capture) builder.UseSkia();
         return builder.UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = !capture }).UseHarfBuzz();
@@ -262,7 +264,7 @@ public sealed class CompactRibbonTests
     public async Task OverflowArrowsAndMoreReachCommandsAndRestoreVisibleTabs(double scale)
     {
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(CompactRibbonTests));
-        await session.Dispatch(() =>
+        await session.Dispatch(async () =>
         {
             var buttons = Enumerable.Range(0, 14).Select(_ => Button("file-open", "打开")).ToArray();
             var page = MainWindow.BuildRibbonPage(Group("文件", false, buttons));
@@ -282,9 +284,12 @@ public sealed class CompactRibbonTests
                 Assert.True(next.IsVisible);
                 Assert.False(previous.IsVisible);
                 next.RaiseEvent(new RoutedEventArgs(Avalonia.Controls.Button.ClickEvent));
+                await Task.Delay(230);
                 Tick(window);
                 Assert.True(page.Offset.X > 0 && previous.IsVisible);
+                Assert.True(page.Offset.X <= buttons[0].Bounds.Width + 12);
                 previous.RaiseEvent(new RoutedEventArgs(Avalonia.Controls.Button.ClickEvent));
+                await Task.Delay(230);
                 Tick(window);
                 Assert.InRange(page.Offset.X, 0, 1);
 
@@ -307,6 +312,106 @@ public sealed class CompactRibbonTests
                 Tick(window);
                 Assert.False(more.IsVisible);
                 Assert.All(items, i => Assert.True(i.Bounds.Width > 0));
+            }
+            finally { window.Close(); }
+        }, CancellationToken.None);
+    }
+
+    [Theory]
+    [InlineData("Light", 1)]
+    [InlineData("Dark", 1.5)]
+    [InlineData("Pixel", 2)]
+    [InlineData("Isekai", 1)]
+    [InlineData("Lumen", 1.5)]
+    public async Task OverflowDragLeavesTheExactOffsetAndNeverInvokesThePressedCommand(string theme, double scale)
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(CompactRibbonTests));
+        await session.Dispatch(async () =>
+        {
+            ThemeApplicationService.Apply(Avalonia.Application.Current!, theme);
+            var commands = new[]
+            {
+                Button("optimization-focus", "快速聚焦"), Button("optimization-adjust", "快速调整"),
+                Button("settings-general", "滑块"), Button("optimization-visual", "可视化优化器"),
+                Button("merit-function-editor", "评价函数编辑器"), Button("optimization-wizard", "优化向导"),
+                Button("action-run", "执行优化"), Button("action-recalculate", "重新计算"),
+                Button("file-code", "ZPL 评价宏"), Button("blocks", "UDOC 程序"),
+                Button("ray-path-analysis", "全息构建光路"), Button("optimization-variables-clear", "移除所有变量")
+            };
+            int clicks = 0;
+            foreach (var command in commands) command.Click += (_, _) => clicks++;
+            var page = MainWindow.BuildRibbonPage(Group("手动调整", true, commands[..4]),
+                Group("自动优化", true, commands[4..8]), Group("评价函数", false, commands[8..]));
+            var fitting = MainWindow.BuildRibbonPage(Group("公差分析", false, [Button("tolerance-wizard", "公差向导")]));
+            var tabs = new TabControl { SelectedIndex = 0, ItemsSource = new[]
+                { MainWindow.RibbonTab("优化", page), MainWindow.RibbonTab("公差", fitting) } };
+            var ribbon = MainWindow.BuildRibbonFrame(tabs);
+            var layout = MainWindow.BuildShellLayout(ribbon, new Border(), new Border { Height = 0 });
+            var window = new Window { Width = 665, Height = 104, Content = layout };
+            DisplayTypography.Apply(window);
+            Button Find(string name) => ribbon.GetVisualDescendants().OfType<Button>().Single(b => b.Name == name);
+            Point Center(Control c) => c.TranslatePoint(new Point(c.Bounds.Width / 2, c.Bounds.Height / 2), window)!.Value;
+            try
+            {
+                window.Show(); window.SetRenderScaling(scale); Tick(window);
+                var next = Find("RibbonNext");
+                var previous = Find("RibbonPrevious");
+                Assert.True(next.IsVisible);
+                Assert.False(previous.IsVisible);
+                var start = Center(commands[3]);
+                var end = start - new Vector(37, 0);
+                window.MouseMove(start); window.MouseDown(start, MouseButton.Left);
+                window.MouseMove(end, RawInputModifiers.LeftMouseButton); Tick(window);
+                var dragged = page.Offset.X;
+                Assert.InRange(dragged, 36, 38);
+                Assert.InRange(Math.Abs(Center(commands[3]).X - end.X), 0, 1);
+                window.MouseUp(end, MouseButton.Left); Tick(window);
+                await Task.Delay(220); Tick(window);
+                Assert.Equal(0, clicks);
+                Assert.Equal(dragged, page.Offset.X);
+                Assert.True(previous.IsVisible);
+                if (Environment.GetEnvironmentVariable("OPTICAL_RIBBON_PAN_CAPTURE") is { } directory)
+                {
+                    Directory.CreateDirectory(directory);
+                    using var frame = window.CaptureRenderedFrame();
+                    Assert.NotNull(frame);
+                    frame.Save(System.IO.Path.Combine(directory, theme + ".png"), PngBitmapEncoderOptions.Default);
+                }
+                var point = Center(commands[2]);
+                window.MouseMove(point); window.MouseDown(point, MouseButton.Left);
+                window.MouseMove(point + new Vector(2, 0), RawInputModifiers.LeftMouseButton);
+                window.MouseUp(point, MouseButton.Left); Tick(window);
+                Assert.Equal(1, clicks);
+                window.MouseWheel(point, new Vector(0, -1)); Tick(window);
+                Assert.InRange(page.Offset.X - dragged, 71, 73);
+                window.MouseWheel(point, new Vector(0, 1)); Tick(window);
+                Assert.Equal(dragged, page.Offset.X);
+                var arrow = Center(next);
+                window.MouseMove(arrow); window.MouseDown(arrow, MouseButton.Left);
+                await Task.Delay(240); Tick(window);
+                var once = page.Offset.X;
+                Assert.InRange(once - dragged, 1, 185);
+                await Task.Delay(560); Tick(window);
+                window.MouseUp(arrow, MouseButton.Left); await Task.Delay(230); Tick(window);
+                Assert.True(page.Offset.X > once);
+                Assert.Equal(1, clicks);
+                var space = page.TranslatePoint(new Point(12, 2), window)!.Value;
+                var offset = page.Offset.X;
+                window.MouseMove(space); window.MouseDown(space, MouseButton.Left);
+                var shifted = space + new Vector(19, 0);
+                window.MouseMove(shifted, RawInputModifiers.LeftMouseButton); Tick(window);
+                window.MouseUp(shifted, MouseButton.Left); Tick(window);
+                Assert.InRange(offset - page.Offset.X, 18, 20);
+                Assert.Equal(1, clicks);
+                tabs.SelectedIndex = 1; Tick(window);
+                Assert.False(next.IsVisible || previous.IsVisible);
+                Assert.Equal(0, fitting.Offset.X);
+                tabs.SelectedIndex = 0; Tick(window);
+                window.Width = 2400; Tick(window);
+                Assert.False(next.IsVisible || previous.IsVisible);
+                Assert.Equal(0, page.Offset.X);
+                Assert.Equal(default, page.Margin);
+                Assert.Null(page.OpacityMask);
             }
             finally { window.Close(); }
         }, CancellationToken.None);

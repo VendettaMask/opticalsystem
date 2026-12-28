@@ -18,17 +18,6 @@ namespace OpticalSystemDesign.App;
 
 public sealed partial class MainWindow
 {
-    private void ShowFolderLocations()
-    {
-        if (OwnedWindows.OfType<FolderLocationsWindow>().FirstOrDefault() is { } existing)
-        {
-            if (existing.WindowState == WindowState.Minimized) existing.WindowState = WindowState.Normal;
-            existing.Activate();
-            return;
-        }
-        new FolderLocationsWindow(() => FolderLocation.Collect(_application, _panels.LayoutFilePath)).Show(this);
-    }
-
     private void RegisterActions()
     {
         string? RequiresSequential() => _application.Modes.CurrentMode == OpticalWorkbenchMode.Sequential
@@ -93,11 +82,14 @@ public sealed partial class MainWindow
         _actions.Register("convert-to-non-sequential", "将当前顺序镜头转换为非序列场景", "模式",
             ConvertSequentialLensAsync, RequiresSequential);
         _actions.Register("show-system", "显示系统属性", "面板", () => _panels.Show(WorkspacePanelId.SystemProperties));
-        _actions.Register("display-settings", "显示格式设置", "设置", ShowDisplaySettingsAsync);
+        _actions.Register("display-settings", "软件选项", "设置", ShowDisplaySettingsAsync);
+        _actions.Register("options-language", "界面语言", "设置", () => ShowOptionsAsync(OptionsPage.Language));
+        _actions.Register("options-theme", "界面主题", "设置", () => ShowOptionsAsync(OptionsPage.Theme));
+        _actions.Register("options-font", "界面字体", "设置", () => ShowOptionsAsync(OptionsPage.Font));
         _actions.Register("compute-settings", "计算设置", "设置", () =>
             new ComputeSettingsWindow(_settings, _application.Modes.CurrentMode == OpticalWorkbenchMode.Sequential
                 ? _application.Prescription : null).ShowDialog(this));
-        _actions.Register("folder-locations", "文件夹位置", "设置", ShowFolderLocations);
+        _actions.Register("folder-locations", "文件位置", "设置", () => ShowOptionsAsync(OptionsPage.Folders));
         _actions.Register("scale-lens", "镜头缩放", "设置", ShowLensScaleAsync, RequiresSequential);
         _actions.Register("performance-test", "性能检验", "诊断", ShowPerformanceTestAsync, RequiresSequential);
         _actions.Register("show-viewer", "显示系统视图", "面板", () => _panels.Show(WorkspacePanelId.Viewer));
@@ -105,6 +97,7 @@ public sealed partial class MainWindow
         _actions.Register("show-viewer-3d", "显示三维布局", "视图", () => _panels.ShowViewer(OpticSceneViewMode.ThreeDimensional));
         _actions.Register("show-solid-model", "显示实体模型", "视图", _panels.ShowSolidModel);
         _actions.Register("show-material-library", "打开材料库", "数据库", _panels.ShowMaterialLibrary);
+        _actions.Register("show-coating-library", "打开膜层库", "数据库", _panels.ShowCoatingLibrary);
         _actions.Register("show-lens-library", "打开镜头库", "数据库", _panels.ShowLensLibrary);
         _actions.Register("export-markdown-report", "导出报告", "数据库", ShowMarkdownReportExport);
         _actions.Register(
@@ -245,6 +238,8 @@ public sealed partial class MainWindow
         _actions.Register("show-tolerance-report", "显示公差报告", "公差", _panels.ShowTolerancingReport);
         _actions.Register("show-tolerance-histogram", "显示公差直方图", "公差", _panels.ShowTolerancingHistogram);
         _actions.Register("show-tolerance-yield", "显示公差良率", "公差", _panels.ShowTolerancingYield);
+        _actions.Register("show-field-editor", "视场数据编辑器", "面板",
+            () => _panels.Show(WorkspacePanelId.FieldEditor), RequiresSequential);
         _actions.Register("show-multiconfig", "显示多配置面板", "面板",
             () => _panels.Show(WorkspacePanelId.MultiConfiguration), RequiresSequential);
         _actions.Register("reset-layout", "重置为系统初始布局", "布局", ResetLayout);

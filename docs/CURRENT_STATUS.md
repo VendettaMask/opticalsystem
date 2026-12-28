@@ -1,5 +1,41 @@
 # 当前实现与验证状态
 
+## 2026-12-28 视场数据编辑器
+
+顺序模式下可从“设置 → 视场编辑器”或系统选项侧栏的“视场数据”打开[同一工作区页签](../validation/rechecks/2026-12-28/field-editor/field-editor-Light.png)。支持逐格编辑、视场图双向选中、视场增删、类型与结构切换、撤销重做及工程保存。详见[操作说明](USER_GUIDE.md#视场数据编辑器)。
+
+默认 Release 构建与启动器校验通过。31 项定向回归通过，补充回车提交检查和小数刻度留白后，11 项复测与资源检查通过。见[离屏验证范围及截图](../validation/rechecks/2026-12-28/field-editor/README.md)。
+
+## 2026-12-28 软件选项
+
+顺序和非序列模式在“设置 → 软件选项”中共用[分类导航](../validation/rechecks/2026-12-28/software-options/Light-options-font.png)。[语言](../validation/rechecks/2026-12-28/software-options/Light-options-language.png)、[主题](../validation/rechecks/2026-12-28/software-options/Light-options-theme.png)、字体、[文件位置](../validation/rechecks/2026-12-28/software-options/Light-folders.png)、数字格式、绘图显示和图像导出可直接切换。[窄窗](../validation/rechecks/2026-12-28/software-options/Light-options-narrow.png)用顶部选择器，底部操作固定。详见[软件选项说明](USER_GUIDE.md#软件选项)。
+
+五套主题的 Windows 离屏检查及相关回归共 [77 项通过](../validation/rechecks/2026-12-28/software-options/results.json)。合入工作区并行变化后，默认 Release 构建及启动器校验通过，[复测的 12 项](../validation/rechecks/2026-12-28/software-options/desktop.json)均通过。复测使用的五个程序集与默认程序的 SHA-256 分别一致。
+
+## 2026-12-28 膜层库
+
+Windows 独立 Release 构建无警告、无错误，[136 项定向测试](../validation/rechecks/2026-12-28/coating-library/results.json)通过。五套主题使用 Avalonia 离屏窗口验证。默认程序运行时锁住了输出目录，保留其窗口。默认目录下五个相关程序集与上一轮通过 130 项检查的版本哈希一致，最后补充的查询行自动定位和内置帮助已在独立构建中验证。
+
+顺序和非序列模式共用“数据库 → 膜层库”。可选择工程膜层、工程旁文件、个人库和 11 个内置膜系或示例，按波长查看 T、R、A 及 S、P 偏振。单角度表区分原始采样与插值，非序列离散分光膜只显示给定点。详见[使用说明](USER_GUIDE.md#膜层库与透过率)、[顺序模式](../validation/rechecks/2026-12-28/coating-library/Sequential-workspace.png)、[非序列模式](../validation/rechecks/2026-12-28/coating-library/NonSequential-workspace.png)与[逐波长数据](../validation/rechecks/2026-12-28/coating-library/Light-data.png)。
+
+## 2026-12-28 公差校验、整行快捷键与多项式拟合
+
+目录玻璃启用 TABB 时，超出 300–2500 nm 的工作波长会阻止运行。验证和运行弹窗合并相同原因，逐行标明面号与材料。公差表支持 Ctrl+C、Ctrl+V 整行复制粘贴，编辑文字时保留文本操作。三项和五项灵敏度拟合提供实算值、拟合值、残差和系数，详见[公差说明](TOLERANCING.md#灵敏度多项式拟合)。
+
+默认 Release 编译及校验通过。[190 项定向测试](../validation/rechecks/2026-12-28/tolerance-abbe-fit/results.json)均通过。测试输出与默认构建的 App、Application、Core 三个程序集的 SHA-256 分别相同。Windows 离屏验证覆盖[越界弹窗](../validation/rechecks/2026-12-28/tolerance-abbe-fit/tolerance-abbe.png)、[分析设置](../validation/rechecks/2026-12-28/tolerance-abbe-fit/tolerance-fit-settings.png)和[五项拟合](../validation/rechecks/2026-12-28/tolerance-abbe-fit/tolerance-fit.png)。多项式系数以已知函数和独立端点运行核验，未与外部软件逐系数比对。
+
+## 2026-12-28 分析图坐标轴字号
+
+“设置 → 格式与字体 → 界面字体”新增独立的分析图坐标轴字号，默认 22 DIP，可选 9 至 32 DIP。轴标题、单位、刻度、色标和矩阵行列坐标随设置更新，保留分析数据和视图状态。FFT PSF 的 PNG 和报告插图在相同设置下图框内像素一致。
+
+调整为 22 DIP 后，标准 Release 构建与启动文件校验通过，57 项不同的定向用例全部通过。初次加入独立字号时另有一项已有的固定颜色检查未通过，本轮未复测该项。见[多子图演示与检查记录](../validation/rechecks/2026-12-28/analysis-axis-font/README.md)。
+
+## 2026-12-28 工具栏移动与评价函数快捷键
+
+顺序和非序列功能区支持箭头小步移动、长按连续移动、滚轮和左键横拖。松手后保持当前偏移。顺序评价函数表支持 Ctrl+C、Ctrl+V 复制粘贴所选操作数，保持行序和操作数引用。文本编辑沿用系统快捷键。
+
+独立 Release 输出编译通过，[81 项工作区定向测试](../validation/rechecks/2026-12-28/ribbon-and-merit/results.json)全部通过，其中包含 9 项工具栏移动和评价函数快捷键测试。验证使用 Windows 离屏窗口，覆盖五种主题及 100%、150%、200% 缩放，详见[界面走查](UI_DESIGN_REVIEW.md#2026-12-28-窄窗口功能区与评价函数操作数)。未替换正在使用的桌面程序。
+
 ## 2026-12-27 顺序模式滑块与公差表
 
 修复优化变量滑块截断零厚度、负间隔和微小间隔的问题。对 95 个内置镜头复查，1,246 个可调数值中初值越界数由 160 降至 0。制造示例的 50 行公差全部导入，其中 48 项误差完成双侧灵敏度分析。默认 Release 通过 82 项定向测试。[逐镜头与逐行验证](../validation/rechecks/2026-12-27/slider-and-tolerance/README.md) · [公差表说明](TOLERANCING.md#导入公差表)

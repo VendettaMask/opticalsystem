@@ -14,6 +14,7 @@ namespace OpticalSystemDesign.App.Services;
 public static class WorkspaceDocumentTypes
 {
     public const string LensEditor = "lens-editor";
+    public const string FieldEditor = "field-editor";
     public const string NonSequentialObjectEditor = "non-sequential-object-editor";
     public const string NonSequentialSceneSettings = "non-sequential-scene-settings";
     public const string Viewer2D = "viewer-2d";
@@ -30,6 +31,7 @@ public static class WorkspaceDocumentTypes
     public const string GlassCatalog = "glass-catalog";
     public const string Manufacturability = "manufacturability";
     public const string OpticalDrawing = "optical-drawing";
+    public const string CoatingLibrary = "coating-library";
     public const string LensLibrary = "lens-library";
     public const string StockLensCatalog = "stock-lens-catalog";
     public const string StockLensMatching = "stock-lens-matching";
@@ -44,6 +46,7 @@ public static class WorkspaceDocumentTypes
     private static readonly HashSet<string> Known = new(StringComparer.Ordinal)
     {
         LensEditor,
+        FieldEditor,
         NonSequentialObjectEditor,
         NonSequentialSceneSettings,
         Viewer2D,
@@ -59,6 +62,7 @@ public static class WorkspaceDocumentTypes
         GlassCatalog,
         Manufacturability,
         OpticalDrawing,
+        CoatingLibrary,
         LensLibrary,
         StockLensCatalog,
         StockLensMatching,

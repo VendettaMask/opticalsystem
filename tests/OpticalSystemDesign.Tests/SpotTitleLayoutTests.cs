@@ -256,6 +256,17 @@ public sealed class SpotTitleLayoutTests
                     page.ValidateForExport();
                     Assert.Equal(width == 1640 ? 1600 : 1200, page.Width);
                     Assert.Equal(initial, plots.Select(p => axes.GetValue(p)).ToArray());
+                    var fields = page.GetVisualDescendants().OfType<TextBlock>()
+                        .Where(label => label.Classes.Contains("interface-text") && label.Parent is Grid &&
+                            Grid.GetColumn(label) == 0 && Grid.GetRow(label) > 0).ToArray();
+                    Assert.Equal(3, fields.Length);
+                    for (var row = 0; row < fields.Length; row++)
+                    {
+                        var label = fields[row];
+                        Assert.EndsWith((row + 1).ToString(), label.Text);
+                        Assert.Single(label.TextLayout.TextLines);
+                        Assert.True(label.TextLayout.Width <= label.Bounds.Width + 1, label.Text);
+                    }
                     var frames = plots.Select(p => ((Rect)frame.GetValue(p)!).TransformToAABB(p.TransformToVisual(page)!.Value)).ToArray();
                     for (var i = 0; i < frames.Length; ++i)
                     {

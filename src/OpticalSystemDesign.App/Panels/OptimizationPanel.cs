@@ -86,7 +86,7 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
             copy: indices => _clipboard = new(indices.Select(i => _rows[i]).ToArray()),
             paste: indices => InsertOperand(indices.Length == 0 ? 0 : indices[^1] + 1, _clipboard),
             pasteCount: _ => _clipboard?.Rows.Length ?? 0,
-            isEmpty: () => _rows.Count == 0, move: MoveOperand);
+            isEmpty: () => _rows.Count == 0, move: MoveOperand, rowClipboardShortcuts: true);
 
         _summary.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.MutedText);
         var footer = new Border

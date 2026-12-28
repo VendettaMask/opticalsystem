@@ -23,6 +23,7 @@ internal sealed class LensDfmPlot : Control
     internal LensDfmPlot(bool chart, bool thumbnail = false)
     {
         _chart = chart;
+        if (chart) DisplayTypography.TrackAnalysisAxes(this);
         _thumbnail = thumbnail;
         ClipToBounds = true;
         IsHitTestVisible = !thumbnail;
@@ -77,7 +78,7 @@ internal sealed class LensDfmPlot : Control
         var risk = lens.Checks.Any(c => c.Id is "ProcessEdge" or "AllowanceIntersection" && c.State != LensDfmState.Pass);
         var outer = risk ? Ink(T.TextWarning) : accent;
         var edge = Math.Min(maxR, lens.Diameter / 2 ?? maxR);
-        var font = DisplayTypography.BodySmall;
+        var font = _chart ? DisplayTypography.AnalysisAxisFontSize : DisplayTypography.BodySmall;
         void Text(string value, double x, double y, IBrush brush, double align = 0.5)
         {
             var t = new FormattedText(value, CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
@@ -159,7 +160,7 @@ internal sealed class LensDfmPlot : Control
             return;
         }
 
-        var rect = new Rect(font * 4.2, font * 1.25, w - font * 6.5, h - font * 4.45);
+        var rect = new Rect(font * 4.2, font * 1.25, w - font * 6.5, h - font * 4.85);
         if (rect.Width < 10 || rect.Height < 10) return;
         var min = data.Min(p => p.Thickness);
         var max = data.Max(p => p.Thickness);

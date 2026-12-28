@@ -251,18 +251,21 @@ public sealed class DiagramAspectRatioTests
             var previous = Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_SETTINGS_DIRECTORY");
             var settings = new AppSettings(); ImageExportResolution.Configure(settings);
             var window = new DisplaySettingsWindow(settings);
+            window.SelectPage(OptionsPage.Diagram);
             try
             {
                 window.Show(); Tick(window);
                 var ratio = window.GetVisualDescendants().OfType<ComboBox>().Single(c => c.Name == "DiagramAspectRatio");
-                var width = window.GetVisualDescendants().OfType<NumericUpDown>().Single(c => c.Name == "ImageExportWidth");
                 var scale = window.GetVisualDescendants().OfType<ComboBox>().Single(c => c.Name == "DiagramDisplayScale");
                 Assert.Equal(0, scale.SelectedIndex);
                 scale.SelectedIndex = 1;
                 Assert.True(DiagramSheetLayout.FitToWindow);
                 Assert.Equal("Auto", ratio.SelectedItem);
                 Assert.Equal(new[] { "Auto", "16:9", "4:3" }, ratio.ItemsSource!.Cast<string>());
-                ratio.SelectedItem = "16:9"; Assert.Equal(1920, width.Value);
+                ratio.SelectedItem = "16:9";
+                window.SelectPage(OptionsPage.Export); Tick(window);
+                var width = window.GetVisualDescendants().OfType<NumericUpDown>().Single(c => c.Name == "ImageExportWidth");
+                Assert.Equal(1920, width.Value);
                 Assert.Equal("Auto", DiagramSheetLayout.AspectRatio);
                 var blocker = Path.Combine(directory.Path, "blocked"); File.WriteAllText(blocker, "file");
                 Environment.SetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_SETTINGS_DIRECTORY", blocker);

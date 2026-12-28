@@ -31,6 +31,7 @@ public sealed class WavefrontSurfaceControl : Control, IInteractiveCanvasAutomat
     {
         UiLocalization.BindLanguage(this, InvalidateVisual);
         ScientificColorMaps.Track(this);
+        DisplayTypography.TrackAnalysisAxes(this);
         ClipToBounds = true;
         Focusable = true;
         InteractiveCanvasFocus.Attach(this);
@@ -78,7 +79,9 @@ public sealed class WavefrontSurfaceControl : Control, IInteractiveCanvasAutomat
         double.IsFinite(SpatialDisplayScaleX) && SpatialDisplayScaleX > 0 ? SpatialDisplayScaleX : 1,
         double.IsFinite(SpatialDisplayScaleY) && SpatialDisplayScaleY > 0 ? SpatialDisplayScaleY : 1);
 
-    internal Rect PlanarPlotBounds => PlanarPlotRect();
+    internal Rect PlanarPlotBounds => TryBuildGrid(out var grid)
+        ? PlanarLayout(grid, ValueMinimum ?? grid.Minimum, ValueMaximum ?? grid.Maximum, IsContourMode).Plot
+        : default;
 
     public string DisplayAs { get; init; } = "表面";
 
@@ -389,24 +392,13 @@ public sealed class WavefrontSurfaceControl : Control, IInteractiveCanvasAutomat
         double maximum,
         bool contourMode)
     {
+        var (plot, axes, legend, legendWidth, xStep, yStep) = PlanarLayout(grid, minimum, maximum, contourMode);
+        if (plot.Width <= 1 || plot.Height <= 1) return;
         if (SpatialGeometry is not null)
         {
-            RenderSpatialPlanar(context, grid, minimum, maximum, contourMode);
-            return;
+            RenderSpatialPlanar(context, grid, plot, minimum, maximum, contourMode);
         }
-        var plot = PlanarPlotRect();
-        if (plot.Width <= 1 || plot.Height <= 1)
-        {
-            return;
-        }
-
-        var xStep = MinimumStep(grid.Xs);
-        var yStep = MinimumStep(grid.Ys);
-        var xMinimum = grid.Xs[0] - (xStep / 2);
-        var xMaximum = grid.Xs[^1] + (xStep / 2);
-        var yMinimum = grid.Ys[0] - (yStep / 2);
-        var yMaximum = grid.Ys[^1] + (yStep / 2);
-        if (contourMode)
+        else if (contourMode)
         {
             DrawPlanarGrid(context, plot);
             DrawContours(context, grid, plot, minimum, maximum);
@@ -421,27 +413,14 @@ public sealed class WavefrontSurfaceControl : Control, IInteractiveCanvasAutomat
             }
         }
 
-        DrawPlanarAxes(
-            context,
-            plot,
-            xMinimum,
-            xMaximum,
-            yMinimum,
-            yMaximum,
-            drawGrid: false);
-        var colorBar = new Rect(
-            Math.Min(Bounds.Width - 76, plot.Right + 38),
-            plot.Top + 28,
-            24,
-            Math.Max(80, plot.Height - 56));
+        DrawPlanarAxes(context, plot, axes);
+        var bar = legend.Bar(new Rect(plot.Right + 18, plot.Top, legendWidth, plot.Height), 24);
         if (contourMode)
-        {
-            DrawContourLegend(context, colorBar, minimum, maximum);
-        }
+            legend.Draw(context, bar, Bounds.Width, (fraction, y) =>
+                context.DrawLine(new Pen(new SolidColorBrush(PlotColor(fraction)), 1.3),
+                    new Point(bar.Left - 8, y), new Point(bar.Right + 8, y)));
         else
-        {
-            DrawColorBar(context, colorBar, minimum, maximum);
-        }
+            DrawColorBar(context, bar, legend);
     }
 
     private void RenderSurface(
@@ -451,7 +430,10 @@ public sealed class WavefrontSurfaceControl : Control, IInteractiveCanvasAutomat
         double maximum)
     {
         EnsureViewInitialized();
-        var plot = new Rect(DisplayTypography.Scale(28), DisplayTypography.Scale(22), Math.Max(1, Bounds.Width - DisplayTypography.Scale(150)), Math.Max(1, Bounds.Height - DisplayTypography.Scale(62)));
+        var legend = ColorScale(minimum, maximum, false);
+        var right = Math.Max(DisplayTypography.Scale(122), legend.Margin(28, Bounds.Width * .33));
+        var plot = new Rect(DisplayTypography.Scale(28), DisplayTypography.Scale(22),
+            Math.Max(1, Bounds.Width - DisplayTypography.Scale(28) - right), Math.Max(1, Bounds.Height - DisplayTypography.Scale(62)));
         var range = Math.Max(1e-12, maximum - minimum);
         var yaw = _yawDegrees * Math.PI / 180;
         var pitch = _pitchDegrees * Math.PI / 180;
@@ -545,15 +527,8 @@ public sealed class WavefrontSurfaceControl : Control, IInteractiveCanvasAutomat
             DrawSurfaceAxes(context, plot, ProjectAxis);
         }
 
-        DrawColorBar(
-            context,
-            new Rect(
-                Math.Max(8, Bounds.Width - 92),
-                72,
-                28,
-                Math.Max(80, Bounds.Height - 175)),
-            minimum,
-            maximum);
+        var bar = legend.Bar(new Rect(plot.Right, plot.Top, right, plot.Height), 28);
+        DrawColorBar(context, bar, legend);
         DrawInteractionHint(context);
 
         void AddTriangle(ProjectedPoint first, ProjectedPoint second, ProjectedPoint third)
@@ -567,10 +542,10 @@ public sealed class WavefrontSurfaceControl : Control, IInteractiveCanvasAutomat
         }
     }
 
-    private void RenderSpatialPlanar(DrawingContext context, SurfaceGrid grid,
+    private void RenderSpatialPlanar(DrawingContext context, SurfaceGrid grid, Rect plot,
         double minimum, double maximum, bool contour)
     {
-        var plot = PlanarPlotRect(); var range = Math.Max(1e-12, maximum - minimum);
+        var range = Math.Max(1e-12, maximum - minimum);
         Point Screen(AnalysisSpatialPointDto p) => new(plot.Center.X + p.X * plot.Width / 2,
             plot.Center.Y - p.Y * plot.Height / 2);
         using (context.PushClip(plot))
@@ -587,11 +562,6 @@ public sealed class WavefrontSurfaceControl : Control, IInteractiveCanvasAutomat
                         Draw(new[] { corners[0], corners[2], corners[3] });
                     }
                 }
-        DrawPlanarAxes(context, plot, -1, 1, -1, 1, drawGrid: false);
-        var bar = new Rect(Math.Min(Bounds.Width - 76, plot.Right + 38), plot.Top + 28,
-            24, Math.Max(80, plot.Height - 56));
-        if (contour) DrawContourLegend(context, bar, minimum, maximum);
-        else DrawColorBar(context, bar, minimum, maximum);
 
         void Draw((int Row, int Column)[] vertices)
         {
@@ -733,21 +703,9 @@ public sealed class WavefrontSurfaceControl : Control, IInteractiveCanvasAutomat
             || (second < level && first >= level);
     }
 
-    private void DrawPlanarAxes(
-        DrawingContext context,
-        Rect plot,
-        double xMinimum,
-        double xMaximum,
-        double yMinimum,
-        double yMaximum,
-        bool drawGrid)
+    private void DrawPlanarAxes(DrawingContext context, Rect plot, PlotAxisLabels axes)
     {
         var framePen = new Pen(ThemeBrush(ThemeResourceBindings.PlotAxis, new SolidColorBrush(Color.FromRgb(35, 35, 35))), 0.9);
-        if (drawGrid)
-        {
-            DrawPlanarGrid(context, plot);
-        }
-
         context.DrawRectangle(null, framePen, plot);
         const int divisions = 6;
         for (var index = 0; index <= divisions; index++)
@@ -757,33 +715,8 @@ public sealed class WavefrontSurfaceControl : Control, IInteractiveCanvasAutomat
             var y = plot.Bottom - (fraction * plot.Height);
             context.DrawLine(framePen, new Point(x, plot.Bottom), new Point(x, plot.Bottom + 4));
             context.DrawLine(framePen, new Point(plot.Left - 4, y), new Point(plot.Left, y));
-            if (index is not (0 or divisions / 2 or divisions))
-            {
-                continue;
-            }
-
-            var xValue = xMinimum + ((xMaximum - xMinimum) * fraction);
-            var yValue = yMinimum + ((yMaximum - yMinimum) * fraction);
-            var xText = Text(FormatAxisValue(xValue), 10, ThemeBrush(ThemeResourceBindings.PlotTick, Brushes.Black));
-            var yText = Text(FormatAxisValue(yValue), 10, ThemeBrush(ThemeResourceBindings.PlotTick, Brushes.Black));
-            context.DrawText(xText, new Point(x - (xText.Width / 2), plot.Bottom + 7));
-            context.DrawText(yText, new Point(plot.Left - yText.Width - 8, y - (yText.Height / 2)));
         }
-
-        var xLabel = Text(XAxisLabel, 12, ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
-        var yLabel = Text(YAxisLabel, 12, ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
-        xLabel.MaxTextWidth = Math.Max(1, plot.Width);
-        yLabel.MaxTextWidth = Math.Max(1, plot.Height);
-        context.DrawText(
-            xLabel,
-            new Point(plot.Center.X - (xLabel.Width / 2), plot.Bottom + DisplayTypography.Scale(34)));
-        var yCenter = new Point(plot.Left - DisplayTypography.Scale(48), plot.Center.Y);
-        using (context.PushTransform(Matrix.CreateRotation(-Math.PI / 2, yCenter)))
-        {
-            context.DrawText(
-                yLabel,
-                new Point(yCenter.X - (yLabel.Width / 2), yCenter.Y - (yLabel.Height / 2)));
-        }
+        axes.Draw(context, plot, Bounds.Width, DisplayTypography.Scale(34));
     }
 
     private void DrawPlanarGrid(DrawingContext context, Rect plot)
@@ -815,12 +748,12 @@ public sealed class WavefrontSurfaceControl : Control, IInteractiveCanvasAutomat
         context.DrawLine(axisPen, origin, zEnd);
         if (ZAxisLabel is not null || SpatialGeometry is not null)
         {
-            var depthLabel = Text(ZAxisLabel ?? "Z 深度（归一化）", 10, ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
+            var depthLabel = DisplayTypography.AxisText(UiLocalization.Text(ZAxisLabel ?? "Z 深度（归一化）"), ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
             context.DrawText(depthLabel, ClampLabelPosition(new Point(zEnd.X, zEnd.Y - depthLabel.Height), depthLabel, plot));
         }
 
-        var xLabel = Text(XAxisLabel, 10, ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
-        var yLabel = Text(YAxisLabel, 10, ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
+        var xLabel = DisplayTypography.AxisText(UiLocalization.Text(XAxisLabel), ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
+        var yLabel = DisplayTypography.AxisText(UiLocalization.Text(YAxisLabel), ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
         Point LabelPosition(Point endpoint, FormattedText label) => new(
             endpoint.X < origin.X ? endpoint.X - label.Width - 8 : endpoint.X + 8,
             endpoint.Y + 7);
@@ -832,11 +765,17 @@ public sealed class WavefrontSurfaceControl : Control, IInteractiveCanvasAutomat
             ClampLabelPosition(ZAxisLabel is null ? new Point(yEnd.X, yEnd.Y + 7) : LabelPosition(yEnd, yLabel), yLabel, plot));
     }
 
-    private void DrawColorBar(
-        DrawingContext context,
-        Rect bar,
-        double minimum,
-        double maximum)
+    private PlotColorScale ColorScale(double minimum, double maximum, bool contour)
+    {
+        var values = contour
+            ? Levels(minimum, maximum).Select(v => ((v - minimum) / Math.Max(1e-12, maximum - minimum), v))
+            : Enumerable.Range(0, 9).Select(i => (i / 8d, minimum + (maximum - minimum) * i / 8));
+        return new PlotColorScale(UiLocalization.Text(ColorBarTitle), UiLocalization.Text(ColorBarUnit),
+            values.Select(v => (v.Item1, v.Item2.ToString(ColorBarTickFormat, CultureInfo.InvariantCulture))),
+            ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black), ThemeBrush(ThemeResourceBindings.PlotTick, Brushes.Black));
+    }
+
+    private void DrawColorBar(DrawingContext context, Rect bar, PlotColorScale legend)
     {
         const int strips = 96;
         for (var index = 0; index < strips; index++)
@@ -850,59 +789,7 @@ public sealed class WavefrontSurfaceControl : Control, IInteractiveCanvasAutomat
         }
 
         context.DrawRectangle(null, new Pen(ThemeBrush(ThemeResourceBindings.PlotAxis, Brushes.Black), 0.7), bar);
-        DrawColorLegendText(context, bar, minimum, maximum);
-    }
-
-    private void DrawContourLegend(
-        DrawingContext context,
-        Rect bar,
-        double minimum,
-        double maximum)
-    {
-        var title = Text(ColorBarTitle, 12, ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
-        context.DrawText(title, new Point(bar.Center.X - (title.Width / 2), bar.Top - title.Height - 8));
-        foreach (var value in Levels(minimum, maximum))
-        {
-            var fraction = (value - minimum) / Math.Max(1e-12, maximum - minimum);
-            var y = bar.Bottom - (fraction * bar.Height);
-            var pen = new Pen(new SolidColorBrush(PlotColor(fraction)), 1.3);
-            context.DrawLine(pen, new Point(bar.Left - 8, y), new Point(bar.Right + 8, y));
-            var label = Text(value.ToString(ColorBarTickFormat, CultureInfo.InvariantCulture), 10, ThemeBrush(ThemeResourceBindings.PlotTick, Brushes.Black));
-            context.DrawText(label, new Point(bar.Right + 13, y - (label.Height / 2)));
-        }
-
-        DrawColorBarUnit(context, bar);
-    }
-
-    private void DrawColorLegendText(
-        DrawingContext context,
-        Rect bar,
-        double minimum,
-        double maximum)
-    {
-        var title = Text(ColorBarTitle, 12, ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
-        context.DrawText(title, new Point(bar.Center.X - (title.Width / 2), bar.Top - title.Height - 8));
-        for (var index = 0; index <= 8; index++)
-        {
-            var fraction = index / 8.0;
-            var value = minimum + ((maximum - minimum) * fraction);
-            var label = Text(value.ToString(ColorBarTickFormat, CultureInfo.InvariantCulture), 10, ThemeBrush(ThemeResourceBindings.PlotTick, Brushes.Black));
-            var y = bar.Bottom - (fraction * bar.Height) - (label.Height / 2);
-            context.DrawText(label, new Point(bar.Right + 6, y));
-        }
-
-        DrawColorBarUnit(context, bar);
-    }
-
-    private void DrawColorBarUnit(DrawingContext context, Rect bar)
-    {
-        if (string.IsNullOrWhiteSpace(ColorBarUnit))
-        {
-            return;
-        }
-
-        var unit = Text(ColorBarUnit, 11, ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
-        context.DrawText(unit, new Point(bar.Right + 6, bar.Bottom + 8));
+        legend.Draw(context, bar, Bounds.Width);
     }
 
     private void DrawInteractionHint(DrawingContext context)
@@ -916,12 +803,36 @@ public sealed class WavefrontSurfaceControl : Control, IInteractiveCanvasAutomat
                 Math.Max(4, Bounds.Height - text.Height - 7)));
     }
 
-    private Rect PlanarPlotRect()
+    private (Rect Plot, PlotAxisLabels Axes, PlotColorScale Legend, double LegendWidth, double XStep, double YStep) PlanarLayout(
+        SurfaceGrid grid, double minimum, double maximum, bool contourMode)
     {
-        var leftMargin = DisplayTypography.Scale(76);
-        var topMargin = DisplayTypography.Scale(36);
-        var rightMargin = DisplayTypography.Scale(150);
-        var bottomMargin = DisplayTypography.Scale(72);
+        var xStep = MinimumStep(grid.Xs);
+        var yStep = MinimumStep(grid.Ys);
+        var spatial = SpatialGeometry is not null;
+        var xMinimum = spatial ? -1 : grid.Xs[0] - xStep / 2;
+        var xMaximum = spatial ? 1 : grid.Xs[^1] + xStep / 2;
+        var yMinimum = spatial ? -1 : grid.Ys[0] - yStep / 2;
+        var yMaximum = spatial ? 1 : grid.Ys[^1] + yStep / 2;
+        var axes = new PlotAxisLabels(UiLocalization.Text(XAxisLabel), UiLocalization.Text(YAxisLabel),
+            ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black), ThemeBrush(ThemeResourceBindings.PlotTick, Brushes.Black));
+        for (var i = 0; i <= 2; i++)
+        {
+            axes.AddX(i / 2d, FormatAxisValue(xMinimum + (xMaximum - xMinimum) * i / 2));
+            axes.AddY(i / 2d, FormatAxisValue(yMinimum + (yMaximum - yMinimum) * i / 2));
+        }
+        var legend = ColorScale(minimum, maximum, contourMode);
+        var legendWidth = legend.Margin(24, Bounds.Width * .33);
+        var plot = PlanarPlotRect(axes, legendWidth);
+        axes.WrapTitles(plot.Width, plot.Height);
+        return (PlanarPlotRect(axes, legendWidth), axes, legend, legendWidth, xStep, yStep);
+    }
+
+    private Rect PlanarPlotRect(PlotAxisLabels axes, double legendWidth)
+    {
+        var leftMargin = Math.Max(DisplayTypography.Scale(76), axes.LeftMargin);
+        var topMargin = Math.Max(DisplayTypography.Scale(36), axes.TickHeight / 2 + 4);
+        var rightMargin = Math.Max(DisplayTypography.Scale(150), legendWidth + 18);
+        var bottomMargin = Math.Max(DisplayTypography.Scale(72), axes.BottomMargin(DisplayTypography.Scale(34)));
         var availableWidth = Math.Max(1, Bounds.Width - leftMargin - rightMargin);
         var availableHeight = Math.Max(1, Bounds.Height - topMargin - bottomMargin);
         var scales = SpatialDisplayScales;

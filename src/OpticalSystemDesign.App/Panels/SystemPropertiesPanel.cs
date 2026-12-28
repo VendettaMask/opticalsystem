@@ -82,7 +82,8 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
     public SystemPropertiesPanel(
         IPrescriptionService prescription,
         IMaterialCatalogService materials,
-        IWorkspaceEventStream events)
+        IWorkspaceEventStream events,
+        Action? openFieldEditor = null)
     {
         _prescription = prescription;
         _materials = materials;
@@ -105,7 +106,7 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
             Children =
             {
                 Section("系统孔径", "system-aperture", BuildApertureSection(), expanded: true),
-                Section("视场", "field-settings", BuildFieldSection(addField), expanded: true),
+                Section("视场", "field-settings", BuildFieldSection(addField, openFieldEditor), expanded: true),
                 Section("波长", "wavelength-settings", BuildWavelengthSection(addWavelength)),
                 Section("偏振", "polarization-settings", BuildPolarizationSection()),
                 Section("材料库", "materials-library", BuildMaterialLibrarySection()),
@@ -230,9 +231,27 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
         return form;
     }
 
-    private Control BuildFieldSection(Button addField)
+    private Control BuildFieldSection(Button addField, Action? openFieldEditor)
     {
         _fieldDefinitionPicker.HorizontalAlignment = HorizontalAlignment.Stretch;
+        var header = BuildHeader("视场数据", addField);
+        if (openFieldEditor is not null)
+        {
+            var open = new Button
+            {
+                Name = "OpenFieldEditor",
+                Content = new LocalIcon { IconName = "field-settings", Width = 16, Height = 16 },
+                Padding = new Thickness(5), MinWidth = 28, VerticalAlignment = VerticalAlignment.Center
+            };
+            UiLocalization.BindLanguage(open, () =>
+            {
+                var caption = UiLocalization.Text("视场数据编辑器");
+                ToolTip.SetTip(open, caption);
+                Avalonia.Automation.AutomationProperties.SetName(open, caption);
+            });
+            open.Click += (_, _) => openFieldEditor();
+            header.Children.Insert(1, open);
+        }
         return new StackPanel
         {
             Spacing = 10,
@@ -243,7 +262,7 @@ public sealed partial class SystemPropertiesPanel : UserControl, IDisposable, ID
                     ("视场类型", _fieldDefinitionPicker),
                     (string.Empty, _objectSpaceTelecentric),
                     (string.Empty, _imageSpaceAfocal)),
-                BuildHeader("视场数据", addField),
+                header,
                 _fieldsHost
             }
         };

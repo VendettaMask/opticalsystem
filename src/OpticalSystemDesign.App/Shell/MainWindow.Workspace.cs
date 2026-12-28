@@ -140,23 +140,38 @@ public sealed partial class MainWindow
         ImageExportResolution.Configure(_settings);
     }
 
-    private async Task ShowDisplaySettingsAsync()
+    private Task ShowDisplaySettingsAsync() => ShowOptionsAsync(OptionsPage.Language);
+
+    private async Task ShowOptionsAsync(OptionsPage page)
     {
+        if (OwnedWindows.OfType<DisplaySettingsWindow>().FirstOrDefault() is { } existing)
+        {
+            existing.SelectPage(page);
+            existing.Activate();
+            return;
+        }
+        var previousLanguage = _settings.Language;
         var previousAppearance = (_settings.Theme, _settings.FontFamily, _settings.FontShape,
             _settings.FontSize, _settings.DecimalPlaces, _settings.UpperScientificExponent,
             _settings.LowerScientificExponent);
-        var dialog = new DisplaySettingsWindow(_settings);
-        if (!await dialog.ShowDialog<bool>(this))
-        {
-            return;
-        }
+        var dialog = new DisplaySettingsWindow(_settings,
+            () => FolderLocation.Collect(_application, _panels.LayoutFilePath), page);
+        if (!await dialog.ShowDialog<bool>(this)) return;
 
         var previousFontSize = DisplayTypography.FontSize;
         ConfigureDisplaySettings();
-        // Colormap/export-only changes retain existing drawing data and camera/zoom state.
+        // Axis size and colormap repaint existing plots in ConfigureDisplaySettings, preserving the view.
         if (previousAppearance == (_settings.Theme, _settings.FontFamily, _settings.FontShape,
             _settings.FontSize, _settings.DecimalPlaces, _settings.UpperScientificExponent,
-            _settings.LowerScientificExponent)) return;
+            _settings.LowerScientificExponent))
+        {
+            if (previousLanguage != _settings.Language)
+            {
+                UiLocalization.Apply(_settings.Language);
+                RefreshStatus();
+            }
+            return;
+        }
         ApplyTheme(save: false);
         DisplayTypography.ApplyRecursively(this, previousFontSize);
         _laboratories?.ApplyDisplaySettings(previousFontSize);
@@ -169,7 +184,6 @@ public sealed partial class MainWindow
     {
         ((App)Avalonia.Application.Current!).ApplyTheme(_settings.Theme);
         UiLocalization.Apply(_settings.Language);
-        RefreshLanguageMenu();
         if (save && !_settings.TrySave(out var errorMessage))
         {
             _statusText.Text = $"主题已应用；设置未保存：{errorMessage}";

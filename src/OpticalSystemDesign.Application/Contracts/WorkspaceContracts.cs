@@ -2215,7 +2215,8 @@ public sealed record TolerancingRequestDto(
     IReadOnlyList<ToleranceCompensatorDto>? AdditionalCompensators = null,
     ToleranceConfigurationSettingsDto? ConfigurationSettings = null,
     IReadOnlyList<ToleranceStageObjectiveDto>? StageObjectives = null,
-    ToleranceMeritTableDto? MeritTable = null);
+    ToleranceMeritTableDto? MeritTable = null,
+    int PolynomialTerms = 0);
 
 public sealed record TolerancingSensitivityRowDto(
     string Perturbation,
@@ -2230,7 +2231,8 @@ public sealed record TolerancingSensitivityRowDto(
     IReadOnlyList<ToleranceConfigurationResultDto>? NegativeConfigurations = null,
     IReadOnlyList<ToleranceConfigurationResultDto>? PositiveConfigurations = null,
     IReadOnlyList<ToleranceStageValueDto>? NegativeStages = null,
-    IReadOnlyList<ToleranceStageValueDto>? PositiveStages = null);
+    IReadOnlyList<ToleranceStageValueDto>? PositiveStages = null,
+    SensitivityPolynomial? Polynomial = null);
 
 public sealed record TolerancingTrialRowDto(
     int Trial,

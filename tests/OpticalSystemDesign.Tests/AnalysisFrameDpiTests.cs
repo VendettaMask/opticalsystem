@@ -61,6 +61,7 @@ public sealed class AnalysisFrameDpiTests
             ThemeApplicationService.Apply(Avalonia.Application.Current!, theme);
             UiLocalization.InstallGlobalHooks(); UiLocalization.Apply(language);
             var window = new DisplaySettingsWindow(settings) { Height = 840 };
+            window.SelectPage(OptionsPage.Export);
             try
             {
                 window.Show(); Tick(window);

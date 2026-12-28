@@ -25,6 +25,7 @@ internal sealed partial class ToleranceResultsPanel : UserControl, IDisposable
     private readonly DataGrid _trialGrid;
     private readonly TabControl _tabs;
     private readonly TabItem _sensitivityTab;
+    private readonly TabItem _polynomialTab;
     private readonly TabItem _inverseTab;
     private readonly TabItem _trialsTab;
     private readonly ComboBox _filter = new() { MinWidth = 150, HorizontalAlignment = HorizontalAlignment.Left };
@@ -83,10 +84,11 @@ internal sealed partial class ToleranceResultsPanel : UserControl, IDisposable
         _filter.SelectionChanged += (_, _) => UpdateTrialFilter();
 
         _sensitivityTab = Tab("灵敏度", Page(Text("按最坏端点变化排序，计算失效项优先。"), _sensitivityGrid));
+        _polynomialTab = Tab("多项式拟合", PolynomialPage());
         _inverseTab = Tab("反求", _inverseGrid);
         _trialsTab = Tab("Monte Carlo 试验", Page(_filter, new ResponsiveTwoPaneGrid(
             _trialGrid, _trialDetail, "3*,8,4*", "2*,8,3*", 850)));
-        _tabs = Tabs([Tab("结果总览", _configurationGrid), _sensitivityTab, _inverseTab, _trialsTab]);
+        _tabs = Tabs([Tab("结果总览", _configurationGrid), _sensitivityTab, _inverseTab, _trialsTab, _polynomialTab]);
         var body = new Grid { Children = { _tabs, _empty } };
         Content = Page(header, body);
         _source.ResultPresentationChanged += OnResultChanged;
@@ -112,6 +114,7 @@ internal sealed partial class ToleranceResultsPanel : UserControl, IDisposable
         ControlAvailability.Set(_worst, _result?.WorstSample is not null, UiLocalization.Text("本次没有可定位的最差试验。"));
         _trialsTab.IsVisible = hasTrials;
         _sensitivityTab.IsVisible = _result?.SensitivityRows.Count > 0;
+        RefreshPolynomial(_result);
         _inverseTab.IsVisible = _result?.InverseRows is { Count: > 0 };
         _tabs.SelectedIndex = 0;
         if (_result is { } result)

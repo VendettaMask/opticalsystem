@@ -10,6 +10,10 @@ namespace OpticalSystemDesign.App.Laboratories;
 
 internal sealed class NanoSpectrum : NanoDrawing
 {
+    internal NanoSpectrum() => DisplayTypography.TrackAnalysisAxes(this);
+
+    private double LeftMargin => Math.Max(57, DisplayTypography.AnalysisAxisFontSize * 2.5);
+    private double PlotWidth => Math.Max(1, Bounds.Width - LeftMargin - Math.Max(25, DisplayTypography.AnalysisAxisFontSize * 1.5));
     private double? _cursor;
     internal Action<double>? SelectedWavelength;
     internal void SetCursor(double? wavelength)
@@ -40,7 +44,7 @@ internal sealed class NanoSpectrum : NanoDrawing
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         if (Data.Count == 0) return;
-        var fraction = Math.Clamp((e.GetPosition(this).X - 57) / Math.Max(1, Bounds.Width - 82), 0, 1);
+        var fraction = Math.Clamp((e.GetPosition(this).X - LeftMargin) / PlotWidth, 0, 1);
         _cursor = Data[(int)Math.Round(fraction * (Data.Count - 1))].Wavelength;
         _readout = true;
         SelectedWavelength?.Invoke(_cursor.Value);
@@ -59,8 +63,10 @@ internal sealed class NanoSpectrum : NanoDrawing
             return;
         }
         bool legend = w > 325 && h >= 115;
-        double top = legend ? 32 : 17;
-        var plot = new Rect(57, top, w - 82, h - top - (h >= 142 ? 60 : 23));
+        var size = DisplayTypography.AnalysisAxisFontSize;
+        double top = (legend ? 22 : 5) + size * .75;
+        var showTitle = h >= Math.Max(142, size * 5 + top);
+        var plot = new Rect(LeftMargin, top, PlotWidth, Math.Max(1, h - top - size * (showTitle ? 3.5 : 1.7)));
         double start = Data[0].Wavelength, span = Data[^1].Wavelength - start;
         double X(double nm) => span == 0 ? plot.Center.X : plot.X + plot.Width * (nm - start) / span;
         double Y(double v) => plot.Bottom - v * plot.Height;
@@ -68,19 +74,19 @@ internal sealed class NanoSpectrum : NanoDrawing
         var blue = new Pen(Ink(DarkPlot ? "#67BFFF" : "#0751F0"), 2.4);
         var orange = new Pen(Ink(DarkPlot ? "#FFA34E" : "#F67A0F"), 2.3);
         var axis = new Pen(ThemeBrush(ThemeResourceBindings.PlotAxis), 1.2);
-        int ticks = Math.Min(Math.Clamp((int)(plot.Width / (span < Data.Count - 1 ? 72 : 48)), 1, 6), Data.Count - 1);
+        int ticks = Math.Min(Math.Clamp((int)(plot.Width / (size * (span < Data.Count - 1 ? 5 : 3.5))), 1, 6), Data.Count - 1);
         for (int i = 0; i <= ticks; i++)
         {
             double nm = Data[(int)Math.Round((double)i * (Data.Count - 1) / Math.Max(1, ticks))].Wavelength;
             dc.DrawLine(grid, new(X(nm), plot.Y), new(X(nm), plot.Bottom));
-            Write(dc, nm.ToString(), X(nm), plot.Bottom + 16, 13, .5);
+            WriteAxis(dc, nm.ToString(), X(nm), plot.Bottom + size, .5);
         }
-        int rows = h > 153 ? 5 : 2;
+        int rows = Math.Clamp((int)(plot.Height / (1.5 * size)), 1, h > 153 ? 5 : 2);
         for (int i = 0; i <= rows; i++)
         {
             double v = i / (double)rows;
             dc.DrawLine(grid, new(plot.X, Y(v)), new(plot.Right, Y(v)));
-            Write(dc, v.ToString("0.0"), plot.X - 10, Y(v), 13, 1);
+            WriteAxis(dc, v.ToString("0.0"), plot.X - 10, Y(v), 1);
         }
         dc.DrawLine(axis, plot.TopLeft, plot.BottomLeft);
         dc.DrawLine(axis, plot.BottomLeft, plot.BottomRight);
@@ -119,7 +125,7 @@ internal sealed class NanoSpectrum : NanoDrawing
                 }
             }
         }
-        if (h >= 142) Write(dc, Text("波长 (nm)"), plot.Center.X, h - 18, 14, .5);
+        if (showTitle) WriteAxis(dc, Text("波长 (nm)"), plot.Center.X, h - size * .8, .5);
         if (legend)
         {
             double keyWidth = CurrentLanguage == English ? 135 : 92;

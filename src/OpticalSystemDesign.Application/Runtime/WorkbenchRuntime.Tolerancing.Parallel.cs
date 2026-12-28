@@ -21,6 +21,8 @@ public partial class WorkbenchRuntime
         IReadOnlyList<ToleranceCompensatorDto>? additionalCompensators = null,
         IReadOnlyList<MeritOperandDefinition>? meritDefinitions = null)
     {
+        if (ToleranceGlass.AbbeErrors(optic, operands).FirstOrDefault() is { } error)
+            throw new ArgumentException(error);
         var tolerancing = optic.CreateTolerancing();
         tolerancing.BindPrescriptionSolves(optic, operands
             .Where(row => row.Enabled && row.Kind == ToleranceOperandKind.Compensator)
@@ -330,7 +332,7 @@ public partial class WorkbenchRuntime
     private static void SetToleranceGlass(Optic optic, OpticalSurface surface, double nd, double vd)
     {
         var material = ToleranceGlass.WithParameters(surface.MaterialAfter, nd, vd,
-            optic.Wavelengths.All(w => w.Nanometers is >= 300 and <= 2500));
+            optic.Wavelengths.All(w => ToleranceGlass.InModelBand(w.Nanometers)));
         if (ReferenceEquals(material, surface.MaterialAfter)) return;
         surface.MaterialAfter = material;
         var index = optic.SurfaceGroup.Items.IndexOf(surface);

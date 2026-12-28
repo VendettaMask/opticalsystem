@@ -20,7 +20,8 @@ public enum WorkspacePanelId
     Analysis,
     Optimization,
     Tolerancing,
-    MultiConfiguration
+    MultiConfiguration,
+    FieldEditor
 }
 
 public sealed partial class PanelManager : IDisposable
@@ -140,6 +141,9 @@ public sealed partial class PanelManager : IDisposable
             case WorkspacePanelId.MultiConfiguration:
                 OpenStable("document:multi-configuration", WorkspaceDocumentTypes.MultiConfiguration, "多配置");
                 break;
+            case WorkspacePanelId.FieldEditor:
+                Factory.OpenFieldEditor();
+                break;
             default:
                 OpenStable(WorkspaceDockFactory.LensDocumentId, WorkspaceDocumentTypes.LensEditor, "镜头数据");
                 break;
@@ -222,6 +226,9 @@ public sealed partial class PanelManager : IDisposable
     {
         OpenStable("document:material-library", WorkspaceDocumentTypes.MaterialLibrary, "材料库");
     }
+
+    public void ShowCoatingLibrary() =>
+        OpenStable("document:coating-library", WorkspaceDocumentTypes.CoatingLibrary, "膜层库");
 
     public void ShowLensLibrary()
     {

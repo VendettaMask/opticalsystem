@@ -104,7 +104,8 @@ public sealed record TolerancingSensitivityRow(
     IReadOnlyList<ToleranceCompensatorValueDto>? NegativeCompensators = null,
     IReadOnlyList<ToleranceCompensatorValueDto>? PositiveCompensators = null,
     IReadOnlyList<ToleranceStageValueDto>? NegativeStages = null,
-    IReadOnlyList<ToleranceStageValueDto>? PositiveStages = null);
+    IReadOnlyList<ToleranceStageValueDto>? PositiveStages = null,
+    SensitivityPolynomial? Polynomial = null);
 
 public sealed record TolerancingTrialRow(
     int Trial,

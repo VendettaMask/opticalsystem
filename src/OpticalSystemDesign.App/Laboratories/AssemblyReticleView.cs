@@ -23,6 +23,7 @@ public sealed class AssemblyReticleView : Control, IDisposable
 
     public AssemblyReticleView()
     {
+        DisplayTypography.TrackAnalysisAxes(this);
         ClipToBounds = true;
         AutomationProperties.SetName(this, "返回叉丝几何像");
         AutomationProperties.SetHelpText(this, "固定毫米刻度的只读探测面图像，像长、倍率和返回光线数列于下方。");
@@ -74,20 +75,22 @@ public sealed class AssemblyReticleView : Control, IDisposable
         context.FillRectangle(Brushes.Black, area);
         if (_bitmap is not null) context.DrawImage(_bitmap, new Rect(0, 0, _bitmap.Size.Width, _bitmap.Size.Height), area);
         var pen = new Pen(AxisBrush, 1);
+        var spacing = Math.Max(horizontal.Max(t => t.Width), vertical.Max(t => t.Height)) + 4;
+        var stride = side >= spacing * 4 ? 1 : side >= spacing * 2 ? 2 : 4;
         for (var i = 0; i <= 4; i++)
         {
             var x = area.Left + side * i / 4;
             var y = area.Top + side * i / 4;
             context.DrawLine(pen, new Point(x, area.Bottom), new Point(x, area.Bottom + 5));
             context.DrawLine(pen, new Point(area.Left - 5, y), new Point(area.Left, y));
+            if (i % stride != 0) continue;
             context.DrawText(horizontal[i], new Point(x - horizontal[i].Width / 2, area.Bottom + 8));
             context.DrawText(vertical[i], new Point(area.Left - vertical[i].Width - 8, y - vertical[i].Height / 2));
         }
         context.DrawText(unit, new Point(area.Right - unit.Width, area.Top - unit.Height - 6));
     }
 
-    private static FormattedText Text(string text, IBrush? brush = null) => new(text,
-        CultureInfo.InvariantCulture, FlowDirection.LeftToRight, DisplayTypography.Typeface(), DisplayTypography.BodySmall, brush ?? Brushes.Gray);
+    private static FormattedText Text(string text, IBrush? brush) => DisplayTypography.AxisText(text, brush ?? Brushes.Gray);
 
     public void Dispose() => SetResult(null);
 }

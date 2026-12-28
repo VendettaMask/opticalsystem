@@ -41,7 +41,12 @@ public sealed partial class DesignService
             }
             return new(table.Name, Power, Amplitude) { IsTabulated = true };
         }
-        var design = ExperimentStore.DecodeInput(json);
+        return SurfaceResponse(ExperimentStore.DecodeInput(json), minimumNm, maximumNm, forImaging);
+    }
+
+    public static SurfaceCoatingResponse SurfaceResponse(Experiment design, double minimumNm, double maximumNm,
+        bool forImaging = false)
+    {
         var materials = new DesignService().Materials(design, new(minimumNm, maximumNm));
         var power = PowerEvaluator(design, materials, display: true);
         if (design.Duplex?.Evaluate == CoatingEvaluationSurface.WholePlate

@@ -18,6 +18,9 @@ public sealed class AppSettings
     public const int DefaultUpperScientificExponent = 6;
     public const int DefaultLowerScientificExponent = -4;
     public const double DefaultFontSize = 13;
+    public const double DefaultAnalysisAxisFontSize = 22;
+    public const int MinimumAnalysisAxisFontSize = 9;
+    public const int MaximumAnalysisAxisFontSize = 32;
 
     public string Theme { get; set; } = DefaultTheme;
 
@@ -34,6 +37,7 @@ public sealed class AppSettings
     public string FontShape { get; set; } = "Regular";
 
     public double FontSize { get; set; } = DefaultFontSize;
+    public double AnalysisAxisFontSize { get; set; } = DefaultAnalysisAxisFontSize;
 
     public bool UseGpuAcceleration { get; set; } = true;
     internal event EventHandler? GpuAccelerationChanged;
@@ -122,6 +126,8 @@ public sealed class AppSettings
             ? FontShape
             : "Regular";
         FontSize = Math.Clamp(double.IsFinite(FontSize) ? FontSize : DefaultFontSize, 9, 32);
+        AnalysisAxisFontSize = Math.Clamp(double.IsFinite(AnalysisAxisFontSize) ? AnalysisAxisFontSize : DefaultAnalysisAxisFontSize,
+            MinimumAnalysisAxisFontSize, MaximumAnalysisAxisFontSize);
         WorkbenchMode = Enum.TryParse<OpticalWorkbenchMode>(WorkbenchMode, out var mode) && Enum.IsDefined(mode)
             ? mode.ToString()
             : nameof(OpticalWorkbenchMode.Sequential);
@@ -137,6 +143,7 @@ public sealed class AppSettings
         FontFamily = string.Empty;
         FontShape = "Regular";
         FontSize = DefaultFontSize;
+        AnalysisAxisFontSize = DefaultAnalysisAxisFontSize;
         AnalysisColorMap = nameof(ScientificColorMap.Viridis);
         DiagramAspectRatio = DiagramSheetLayout.Automatic;
         FitDiagramsToWindow = true;

@@ -121,7 +121,10 @@ public partial class WorkbenchRuntime
                     FormatCriterion(a), FormatCriterion(b), FormatCriterion(worst),
                     NegativeConfigurations: lower.After, PositiveConfigurations: upper.After,
                     NegativeStages: _request.StageObjectives is { Count: > 0 } ? lower.Stages : null,
-                    PositiveStages: _request.StageObjectives is { Count: > 0 } ? upper.Stages : null);
+                    PositiveStages: _request.StageObjectives is { Count: > 0 } ? upper.Stages : null,
+                    Polynomial: SensitivityPolynomial.Fit(_request.PolynomialTerms, range.Minimum, range.Maximum,
+                        a, b, (maximum, scale) => Worst(Evaluate(operands, mce, endpoint: index, maximum: maximum,
+                            scale: scale).After.Select(config => config.Criterion))));
             }).ToArray();
         }
 

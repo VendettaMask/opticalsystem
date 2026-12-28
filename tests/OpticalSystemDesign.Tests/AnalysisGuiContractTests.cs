@@ -516,7 +516,7 @@ public sealed class AnalysisGuiContractTests
         });
         Assert.All(
             matrix.Children.OfType<Avalonia.Controls.TextBlock>(),
-            label => Assert.Equal(AnalysisPlotControl.PlotTextSize, label.FontSize));
+            label => Assert.Equal(DisplayTypography.AnalysisAxisFontSize, label.FontSize));
         var firstWavelengthPlots = plotHosts
             .Where(host => Avalonia.Controls.Grid.GetColumn(host) == 1)
             .Select(host => Assert.IsType<AnalysisPlotControl>(host.Child))
@@ -1434,7 +1434,7 @@ public sealed class AnalysisGuiContractTests
         });
         Assert.All(
             matrix.Children.OfType<Avalonia.Controls.TextBlock>(),
-            label => Assert.Equal(AnalysisPlotControl.PlotTextSize, label.FontSize));
+            label => Assert.Equal(DisplayTypography.AnalysisAxisFontSize, label.FontSize));
     }
 
     [Fact]

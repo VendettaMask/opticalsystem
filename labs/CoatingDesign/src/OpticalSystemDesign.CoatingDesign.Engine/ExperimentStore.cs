@@ -30,6 +30,9 @@ public static class ExperimentStore
         return d.Result is null ? d : await Task.Run(() => new DesignService().Evaluate(d, d.Result.Run, token: token), token);
     }
 
+    /// <summary>Read a validated design for resampling, discarding any stored optimization results.</summary>
+    public static Experiment ReadDesign(string json) => DecodeInput(json) with { Result = null };
+
     internal static Experiment DecodeInput(string json)
     {
         Experiment d;

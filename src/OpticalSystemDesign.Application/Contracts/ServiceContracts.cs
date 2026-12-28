@@ -207,6 +207,8 @@ public interface IOpticalDocumentService
 
 public interface IPrescriptionService
 {
+    ProjectCoatings CaptureCoatings(OpticalWorkbenchMode mode);
+
     Task<LensDfmReportDto> AnalyzeLensDfmAsync(LensDfmRequestDto request, CancellationToken cancellationToken);
 
     PrescriptionOptionsDto GetOptions();
@@ -267,9 +269,11 @@ public interface IPrescriptionService
 
     void AddField();
 
-    void RemoveField(int index);
+    void RemoveField(int index, long? expectedRevision = null);
 
-    void UpdateField(FieldRowDto field);
+    void UpdateField(FieldRowDto field, long? expectedRevision = null);
+
+    void SetFieldDefinition(string definition, long expectedRevision);
 
     void AddWavelength();
 

@@ -85,6 +85,7 @@ public sealed class ScientificColorMapTests
             DisplayTypography.Configure(settings);
             ScientificColorMaps.Configure(new());
             var window = new DisplaySettingsWindow(settings) { Width = 560, Height = 830 };
+            window.SelectPage(OptionsPage.Diagram);
             try
             {
                 var blocker = Path.Combine(directory.Path, "blocked"); File.WriteAllText(blocker, "file, not directory");
@@ -107,6 +108,7 @@ public sealed class ScientificColorMapTests
                 // Keep the user's other settings when applying only a colormap.
                 window.Close();
                 window = new DisplaySettingsWindow(settings) { Width = 560, Height = 830 };
+                window.SelectPage(OptionsPage.Diagram);
                 window.Show(); Tick(window);
                 choice = window.GetVisualDescendants().OfType<ComboBox>().Single(c => c.Name == "AnalysisColorMap");
                 choice.SelectedItem = ScientificColorMap.Rainbow; choice.BringIntoView(); Tick(window);
@@ -289,12 +291,14 @@ public sealed class ScientificColorMapTests
                 var apply = (Task)typeof(MainWindow).GetMethod("ShowDisplaySettingsAsync", Private)!.Invoke(window, null)!;
                 Tick(window);
                 var dialog = Assert.Single(window.OwnedWindows.OfType<DisplaySettingsWindow>());
+                dialog.SelectPage(OptionsPage.Diagram); Tick(dialog);
                 var choice = dialog.GetVisualDescendants().OfType<ComboBox>().Single(c => c.Name == "AnalysisColorMap");
                 choice.SelectedItem = ScientificColorMap.RedBlue;
                 var host = original.GetVisualAncestors().OfType<ResponsiveAnalysisPlotHost>().Single();
                 Assert.True(host.FitToViewport);
                 dialog.GetVisualDescendants().OfType<ComboBox>().Single(c => c.Name == "DiagramDisplayScale").SelectedIndex = 1;
                 Assert.True(host.FitToViewport);
+                dialog.SelectPage(OptionsPage.Export); Tick(dialog);
                 dialog.GetVisualDescendants().OfType<NumericUpDown>().Single(c => c.Name == "ImageExportHeight").Value = 2160;
                 dialog.GetVisualDescendants().OfType<NumericUpDown>().Single(c => c.Name == "ImageExportDpi").Value = 300;
                 ((Button)typeof(DisplaySettingsWindow).GetField("_save", Private)!.GetValue(dialog)!)

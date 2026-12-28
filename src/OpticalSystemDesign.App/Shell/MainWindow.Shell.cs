@@ -27,7 +27,6 @@ public sealed partial class MainWindow
     private Button? _undoButton;
     private Button? _redoButton;
     private TabItem? _settingsRibbonTab;
-    private readonly List<MenuItem> _languageMenuItems = new();
 
     private Control BuildShell()
     {
@@ -138,6 +137,7 @@ public sealed partial class MainWindow
                 RibbonTab("数据库", BuildRibbonPage(
                     RibbonGroup("光学材料",
                         RibbonButton("show-material-library", "materials-library", "材料库"),
+                        RibbonButton("show-coating-library", "coating-spectrum", "膜层库"),
                         RibbonMaterialAnalysisMenuButton()),
                     RibbonGroup("镜头设计",
                         RibbonButton("show-lens-library", "lens-library", "镜头库"),
@@ -196,7 +196,9 @@ public sealed partial class MainWindow
                 RibbonTab("数据库", BuildRibbonPage(
                     RibbonGroup("文件光源",
                         RibbonButton("nsc-source-library", "source-analysis", "光源库"),
-                        RibbonButton("nsc-ray-library", "ray-database", "光线数据库")))),
+                        RibbonButton("nsc-ray-library", "ray-database", "光线数据库")),
+                    RibbonGroup("光学材料",
+                        RibbonButton("show-coating-library", "coating-spectrum", "膜层库")))),
                 BuildLaboratoryRibbonTab(),
                 RibbonTab("窗口", BuildRibbonPage(
                     RibbonGroup("页面窗口布局",
@@ -229,13 +231,12 @@ public sealed partial class MainWindow
             RibbonGroup("系统",
                 system,
                 RibbonButton("compute-settings", "settings-general", "计算设置"),
-                RibbonButton("folder-locations", "file-open", "文件夹位置"),
+                RibbonButton("display-settings", "format-font", "软件选项"),
                 RibbonButton("show-lens-editor", "lens-prescription", "镜头数据"),
+                RibbonButton("show-field-editor", "field-settings", "视场编辑器"),
                 RibbonButton("show-multiconfig", "configuration-matrix", "多重结构")),
             RibbonGroup("镜头工具", RibbonButton("scale-lens", "scaling", "镜头缩放")),
-            RibbonGroup("显示", RibbonButton("display-settings", "format-font", "格式与字体")),
-            RibbonGroup("诊断", RibbonButton("performance-test", "gauge", "性能检验")),
-            RibbonGroup("语言", RibbonLanguageMenuButton()));
+            RibbonGroup("诊断", RibbonButton("performance-test", "gauge", "性能检验")));
         page.HorizontalScrollBarVisibility = ScrollBarVisibility.Auto;
         _settingsRibbonTab = RibbonTab("设置", page);
         return _settingsRibbonTab;
@@ -535,98 +536,6 @@ public sealed partial class MainWindow
         ("show-material-athermal-map", "material-athermal-map", "无热化玻璃图"),
         ("show-material-transmission", "material-transmission", "内部透过率 vs. 波长"),
         ("show-material-dispersion-wavelength", "material-dispersion-wavelength", "色散 vs. 波长"));
-
-    private DropDownButton? _languageMenuButton;
-
-    private DropDownButton RibbonLanguageMenuButton()
-    {
-        var flyout = new MenuFlyout();
-        _languageMenuItems.Clear();
-        foreach (var (code, displayName) in UiLocalization.SupportedLanguages)
-        {
-            var item = new MenuItem
-            {
-                Header = displayName,
-                Icon = DropDownIcons.Create("settings-language"),
-                ToggleType = MenuItemToggleType.Radio,
-                IsChecked = string.Equals(UiLocalization.CurrentLanguage, code, StringComparison.Ordinal),
-                MinWidth = 150,
-                Padding = new Thickness(10, 8)
-            };
-            AutomationProperties.SetName(item, displayName);
-            AutomationProperties.SetAutomationId(item, $"language-{code}");
-            item.Click += (_, _) => ChangeLanguage(code);
-            _languageMenuItems.Add(item);
-            flyout.Items.Add(item);
-        }
-
-        var content = RibbonDropDownCommandContent("settings-language", "语言");
-        var button = new DropDownButton
-        {
-            HorizontalContentAlignment = HorizontalAlignment.Center,
-            VerticalContentAlignment = VerticalAlignment.Center,
-            Flyout = flyout,
-            Content = content
-        };
-        BindRibbonCommandLayout(button);
-        BindRibbonCommandChrome(button);
-        AutomationProperties.SetName(button, "语言");
-        AutomationProperties.SetAutomationId(button, "ribbon-language");
-        ToolTip.SetTip(button, "选择界面语言");
-        button.Classes.Add("ribbon-command");
-        button.Classes.Add("ribbon-dropdown");
-        AttachRibbonCommandHover(button, content);
-        _languageMenuButton = button;
-        RefreshLanguageMenu();
-        return button;
-    }
-
-    private void RefreshLanguageMenu()
-    {
-        var locked = ThemeRegistry.FromSettings(_settings.Theme).FixedLanguage is not null;
-        if (_languageMenuButton is { } button)
-        {
-            button.IsEnabled = !locked;
-            button.Classes.Set(ThemeRegistry.LockedSettingClass, locked);
-            if (button.Content is Grid content)
-                foreach (var arrow in content.Children.OfType<Polygon>())
-                    arrow.Bind(Shape.FillProperty, new DynamicResourceExtension(locked
-                        ? ThemeResourceBindings.LockedSettingForeground : ThemeResourceBindings.MutedText));
-            ControlAvailability.Explain(button, locked
-                ? "Isekai uses English. Change the theme to choose another language." : null);
-            if (!locked) ToolTip.SetTip(button, UiLocalization.Text("选择界面语言"));
-        }
-        foreach (var item in _languageMenuItems)
-        {
-            item.IsEnabled = !locked;
-            item.IsChecked = string.Equals(AutomationProperties.GetAutomationId(item),
-                $"language-{UiLocalization.CurrentLanguage}", StringComparison.Ordinal);
-        }
-    }
-
-    private void ChangeLanguage(string language)
-    {
-        if (ThemeRegistry.FromSettings(_settings.Theme).FixedLanguage is not null) return;
-        var normalized = UiLocalization.NormalizeLanguage(language);
-        if (string.Equals(_settings.Language, normalized, StringComparison.Ordinal))
-        {
-            return;
-        }
-
-        _settings.Language = normalized;
-        UiLocalization.Apply(normalized);
-        RefreshStatus();
-        RefreshLanguageMenu();
-
-        if (!_settings.TrySave(out var errorMessage))
-        {
-            _statusText.Text = UiLocalization.Text("保存设置失败：") + errorMessage;
-        }
-        else
-        {
-            _statusText.Text = UiLocalization.Text("设置已保存");
-        }
-    }
 
     private DropDownButton RibbonMenuButton(string menuId, string menuIcon, string menuLabel,
         params (string ActionId, string IconName, string Label)[] commands)

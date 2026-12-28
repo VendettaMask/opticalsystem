@@ -378,7 +378,8 @@ public sealed record SensitivityResult(
     double PositiveCriterion = double.NaN,
     double WorstCriterion = double.NaN,
     ToleranceEvaluation? NegativeEvaluation = null,
-    ToleranceEvaluation? PositiveEvaluation = null);
+    ToleranceEvaluation? PositiveEvaluation = null,
+    SensitivityPolynomial? Polynomial = null);
 
 public enum InverseToleranceEndpointStatus
 {
@@ -422,9 +423,13 @@ public sealed class SensitivityAnalysis
 
     public IReadOnlyList<SensitivityResult> Run(
         int compensationIterations,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        int polynomialTerms = 0)
     {
         cancellationToken.ThrowIfCancellationRequested();
+        if (polynomialTerms is not (0 or 3 or 5)) throw new ArgumentOutOfRangeException(nameof(polynomialTerms));
+        if (polynomialTerms != 0 && _tolerancing.Perturbations.Any(item => item is not IScaledRangePerturbation))
+            throw new NotSupportedException("多项式拟合需要可按比例施加的公差范围。");
         var baseline = EvaluateNominal(compensationIterations, cancellationToken);
         var results = new List<SensitivityResult>();
         foreach (var perturbation in _tolerancing.Perturbations)
@@ -447,7 +452,14 @@ public sealed class SensitivityAnalysis
                     worstCriterion - baseline.Criterion,
                     negative.Criterion,
                     positive.Criterion,
-                    worstCriterion, negative, positive));
+                    worstCriterion, negative, positive,
+                    SensitivityPolynomial.Fit(polynomialTerms, range.Minimum, range.Maximum,
+                        negative.Criterion, positive.Criterion, (maximum, scale) =>
+                        {
+                            cancellationToken.ThrowIfCancellationRequested();
+                            return EvaluateScaledEndpoint((IScaledRangePerturbation)range, maximum, scale,
+                                compensationIterations, cancellationToken).Criterion;
+                        })));
                 continue;
             }
 

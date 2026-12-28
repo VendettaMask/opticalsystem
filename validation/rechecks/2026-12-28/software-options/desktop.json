@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-28",
+  "scope": "Default desktop Release recheck after concurrent field editor and resource updates. Software options navigation, draft and cancel, language, theme, typography and folders",
+  "baseRevision": "09c89efd28f8f0907ee45ef95570153cf939285d",
+  "workingTree": true,
+  "configuration": "Release, Windows, net10.0, Avalonia headless, Skia",
+  "finished": "2026-12-28T16:13:02.5074130+08:00",
+  "testFilter": "(AcceptanceScope!=RetiredReference)&(FullyQualifiedName~SoftwareOptionsTests|FullyQualifiedName~FolderLocationsTests|FullyQualifiedName~RealOptionsLanguageSelectorKeepsCommandAndPrescriptionIdentitiesAcrossThreeLanguages|FullyQualifiedName~DisplaySettingsBindingTests)",
+  "verifiedDesktopAndTestSha256": {
+    "OpticalSystemDesign.App.dll": "B56F51A35792828C3A139FA6F589820079760DC16D982B8DB654826876CC6478",
+    "OpticalSystemDesign.Application.dll": "D513A6521FC4A41C6C95C9EEEBCFC74941EA5FF8E276EC5BB43051895DD206BA",
+    "OpticalSystemDesign.Core.dll": "DC9BA9A54FDAC0A61F6CF5FF30248F386EC24501E877C18D3BD2DA722D95D1A2",
+    "OpticalSystemDesign.CoatingDesign.Engine.dll": "DA1E973F5C7124F864CC7F087CCAF4977B9FBDFF8039762EA5E86F7EA4773616",
+    "OpticalSystemDesign.Modules.dll": "B33335A5E58DAB36710CBE7BEC993C18DCEC96A99A6761E2528BEE5C879C04CE"
+  },
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "skipped": 0,
+  "screenshots": [],
+  "tests": [
+    {
+      "test": "OpticalSystemDesign.Tests.DisplaySettingsBindingTests.ChangingAppearanceAndLanguageInTheRunningWorkspaceKeepsBindingsValid",
+      "outcome": "Passed",
+      "duration": "00:01:35.3955399"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FolderLocationsTests.BothRibbonsOpenOneReadOnlyWindow(theme: \"Dark\", language: \"en-US\", mode: Sequential)",
+      "outcome": "Passed",
+      "duration": "00:00:03.3963293"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FolderLocationsTests.BothRibbonsOpenOneReadOnlyWindow(theme: \"Light\", language: \"zh-CN\", mode: NonSequential)",
+      "outcome": "Passed",
+      "duration": "00:00:05.9646518"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FolderLocationsTests.BothRibbonsOpenOneReadOnlyWindow(theme: \"Pixel\", language: \"ja-JP\", mode: NonSequential)",
+      "outcome": "Passed",
+      "duration": "00:00:01.2067707"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FolderLocationsTests.CanFilterCopyAndOpenAndRefreshWithoutWritingDirectories",
+      "outcome": "Passed",
+      "duration": "00:00:00.4775928"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FolderLocationsTests.LocationsFollowActiveServicesAndDoNotCreateAbsentFolders",
+      "outcome": "Passed",
+      "duration": "00:00:00.5482271"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.RealOptionsLanguageSelectorKeepsCommandAndPrescriptionIdentitiesAcrossThreeLanguages",
+      "outcome": "Passed",
+      "duration": "00:00:13.4266706"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SoftwareOptionsTests.PageDraftsFollowNavigationAndResetWithoutChangingSavedSettings(theme: \"Dark\", language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:05.1405839"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SoftwareOptionsTests.PageDraftsFollowNavigationAndResetWithoutChangingSavedSettings(theme: \"Isekai\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:06.7275644"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SoftwareOptionsTests.PageDraftsFollowNavigationAndResetWithoutChangingSavedSettings(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:04.5158265"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SoftwareOptionsTests.PageDraftsFollowNavigationAndResetWithoutChangingSavedSettings(theme: \"Lumen\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.1296509"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SoftwareOptionsTests.PageDraftsFollowNavigationAndResetWithoutChangingSavedSettings(theme: \"Pixel\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.9608752"
+    }
+  ]
+}

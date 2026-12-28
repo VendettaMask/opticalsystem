@@ -7,6 +7,7 @@ using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using OpticalSystemDesign.App.Panels;
+using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.Application.Services;
 
@@ -31,6 +32,9 @@ public sealed class CoatingLayerEditorTests
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(CoatingLayerEditorTests));
         await session.Dispatch(() =>
         {
+            // The automation names below are Chinese. Do not inherit the preceding window's language.
+            var previousLanguage = UiLocalization.CurrentLanguage;
+            UiLocalization.Apply("zh-CN");
             ThemeApplicationService.Apply(global::Avalonia.Application.Current!, theme);
             using var app = WorkbenchApplication.Create("cooke");
             var window = new CoatingLayerEditorWindow(app.Prescription, app.Events, 1);
@@ -74,7 +78,7 @@ public sealed class CoatingLayerEditorTests
                     image.Save(Path.Combine(directory, $"coating-{theme.ToLowerInvariant()}-{name}.png"), PngBitmapEncoderOptions.Default);
                 }
             }
-            finally { window.Close(); }
+            finally { window.Close(); UiLocalization.Apply(previousLanguage); }
         }, CancellationToken.None);
     }
 }

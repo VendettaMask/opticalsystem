@@ -13,6 +13,7 @@ using Avalonia.Threading;
 using OpticalSystemDesign.App;
 using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
+using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.Application.Contracts;
 using OpticalSystemDesign.Application.Formatting;
 using OpticalSystemDesign.Application.Services;
@@ -54,6 +55,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
     private double _resultYieldLimit;
     internal string ResultMessage => _summary.Text ?? "";
     private ToleranceAnalysisMode _analysisMode = ToleranceAnalysisMode.Sensitivity;
+    private int _polynomialTerms;
     private ToleranceDistribution? _distributionOverride;
     private int _maxDegreeOfParallelism = Math.Max(1, Environment.ProcessorCount);
     private int _worstSensitivityCount;
@@ -93,13 +95,14 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
             insert: index => InsertOperand(index), delete: RemoveOperands,
             copy: indices => _copiedOperands = indices.Select(i => _operands[i].ToDto()).ToArray(),
             paste: indices => InsertOperand(indices.Length == 0 ? 0 : indices[^1] + 1, _copiedOperands),
-            pasteCount: _ => _copiedOperands.Length, isEmpty: () => _operands.Count == 0);
+            pasteCount: _ => _copiedOperands.Length, isEmpty: () => _operands.Count == 0,
+            rowClipboardShortcuts: true);
         var addButton = CommandButton("action-add", "添加");
         addButton.Click += (_, _) => AddOperand();
         var removeButton = CommandButton("action-delete", "删除");
         removeButton.Click += (_, _) => RemoveSelected();
         var validateButton = CommandButton("action-accept", "验证");
-        validateButton.Click += (_, _) => { if (CommitOperandEdit()) Validate(showSuccess: true); };
+        validateButton.Click += async (_, _) => await ValidateWithDialogAsync(showSuccess: true);
         var saveButton = CommandButton("file-save", "保存公差");
         saveButton.Click += async (_, _) => await SaveToleranceFileAsync();
         var loadButton = CommandButton("file-open", "载入公差");
@@ -350,6 +353,46 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         _operandGrid.SelectedIndex = Math.Min(indices[0], _operands.Count - 1);
     }
 
+    private async Task<bool> ValidateWithDialogAsync(bool showSuccess, TopLevel? owner = null)
+    {
+        if (!CommitOperandEdit()) return false;
+        if (Validate(showSuccess)) return true;
+        if ((TopLevel.GetTopLevel(this) ?? owner) is Window window)
+            await ShowToleranceErrorAsync(window, "公差数据验证失败", _summary.Text ?? "");
+        return false;
+    }
+
+    private static Task ShowToleranceErrorAsync(Window owner, string title, string message)
+    {
+        var close = new Button
+        {
+            Content = UiLocalization.Text("关闭"), MinWidth = 88, HorizontalAlignment = HorizontalAlignment.Right,
+            IsDefault = true, IsCancel = true
+        };
+        var heading = new TextBlock { Text = UiLocalization.Text(title), FontWeight = FontWeight.SemiBold };
+        heading.Classes.Add("section-title");
+        var details = new ScrollViewer
+        {
+            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,
+            Content = new SelectableTextBlock { Text = message, TextWrapping = TextWrapping.Wrap }
+        };
+        var dialog = new Window
+        {
+            Title = UiLocalization.Text(title), Width = 560, Height = 270, MinWidth = 340, MinHeight = 200,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Content = new Grid
+            {
+                Margin = new Thickness(20), RowDefinitions = new RowDefinitions("Auto,*,Auto"), RowSpacing = 12,
+                Children = { heading, details, close }
+            }
+        };
+        Grid.SetRow(details, 1);
+        Grid.SetRow(close, 2);
+        ThemeChrome.ApplyDialogDecoration(dialog);
+        close.Click += (_, _) => dialog.Close();
+        return dialog.ShowDialog(owner);
+    }
+
     private bool Validate(bool showSuccess)
     {
         var rows = _operands.Select(row => row.ToDto()).ToArray();
@@ -359,7 +402,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         if (!result.IsValid)
         {
             _operationStatus.MarkFailed("公差数据验证失败");
-            _summary.Text = "公差数据验证失败：" + Environment.NewLine + string.Join(Environment.NewLine, result.Messages);
+            _summary.Text = string.Join(Environment.NewLine, result.Messages);
             return false;
         }
 
@@ -386,6 +429,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         }
 
         _analysisMode = options.Mode;
+        _polynomialTerms = options.PolynomialTerms;
         _criterion.SelectedIndex = (int)options.Criterion;
         _trials.Value = options.MonteCarloRuns;
         _seed.Value = options.Seed;
@@ -403,7 +447,14 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         _stageObjectives = options.StageObjectives;
         _meritTable = options.MeritTable;
         MarkDirty();
-        return !window.ApplyOnly && await RunAsync(options);
+        if (window.ApplyOnly) return false;
+        try { return await RunAsync(options); }
+        catch (Exception error) when (error is ArgumentException or InvalidOperationException or NotSupportedException)
+        {
+            if (!_disposed && owner.IsVisible)
+                await ShowToleranceErrorAsync(owner, "公差分析失败", error.Message);
+            return false;
+        }
     }
 
     private TolerancingRunOptions CurrentRunOptions() => new(
@@ -417,14 +468,16 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         _distributionOverride,
         _worstSensitivityCount,
         _showMonteCarloTrials,
-        _inverseValue, _mtfSettings, _compensationAlgorithm, _additionalCompensators, _configurationSettings, _stageObjectives, _meritTable);
+        _inverseValue, _mtfSettings, _compensationAlgorithm, _additionalCompensators, _configurationSettings, _stageObjectives, _meritTable,
+        _polynomialTerms);
 
     private static TolerancingRequestDto CreateRequest(TolerancingRunOptions options, IReadOnlyList<ToleranceOperandDto> rows) => new(
         rows.FirstOrDefault(row => row.Enabled)?.SurfaceNumber ?? 1, 0, 0,
         options.MonteCarloRuns, options.Seed, options.CompensationIterations, rows,
         options.Criterion, options.YieldLimit, options.MaxDegreeOfParallelism, options.Mode,
         options.InverseValue, options.MtfSettings, options.CompensationAlgorithm, options.AdditionalCompensators,
-        options.ConfigurationSettings, options.StageObjectives, options.MeritTable);
+        options.ConfigurationSettings, options.StageObjectives, options.MeritTable,
+        options.PolynomialTerms);
 
     internal async Task<bool> RunAsync(TolerancingRunOptions options)
     {
@@ -629,6 +682,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
             _stageObjectives = null;
             _meritTable = null;
             _analysisMode = ToleranceAnalysisMode.Sensitivity;
+            _polynomialTerms = 0;
             _inverseValue = 0.05;
             _distributionOverride = null;
             _operandGrid.SelectedItem = _operands.FirstOrDefault();
@@ -658,7 +712,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
     {
         try
         {
-            if (!CommitOperandEdit() || !Validate(showSuccess: false))
+            if (!await ValidateWithDialogAsync(showSuccess: false, owner))
             {
                 return false;
             }
@@ -768,6 +822,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
                 _compensationIterations.Value = document.CompensationIterations;
                 _yieldLimit.Value = ToDecimal(document.YieldLimit);
                 _analysisMode = document.Mode;
+                _polynomialTerms = document.PolynomialTerms;
                 _inverseValue = document.InverseValue;
                 _distributionOverride = document.DistributionOverride;
                 _maxDegreeOfParallelism = Math.Clamp(
@@ -796,6 +851,8 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         catch (Exception exception)
         {
             _summary.Text = $"载入公差数据失败：{exception.Message}";
+            if (TopLevel.GetTopLevel(this) is Window window)
+                await ShowToleranceErrorAsync(window, "载入公差数据失败", exception.Message);
         }
     }
 
@@ -1035,6 +1092,17 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
                     row.PositiveMerit,
                     row.WorstMerit,
                     row.DeltaMerit));
+                if (row.Polynomial is { } fit)
+                {
+                    builder.AppendLine($"  {fit.Terms} 项多项式拟合    {ToleranceResultsPanel.FitDescription(fit)}");
+                    if (fit.Samples.Count > 0)
+                    {
+                        builder.AppendLine("    扰动 Δ    实算评价值    拟合评价值    残差（实算 − 拟合）");
+                        foreach (var point in fit.Samples)
+                            builder.AppendLine(FormattableString.Invariant(
+                                $"    {point.Delta:G12}    {point.Criterion:G12}    {point.Fitted:G12}    {point.Criterion - point.Fitted:G8}"));
+                    }
+                }
                 AppendFields(builder, "负极限", row.NegativeFields);
                 AppendFields(builder, "正极限", row.PositiveFields);
                 AppendCompensators(builder, "负极限", row.NegativeCompensators);

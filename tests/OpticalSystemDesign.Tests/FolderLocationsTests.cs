@@ -58,14 +58,16 @@ public sealed class FolderLocationsTests
             var known = Directory.CreateDirectory(files.Path("data 光谱 2026")).FullName;
             var absent = files.Path("not-created");
             var opened = new List<string>();
-            var w = new FolderLocationsWindow(() => [
+            var w = new Window { Width = 840, Height = 600 };
+            var panel = new FolderLocationsPanel(w, () => [
                 new("spectra", "光源库", "光谱文件", known),
                 new("missing", "程序与用户数据", "工程自动恢复", absent),
                 new("optional", "程序与用户数据", "运行日志", files.Path("no-log"), true)
             ], p => { opened.Add(p); return Task.FromResult(true); });
             try
             {
-                w.Show(); await w.RefreshAsync(); Tick(w);
+                w.Content = panel;
+                w.Show(); await panel.RefreshAsync(); Tick(w);
                 Assert.False(Directory.Exists(absent));
                 Assert.DoesNotContain(w.GetVisualDescendants().OfType<Button>(), c => c.Name == "folders-open-optional");
                 Assert.False(Field<Button>(w, "folders-open-missing").IsEnabled);
@@ -82,7 +84,7 @@ public sealed class FolderLocationsTests
                 Assert.True(Field<TextBlock>(w, "folders-no-results").IsVisible);
                 search.Text = ""; Tick(w);
                 Directory.CreateDirectory(absent);
-                await w.RefreshAsync(); Tick(w);
+                await panel.RefreshAsync(); Tick(w);
                 Assert.True(Field<Button>(w, "folders-open-missing").IsEnabled);
             }
             finally { w.Close(); }
@@ -120,16 +122,16 @@ public sealed class FolderLocationsTests
                 tabs.SelectedItem = tabs.Items.OfType<TabItem>().Single(t => AutomationProperties.GetName(t) == "设置" ||
                     AutomationProperties.GetName(t) == UiLocalization.Text("设置"));
                 Tick(main);
-                var button = tabs.GetVisualDescendants().OfType<Button>().Single(b => AutomationProperties.GetAutomationId(b) == "ribbon-folder-locations");
+                var button = tabs.GetVisualDescendants().OfType<Button>().Single(b => AutomationProperties.GetAutomationId(b) == "ribbon-display-settings");
                 Assert.True(button.IsEffectivelyVisible);
                 Capture(main, theme + "-entry");
                 Click(button); Tick(main);
-                var w = Assert.Single(main.OwnedWindows.OfType<FolderLocationsWindow>());
-                await w.RefreshAsync(); Tick(w);
-                Assert.Equal(UiLocalization.Text("文件夹位置"), w.Title);
+                var w = Assert.Single(main.OwnedWindows.OfType<DisplaySettingsWindow>());
+                Field<ListBox>(w, "OptionsNavigation").SelectedIndex = (int)OptionsPage.Folders;
+                await Field<FolderLocationsPanel>(w, "folder-locations-panel").RefreshAsync(); Tick(w);
+                Assert.Equal(UiLocalization.Text("软件选项"), w.Title);
                 Assert.Equal(NonSequentialSourceLibrary.Default().Root, Field<SelectableTextBlock>(w, "folders-path-sources").Text);
-                Click(button); Tick(main);
-                Assert.Same(w, Assert.Single(main.OwnedWindows.OfType<FolderLocationsWindow>()));
+                Assert.Same(w, Assert.Single(main.OwnedWindows.OfType<DisplaySettingsWindow>()));
                 Capture(w, theme + "-folders");
                 var search = Field<TextBox>(w, "folders-search");
                 search.Text = UiLocalization.Text("光源库");
@@ -146,8 +148,8 @@ public sealed class FolderLocationsTests
                 }
                 Capture(w, theme + "-narrow");
                 Assert.Equal(revision, app.Events.Revision);
-                Click(Field<Button>(w, "folders-close"));
-                Assert.Empty(main.OwnedWindows.OfType<FolderLocationsWindow>());
+                Click(Field<Button>(w, "OptionsCancel"));
+                Assert.Empty(main.OwnedWindows.OfType<DisplaySettingsWindow>());
             }
             finally { foreach (var child in main.OwnedWindows.ToArray()) child.Close(); main.Close(); }
         }, CancellationToken.None);

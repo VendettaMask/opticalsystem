@@ -1,4 +1,5 @@
 using OpticalSystemDesign.Core.Coatings;
+using OpticalSystemDesign.Core.Analysis;
 using OpticalSystemDesign.Core.Materials;
 
 namespace OpticalSystemDesign.Core.NonSequential;
@@ -50,4 +51,24 @@ public sealed record NonSequentialLayeredCoating(int FaceNumber, string Name, do
     internal CoherentMultilayerCoating Build(double wavelength) => new(Layers.Select(layer =>
         new CoherentFilm(new ConstantIndexMaterial(layer.Material, layer.Index(wavelength)),
             ReferenceNanometers * layer.OpticalWaves / layer.Index(ReferenceNanometers))));
+}
+
+public sealed partial class NonSequentialDocumentTracer
+{
+    /// <summary>View the same stack as an entering ray, including linked glass and the surrounding solid.</summary>
+    public static (SurfaceCoatingResponse Response, string Incident, string Substrate, IReadOnlyList<CoherentFilm> Layers)
+        CaptureLayeredCoating(NonSequentialDocument document, NonSequentialObjectDefinition item, MaterialRegistry registry)
+    {
+        if (item.Parameters is not StandardLensParameters { LayeredCoating: { } film } lens)
+            throw new ArgumentException("请选择含多层膜的标准透镜。");
+        var materials = document.ResolveMaterials(registry);
+        var incident = materials.Resolve(OutsideMaterial(document, item)).Clone();
+        var substrate = materials.Resolve(document.ResolveLensMaterial(lens)).Clone();
+        // Match realFilmPorts in the NSC tracer. Bulk attenuation belongs to propagation.
+        ThinFilmPower Power(double nm, double angle, ThinFilmPolarization polarization) =>
+            new CoherentThinFilmSolver(new ConstantIndexMaterial(incident.Name, incident.RefractiveIndex(nm)),
+                new ConstantIndexMaterial(substrate.Name, substrate.RefractiveIndex(nm)), film.Build(nm).Layers)
+                .Evaluate(nm, angle, polarization);
+        return (new(film.Name, Power), incident.Name, substrate.Name, film.Build(film.ReferenceNanometers).Layers);
+    }
 }

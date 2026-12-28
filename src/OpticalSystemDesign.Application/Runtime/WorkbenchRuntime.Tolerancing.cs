@@ -41,7 +41,8 @@ public partial class WorkbenchRuntime
             ToleranceMtfSettingsDto? mtfSettings = null,
             ToleranceCompensationAlgorithm algorithm = ToleranceCompensationAlgorithm.DampedLeastSquares,
             IReadOnlyList<ToleranceCompensatorDto>? additionalCompensators = null,
-            IReadOnlyList<ToleranceStageObjectiveDto>? stageObjectives = null, ToleranceMeritTableDto? meritTable = null)
+            IReadOnlyList<ToleranceStageObjectiveDto>? stageObjectives = null, ToleranceMeritTableDto? meritTable = null,
+            int polynomialTerms = 0)
     {
         cancellationToken.ThrowIfCancellationRequested();
         OpticCapabilityPreflight.EnsureSupported(CurrentOptic, OpticCapabilityOperation.Tolerancing);
@@ -116,7 +117,7 @@ public partial class WorkbenchRuntime
 
         var sensitivityResults = mode == ToleranceAnalysisMode.SkipSensitivity
             ? Array.Empty<SensitivityResult>()
-            : sensitivityAnalysis.Run(compensationIterations, cancellationToken).ToArray();
+            : sensitivityAnalysis.Run(compensationIterations, cancellationToken, polynomialTerms).ToArray();
         var sensitivity = sensitivityResults
                 .Select(result => new TolerancingSensitivityRow(
                     result.Perturbation,
@@ -127,7 +128,8 @@ public partial class WorkbenchRuntime
                     ToFieldDtos(result.NegativeEvaluation?.Fields), ToFieldDtos(result.PositiveEvaluation?.Fields),
                     ToCompensatorDtos(result.NegativeEvaluation?.Compensators), ToCompensatorDtos(result.PositiveEvaluation?.Compensators),
                     stageObjectives is { Count: > 0 } ? ToStageDtos(result.NegativeEvaluation?.Stages, stageObjectives) : null,
-                    stageObjectives is { Count: > 0 } ? ToStageDtos(result.PositiveEvaluation?.Stages, stageObjectives) : null))
+                    stageObjectives is { Count: > 0 } ? ToStageDtos(result.PositiveEvaluation?.Stages, stageObjectives) : null,
+                    result.Polynomial))
                 .ToArray();
         var rssEstimatedChange = CalculateSensitivityRss(sensitivityResults, nominal);
         var sensitivityStatistics = sensitivityResults.Length == 0

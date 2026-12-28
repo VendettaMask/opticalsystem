@@ -320,20 +320,19 @@ public sealed partial class AnalysisPanel
             Margin = new Thickness(8)
         };
 
-        // The grid measures its actual row/column headings. Keep enough room for
-        // both axis labels in very dense matrices, without fixing a normal cell's size.
-        var minimum = DisplayTypography.Scale(132);
+        // The grid measures the shared headings. Individual axis titles fit inside each cell.
+        var minimum = DisplayTypography.Scale(120);
 
         var corner = new TextBlock
         {
             Text = configurationMatrix
                 ? "结构 →\n视场    ↓"
                 : "波长 →\n视场    ↓",
-            FontSize = DisplayTypography.CompactBody,
             HorizontalAlignment = HorizontalAlignment.Right,
             VerticalAlignment = VerticalAlignment.Center,
             Margin = new Thickness(4, 0, 12, 0)
         };
+        DisplayTypography.TrackAnalysisAxes(corner);
         matrix.Children.Add(corner);
 
         for (var column = 0; column < columns && column < panes.Count; column++)
@@ -345,12 +344,12 @@ public sealed partial class AnalysisPanel
                         ? $"结构 {cell.ConfigurationNumber}"
                         : ConfigurationMatrixConfigurationLabel(panes[column].Title)
                     : MatrixWavelengthLabel(panes[column].Title),
-                FontSize = DisplayTypography.CompactBody,
                 Classes = { ProductFonts.NumericClass },
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Bottom,
                 Margin = new Thickness(0, 0, 0, 3)
             };
+            DisplayTypography.TrackAnalysisAxes(header);
             if (configurationMatrix && panes[column].MatrixCell is { } identity)
                 UiLocalization.BindLanguage(header, () => header.Text = UiLocalization.Text($"结构 {identity.ConfigurationNumber}"));
             Grid.SetColumn(header, column + 1);
@@ -374,15 +373,17 @@ public sealed partial class AnalysisPanel
             var fieldLabel = new TextBlock
             {
                 Text = field,
-                FontSize = DisplayTypography.CompactBody,
                 Classes = { "interface-text" },
                 FontWeight = FontWeight.SemiBold,
-                TextWrapping = TextWrapping.Wrap,
+                // The auto column measures the whole field name. Keep its number
+                // on the same line when the square host rounds the final width.
+                TextWrapping = TextWrapping.NoWrap,
                 TextAlignment = TextAlignment.Right,
                 HorizontalAlignment = HorizontalAlignment.Right,
                 VerticalAlignment = VerticalAlignment.Center,
                 Margin = new Thickness(8, 0, 14, 0)
             };
+            DisplayTypography.TrackAnalysisAxes(fieldLabel);
             UiLocalization.BindLanguage(fieldLabel, () => fieldLabel.Text = UiLocalization.Text(field));
             Grid.SetRow(fieldLabel, row + 1);
             matrix.Children.Add(fieldLabel);
@@ -593,7 +594,6 @@ public sealed partial class AnalysisPanel
             var label = new TextBlock
             {
                 Text = fieldLabel,
-                FontSize = DisplayTypography.CompactBody,
                 MaxWidth = DisplayTypography.Scale(120),
                 FontWeight = FontWeight.SemiBold,
                 Margin = new Thickness(4, 0, 12, 0),
@@ -602,6 +602,7 @@ public sealed partial class AnalysisPanel
                 HorizontalAlignment = HorizontalAlignment.Right,
                 VerticalAlignment = VerticalAlignment.Center
             };
+            DisplayTypography.TrackAnalysisAxes(label);
             UiLocalization.Preserve(label);
             Grid.SetRow(label, row);
             matrix.Children.Add(label);
@@ -648,12 +649,12 @@ public sealed partial class AnalysisPanel
                     ? (panes[column].DefocusUnit == AnalysisAxisUnit.Millimeter ? defocus * 1000 : defocus)
                         .ToString("+0.###;-0.###;0", CultureInfo.InvariantCulture)
                     : "—",
-                FontSize = DisplayTypography.CompactBody,
                 TextWrapping = TextWrapping.Wrap,
                 Classes = { ProductFonts.NumericClass },
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center
             };
+            DisplayTypography.TrackAnalysisAxes(header);
             Grid.SetColumn(header, column + 1);
             Grid.SetRow(header, rows);
             matrix.Children.Add(header);
@@ -662,10 +663,10 @@ public sealed partial class AnalysisPanel
         var axisCaption = new TextBlock
         {
             Text = $"←  {UiLocalization.Text("离焦")}：{AnalysisAxisFormatting.UnitSymbol(panes[0].DefocusUnit == AnalysisAxisUnit.Millimeter ? AnalysisAxisUnit.Micrometer : panes[0].DefocusUnit)}  →",
-            FontSize = DisplayTypography.CompactBody,
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Top
         };
+        DisplayTypography.TrackAnalysisAxes(axisCaption);
         Grid.SetColumn(axisCaption, 1);
         Grid.SetColumnSpan(axisCaption, columns);
         Grid.SetRow(axisCaption, rows + 1);

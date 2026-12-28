@@ -1,0 +1,975 @@
+{
+  "date": "2026-12-28",
+  "scope": "TABB validation, tolerance row clipboard, three- and five-term sensitivity fits and regression checks",
+  "baseRevision": "09c89efd28f8f0907ee45ef95570153cf939285d",
+  "workingTree": true,
+  "configuration": "Release, Windows, net10.0, Avalonia headless, Skia",
+  "finished": "2026-12-28T14:30:32.5200756+08:00",
+  "testFilter": "(AcceptanceScope!=RetiredReference)&(FullyQualifiedName~ToleranceSensitivityFitTests|FullyQualifiedName~OperandInsertionMenuTests|FullyQualifiedName~ToleranceOperandTests|FullyQualifiedName~ZmxToleranceImportTests|FullyQualifiedName~ToleranceScriptImportTests|FullyQualifiedName~TolerancingWorkflowTests|FullyQualifiedName~TolerancingPanelRevisionTests|FullyQualifiedName~MtfTolerancingTests|FullyQualifiedName~MtfTolerancingPanelTests|FullyQualifiedName~JointConfigurationTolerancingTests|FullyQualifiedName~StagedTolerancingTests|FullyQualifiedName~BoundMeritTolerancingTests|FullyQualifiedName~SystemMeritTolerancingTests|FullyQualifiedName~FringeTolerancingTests|FullyQualifiedName~SurfaceFormTolerancingTests|FullyQualifiedName~IsoIrregularityTolerancingTests)",
+  "verifiedDesktopAndTestSha256": {
+    "OpticalSystemDesign.App.dll": "3EB82D4C0273983CE445470BD8875841E0A70193B4E780DF745E01193443253A",
+    "OpticalSystemDesign.Application.dll": "13B5A16C4DCBD32789E0F2A1AB304B750B66AC96D4CEBD7D170EFA7C46BC1B3A",
+    "OpticalSystemDesign.Core.dll": "4CEBEB81A9926E4D6D22FD7966BC30227B3DC33484A97EE3D8DDF7BDB82E90E7"
+  },
+  "total": 190,
+  "passed": 190,
+  "failed": 0,
+  "skipped": 0,
+  "screenshots": [
+    "tolerance-abbe.png",
+    "tolerance-fit-settings.png",
+    "tolerance-fit.png"
+  ],
+  "tests": [
+    {
+      "test": "OpticalSystemDesign.Tests.BoundMeritTolerancingTests.IndependentTablesDriveAlignmentFocusAndFinalAcceptance(joint: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.9364727"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.BoundMeritTolerancingTests.IndependentTablesDriveAlignmentFocusAndFinalAcceptance(joint: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.8356727"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FringeTolerancingTests.BoundedGroupAdjustmentReducesManufacturedDecenterAndTilt",
+      "outcome": "Passed",
+      "duration": "00:00:01.5366003"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FringeTolerancingTests.FringeTolerancesChangeTracedMtfAndProduceIdenticalSerialAndParallelTrials",
+      "outcome": "Passed",
+      "duration": "00:00:10.2823547"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FringeTolerancingTests.FringeValidationRejectsBadWavelengthAndCurvatureOutsideClearAperture",
+      "outcome": "Passed",
+      "duration": "00:00:00.1656214"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FringeTolerancingTests.PowerAndIrregularityComposeAndRestoreInEitherOrder(irregularityFirst: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0032454"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FringeTolerancingTests.PowerAndIrregularityComposeAndRestoreInEitherOrder(irregularityFirst: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0004120"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FringeTolerancingTests.PowerFringeUsesThePhysicalClearRadiusAndRestoresOriginalSurface(radius: -50)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0308941"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FringeTolerancingTests.PowerFringeUsesThePhysicalClearRadiusAndRestoresOriginalSurface(radius: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001586"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FringeTolerancingTests.PowerFringeUsesThePhysicalClearRadiusAndRestoresOriginalSurface(radius: 50)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003557"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FringeTolerancingTests.RigidFrameMovePreservesEveryMemberPointAndNormalUnderCombinedAdjustments",
+      "outcome": "Passed",
+      "duration": "00:00:00.0018583"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.ContinuousPeakToValleyIncludesInteriorExtremaAndRepeatedRoots",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002852"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.FixedJointIsoMatchesAnExplicitFringeSagZmxAtIdenticalMtfSettings",
+      "outcome": "Passed",
+      "duration": "00:00:05.0774281"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsobEachAngularFamilyMatchesContinuousDiskPeakToValley(order: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0058563"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsobEachAngularFamilyMatchesContinuousDiskPeakToValley(order: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0090086"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsobEachAngularFamilyMatchesContinuousDiskPeakToValley(order: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0172437"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsobEachAngularFamilyMatchesContinuousDiskPeakToValley(order: 3)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0103169"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsobEachAngularFamilyMatchesContinuousDiskPeakToValley(order: 4)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0062011"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsobEachAngularFamilyMatchesContinuousDiskPeakToValley(order: 5)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0054483"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsobEachAngularFamilyMatchesContinuousDiskPeakToValley(order: 6)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0051751"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsobEachAngularFamilyMatchesContinuousDiskPeakToValley(order: 7)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0114771"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsocMatchesIndependentRadialShapeAndSignedPeakToValley(unit: Fringes, maximum: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0011751"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsocMatchesIndependentRadialShapeAndSignedPeakToValley(unit: Micrometers, maximum: 0.63280000000000003)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0162000"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsocMatchesIndependentRadialShapeAndSignedPeakToValley(unit: Nanometers, maximum: 632.79999999999995)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0036043"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsocMonteCarloAtMaximumUsesDistinctRadialShapes",
+      "outcome": "Passed",
+      "duration": "00:00:00.0127528"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsodSeparatesCenteredRmsFromVertexDatumAndUsesPositiveTruncatedGaussian",
+      "outcome": "Passed",
+      "duration": "00:00:00.2010447"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsoIrregularitiesUseTheRealMtfWorkersAndPreserveTheNominalPrescription",
+      "outcome": "Passed",
+      "duration": "00:00:11.3489409"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointIsoCalibratesTotalAndRotationalSagOnTheContinuousAperture(harmonic: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.1555074"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointIsoCalibratesTotalAndRotationalSagOnTheContinuousAperture(harmonic: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0328368"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointIsoCalibratesTotalAndRotationalSagOnTheContinuousAperture(harmonic: 3)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0393270"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointIsoCalibratesTotalAndRotationalSagOnTheContinuousAperture(harmonic: 4)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0295764"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointIsoCalibratesTotalAndRotationalSagOnTheContinuousAperture(harmonic: 5)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0325236"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointIsoCalibratesTotalAndRotationalSagOnTheContinuousAperture(harmonic: 6)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0230587"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointIsoCalibratesTotalAndRotationalSagOnTheContinuousAperture(harmonic: 7)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0644108"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointRowsRunAndReverseIndependentlyThenShareOneTrialShape",
+      "outcome": "Passed",
+      "duration": "00:00:10.5134731"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointSamplingPreservesFeasibleAmplitudes(bStatistics: AtMaximum, cStatistics: TruncatedGaussian)",
+      "outcome": "Passed",
+      "duration": "00:00:00.2419652"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointSamplingPreservesFeasibleAmplitudes(bStatistics: TruncatedGaussian, cStatistics: AtMaximum)",
+      "outcome": "Passed",
+      "duration": "00:00:00.2418268"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointSamplingPreservesFeasibleAmplitudes(bStatistics: TruncatedGaussian, cStatistics: TruncatedGaussian)",
+      "outcome": "Passed",
+      "duration": "00:00:00.2613321"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.ValidationRejectsCompetingIrregularitiesAndInvalidIsoMetadata",
+      "outcome": "Passed",
+      "duration": "00:00:00.0026835"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.JointConfigurationTolerancingTests.ConfigurationSpecificMtfFieldLimitsDetermineJointAcceptance",
+      "outcome": "Passed",
+      "duration": "00:00:00.2375280"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.JointConfigurationTolerancingTests.ConfigurationThicknessRowsFollowExplicitPickupAndRejectOverlappingWrites",
+      "outcome": "Passed",
+      "duration": "00:00:00.8655446"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.JointConfigurationTolerancingTests.JointInverseReportsDifferentLimitingConfigurationsForOppositeEndpoints",
+      "outcome": "Passed",
+      "duration": "00:00:06.9871225"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.JointConfigurationTolerancingTests.JointPreflightIdentifiesConfigurationAndRowWhenEntityDoesNotMatch",
+      "outcome": "Passed",
+      "duration": "00:00:00.0786477"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.JointConfigurationTolerancingTests.PairedAcceptanceCountsOnlyTrialsThatPassAtBothEnds",
+      "outcome": "Passed",
+      "duration": "00:00:00.0024935"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.JointConfigurationTolerancingTests.SharedIsoRealizationUsesSamePhysicalSagDespiteDifferentApertures",
+      "outcome": "Passed",
+      "duration": "00:00:00.0029746"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.JointConfigurationTolerancingTests.SharedPowerFringesUseTheReferenceAperture",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006112"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.JointConfigurationTolerancingTests.TwoConfigurationStudyUsesOneActuatorAndReplaysTheJointWorstTrial",
+      "outcome": "Passed",
+      "duration": "00:00:12.5616808"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingPanelTests.FringeEditorAppliesWavelengthAndRoundTripsVersionFour",
+      "outcome": "Passed",
+      "duration": "00:00:01.0962409"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingPanelTests.IsoIrregularityEditorPersistsUnitsAndItsIndependentStatistics",
+      "outcome": "Passed",
+      "duration": "00:00:01.2004275"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingPanelTests.JointScopeSettingsRemainVisibleAndRoundTripVersionSeven",
+      "outcome": "Passed",
+      "duration": "00:00:02.3153940"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingPanelTests.MeritBindingsCanBeCapturedAcrossDialogVisitsAndRoundTripVersionTen",
+      "outcome": "Passed",
+      "duration": "00:00:03.7545417"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingPanelTests.MtfSettingsFieldsAndCompensatorsRemainEditableAndVisible(theme: \"Dark\", width: 720)",
+      "outcome": "Passed",
+      "duration": "00:00:03.1247346"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingPanelTests.MtfSettingsFieldsAndCompensatorsRemainEditableAndVisible(theme: \"Light\", width: 480)",
+      "outcome": "Passed",
+      "duration": "00:00:04.0737778"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingPanelTests.MtfSettingsFieldsAndCompensatorsRemainEditableAndVisible(theme: \"Light\", width: 720)",
+      "outcome": "Passed",
+      "duration": "00:00:02.8632089"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingPanelTests.ReportPublishesJointYieldIndividualFieldsAndBoundedCompensation",
+      "outcome": "Passed",
+      "duration": "00:00:01.6581846"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingPanelTests.ScriptPreviewBlocksUntilTravelAndTablesAreExplicitlyBound",
+      "outcome": "Passed",
+      "duration": "00:00:01.4390212"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingPanelTests.StageObjectivesStayEditableAndRoundTripStudy(systemMerit: False)",
+      "outcome": "Passed",
+      "duration": "00:00:03.3305477"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingPanelTests.StageObjectivesStayEditableAndRoundTripStudy(systemMerit: True)",
+      "outcome": "Passed",
+      "duration": "00:00:03.4165299"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingPanelTests.StudyVersionThreeRoundTripsMtfCompensationAndMigratesLegacyRms",
+      "outcome": "Passed",
+      "duration": "00:00:00.1194839"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingPanelTests.SurfaceFormEditorAppliesTermsAndIsoUnitsAndRoundTripsVersionFive",
+      "outcome": "Passed",
+      "duration": "00:00:01.0462474"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingPanelTests.ToleranceDataViewerShowsLiveResultsAndDrillsIntoActualTrials(theme: \"Dark\", width: 560)",
+      "outcome": "Passed",
+      "duration": "00:00:05.7876758"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingPanelTests.ToleranceDataViewerShowsLiveResultsAndDrillsIntoActualTrials(theme: \"Light\", width: 1080)",
+      "outcome": "Passed",
+      "duration": "00:00:07.3445055"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingPanelTests.WizardGeneratesAStandardZernikeToleranceWithItsOwnUnitsAndTerms",
+      "outcome": "Passed",
+      "duration": "00:00:01.3924321"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingPanelTests.WizardGeneratesPowerAndIrregularityWithSelectedTestWavelength",
+      "outcome": "Passed",
+      "duration": "00:00:03.4483412"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.AfocalMtfToleranceRequiresASeparateUnitContract",
+      "outcome": "Passed",
+      "duration": "00:00:00.0016573"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.BoundedCompensationReportsRealChangesAndLeavesDocumentUnchanged(algorithm: CoordinatePatternSearch)",
+      "outcome": "Passed",
+      "duration": "00:00:00.6638038"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.BoundedCompensationReportsRealChangesAndLeavesDocumentUnchanged(algorithm: DampedLeastSquares)",
+      "outcome": "Passed",
+      "duration": "00:00:00.4423514"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.FftMtfCompensationUsesTheFormalObjectiveAndAbsoluteNominalBounds",
+      "outcome": "Passed",
+      "duration": "00:00:03.6491654"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.HigherBetterSensitivityAndInverseUseMinimumAndDecrease",
+      "outcome": "Passed",
+      "duration": "00:00:00.0238550"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: \"algorithm\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0007844"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: \"average-field-limit\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0007792"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: \"bad-limit\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006518"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: \"comp-bounds\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0023749"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: \"comp-duplicate\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0026602"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: \"comp-glass\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0013725"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: \"direction\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0008589"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: \"duplicate-field\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006820"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: \"frequency\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006188"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: \"method\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006604"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: \"missing-field\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0013094"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: \"sampling\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006371"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: \"wave\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0009253"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.JointFieldAcceptanceRejectsGoodAverageWhenOneFieldFails",
+      "outcome": "Passed",
+      "duration": "00:00:00.9872718"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.MissingRayDataFailsButAboveCutoffZeroRemainsValid(kind: Fourier)",
+      "outcome": "Passed",
+      "duration": "00:00:00.1219972"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.MissingRayDataFailsButAboveCutoffZeroRemainsValid(kind: Geometric)",
+      "outcome": "Passed",
+      "duration": "00:00:00.1209919"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.MtfInverseIncrementEnforcesEachFieldNominalAndRssPredictsDecrease",
+      "outcome": "Passed",
+      "duration": "00:00:07.2395114"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.MtfSerialAndParallelWorkersAreDeterministic",
+      "outcome": "Passed",
+      "duration": "00:00:03.1643811"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.PhysicalCriterionMatchesFormalMtfForEveryField(kind: Fourier, direction: Average)",
+      "outcome": "Passed",
+      "duration": "00:00:00.1284347"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.PhysicalCriterionMatchesFormalMtfForEveryField(kind: Fourier, direction: Minimum)",
+      "outcome": "Passed",
+      "duration": "00:00:00.1071997"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.PhysicalCriterionMatchesFormalMtfForEveryField(kind: Fourier, direction: Sagittal)",
+      "outcome": "Passed",
+      "duration": "00:00:00.1043213"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.PhysicalCriterionMatchesFormalMtfForEveryField(kind: Fourier, direction: Tangential)",
+      "outcome": "Passed",
+      "duration": "00:00:00.1282048"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.PhysicalCriterionMatchesFormalMtfForEveryField(kind: Geometric, direction: Average)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0686108"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.PhysicalCriterionMatchesFormalMtfForEveryField(kind: Geometric, direction: Minimum)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0668087"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.PhysicalCriterionMatchesFormalMtfForEveryField(kind: Geometric, direction: Sagittal)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0801608"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.PhysicalCriterionMatchesFormalMtfForEveryField(kind: Geometric, direction: Tangential)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0654230"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.SeparateFieldCompensationIncludesZeroWeightAcceptanceFields",
+      "outcome": "Passed",
+      "duration": "00:00:00.0221943"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MtfTolerancingTests.YieldChartCountsFailedTrialsAndUsesRawPrecision",
+      "outcome": "Passed",
+      "duration": "00:00:00.0117082"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.CatalogAbbeErrorOpensOneDialogOnValidateAndRun",
+      "outcome": "Passed",
+      "duration": "00:00:02.5803914"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.ConfigurationBatchMapsCompatibleTargetsAndCommitsOnlyOneUndoStep",
+      "outcome": "Passed",
+      "duration": "00:00:02.4651288"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.EmptyMeritTableCanInsertItsFirstOperandWithoutAnAddButton",
+      "outcome": "Passed",
+      "duration": "00:00:00.9471359"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritBatchUsesSelectionOrderInTheTableAndRemapsInternalAndExternalReferences",
+      "outcome": "Passed",
+      "duration": "00:00:01.8359991"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritClipboardShortcutsPreserveReferencesAndLeaveCellEditingAlone",
+      "outcome": "Passed",
+      "duration": "00:00:03.4957313"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritCopyPastesAnIndependentOperandBelowTheClickedRowAndDeleteProtectsReferences",
+      "outcome": "Passed",
+      "duration": "00:00:01.3318698"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritInsertionUsesTheRightClickedRowAndPreservesReferences(clicked: 0, above: True)",
+      "outcome": "Passed",
+      "duration": "00:00:01.0715475"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritInsertionUsesTheRightClickedRowAndPreservesReferences(clicked: 1, above: False)",
+      "outcome": "Passed",
+      "duration": "00:00:01.1827790"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritInsertionUsesTheRightClickedRowAndPreservesReferences(clicked: 2, above: True)",
+      "outcome": "Passed",
+      "duration": "00:00:01.3077142"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritInsertionUsesTheRightClickedRowAndPreservesReferences(clicked: 5, above: False)",
+      "outcome": "Passed",
+      "duration": "00:00:01.0689576"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritMoveCommandsFollowTheClickedOperandAndUpdateReferences",
+      "outcome": "Passed",
+      "duration": "00:00:00.8575747"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritTypePickersShareBothEdgesAndFollowColumnWidth",
+      "outcome": "Passed",
+      "duration": "00:00:00.6644908"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.MultiConfigurationInsertionUsesOperandNumbersExcludingAperture",
+      "outcome": "Passed",
+      "duration": "00:00:02.3760818"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.PasteConfigurationValuesIsAtomicAndRespectsCellBindings",
+      "outcome": "Passed",
+      "duration": "00:00:00.1076805"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.RightClickInAnEditingCellKeepsItsValueAndIgnoresRequestsOffTheRow",
+      "outcome": "Passed",
+      "duration": "00:00:00.8658707"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.ToleranceBatchSupportsDisjointSelectionAndIndependentCopies",
+      "outcome": "Passed",
+      "duration": "00:00:03.3474343"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.ToleranceFitOptionsPersistAndResultsShowSamplesAndFormula",
+      "outcome": "Passed",
+      "duration": "00:00:02.5726191"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.ToleranceInsertionSelectsAndRenumbersWithoutReplacingExistingOperands",
+      "outcome": "Passed",
+      "duration": "00:00:01.5695041"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.ToleranceShortcutsCopyDisjointRowsAndRespectCellEditing",
+      "outcome": "Passed",
+      "duration": "00:00:01.1676966"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.StagedTolerancingTests.CookeSwitchesFromRmsToMtfAndReplaysTheSameStages(joint: False)",
+      "outcome": "Passed",
+      "duration": "00:00:05.5812442"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.StagedTolerancingTests.CookeSwitchesFromRmsToMtfAndReplaysTheSameStages(joint: True)",
+      "outcome": "Passed",
+      "duration": "00:00:11.0783786"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.StagedTolerancingTests.EachStageOptimizesOnlyItsOwnVariablesAndKeepsEarlierAdjustment",
+      "outcome": "Passed",
+      "duration": "00:00:00.0021589"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.StagedTolerancingTests.StageObjectivesChangeTheOptimizedResidualsAndLeaveFinalCriterionIndependent",
+      "outcome": "Passed",
+      "duration": "00:00:00.0010471"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.StagedTolerancingTests.UnmeasurableStageInvalidatesTheRunBeforeTheNextActuatorMoves",
+      "outcome": "Passed",
+      "duration": "00:00:00.0008531"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.StagedTolerancingTests.WorstJointIsoSampleReplaysFromFileWithEarlierStagesLocked",
+      "outcome": "Passed",
+      "duration": "00:00:01.4386852"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.CoreSerialTrialComposesSurfaceFormWithCurvatureAndRestoresSnapshot",
+      "outcome": "Passed",
+      "duration": "00:00:00.0025268"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.GroupCompensationSharesMechanicalPivotAndIsSeedStableAcrossWorkers",
+      "outcome": "Passed",
+      "duration": "00:00:02.5456139"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.InverseSurfaceFormReusesTheStricterSymmetricLimitAndAcceptsZero",
+      "outcome": "Passed",
+      "duration": "00:00:00.9627055"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.IsoaUnitsAndTruncatedGaussianAgreeWithSagPowerDefinition(units: Fringes, maximum: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0005495"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.IsoaUnitsAndTruncatedGaussianAgreeWithSagPowerDefinition(units: Micrometers, maximum: 0.63280000000000003)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0008122"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.IsoaUnitsAndTruncatedGaussianAgreeWithSagPowerDefinition(units: Nanometers, maximum: 632.79999999999995)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0013324"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.MechanicalPivotMatchesIndependentRigidTransformAndPreservesInternalPose",
+      "outcome": "Passed",
+      "duration": "00:00:00.0005159"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.SurfaceFormsFlowThroughMtfSensitivityAndSeededWorkersWithoutChangingThePrescription",
+      "outcome": "Passed",
+      "duration": "00:00:16.2469576"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.SurfaceFormValidationRejectsInvalidTermsAndCompetingShapeSpecifications",
+      "outcome": "Passed",
+      "duration": "00:00:00.0010746"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.TexiAddsToExistingFringeTermsAtTheirOriginalNormalization",
+      "outcome": "Passed",
+      "duration": "00:00:00.0005195"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.TexiUsesDoublePassSagAndAnalyticNormalOnPhysicalClearAperture",
+      "outcome": "Passed",
+      "duration": "00:00:00.0007268"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.TeziHandlesRadialOrderTwentyAtTheAxisAndClearRim",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002631"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.TeziUsesExactStandardRmsForEndpointsAndMonteCarlo(normalDistribution: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0014920"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.TeziUsesExactStandardRmsForEndpointsAndMonteCarlo(normalDistribution: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0005306"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SystemMeritTolerancingTests.CustomMeritDrivesCompensationAndReplaysTheFrozenEditorTable(joint: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0409855"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SystemMeritTolerancingTests.CustomMeritDrivesCompensationAndReplaysTheFrozenEditorTable(joint: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.2836498"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SystemMeritTolerancingTests.OrderedResidualsPreserveRowReferencesAndSkipTargets",
+      "outcome": "Passed",
+      "duration": "00:00:00.0040904"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ToleranceOperandTests.InvalidFileAndUnsupportedJointModeRemainExplicit",
+      "outcome": "Passed",
+      "duration": "00:00:00.5981906"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ToleranceOperandTests.OrdinaryToleranceRunCapturesThePlanAndCanBeUndone",
+      "outcome": "Passed",
+      "duration": "00:00:02.0105912"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ToleranceOperandTests.SavedPlanUsesTheSameUnformattedSensitivityValuesAsTheFormalStudy",
+      "outcome": "Passed",
+      "duration": "00:00:01.8167091"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ToleranceScriptImportTests.ConfigurationCompensatorsUseTheSelectedThicknessRow",
+      "outcome": "Passed",
+      "duration": "00:00:00.0126645"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ToleranceScriptImportTests.ScriptLoadsSelectedZmxTablesAndRunsTheMappedStages",
+      "outcome": "Passed",
+      "duration": "00:00:01.8748318"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ToleranceScriptImportTests.UnsafeOrUnmappedLinesNeverProduceAnApplicablePreview",
+      "outcome": "Passed",
+      "duration": "00:00:00.0116627"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.CatalogAbbeRequiresAllWorkingWavelengthsInBand(nm: 2500, valid: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.1097259"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.CatalogAbbeRequiresAllWorkingWavelengthsInBand(nm: 2501, valid: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.9585043"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.CatalogAbbeRequiresAllWorkingWavelengthsInBand(nm: 299, valid: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.8672317"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.CatalogAbbeRequiresAllWorkingWavelengthsInBand(nm: 300, valid: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0921596"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.FitsPhysicalPowersOnEquallySpacedSamples(terms: 3, min: -2, max: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000083"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.FitsPhysicalPowersOnEquallySpacedSamples(terms: 3, min: -3, max: -1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002963"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.FitsPhysicalPowersOnEquallySpacedSamples(terms: 5, min: -2, max: 3)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000154"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.FitsPhysicalPowersOnEquallySpacedSamples(terms: 5, min: -9.9999999999999995E-08, max: 9.9999999999999995E-08)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000122"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.FitsPhysicalPowersOnEquallySpacedSamples(terms: 5, min: 0.5, max: 1.5)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0021927"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.OutOfBandSecondaryConfigurationIdentifiesTheAffectedConfiguration",
+      "outcome": "Passed",
+      "duration": "00:00:00.0442663"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.ReportsRealLeastSquaresResidualAndDoesNotFabricateDegenerateFits",
+      "outcome": "Passed",
+      "duration": "00:00:00.0008667"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.SamplesMatchIndependentEndpointRunsAndLeaveTrialsAlone(terms: 3, joint: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.3717790"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.SamplesMatchIndependentEndpointRunsAndLeaveTrialsAlone(terms: 5, joint: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.9380016"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingPanelRevisionTests.OperandEditsAreDirtyAndDocumentReplacementResetsToleranceState",
+      "outcome": "Passed",
+      "duration": "00:00:00.0149772"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingPanelRevisionTests.WorkspaceChangeCancelsRunAndPreventsStaleResultFromEnteringReport",
+      "outcome": "Passed",
+      "duration": "00:00:00.5126848"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.ConfiguredToleranceAnalysisReturnsSensitivityTrialsAndStatistics",
+      "outcome": "Passed",
+      "duration": "00:00:00.9112149"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.EditableToleranceOperandRowExportsCurrentGridValues",
+      "outcome": "Passed",
+      "duration": "00:00:00.0142959"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.ElementRigidBodyAndAsphereParameterSensitivityRestoreThePrescription",
+      "outcome": "Passed",
+      "duration": "00:00:00.2267842"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.HighNaZemaxLensKeepsValidRaysForToleranceCriterion",
+      "outcome": "Passed",
+      "duration": "00:00:00.4901735"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.ImageSpacingCompensatorChangesRealOpticalCriterion",
+      "outcome": "Passed",
+      "duration": "00:00:00.4487324"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.InvalidCriterionMarksMonteCarloTrialAsInvalid",
+      "outcome": "Passed",
+      "duration": "00:00:00.0041875"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.InverseIncrementReturnsAdjustedOperandsAndVerifiedSensitivity",
+      "outcome": "Passed",
+      "duration": "00:00:00.1745352"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.InverseSensitivityNeverLoosensAnEndpointAlreadyWithinTarget",
+      "outcome": "Passed",
+      "duration": "00:00:00.0034365"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.InverseSensitivityTightensEachEndpointWithoutChangingTheOptic",
+      "outcome": "Passed",
+      "duration": "00:00:00.0028103"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.ModifiedGaussianUsesToleranceMidpointWithoutEndpointClamping",
+      "outcome": "Passed",
+      "duration": "00:00:02.2289593"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.MonteCarloRowsAndStatisticsUseActualCriterion",
+      "outcome": "Passed",
+      "duration": "00:00:00.1974366"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.RangeSensitivityEvaluatesBothLimitsAndRestoresVariable",
+      "outcome": "Passed",
+      "duration": "00:00:00.0012982"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.SensitivityCanRunWithoutCreatingMonteCarloTrials",
+      "outcome": "Passed",
+      "duration": "00:00:00.0867246"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.ServiceRejectsTrialsAboveThePublicMonteCarloLimit",
+      "outcome": "Passed",
+      "duration": "00:00:00.0011257"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.SkipSensitivityRunsOnlyMonteCarlo",
+      "outcome": "Passed",
+      "duration": "00:00:00.0729506"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.ToleranceHistogramUsesMonteCarloValuesToBuildRealBars",
+      "outcome": "Passed",
+      "duration": "00:00:00.0027986"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.ToleranceWizardCanGenerateExplicitElementRigidBodyOperands",
+      "outcome": "Passed",
+      "duration": "00:00:00.0023842"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.ToleranceWizardGeneratesEditableZemaxStyleOperands",
+      "outcome": "Passed",
+      "duration": "00:00:00.0107455"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.ToleranceYieldUsesCumulativeDistributionAndLimitLine",
+      "outcome": "Passed",
+      "duration": "00:00:00.0053623"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.TolerancingRejectsInvalidPerturbationInputs",
+      "outcome": "Passed",
+      "duration": "00:00:00.0017626"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.TolerancingResultRetainsRevisionOfItsImmutableOpticSnapshot",
+      "outcome": "Passed",
+      "duration": "00:00:00.1361329"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.ValidationRejectsNegativePhysicalSpacingAndImageSurfaceCompensator",
+      "outcome": "Passed",
+      "duration": "00:00:00.0012542"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.TolerancingWorkflowTests.ValidationRejectsUnknownOperandKindsAndDistributions",
+      "outcome": "Passed",
+      "duration": "00:00:00.0021406"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ZmxToleranceImportTests.ControlsAreOrderedAndUnknownRecordsRemainInactive",
+      "outcome": "Passed",
+      "duration": "00:00:00.0618874"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ZmxToleranceImportTests.GlassOffsetsComposeOnTheCatalogAndRestoreItsOriginalSpectrum",
+      "outcome": "Passed",
+      "duration": "00:00:00.0090724"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ZmxToleranceImportTests.ImportedRowsPreserveSourceOrderUnitsAndNativeRoundTrip",
+      "outcome": "Passed",
+      "duration": "00:00:00.1726027"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ZmxToleranceImportTests.ManufacturingSensitivityMatchesBothOpticStudioEndpoints(cycles: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:08.0985207"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ZmxToleranceImportTests.ManufacturingSensitivityMatchesBothOpticStudioEndpoints(cycles: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:29.2578673"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ZmxToleranceImportTests.ThicknessToleranceMovesTheAdjustmentGapInTheOppositeDirection",
+      "outcome": "Passed",
+      "duration": "00:00:00.0407998"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ZmxToleranceImportTests.TolerancePupilDoesNotFoldTheNominalOrDisturbedField",
+      "outcome": "Passed",
+      "duration": "00:00:00.0152106"
+    }
+  ]
+}

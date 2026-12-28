@@ -197,6 +197,7 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
             }
             var surfaceCount = Runtime.CurrentOptic.SurfaceGroup.Items.Count;
             var enabled = operands.Where(item => item.Enabled).ToArray();
+            messages.AddRange(ToleranceGlass.AbbeErrors(Runtime.CurrentOptic, enabled));
             var elementRanges = new HashSet<(int First, int Last)>();
             if (!joint && !enabled.Any(item => item.Kind != ToleranceOperandKind.Compensator))
             {
@@ -305,12 +306,6 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
                         messages.Add($"第 {operand.Index} 行会产生无效的玻璃折射率。");
                     }
 
-                    if (operand.Kind == ToleranceOperandKind.AbbeNumber
-                        && GlassAbbeNumber(surface) + operand.Minimum <= 0.1)
-                    {
-                        messages.Add($"第 {operand.Index} 行会产生无效的阿贝数。");
-                    }
-
                     if (operand.Kind == ToleranceOperandKind.AsphereCoefficient
                         && (operand.ParameterIndex <= 0
                             || operand.ParameterIndex > AsphereCoefficientCount(surface)))
@@ -356,17 +351,6 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
             }
             return new ToleranceValidationResultDto(messages.Count == 0, messages);
         }
-    }
-
-    private static double GlassAbbeNumber(OpticalSurface surface)
-    {
-        return surface.MaterialAfter switch
-        {
-            AbbeMaterial abbe => abbe.Vd,
-            CatalogGlassMaterial { ZemaxData: not null } catalog =>
-                catalog.ZemaxData.ReferenceAbbeNumber,
-            _ => 50
-        };
     }
 
     private static int AsphereCoefficientCount(OpticalSurface surface) => surface.Geometry switch
@@ -494,6 +478,10 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
         {
             throw new ArgumentOutOfRangeException(nameof(request), "公差标准差或良率限值无效。");
         }
+        if (request.PolynomialTerms is not (0 or 3 or 5))
+            throw new ArgumentException("灵敏度多项式拟合仅支持关闭、三项或五项。");
+        if (!joint && request.PolynomialTerms != 0 && request.Operands is not { Count: > 0 })
+            throw new ArgumentException("灵敏度多项式拟合需要显式公差范围。");
         if (!Enum.IsDefined(request.Criterion) || !Enum.IsDefined(request.Mode))
         {
             throw new ArgumentOutOfRangeException(nameof(request), "公差评价标准或运行模式无效。");
@@ -570,7 +558,7 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
                     linked.Token,
                     request.MaxDegreeOfParallelism,
                     request.Mode,
-                    request.InverseValue, request.MtfSettings, request.CompensationAlgorithm, request.AdditionalCompensators, request.StageObjectives, request.MeritTable);
+                    request.InverseValue, request.MtfSettings, request.CompensationAlgorithm, request.AdditionalCompensators, request.StageObjectives, request.MeritTable, request.PolynomialTerms);
                 linked.Token.ThrowIfCancellationRequested();
                 var trials = view.TrialRows.Select(row => new TolerancingTrialRowDto(
                     row.Trial, row.Merit, row.CompensatedMerit, row.Degradation, row.Fields, row.UncompensatedFields,
@@ -583,7 +571,7 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
                         row.NegativeMerit,
                         row.PositiveMerit,
                         row.WorstMerit, row.NegativeFields, row.PositiveFields, row.NegativeCompensators, row.PositiveCompensators,
-                        NegativeStages: row.NegativeStages, PositiveStages: row.PositiveStages)).ToArray(),
+                        NegativeStages: row.NegativeStages, PositiveStages: row.PositiveStages, Polynomial: row.Polynomial)).ToArray(),
                     trials,
                     view.Details,
                     view.Statistics is null

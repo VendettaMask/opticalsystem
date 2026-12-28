@@ -2,7 +2,6 @@ using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
-using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -13,7 +12,7 @@ using OpticalSystemDesign.App.Theming;
 
 namespace OpticalSystemDesign.App.Panels;
 
-internal sealed class FolderLocationsWindow : Window
+internal sealed class FolderLocationsPanel : UserControl
 {
     private readonly Func<IReadOnlyList<FolderLocation>> _collect;
     private readonly Func<string, Task<bool>> _open;
@@ -31,16 +30,12 @@ internal sealed class FolderLocationsWindow : Window
     private int _matchCount;
     private bool _closed;
 
-    internal FolderLocationsWindow(Func<IReadOnlyList<FolderLocation>> collect, Func<string, Task<bool>>? open = null)
+    internal FolderLocationsPanel(Window owner, Func<IReadOnlyList<FolderLocation>> collect, Func<string, Task<bool>>? open = null)
     {
         _collect = collect;
-        _open = open ?? (path => Launcher.LaunchDirectoryInfoAsync(new DirectoryInfo(path)));
-        Name = "folder-locations-window";
-        Width = 1000; Height = 760; MinWidth = 420; MinHeight = 320;
-        WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        ThemeChrome.ApplyDialogDecoration(this);
-        this.BindThemeResource(BackgroundProperty, ThemeResourceBindings.Workspace);
-        SettingsPanelChrome.ApplyInputStyles(this);
+        _open = open ?? (path => owner.Launcher.LaunchDirectoryInfoAsync(new DirectoryInfo(path)));
+        Name = "folder-locations-panel";
+        owner.Closed += (_, _) => _closed = true;
 
         var refresh = new Button { Name = "folders-refresh", Content = new LocalIconLabel("action-recalculate", "刷新") };
         refresh.Click += async (_, _) => await RefreshAsync();
@@ -53,42 +48,27 @@ internal sealed class FolderLocationsWindow : Window
             Children = { _search, refresh }
         };
         Grid.SetColumn(refresh, 1);
-        var close = new Button { Name = "folders-close", Content = "关闭", MinWidth = 86 };
-        close.Click += (_, _) => Close();
-        var footer = new Grid
-        {
-            ColumnDefinitions = new("*,Auto"),
-            ColumnSpacing = 10,
-            Margin = new Thickness(14, 9),
-            Children = { _message, close }
-        };
-        Grid.SetColumn(close, 1);
+        _message.Margin = new Thickness(14, 8);
         _scroll.Content = _rows;
         var body = new Border { Child = _scroll, BorderThickness = new Thickness(0, 1) };
         body.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Surface);
         body.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
-        var layout = new Grid { RowDefinitions = new("Auto,*,Auto"), Children = { toolbar, body, footer } };
+        var layout = new Grid { RowDefinitions = new("Auto,*,Auto"), Children = { toolbar, body, _message } };
         Grid.SetRow(body, 1);
-        Grid.SetRow(footer, 2);
+        Grid.SetRow(_message, 2);
         Content = layout;
         UiLocalization.BindLanguage(this, () =>
         {
-            Title = UiLocalization.Text("文件夹位置");
             _search.PlaceholderText = UiLocalization.Text("搜索文件夹名称或路径…");
             AutomationProperties.SetName(_search, _search.PlaceholderText);
             RenderRows();
         });
-        Activated += async (_, _) => await RefreshAsync();
-        Opened += async (_, _) => { if (_generation == 0) await RefreshAsync(); };
-        Closed += (_, _) => _closed = true;
-        KeyDown += (_, e) =>
-        {
-            if (e.Key == Key.Escape) { Close(); e.Handled = true; }
-            if (e.Key == Key.F && e.KeyModifiers == KeyModifiers.Control)
-            {
-                _search.Focus(); _search.SelectAll(); e.Handled = true;
-            }
-        };
+    }
+
+    internal void FocusSearch()
+    {
+        _search.Focus();
+        _search.SelectAll();
     }
 
     internal async Task RefreshAsync()
@@ -176,7 +156,7 @@ internal sealed class FolderLocationsWindow : Window
         {
             try
             {
-                if (Clipboard is not { } clipboard) { Status(UiLocalization.Text("无法复制路径。"), true); return; }
+                if (TopLevel.GetTopLevel(this)?.Clipboard is not { } clipboard) { Status(UiLocalization.Text("无法复制路径。"), true); return; }
                 await clipboard.SetTextAsync(item.DirectoryPath);
                 Status(UiLocalization.Format("已复制“{0}”的路径。", label));
             }

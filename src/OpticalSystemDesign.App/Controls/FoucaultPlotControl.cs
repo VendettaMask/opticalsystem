@@ -14,6 +14,7 @@ public sealed class FoucaultPlotControl : Control, IReadOnlyChartAutomationSourc
     public FoucaultPlotControl()
     {
         ScientificColorMaps.Track(this);
+        DisplayTypography.TrackAnalysisAxes(this);
         ClipToBounds = true;
         AutomationProperties.SetName(this, "刀口阴影图");
         AutomationProperties.SetHelpText(this, "只读图表；可在分析结果的数据页查看完整采样数据。");
@@ -62,14 +63,6 @@ public sealed class FoucaultPlotControl : Control, IReadOnlyChartAutomationSourc
             return;
         }
 
-        var availableWidth = Math.Max(120, Bounds.Width - DisplayTypography.Scale(185));
-        var availableHeight = Math.Max(120, Bounds.Height - DisplayTypography.Scale(105));
-        var side = Math.Min(availableWidth, availableHeight);
-        var plot = new Rect(
-            Math.Max(DisplayTypography.Scale(62), (Bounds.Width - side - DisplayTypography.Scale(100)) / 2),
-            DisplayTypography.Scale(34),
-            side,
-            side);
         var xs = Series.Points.Select(point => point.X).Distinct().Order().ToArray();
         var ys = Series.Points.Select(point => point.Y).Distinct().Order().ToArray();
         var stepX = xs.Length > 1 ? xs[1] - xs[0] : 2;
@@ -77,51 +70,50 @@ public sealed class FoucaultPlotControl : Control, IReadOnlyChartAutomationSourc
 
         var xMin = xs[0] - stepX / 2; var xMax = xs[^1] + stepX / 2;
         var yMin = ys[0] - stepY / 2; var yMax = ys[^1] + stepY / 2;
+        var ink = ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black);
+        var axes = new PlotAxisLabels(Series.XAxisLabel, Series.YAxisLabel, ink, ink);
+        for (var i = 0; i <= 2; i++)
+        {
+            axes.AddX(i / 2d, (xMin + (xMax - xMin) * i / 2).ToString("G4", CultureInfo.InvariantCulture));
+            axes.AddY(i / 2d, (yMin + (yMax - yMin) * i / 2).ToString("G4", CultureInfo.InvariantCulture));
+        }
+
+        var maximumIntensity = MaximumIntensity;
+        var quantity = string.IsNullOrWhiteSpace(Series.ValueLabel) ? "相对强度" : Series.ValueLabel;
+        var legend = new PlotColorScale(UiLocalization.Text(quantity) + (Logarithmic ? " (dB)" : ""), "",
+            Enumerable.Range(0, 11).Select(i => (i / 10d,
+                (Logarithmic ? -60 + 6 * i : maximumIntensity * i / 10).ToString("0.##", CultureInfo.InvariantCulture))), ink, ink);
+        var barWidth = DisplayTypography.Scale(38);
+        var rightMargin = legend.Margin(barWidth, Bounds.Width * .35);
+        var leftMargin = Math.Max(DisplayTypography.Scale(62), axes.LeftMargin);
+        var topMargin = Math.Max(DisplayTypography.Scale(34), axes.TickHeight / 2 + 3);
+        var offset = DisplayTypography.Scale(30);
+        var side = Math.Max(1, Math.Min(Bounds.Width - leftMargin - rightMargin,
+            Bounds.Height - topMargin - Math.Max(DisplayTypography.Scale(71), axes.BottomMargin(offset))));
+        axes.WrapTitles(side, side);
+        var plot = new Rect((Bounds.Width + leftMargin - rightMargin - side) / 2, topMargin, side, side);
         double MapX(double x) => plot.Left + (x - xMin) / (xMax - xMin) * plot.Width;
         double MapY(double y) => plot.Bottom - (y - yMin) / (yMax - yMin) * plot.Height;
 
-        var maximumIntensity = MaximumIntensity;
         foreach (var point in Series.Points)
         {
             var value = DisplayIntensityFraction(point.Value ?? 0, maximumIntensity);
-            var left = MapX(point.X - (stepX / 2));
-            var right = MapX(point.X + (stepX / 2));
+            var cellLeft = MapX(point.X - (stepX / 2));
+            var cellRight = MapX(point.X + (stepX / 2));
             var top = MapY(point.Y + (stepY / 2));
             var bottom = MapY(point.Y - (stepY / 2));
             context.DrawRectangle(
                 new SolidColorBrush(DisplayColor(value)),
                 null,
-                new Rect(left, top, Math.Max(1, right - left + 0.5), Math.Max(1, bottom - top + 0.5)));
+                new Rect(cellLeft, top, Math.Max(1, cellRight - cellLeft + 0.5), Math.Max(1, bottom - top + 0.5)));
         }
 
         var axisPen = new Pen(ThemeBrush(ThemeResourceBindings.PlotAxis, new SolidColorBrush(Color.FromRgb(45, 45, 45))), 0.9);
         context.DrawRectangle(null, axisPen, plot);
-        for (var index = 0; index <= 2; index++)
-        {
-            var xv = xMin + (xMax - xMin) * index / 2;
-            var yv = yMin + (yMax - yMin) * index / 2;
-            var x = MapX(xv);
-            var y = MapY(yv);
-            var xText = Text(xv.ToString("G4", CultureInfo.InvariantCulture), 10, ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
-            var yText = Text(yv.ToString("G4", CultureInfo.InvariantCulture), 10, ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
-            context.DrawText(xText, new Point(x - (xText.Width / 2), plot.Bottom + 5));
-            context.DrawText(yText, new Point(plot.Left - yText.Width - 7, y - (yText.Height / 2)));
-        }
-
-        var xLabel = Text(Series.XAxisLabel, 12, ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
-        xLabel.MaxTextWidth = Math.Max(1, plot.Width);
-        context.DrawText(xLabel, new Point(plot.Center.X - (xLabel.Width / 2), plot.Bottom + DisplayTypography.Scale(30)));
-        var yLabel = Text(Series.YAxisLabel, 12, ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
-        yLabel.MaxTextWidth = Math.Max(1, plot.Height);
-        var yCenter = new Point(plot.Left - DisplayTypography.Scale(48), plot.Center.Y);
-        using (context.PushTransform(Matrix.CreateRotation(-Math.PI / 2, yCenter)))
-        {
-            context.DrawText(yLabel, new Point(
-                yCenter.X - (yLabel.Width / 2),
-                yCenter.Y - (yLabel.Height / 2)));
-        }
-
-        DrawColorBar(context, new Rect(plot.Right + DisplayTypography.Scale(20), plot.Top + DisplayTypography.Scale(26), DisplayTypography.Scale(38), Math.Max(1, plot.Height - DisplayTypography.Scale(76))));
+        axes.Draw(context, plot, Bounds.Width, offset);
+        var bar = legend.Bar(new Rect(plot.Right, plot.Top, rightMargin, plot.Height), barWidth);
+        DrawColorBar(context, bar);
+        legend.Draw(context, bar, Bounds.Width);
     }
 
     private void DrawColorBar(DrawingContext context, Rect bar)
@@ -138,18 +130,6 @@ public sealed class FoucaultPlotControl : Control, IReadOnlyChartAutomationSourc
         }
 
         context.DrawRectangle(null, new Pen(ThemeBrush(ThemeResourceBindings.PlotAxis, Brushes.Black), 0.7), bar);
-        var quantityLabel = string.IsNullOrWhiteSpace(Series?.ValueLabel) ? "相对强度" : Series.ValueLabel;
-        var title = Text(Logarithmic ? quantityLabel + " (dB)" : quantityLabel, 10, ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
-        context.DrawText(title, new Point(bar.Left - 4, bar.Top - 24));
-        for (var index = 0; index <= 10; index++)
-        {
-            var fraction = index / 10.0;
-            var displayedValue = Logarithmic ? -60 + 60 * fraction : MaximumIntensity * fraction;
-            var label = Text(displayedValue.ToString("0.##", CultureInfo.InvariantCulture), 10, ThemeBrush(ThemeResourceBindings.PlotText, Brushes.Black));
-            context.DrawText(
-                label,
-                new Point(bar.Right + 5, bar.Bottom - (fraction * bar.Height) - (label.Height / 2)));
-        }
     }
 
     internal Color DisplayColor(double value)
@@ -161,16 +141,5 @@ public sealed class FoucaultPlotControl : Control, IReadOnlyChartAutomationSourc
         }
 
         return ScientificColorMaps.ColorFor(ScientificColorMaps.Current, value);
-    }
-
-    private static FormattedText Text(string value, double size, IBrush brush)
-    {
-        return new FormattedText(
-            value,
-            CultureInfo.CurrentCulture,
-            FlowDirection.LeftToRight,
-            DisplayTypography.Typeface(),
-            DisplayTypography.Scale(size),
-            brush);
     }
 }

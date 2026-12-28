@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using Avalonia.Controls;
 using Avalonia.Controls.Documents;
@@ -11,12 +12,14 @@ namespace OpticalSystemDesign.App.Services;
 public static class DisplayTypography
 {
     private static readonly ConditionalWeakTable<Control, LocalFontSizeState> LocalFontSizes = new();
+    private static readonly ConditionalWeakTable<Control, object> AxisControls = new();
     private static string _fontFamily = string.Empty;
     private static string _fontShape = "Regular";
     private static double _fontSize = AppSettings.DefaultFontSize;
     private static ThemeDefinition _appliedTheme = ThemeRegistry.FromSettings(AppSettings.DefaultTheme);
 
     public static double FontSize => _fontSize;
+    public static double AnalysisAxisFontSize { get; private set; } = AppSettings.DefaultAnalysisAxisFontSize;
     public static double SplashTitle => Scale(29);
     public static double GuideTitle => Scale(30);
     public static double GuideLead => Scale(15);
@@ -40,9 +43,31 @@ public static class DisplayTypography
         _fontFamily = settings.FontFamily;
         _fontShape = settings.FontShape;
         _fontSize = settings.FontSize;
+        if (AnalysisAxisFontSize != settings.AnalysisAxisFontSize)
+        {
+            AnalysisAxisFontSize = settings.AnalysisAxisFontSize;
+            // Repaint the same controls, including floating and temporarily hidden results.
+            foreach (var (control, _) in AxisControls)
+                if (control.CheckAccess()) ApplyAxisSize(control);
+        }
         if (global::Avalonia.Application.Current is { } application)
             PublishFontResources(application);
     }
+
+    internal static void TrackAnalysisAxes(Control control)
+    {
+        AxisControls.GetOrCreateValue(control);
+        if (control is TextBlock label) label.FontSize = AnalysisAxisFontSize;
+    }
+
+    private static void ApplyAxisSize(Control control)
+    {
+        if (control is TextBlock label) label.FontSize = AnalysisAxisFontSize;
+        else control.InvalidateVisual();
+    }
+
+    internal static FormattedText AxisText(string text, IBrush brush) =>
+        new(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Typeface(), AnalysisAxisFontSize, brush);
 
     public static void Apply(TemplatedControl control)
     {
@@ -90,7 +115,7 @@ public static class DisplayTypography
 
     private static void RescaleLocalFontSize(Control control, double previousFontSize)
     {
-        if (!control.IsSet(TextElement.FontSizeProperty))
+        if (!control.IsSet(TextElement.FontSizeProperty) || control is TextBlock && AxisControls.TryGetValue(control, out _))
         {
             return;
         }

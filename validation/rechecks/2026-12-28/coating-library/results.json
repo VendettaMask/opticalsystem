@@ -1,0 +1,716 @@
+{
+  "date": "2026-12-28",
+  "scope": "Coating library, active prescription and non-sequential coatings, polarized spectral data, import, export and UI regression checks",
+  "baseRevision": "09c89efd28f8f0907ee45ef95570153cf939285d",
+  "workingTree": true,
+  "configuration": "Release, Windows, net10.0, Avalonia headless, Skia",
+  "finished": "2026-12-28T15:18:49.5640277+08:00",
+  "testFilter": "(AcceptanceScope!=RetiredReference)&(FullyQualifiedName~CoatingLibrary|FullyQualifiedName~SurfaceCoatingAnalysisTests|FullyQualifiedName~SurfaceCoatingPhaseTests|FullyQualifiedName~CoatingCommandBarTests|FullyQualifiedName~CoatingLayerEditorTests|FullyQualifiedName~CoatingLayerConstraintTests|FullyQualifiedName~NonSequentialIdealCoatingImportTests|FullyQualifiedName~CoherentCoatingTransportTests|FullyQualifiedName~FolderLocationsTests|FullyQualifiedName~CompleteGuidesIncludeTheRegisteredDesktopCommands)",
+  "verifiedIsolatedReleaseAndTestSha256": {
+    "OpticalSystemDesign.App.dll": "9F50F23146E537D99D1EE523DA77E9828E4E91A34A94EB370A84F1A8DE06FB96",
+    "OpticalSystemDesign.Application.dll": "3AE73ADC5B807DFEFEF45AD847366ED1EFF1D081D00113DD354B577CEAA8C538",
+    "OpticalSystemDesign.Core.dll": "DC9BA9A54FDAC0A61F6CF5FF30248F386EC24501E877C18D3BD2DA722D95D1A2",
+    "OpticalSystemDesign.CoatingDesign.Engine.dll": "DA1E973F5C7124F864CC7F087CCAF4977B9FBDFF8039762EA5E86F7EA4773616",
+    "OpticalSystemDesign.Modules.dll": "756236BE228FF025FA06F5C762F5449B38DEB296AE7CDDA32FC3228E858E6ECC"
+  },
+  "defaultRelease": "The running app locked the default Release output. The five recorded default assemblies matched the earlier 130-test build before the final guide and table selection edits.",
+  "earlierDefaultReleaseSha256": {
+    "OpticalSystemDesign.App.dll": "273EB55E7F90C2BDA8C5AD921DED2F18BF1FAAEABA0A09506AA5818F1CD78419",
+    "OpticalSystemDesign.Core.dll": "DC9BA9A54FDAC0A61F6CF5FF30248F386EC24501E877C18D3BD2DA722D95D1A2",
+    "OpticalSystemDesign.Application.dll": "3AE73ADC5B807DFEFEF45AD847366ED1EFF1D081D00113DD354B577CEAA8C538",
+    "OpticalSystemDesign.Modules.dll": "756236BE228FF025FA06F5C762F5449B38DEB296AE7CDDA32FC3228E858E6ECC",
+    "OpticalSystemDesign.CoatingDesign.Engine.dll": "DA1E973F5C7124F864CC7F087CCAF4977B9FBDFF8039762EA5E86F7EA4773616"
+  },
+  "total": 136,
+  "passed": 136,
+  "failed": 0,
+  "skipped": 0,
+  "screenshots": [
+    "NonSequential-workspace.png",
+    "Sequential-workspace.png",
+    "Light-data.png",
+    "Dark-table-source.png"
+  ],
+  "tests": [
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingCommandBarTests.SingleThemeCommandBarKeepsMenuActionsAndBusyCancellation(theme: \"Dark\", language: \"en-US\", width: 1200, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:04.9138951"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingCommandBarTests.SingleThemeCommandBarKeepsMenuActionsAndBusyCancellation(theme: \"Isekai\", language: \"en-US\", width: 1200, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:07.1716446"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingCommandBarTests.SingleThemeCommandBarKeepsMenuActionsAndBusyCancellation(theme: \"Light\", language: \"ja-JP\", width: 820, fontSize: 18)",
+      "outcome": "Passed",
+      "duration": "00:00:06.2277089"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingCommandBarTests.SingleThemeCommandBarKeepsMenuActionsAndBusyCancellation(theme: \"Light\", language: \"zh-CN\", width: 1200, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:05.9650884"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingCommandBarTests.SingleThemeCommandBarKeepsMenuActionsAndBusyCancellation(theme: \"Lumen\", language: \"ja-JP\", width: 1200, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:06.4499776"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingCommandBarTests.SingleThemeCommandBarKeepsMenuActionsAndBusyCancellation(theme: \"Pixel\", language: \"zh-CN\", width: 1200, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:04.6252297"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.ApplicationEditingPreservesBaseMaterialsThroughReorderingSaveUndoAndStaleRejection",
+      "outcome": "Passed",
+      "duration": "00:00:00.4407139"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.DispersionOffsetsAndThicknessMultiplierMatchIndependentNormalIncidenceAiry(wavelength: 450)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006700"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.DispersionOffsetsAndThicknessMultiplierMatchIndependentNormalIncidenceAiry(wavelength: 550)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001502"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.DispersionOffsetsAndThicknessMultiplierMatchIndependentNormalIncidenceAiry(wavelength: 650)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003540"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.ImmutableReplacementSeparatesSurfacesAndSnapshotsAndInvalidatesTracing",
+      "outcome": "Passed",
+      "duration": "00:00:00.0011753"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.IndividualLayerValuesAndBoundariesUseTheStoredAdjustment(code: \"CEGT\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000465"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.IndividualLayerValuesAndBoundariesUseTheStoredAdjustment(code: \"CELT\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000466"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.IndividualLayerValuesAndBoundariesUseTheStoredAdjustment(code: \"CEVA\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000619"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.IndividualLayerValuesAndBoundariesUseTheStoredAdjustment(code: \"CIGT\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000489"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.IndividualLayerValuesAndBoundariesUseTheStoredAdjustment(code: \"CILT\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000480"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.IndividualLayerValuesAndBoundariesUseTheStoredAdjustment(code: \"CIVA\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002649"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.IndividualLayerValuesAndBoundariesUseTheStoredAdjustment(code: \"CMGT\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000528"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.IndividualLayerValuesAndBoundariesUseTheStoredAdjustment(code: \"CMLT\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000553"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.IndividualLayerValuesAndBoundariesUseTheStoredAdjustment(code: \"CMVA\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0026759"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.InvalidAdjustmentsCannotEnterThePhysicalCalculation(problem: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002549"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.InvalidAdjustmentsCannotEnterThePhysicalCalculation(problem: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006932"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.InvalidAdjustmentsCannotEnterThePhysicalCalculation(problem: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000435"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.InvalidAdjustmentsCannotEnterThePhysicalCalculation(problem: 3)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000686"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.InvalidAdjustmentsCannotEnterThePhysicalCalculation(problem: 4)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0016937"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.InvalidAdjustmentsCannotEnterThePhysicalCalculation(problem: 5)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000547"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.MalformedLayerSnapshotsFailAndOldSnapshotsRetainUnperturbedDefaults(key: \"extinctionVariable_0\", invalid: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003530"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.MalformedLayerSnapshotsFailAndOldSnapshotsRetainUnperturbedDefaults(key: \"indexOffset_0\", invalid: NaN)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003198"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.MalformedLayerSnapshotsFailAndOldSnapshotsRetainUnperturbedDefaults(key: \"indexVariable_0\", invalid: -0.5)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0059664"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.MalformedLayerSnapshotsFailAndOldSnapshotsRetainUnperturbedDefaults(key: \"multiplier_0\", invalid: 11)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0007648"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.NativeRowsStayDisabledUntilCoatingMappingIsVerified(code: \"CEGT\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006625"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.NativeRowsStayDisabledUntilCoatingMappingIsVerified(code: \"CELT\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006382"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.NativeRowsStayDisabledUntilCoatingMappingIsVerified(code: \"CEVA\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006636"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.NativeRowsStayDisabledUntilCoatingMappingIsVerified(code: \"CIGT\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006602"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.NativeRowsStayDisabledUntilCoatingMappingIsVerified(code: \"CILT\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0009170"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.NativeRowsStayDisabledUntilCoatingMappingIsVerified(code: \"CIVA\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0013158"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.NativeRowsStayDisabledUntilCoatingMappingIsVerified(code: \"CMGT\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0015383"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.NativeRowsStayDisabledUntilCoatingMappingIsVerified(code: \"CMLT\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0019426"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.NativeRowsStayDisabledUntilCoatingMappingIsVerified(code: \"CMVA\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0007200"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.ProductionDlsOptimizesEachMarkedLayerVariable(code: \"CEVA\", kind: ExtinctionOffset, target: 0.10000000000000001)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0032666"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.ProductionDlsOptimizesEachMarkedLayerVariable(code: \"CIVA\", kind: IndexOffset, target: 0.29999999999999999)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0034701"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.ProductionDlsOptimizesEachMarkedLayerVariable(code: \"CMVA\", kind: Multiplier, target: 1.6000000000000001)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0033965"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.ProductionDlsUsesCoatingVariablesToOptimizeActualCodaTransmission",
+      "outcome": "Passed",
+      "duration": "00:00:00.0624362"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.RemoveAllVariablesAlsoClearsCoatingFlagsIncludingImageSurfaceAndCanUndo",
+      "outcome": "Passed",
+      "duration": "00:00:00.1770482"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.UnmappedPhysicalCoatingDataCannotBeSilentlyExportedAsAName(extension: \".len\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002038"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.UnmappedPhysicalCoatingDataCannotBeSilentlyExportedAsAName(extension: \".seq\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0011923"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.UnmappedPhysicalCoatingDataCannotBeSilentlyExportedAsAName(extension: \".txt\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0031140"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.UnmappedPhysicalCoatingDataCannotBeSilentlyExportedAsAName(extension: \".zmx\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0092090"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.ValueOperandsDoNotInventAnAllLayerAverage(code: \"CEVA\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0005555"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.ValueOperandsDoNotInventAnAllLayerAverage(code: \"CIVA\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003858"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.ValueOperandsDoNotInventAnAllLayerAverage(code: \"CMVA\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002184"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.WildcardBoundsUseTheWorstLayerAndRejectMissingSpecifiedLayers(code: \"CEGT\", expected: -0.01)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003785"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.WildcardBoundsUseTheWorstLayerAndRejectMissingSpecifiedLayers(code: \"CELT\", expected: 0.10000000000000001)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000858"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.WildcardBoundsUseTheWorstLayerAndRejectMissingSpecifiedLayers(code: \"CIGT\", expected: -0.10000000000000001)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000747"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.WildcardBoundsUseTheWorstLayerAndRejectMissingSpecifiedLayers(code: \"CILT\", expected: 0.29999999999999999)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0117733"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.WildcardBoundsUseTheWorstLayerAndRejectMissingSpecifiedLayers(code: \"CMGT\", expected: 0.69999999999999996)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001085"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.WildcardBoundsUseTheWorstLayerAndRejectMissingSpecifiedLayers(code: \"CMLT\", expected: 1.8)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0159261"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerConstraintTests.WildcardNeverSilentlyOmitsAnUnsupportedCoatingAndCancellationPropagates",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006742"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerEditorTests.PhysicalLayerEditorKeepsInvalidDraftVisibleAndCommitsOneUndoableChange(theme: \"Dark\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.7901954"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLayerEditorTests.PhysicalLayerEditorKeepsInvalidDraftVisibleAndCommitsOneUndoableChange(theme: \"Light\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.1202926"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLibraryPanelTests.BrowserResamplesAndInvalidatesStaleData(theme: \"Dark\", width: 760)",
+      "outcome": "Passed",
+      "duration": "00:00:02.8773150"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLibraryPanelTests.BrowserResamplesAndInvalidatesStaleData(theme: \"Isekai\", width: 1250)",
+      "outcome": "Passed",
+      "duration": "00:00:03.1622545"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLibraryPanelTests.BrowserResamplesAndInvalidatesStaleData(theme: \"Light\", width: 1210)",
+      "outcome": "Passed",
+      "duration": "00:00:02.9177951"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLibraryPanelTests.BrowserResamplesAndInvalidatesStaleData(theme: \"Lumen\", width: 890)",
+      "outcome": "Passed",
+      "duration": "00:00:03.7125801"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLibraryPanelTests.BrowserResamplesAndInvalidatesStaleData(theme: \"Pixel\", width: 1050)",
+      "outcome": "Passed",
+      "duration": "00:00:01.3130261"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLibraryPanelTests.DatabaseRibbonOpensOneLibraryPerWorkspace(mode: NonSequential)",
+      "outcome": "Passed",
+      "duration": "00:00:03.8930094"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLibraryPanelTests.DatabaseRibbonOpensOneLibraryPerWorkspace(mode: Sequential)",
+      "outcome": "Passed",
+      "duration": "00:00:06.2907538"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLibraryTests.ActiveSurfaceReferencesAndNscDiscreteFacesAreReadWithoutModifyingTheProject",
+      "outcome": "Passed",
+      "duration": "00:00:00.0768233"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLibraryTests.EveryPortableAndLaboratoryCoatingMatchesTheSurfaceReader",
+      "outcome": "Passed",
+      "duration": "00:00:00.4348042"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLibraryTests.ImportedTablesRespectAngleRangeAndNamedProjectPrecedence",
+      "outcome": "Passed",
+      "duration": "00:00:00.0314860"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLibraryTests.NscStandardLensUsesTheCoatedFaceAndRealOpticalThickness",
+      "outcome": "Passed",
+      "duration": "00:00:00.0334739"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLibraryTests.OpaqueAndInvalidSimpleModelsNeverImplySpuriousTransmissionOrAbsorption",
+      "outcome": "Passed",
+      "duration": "00:00:00.0552075"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoatingLibraryTests.SequentialCoatingSnapshotPreservesLayerEditsAndPolarization",
+      "outcome": "Passed",
+      "duration": "00:00:00.1094400"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.AbsorbingFilmTransportsItsComplexJonesResponseThroughTheNextInterface",
+      "outcome": "Passed",
+      "duration": "00:00:00.0005164"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.AbsorbingSingleFilmMatchesIndependentAiryAmplitudes(polarization: P, angle: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000206"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.AbsorbingSingleFilmMatchesIndependentAiryAmplitudes(polarization: P, angle: 45)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0012214"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.AbsorbingSingleFilmMatchesIndependentAiryAmplitudes(polarization: S, angle: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002913"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.AbsorbingSingleFilmMatchesIndependentAiryAmplitudes(polarization: S, angle: 45)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000166"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.AbsorbingSubstrateKeepsReflectionButDoesNotInventTransverseTransmission",
+      "outcome": "Passed",
+      "duration": "00:00:00.0007825"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.CoatedPlateUsesIncidentAngleAndDoesNotMultiplyScalarLossTwice(degrees: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002130"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.CoatedPlateUsesIncidentAngleAndDoesNotMultiplyScalarLossTwice(degrees: 40)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0195381"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.CoatedPlateUsesIncidentAngleAndDoesNotMultiplyScalarLossTwice(degrees: 60)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0005141"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.EmptyStackAgreesWithPowerFresnelIncludingSignsAndTir(n1: 1, n2: 1.5, degrees: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0125685"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.EmptyStackAgreesWithPowerFresnelIncludingSignsAndTir(n1: 1, n2: 1.5, degrees: 40)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000208"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.EmptyStackAgreesWithPowerFresnelIncludingSignsAndTir(n1: 1, n2: 1.5, degrees: 56.309932474020215)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000198"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.EmptyStackAgreesWithPowerFresnelIncludingSignsAndTir(n1: 1.5, n2: 1, degrees: 30)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003700"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.EmptyStackAgreesWithPowerFresnelIncludingSignsAndTir(n1: 1.5, n2: 1, degrees: 60)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000267"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.ImagePlaneCoatingIsExcludedFromIncidentIrradiance",
+      "outcome": "Passed",
+      "duration": "00:00:00.0021911"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.IncompletePhysicalCoatingPayloadIsRejectedRatherThanDefaulted(mutation: \"count\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001052"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.IncompletePhysicalCoatingPayloadIsRejectedRatherThanDefaulted(mutation: \"index\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0039390"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.IncompletePhysicalCoatingPayloadIsRejectedRatherThanDefaulted(mutation: \"material\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003608"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.IncompletePhysicalCoatingPayloadIsRejectedRatherThanDefaulted(mutation: \"negative\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0012572"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.IncompletePhysicalCoatingPayloadIsRejectedRatherThanDefaulted(mutation: \"thickness\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001331"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.LegacyElectricFieldPupilDoesNotSilentlyReplacePhysicalStackWithBareFresnel",
+      "outcome": "Passed",
+      "duration": "00:00:00.0025803"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.MatchedFilmRetainsItsPropagationPhase(polarization: P)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002042"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.MatchedFilmRetainsItsPropagationPhase(polarization: S)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002776"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.NativeDocumentRoundTripPreservesLayerPhysicsAndPower(project: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0274462"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.NativeDocumentRoundTripPreservesLayerPhysicsAndPower(project: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0085240"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.QuarterWaveAntireflectionRetainsQuarterCycleTransmissionPhase",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003675"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.ReflectionFromAbsorbingSubstrateUsesPhysicalCoatingInsteadOfIdealMirrorPower",
+      "outcome": "Passed",
+      "duration": "00:00:00.0004433"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.SharedIlluminationUsesThePersistedPhysicalCoatingModel",
+      "outcome": "Passed",
+      "duration": "00:00:00.5244624"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CoherentCoatingTransportTests.ThickAbsorberKeepsFiniteLogTransmissionAndPhaseAfterAmplitudeUnderflow",
+      "outcome": "Passed",
+      "duration": "00:00:00.0035179"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FolderLocationsTests.BothRibbonsOpenOneReadOnlyWindow(theme: \"Dark\", language: \"en-US\", mode: Sequential)",
+      "outcome": "Passed",
+      "duration": "00:00:02.5304487"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FolderLocationsTests.BothRibbonsOpenOneReadOnlyWindow(theme: \"Light\", language: \"zh-CN\", mode: NonSequential)",
+      "outcome": "Passed",
+      "duration": "00:00:03.7582382"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FolderLocationsTests.BothRibbonsOpenOneReadOnlyWindow(theme: \"Pixel\", language: \"ja-JP\", mode: NonSequential)",
+      "outcome": "Passed",
+      "duration": "00:00:01.4895074"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FolderLocationsTests.CanFilterCopyAndOpenAndRefreshWithoutWritingDirectories",
+      "outcome": "Passed",
+      "duration": "00:00:00.3152931"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FolderLocationsTests.LocationsFollowActiveServicesAndDoNotCreateAbsentFolders",
+      "outcome": "Passed",
+      "duration": "00:00:00.0155542"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.DisabledSurfaceScatteringAloneStillRequiresVersion37",
+      "outcome": "Passed",
+      "duration": "00:00:00.0108378"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.DisablingSurfaceScatteringPreservesTheModelAndUsesSpecularReflection",
+      "outcome": "Passed",
+      "duration": "00:00:00.0462625"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.DuplicateWavelengthBudgetPreservesRowsAndUsesTheDetectorsPhysicalBins",
+      "outcome": "Passed",
+      "duration": "00:00:00.0007852"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.ExplicitFaceTransmissionOverridesBareFresnelAndPersistsWithoutTheSourceResource(transmission: 0.20000000000000001, polarized: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0229824"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.ExplicitFaceTransmissionOverridesBareFresnelAndPersistsWithoutTheSourceResource(transmission: 0.5, polarized: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0157474"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.ExplicitFaceTransmissionOverridesBareFresnelAndPersistsWithoutTheSourceResource(transmission: 0.80000000000000004, polarized: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0218142"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.OriginalInterferometersOpenTraceEditAndReopenThroughTheWorkspace(relative: \"Coherence Interference and Diffraction/Interferenc\"···)",
+      "outcome": "Passed",
+      "duration": "00:00:01.0886058"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.OriginalInterferometersOpenTraceEditAndReopenThroughTheWorkspace(relative: \"Ray splitting/Twyman-Green.ZMX\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.3755337"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.SavedSourceRayCountsCompleteInSharedCore(relative: \"Coherence Interference and Diffraction/Interferenc\"···)",
+      "outcome": "Passed",
+      "duration": "00:00:07.8092237"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NonSequentialIdealCoatingImportTests.SavedSourceRayCountsCompleteInSharedCore(relative: \"Ray splitting/Twyman-Green.ZMX\")",
+      "outcome": "Passed",
+      "duration": "00:01:29.5227560"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceCoatingAnalysisTests.ChangingTheDesignFileUsesItsSavedMaterialsAndPolarizedLabResponse",
+      "outcome": "Passed",
+      "duration": "00:00:00.0338197"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceCoatingAnalysisTests.FresnelPowerAndBrewsterAngleUseTheSelectedInterface",
+      "outcome": "Passed",
+      "duration": "00:00:00.0184969"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceCoatingAnalysisTests.UnresolvedCoatingSurvivesNativeRoundTripUntilReplaced",
+      "outcome": "Passed",
+      "duration": "00:00:00.0207415"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.AbsorbingFilmMatchesIndependentAiryFieldAndDoesNotChangeTransportOrPower(pol: P)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0071346"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.AbsorbingFilmMatchesIndependentAiryFieldAndDoesNotChangeTransportOrPower(pol: S)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0004530"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.BrewsterZeroIsUndefinedAndDoesNotConnectAcrossTheGap",
+      "outcome": "Passed",
+      "duration": "00:00:00.0027120"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 0.20000000000000001, extinction: 4, angle: 40)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000648"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 0.69999999999999996, extinction: 7, angle: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000551"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 0.69999999999999996, extinction: 7, angle: 35)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000572"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 0.69999999999999996, extinction: 7, angle: 75)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0005188"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 0.69999999999999996, extinction: 7, angle: 89)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000576"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 1.5, extinction: 0, angle: 20)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000569"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.ReflectionUsesTangentialElectricFieldAndPositiveTimeConvention(index: 1.5, extinction: 0, angle: 75)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0473907"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.SavedMirrorDesignUsesBothPhysicalPolarizationsAcrossTheFullAngleSweep",
+      "outcome": "Passed",
+      "duration": "00:00:00.2218619"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.TransmissionUsesTheActualFilmThicknessAngleAndWavelength(angle: 0, wavelength: 450)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0005033"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.TransmissionUsesTheActualFilmThicknessAngleAndWavelength(angle: 32, wavelength: 550)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000663"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.TransmissionUsesTheActualFilmThicknessAngleAndWavelength(angle: 60, wavelength: 700)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0007266"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SurfaceCoatingPhaseTests.WrappedTransmissionHasGapsInsteadOfVerticalLinesAndZeroReflectionHasNoPhase",
+      "outcome": "Passed",
+      "duration": "00:00:00.0061739"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuideMathematicsTests.CompleteGuidesIncludeTheRegisteredDesktopCommands",
+      "outcome": "Passed",
+      "duration": "00:00:01.7930914"
+    }
+  ]
+}

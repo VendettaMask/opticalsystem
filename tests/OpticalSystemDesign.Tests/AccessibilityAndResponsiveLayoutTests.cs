@@ -362,8 +362,11 @@ public sealed class AccessibilityAndResponsiveLayoutTests
             Assert.True(window.CanResize);
             Assert.True(window.MinHeight <= 320);
             var chrome = Assert.IsType<OpticalSystemDesign.App.Theming.ThemeChromeLayer>(window.Content);
-            var scroll = Assert.IsType<ScrollViewer>(chrome.Children[0]);
-            Assert.NotNull(scroll.Content);
+            var layout = Assert.IsType<Grid>(chrome.Children[0]);
+            var body = layout.Children.OfType<Grid>().Single();
+            var pages = Assert.Single(body.Children.OfType<Grid>(), g => g.Name == "OptionsPages");
+            Assert.Equal(6, pages.Children.OfType<ScrollViewer>().Count());
+            Assert.Contains(body.Children.OfType<Border>(), border => Grid.GetRow(border) == 3);
             window.Close();
         }, CancellationToken.None);
     }

@@ -65,7 +65,7 @@ public sealed class SurfaceCoatingAnalysis(Optic optic, string key, SurfaceCoati
         }
     }
 
-    private static SurfaceCoatingResponse FromSurface(OpticalSurface surface)
+    public static SurfaceCoatingResponse FromSurface(OpticalSurface surface)
     {
         if (surface.ReferencedCoating is { } reference)
             throw new NotSupportedException($"表面引用膜系 {reference}。请在设置中选择对应的镀膜实验室设计文件。");

@@ -35,12 +35,12 @@ public sealed class DisplaySettingsBindingTests
                 Render(main);
                 Ribbon().SelectedIndex = 1;
                 Render(main);
-                SelectLanguage(UiLocalization.English);
+                await SelectLanguage(UiLocalization.English);
                 await Apply("Dark", 13);
-                SelectLanguage(UiLocalization.Japanese);
+                await SelectLanguage(UiLocalization.Japanese);
                 await Apply("Isekai", 18);
                 await Apply("Pixel", 18);
-                SelectLanguage(UiLocalization.Chinese);
+                await SelectLanguage(UiLocalization.Chinese);
                 await Apply("Lumen", 15);
                 await Apply("System", 13);
                 await Apply("Light", 9);
@@ -54,17 +54,16 @@ public sealed class DisplaySettingsBindingTests
             Button Command(string id) => Ribbon().GetVisualDescendants().OfType<Button>()
                 .Single(b => AutomationProperties.GetAutomationId(b) == "ribbon-" + id);
 
-            void SelectLanguage(string code)
+            async Task SelectLanguage(string code)
             {
-                var button = Assert.IsType<DropDownButton>(Command("language"));
-                Assert.True(button.IsEffectivelyEnabled);
-                var menu = Assert.IsType<MenuFlyout>(button.Flyout);
-                menu.ShowAt(button);
+                Command("display-settings").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Render(main);
-                var item = menu.Items.OfType<MenuItem>()
-                    .Single(i => AutomationProperties.GetAutomationId(i) == "language-" + code);
-                item.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
-                menu.Hide();
+                var dialog = Assert.Single(main.OwnedWindows.OfType<DisplaySettingsWindow>());
+                var language = Field<ComboBox>(dialog, "_language");
+                Assert.True(language.IsEffectivelyEnabled);
+                language.SelectedIndex = UiLocalization.SupportedLanguages.Select(l => l.Code).ToList().IndexOf(code);
+                Field<Button>(dialog, "_save").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                await Task.Yield();
                 Render(main);
                 Assert.Equal(code, UiLocalization.CurrentLanguage);
                 Assert.Equal(code, settings.Language);
@@ -91,7 +90,7 @@ public sealed class DisplaySettingsBindingTests
                 Assert.Equal(size, DisplayTypography.FontSize);
                 Assert.Equal(preferred, AppSettings.Load().Language);
                 Assert.Equal(theme == "Isekai" ? UiLocalization.English : preferred, UiLocalization.CurrentLanguage);
-                Assert.Equal(theme != "Isekai", Command("language").IsEffectivelyEnabled);
+                Assert.Equal(theme != "Isekai", Field<ComboBox>(dialog, "_language").IsEnabled);
             }
         }
         finally

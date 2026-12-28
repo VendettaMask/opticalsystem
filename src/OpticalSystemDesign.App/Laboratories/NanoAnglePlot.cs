@@ -10,6 +10,8 @@ namespace OpticalSystemDesign.App.Laboratories;
 // the same XY axes. Split disks show acceptance, not a power density.
 internal sealed class NanoAnglePlot : NanoDrawing
 {
+    internal NanoAnglePlot() => DisplayTypography.TrackAnalysisAxes(this);
+
     private IReadOnlyList<NanoDiffractionOrder> _orders = [];
     private int _selected = -1;
     private NanoScene _scene = NanoScene.Example;
@@ -32,7 +34,8 @@ internal sealed class NanoAnglePlot : NanoDrawing
         base.Render(dc);
         dc.DrawRectangle(Background, null, new Rect(Bounds.Size));
         var center = new Point(Bounds.Width / 2, Bounds.Height / 2);
-        double radius = Math.Min(center.X - 24, center.Y - 16);
+        var size = DisplayTypography.AnalysisAxisFontSize;
+        double radius = Math.Min(center.X - 2 * size, center.Y - size * 1.5);
         if (radius < 28 || _orders.Count == 0) return;
         var grid = new Pen(ThemeBrush(ThemeResourceBindings.PlotGrid), 1);
         var axis = new Pen(ThemeBrush(ThemeResourceBindings.PlotAxis), 1);
@@ -47,9 +50,9 @@ internal sealed class NanoAnglePlot : NanoDrawing
             dc.DrawEllipse(null, j == 3 ? axis : grid, center, j * radius / 3, j * radius / 3);
         dc.DrawLine(grid, center - new Point(radius, 0), center + new Point(radius, 0));
         dc.DrawLine(grid, center - new Point(0, radius), center + new Point(0, radius));
-        Write(dc, "+X", center.X + radius + 3, center.Y, 11);
-        Write(dc, "+Y", center.X, center.Y - radius - 8, 11, .5);
-        Write(dc, "90°", center.X + .75 * radius, center.Y + .85 * radius, 10);
+        WriteAxis(dc, "+X", center.X + radius + 3, center.Y);
+        WriteAxis(dc, "+Y", center.X, center.Y - radius - size * .75, .5);
+        WriteAxis(dc, "90°", center.X + .75 * radius, center.Y + .85 * radius);
         Write(dc, "T", 6, 10, 12, brush: blue, bold: true);
         Write(dc, "R", 22, 10, 12, brush: orange, bold: true);
         void Cone(NanoDetector detector, IBrush ink)

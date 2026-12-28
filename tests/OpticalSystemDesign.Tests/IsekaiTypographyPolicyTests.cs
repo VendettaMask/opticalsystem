@@ -103,6 +103,7 @@ public sealed class IsekaiTypographyPolicyTests
             var settings = new AppSettings { Theme = "Isekai", FontFamily = "Unavailable user font" };
             ThemeApplicationService.Apply(Avalonia.Application.Current!, "Isekai");
             var window = new DisplaySettingsWindow(settings);
+            window.SelectPage(OptionsPage.Font);
             try
             {
                 window.Show(); Tick(window);
@@ -179,20 +180,20 @@ public sealed class IsekaiTypographyPolicyTests
                 var ribbon = window.GetVisualDescendants().OfType<TabControl>().Single(c => c.Classes.Contains("ribbon-tabs"));
                 ribbon.SelectedItem = ribbon.Items.Cast<TabItem>().Single(t => AutomationProperties.GetName(t) == UiLocalization.Text("设置"));
                 Tick(window);
-                var language = Field<DropDownButton>(window, "_languageMenuButton");
+                var optionsButton = ribbon.GetVisualDescendants().OfType<Button>()
+                    .Single(b => AutomationProperties.GetAutomationId(b) == "ribbon-display-settings");
+                Assert.True(optionsButton.IsEffectivelyEnabled);
+                optionsButton.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+                Tick(window);
+                var options = Assert.Single(window.OwnedWindows.OfType<DisplaySettingsWindow>());
+                var language = Field<ComboBox>(options, "_language");
+                Tick(options);
                 Assert.False(language.IsEnabled);
                 Assert.Contains(ThemeRegistry.LockedSettingClass, language.Classes);
-                AssertNeutral(language.GetVisualDescendants().OfType<ContentPresenter>().Single(p => p.Name == "PART_ContentPresenter").Background);
-                AssertNeutral(language.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Text == "Language").Foreground);
-                AssertNeutral(Assert.IsType<Grid>(language.Content).Children.OfType<Polygon>().Single().Fill);
-                var languageIcon = Assert.IsType<Grid>(language.Content).Children.OfType<LocalIcon>().Single();
-                Assert.NotNull(languageIcon.DisabledColor);
-                Assert.Equal(languageIcon.DisabledColor.Value.R, languageIcon.DisabledColor.Value.G);
-                Assert.Equal(languageIcon.DisabledColor.Value.G, languageIcon.DisabledColor.Value.B);
-                var choices = Assert.IsType<MenuFlyout>(language.Flyout).Items.OfType<MenuItem>().ToArray();
-                Assert.All(choices, item => Assert.False(item.IsEnabled));
-                Assert.Equal("language-en-US", AutomationProperties.GetAutomationId(Assert.Single(choices, i => i.IsChecked)));
-                typeof(MainWindow).GetMethod("ChangeLanguage", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(window, [UiLocalization.Chinese]);
+                AssertNeutral(language.GetVisualDescendants().OfType<Border>().Single(b => b.Name == "Background").Background);
+                Assert.Equal(UiLocalization.English, UiLocalization.SupportedLanguages[language.SelectedIndex].Code);
+                Assert.NotNull(AutomationProperties.GetHelpText(language));
+                options.Close(false); Tick(window);
                 Assert.Equal(UiLocalization.English, UiLocalization.CurrentLanguage);
                 Assert.Equal(preferredLanguage, settings.Language);
                 Assert.Equal("Arial", settings.FontFamily);
@@ -217,12 +218,16 @@ public sealed class IsekaiTypographyPolicyTests
                 settings.Theme = "Light";
                 typeof(MainWindow).GetMethod("ApplyTheme", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(window, [false]);
                 DisplayTypography.Apply(window); Tick(window);
+                optionsButton.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+                Tick(window);
+                options = Assert.Single(window.OwnedWindows.OfType<DisplaySettingsWindow>());
+                language = Field<ComboBox>(options, "_language");
                 Assert.True(language.IsEnabled);
                 Assert.DoesNotContain(ThemeRegistry.LockedSettingClass, language.Classes);
-                Assert.Null(languageIcon.DisabledColor);
+                Assert.Equal(preferredLanguage, UiLocalization.SupportedLanguages[language.SelectedIndex].Code);
+                options.Close(false); Tick(window);
                 Assert.Equal(preferredLanguage, UiLocalization.CurrentLanguage);
                 Assert.Equal(new FontFamily("Arial"), window.FontFamily);
-                Assert.All(choices, item => Assert.True(item.IsEnabled));
                 Assert.Equal(original, workbench.Documents.GetRecoveryState());
             }
             finally { window.Close(); ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light"); UiLocalization.Apply(UiLocalization.Chinese); DisplayTypography.Configure(new AppSettings()); }

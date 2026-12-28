@@ -211,6 +211,7 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
     {
         UiLocalization.BindLanguage(this, InvalidateVisual);
         ScientificColorMaps.Track(this);
+        DisplayTypography.TrackAnalysisAxes(this);
         ClipToBounds = true;
         Focusable = true;
         InteractiveCanvasFocus.Attach(this);
@@ -521,11 +522,12 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
             .Where(item => item.Series.Kind is AnalysisSeriesKind.Heatmap or AnalysisSeriesKind.ColoredLine)
             .Select(item => item.Series)
             .FirstOrDefault();
-        var colorbarWidth = !compact
-            && valueSeries is not null
-            && !string.IsNullOrWhiteSpace(valueSeries.ValueLabel)
-                ? 92
-                : 0;
+        var colorbar = !compact && valueSeries is not null && !string.IsNullOrWhiteSpace(valueSeries.ValueLabel)
+            ? CreateColorbar(valueSeries) : null;
+        var colorbarWidth = colorbar?.Margin(14, Bounds.Width * .33) ?? 0;
+        // Equal-aspect auto ranges use the original reference frame. Reserve space
+        // for a larger color scale after the range is known, like the axis labels.
+        var referenceColorbarWidth = colorbar is null ? 0 : DisplayTypography.Scale(92);
         var top = compactWithoutTicks
             ? string.IsNullOrWhiteSpace(PlotOptions.Title) ? 4.0 : 24.0
             : PlotOptions.HideAxes
@@ -538,24 +540,17 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
             ? 4
             : (PlotOptions.HideAxes ? 8 : PlotOptions.HideTickLabels ? 46 : 62)
                 + legendBelowHeight;
-        double right = (compactWithoutTicks ? 4 : PlotOptions.HideAxes ? 8 : 20)
-            + legendWidth
-            + colorbarWidth;
+        double right = DisplayTypography.Scale((compactWithoutTicks ? 4 : PlotOptions.HideAxes ? 8 : 20) + legendWidth)
+            + referenceColorbarWidth;
         top = DisplayTypography.Scale(top);
         left = DisplayTypography.Scale(left);
         bottom = DisplayTypography.Scale(bottom);
-        right = DisplayTypography.Scale(right);
         var titleText = CreateText(UiLocalization.Text(PlotOptions.Title), PlotTextSize,
             ThemeBrush(ThemeResourceBindings.PlotText, TextBrush), FontWeight.SemiBold);
         titleText.MaxTextWidth = Math.Max(1, Bounds.Width - left - right);
         if (!string.IsNullOrWhiteSpace(PlotOptions.Title))
             top = Math.Max(top, titleText.Height + DisplayTypography.Scale(18));
-        if (!PlotOptions.HideAxes)
-        {
-            var xCaption = CreateText(UiLocalization.Text(primaryXAxisLabel), PlotTextSize, Brushes.Black);
-            xCaption.MaxTextWidth = Math.Max(1, Bounds.Width - left - right);
-            bottom = Math.Max(bottom, DisplayTypography.Scale(XAxisLabelOffset(PlotOptions.HideTickLabels) + 8) + xCaption.Height);
-        }
+        var titleOffset = DisplayTypography.Scale(CompactMatrixAxes ? 3 : XAxisLabelOffset(PlotOptions.HideTickLabels));
         if (legendBelow && legendItems.All(item => IsAthermalSeries(item.Series)))
         {
             var widths = legendItems.Select(item => ThermalLegendWidth(item.Series)).ToArray();
@@ -570,8 +565,9 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
         // A square host alone does not account for the unequal X/Y caption margins.
         if (CompactMatrixAxes)
         {
-            // Centre each square on its row and column labels, with no tick-label gutter.
-            var inset = DisplayTypography.Scale(23);
+            // Fit reserves the measured left and bottom margins for axis titles.
+            // Leave only a small gap at the two edges without labels.
+            var inset = DisplayTypography.Scale(4);
             var side = Math.Max(1, Math.Min(Bounds.Width, Bounds.Height) - 2 * inset);
             plot = new Rect((Bounds.Width - side) / 2, (Bounds.Height - side) / 2, side, side);
         }
@@ -625,6 +621,44 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
             plot = new Rect(plot.Center.X - width / 2, plot.Center.Y - height / 2, width, height);
         }
 
+        if (colorbar is not null)
+        {
+            var width = Math.Max(1, plot.Width - Math.Max(0, colorbarWidth - referenceColorbarWidth));
+            var height = fitHeatmap || PlotOptions.EqualAspect ? plot.Height * width / plot.Width : plot.Height;
+            plot = new Rect(plot.Left, plot.Center.Y - height / 2, width, height);
+        }
+
+        var divisions = fitHeatmap ? 2 : 5;
+        var fieldNumbers = PlotOptions.HideAxes ? null : FieldNumbers(xMin, xMax);
+        double FieldFraction(double number)
+        {
+            var fraction = (number - xMin) / (xMax - xMin);
+            return PlotOptions.ReverseX ? 1 - fraction : fraction;
+        }
+
+        PlotAxisLabels? axes = null;
+        if (!PlotOptions.HideAxes)
+        {
+            axes = new PlotAxisLabels(UiLocalization.Text(primaryXAxisLabel), UiLocalization.Text(primaryYAxisLabel),
+                ThemeBrush(ThemeResourceBindings.PlotText, TextBrush), ThemeBrush(ThemeResourceBindings.PlotTick, TickBrush));
+            if (!PlotOptions.HideTickLabels)
+            {
+                for (var i = 0; i <= divisions; i++)
+                {
+                    var fraction = i / (double)divisions;
+                    if (fieldNumbers is null)
+                        axes.AddX(fraction, FormatTick(PlotOptions.ReverseX
+                            ? xMax - (xMax - xMin) * fraction : xMin + (xMax - xMin) * fraction));
+                    axes.AddY(fraction, FormatTick(yMin + (yMax - yMin) * fraction));
+                }
+                if (fieldNumbers is not null)
+                    foreach (var number in fieldNumbers)
+                        axes.AddX(FieldFraction(number), number.ToString("0", CultureInfo.InvariantCulture));
+            }
+            plot = axes.Fit(plot, Bounds.Size, titleOffset, DisplayTypography.Scale(legendBelowHeight),
+                PlotOptions.EqualAspect || fitHeatmap || SquarePlotArea);
+        }
+
         _lastPlot = plot;
         _lastRenderedViewport = new PlotViewport(xMin, xMax, yMin, yMax);
 
@@ -650,7 +684,7 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
 
         if (!PlotOptions.HideAxes)
         {
-            DrawGridAndTicks(context, plot, xMin, xMax, yMin, yMax);
+            DrawGrid(context, plot, divisions, fieldNumbers?.Select(FieldFraction));
             DrawAxes(context, plot);
             DrawZeroLines(context, plot, xMin, xMax, yMin, yMax, MapX, MapY);
         }
@@ -668,26 +702,17 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
             }
         }
 
-        if (!PlotOptions.HideAxes)
-        {
-            DrawAxisLabels(
-                context,
-                primarySeries,
-                plot,
-                PlotOptions.HideTickLabels);
-        }
-        if (colorbarWidth > 0 && valueSeries is not null)
-        {
-            DrawColorbar(context, valueSeries, plot);
-        }
+        axes?.Draw(context, plot, Bounds.Width, titleOffset, _xTickLabelBounds, _yTickLabelBounds);
+        if (colorbar is not null && valueSeries is not null)
+            DrawColorbar(context, valueSeries, plot, colorbar);
 
         if (legendWidth > 0)
         {
-            DrawLegend(context, legendItems, plot);
+            DrawLegend(context, legendItems, plot, colorbarWidth);
         }
         else if (legendBelow)
         {
-            DrawLegendBelow(context, legendItems, plot);
+            DrawLegendBelow(context, legendItems, plot, Math.Max(DisplayTypography.Scale(58), axes?.BottomMargin(titleOffset) ?? 0));
         }
 
         DrawInteractionOverlay(context, visibleSeries, plot, MapX, MapY);
@@ -804,24 +829,8 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
         context.DrawText(text, new Point(tooltip.Left + 8, tooltip.Top + 6));
     }
 
-    private void DrawGridAndTicks(
-        DrawingContext context,
-        Rect plot,
-        double xMin,
-        double xMax,
-        double yMin,
-        double yMax)
+    private double[]? FieldNumbers(double xMin, double xMax)
     {
-        var gridColor = ThemeColor(ThemeResourceBindings.PlotGrid, Color.FromRgb(180, 180, 180));
-        var gridPen = new Pen(
-            new SolidColorBrush(Color.FromArgb(
-                (byte)Math.Clamp(Math.Round(PlotOptions.GridOpacity * 255), 0, 255),
-                gridColor.R,
-                gridColor.G,
-                gridColor.B)),
-            1,
-            PlotOptions.DottedGrid ? new DashStyle(new[] { 1.0, 3.0 }, 0) : null);
-        var divisions = UseHeatmapIntervals || SampledHeatmap ? 2 : 5;
         var fieldNumbers = _sourceSeries.Count > 0 && _sourceSeries.All(series => series.XQuantity == AnalysisAxisQuantity.FieldNumber)
             ? _sourceSeries.SelectMany(series => series.Points).Select(point => point.X)
                 .Where(value => double.IsFinite(value) && value >= xMin && value <= xMax)
@@ -834,64 +843,34 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
             fieldNumbers = fieldNumbers.Where((_, index) => index % stride == 0)
                 .Append(fieldNumbers[^1]).Distinct().ToArray();
         }
-        for (var index = 0; index <= divisions; index++)
-        {
-            var fraction = index / (double)divisions;
-            var x = plot.Left + (plot.Width * fraction);
-            var y = plot.Bottom - (plot.Height * fraction);
-            if (fieldNumbers is null) context.DrawLine(gridPen, new Point(x, plot.Top), new Point(x, plot.Bottom));
-            context.DrawLine(gridPen, new Point(plot.Left, y), new Point(plot.Right, y));
-        }
-        if (fieldNumbers is not null)
-            foreach (var number in fieldNumbers)
-            {
-                var x = FieldPosition(number);
-                context.DrawLine(gridPen, new Point(x, plot.Top), new Point(x, plot.Bottom));
-            }
-        _xTickLabelBounds.Clear();
-        _yTickLabelBounds.Clear();
-        if (PlotOptions.HideTickLabels) return;
+        return fieldNumbers;
+    }
 
-        // Reserve the endpoints first, then add intermediate ticks only where
-        // the actual configured glyph sizes fit. Grid lines and data stay fixed.
-        foreach (var index in new[] { 0, divisions }.Concat(Enumerable.Range(1, divisions - 1)))
+    private void DrawGrid(DrawingContext context, Rect plot, int divisions, IEnumerable<double>? fieldFractions)
+    {
+        var gridColor = ThemeColor(ThemeResourceBindings.PlotGrid, Color.FromRgb(180, 180, 180));
+        var gridPen = new Pen(
+            new SolidColorBrush(Color.FromArgb(
+                (byte)Math.Clamp(Math.Round(PlotOptions.GridOpacity * 255), 0, 255),
+                gridColor.R,
+                gridColor.G,
+                gridColor.B)),
+            1,
+            PlotOptions.DottedGrid ? new DashStyle(new[] { 1.0, 3.0 }, 0) : null);
+        for (var index = 0; index <= divisions; index++)
         {
             var fraction = index / (double)divisions;
             var x = plot.Left + plot.Width * fraction;
             var y = plot.Bottom - plot.Height * fraction;
-            var xValue = PlotOptions.ReverseX ? xMax - (xMax - xMin) * fraction : xMin + (xMax - xMin) * fraction;
-            var brush = ThemeBrush(ThemeResourceBindings.PlotTick, TickBrush);
-            var xText = CreateText(FormatTick(xValue), PlotTextSize, brush);
-            var yText = CreateText(FormatTick(yMin + (yMax - yMin) * fraction), PlotTextSize, brush);
-            var xBounds = new Rect(x - xText.Width / 2,
-                plot.Bottom + Math.Max(DisplayTypography.Scale(7), yText.Height / 2 + DisplayTypography.Scale(4)),
-                xText.Width, xText.Height);
-            var yBounds = new Rect(plot.Left - yText.Width - 8, y - yText.Height / 2, yText.Width, yText.Height);
-            if (fieldNumbers is null) DrawTick(xText, xBounds, _xTickLabelBounds);
-            DrawTick(yText, yBounds, _yTickLabelBounds);
+            if (fieldFractions is null) context.DrawLine(gridPen, new Point(x, plot.Top), new Point(x, plot.Bottom));
+            context.DrawLine(gridPen, new Point(plot.Left, y), new Point(plot.Right, y));
         }
-        if (fieldNumbers is not null)
-            foreach (var number in fieldNumbers)
+        if (fieldFractions is not null)
+            foreach (var fraction in fieldFractions)
             {
-                var text = CreateText(number.ToString("0", CultureInfo.InvariantCulture), PlotTextSize,
-                    ThemeBrush(ThemeResourceBindings.PlotTick, TickBrush));
-                DrawTick(text, new Rect(FieldPosition(number) - text.Width / 2,
-                    plot.Bottom + Math.Max(DisplayTypography.Scale(7), text.Height / 2 + DisplayTypography.Scale(4)),
-                    text.Width, text.Height), _xTickLabelBounds);
+                var x = plot.Left + plot.Width * fraction;
+                context.DrawLine(gridPen, new Point(x, plot.Top), new Point(x, plot.Bottom));
             }
-
-        double FieldPosition(double number)
-        {
-            var fraction = (number - xMin) / (xMax - xMin);
-            return plot.Left + plot.Width * (PlotOptions.ReverseX ? 1 - fraction : fraction);
-        }
-
-        void DrawTick(FormattedText text, Rect bounds, List<Rect> occupied)
-        {
-            if (occupied.Any(previous => previous.Inflate(DisplayTypography.Scale(4)).Intersects(bounds))) return;
-            occupied.Add(bounds);
-            context.DrawText(text, bounds.TopLeft);
-        }
     }
 
     private void DrawAxes(DrawingContext context, Rect plot)
@@ -1278,23 +1257,31 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
         };
     }
 
-    private void DrawColorbar(DrawingContext context, AnalysisSeries series, Rect plot)
+    private PlotColorScale? CreateColorbar(AnalysisSeries series)
     {
-        var values = series.Points
-            .Where(point => point.Value.HasValue && double.IsFinite(point.Value.Value))
-            .Select(point => point.Value!.Value)
-            .ToArray();
-        if (values.Length == 0)
-        {
-            return;
-        }
-
+        var values = series.Points.Where(p => p.Value.HasValue && double.IsFinite(p.Value.Value))
+            .Select(p => p.Value!.Value).ToArray();
+        if (values.Length == 0) return null;
         var minimum = series.ValueMinimum ?? values.Min();
         var maximum = series.ValueMaximum ?? values.Max();
+        var intervals = SampledHeatmap ? 4 : 1;
+        var label = UiLocalization.Text(SampledHeatmap
+            ? AnalysisAxisFormatting.FormatLabel(UiLocalization.Text(series.ValueLabel), series.ValueQuantity, series.ValueUnit)
+            : series.ValueLabel);
+        return new PlotColorScale(label, "", Enumerable.Range(0, intervals + 1)
+            .Select(i => (i / (double)intervals, FormatTick(minimum + (maximum - minimum) * i / intervals))),
+            ThemeBrush(ThemeResourceBindings.PlotText, TextBrush), ThemeBrush(ThemeResourceBindings.PlotTick, TickBrush),
+            verticalTitle: !SampledHeatmap);
+    }
+
+    private void DrawColorbar(DrawingContext context, AnalysisSeries series, Rect plot, PlotColorScale scale)
+    {
         const double width = 14;
-        var height = SampledHeatmap ? plot.Height * 0.86 : Math.Min(220, plot.Height * 0.7);
-        var left = plot.Right + 24;
-        var top = plot.Center.Y - (height / 2);
+        var available = SampledHeatmap ? plot.Height : Math.Min(260, plot.Height * .85);
+        var bar = scale.Bar(new Rect(plot.Right + 6, plot.Center.Y - available / 2, 0, available), width);
+        var left = bar.Left;
+        var top = bar.Top;
+        var height = bar.Height;
         const int steps = 96;
         using (context.PushClip(new Rect(left, top, width, height)))
         {
@@ -1311,28 +1298,7 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
         }
 
         context.DrawRectangle(null, ThemePen(ThemeResourceBindings.PlotAxis, AxisPen), new Rect(left, top, width, height));
-        var intervals = SampledHeatmap ? 4 : 1;
-        for (var index = 0; index <= intervals; index++)
-        {
-            var fraction = index / (double)intervals;
-            var tick = CreateText(FormatTick(minimum + (maximum - minimum) * fraction),
-                PlotTextSize, ThemeBrush(ThemeResourceBindings.PlotTick, TickBrush));
-            context.DrawText(tick, new Point(left + width + 6, top + (height * (1 - fraction)) - tick.Height / 2));
-        }
-        var label = CreateText(UiLocalization.Text(SampledHeatmap
-                ? AnalysisAxisFormatting.FormatLabel(UiLocalization.Text(series.ValueLabel), series.ValueQuantity, series.ValueUnit)
-                : series.ValueLabel),
-            PlotTextSize, ThemeBrush(ThemeResourceBindings.PlotText, TextBrush));
-        if (SampledHeatmap)
-        {
-            context.DrawText(label, new Point(left, top - label.Height - 6));
-            return;
-        }
-        var center = new Point(left + 66, top + (height / 2));
-        using (context.PushTransform(Matrix.CreateRotation(-Math.PI / 2, center)))
-        {
-            context.DrawText(label, new Point(center.X - (label.Width / 2), center.Y - (label.Height / 2)));
-        }
+        scale.Draw(context, bar, Bounds.Width);
     }
 
     private static void DrawMarker(
@@ -1441,37 +1407,6 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
         }
     }
 
-    private void DrawAxisLabels(
-        DrawingContext context,
-        AnalysisSeries series,
-        Rect plot,
-        bool hideTickLabels)
-    {
-        var xLabelText = AnalysisAxisFormatting.FormatLabel(
-            series.XAxisLabel,
-            series.XQuantity,
-            series.XUnit);
-        var xLabel = CreateText(UiLocalization.Text(xLabelText), PlotTextSize, ThemeBrush(ThemeResourceBindings.PlotText, TextBrush));
-        xLabel.MaxTextWidth = Math.Max(1, plot.Width);
-        context.DrawText(
-            xLabel,
-            new Point(
-                plot.Center.X - (xLabel.Width / 2),
-                plot.Bottom + DisplayTypography.Scale(CompactMatrixAxes ? 3 : XAxisLabelOffset(hideTickLabels))));
-
-        var yLabelText = AnalysisAxisFormatting.FormatLabel(
-            series.YAxisLabel,
-            series.YQuantity,
-            series.YUnit);
-        var yLabel = CreateText(UiLocalization.Text(yLabelText), PlotTextSize, ThemeBrush(ThemeResourceBindings.PlotText, TextBrush));
-        yLabel.MaxTextWidth = Math.Max(1, plot.Height);
-        var center = new Point(Math.Max(yLabel.Height / 2 + 2, DisplayTypography.Scale(CompactMatrixAxes ? 11 : 17)), plot.Center.Y);
-        using (context.PushTransform(Matrix.CreateRotation(-Math.PI / 2, center)))
-        {
-            context.DrawText(yLabel, new Point(center.X - (yLabel.Width / 2), center.Y - (yLabel.Height / 2)));
-        }
-    }
-
     internal static double XAxisLabelOffset(bool hideTickLabels) =>
         hideTickLabels ? 18 : 35;
 
@@ -1531,9 +1466,9 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
     private void DrawLegend(
         DrawingContext context,
         IReadOnlyList<(AnalysisSeries Series, AnalysisPoint[] Points)> legendItems,
-        Rect plot)
+        Rect plot, double colorbarWidth)
     {
-        var x = plot.Right + 22;
+        var x = plot.Right + colorbarWidth + 22;
         var lineHeight = Math.Min(22, Math.Max(13, plot.Height / Math.Max(1, legendItems.Count)));
         var totalHeight = legendItems.Count * lineHeight;
         var y = plot.Center.Y - (totalHeight / 2);
@@ -1556,7 +1491,7 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
     private void DrawLegendBelow(
         DrawingContext context,
         IReadOnlyList<(AnalysisSeries Series, AnalysisPoint[] Points)> legendItems,
-        Rect plot)
+        Rect plot, double offset)
     {
         var thermal = legendItems.All(item => IsAthermalSeries(item.Series));
         var entries = legendItems.Select(item =>
@@ -1568,7 +1503,7 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
         if (thermal)
         {
             var rows = PackLegendRows(entries.Select(entry => entry.Width).ToArray(), plot.Width);
-            var yThermal = plot.Bottom + DisplayTypography.Scale(58);
+            var yThermal = plot.Bottom + offset;
             foreach (var row in rows)
             {
                 var xThermal = plot.Center.X - row.Sum(index => entries[index].Width) / 2;
@@ -1590,7 +1525,7 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
         }
         var totalWidth = entries.Sum(entry => entry.Width);
         var x = Math.Max(plot.Left, plot.Center.X - (totalWidth / 2));
-        var y = plot.Bottom + 58;
+        var y = plot.Bottom + offset;
         foreach (var entry in entries)
         {
             var color = SeriesColor(entry.Series);

@@ -46,6 +46,13 @@ internal abstract class NanoDrawing : TemplatedControl
         this.TryFindResource(key, ActualThemeVariant, out var value) && value is IBrush brush
             ? brush : Foreground ?? Brushes.Gray;
 
+    protected void WriteAxis(DrawingContext context, string text, double x, double y, double anchor = 0)
+    {
+        var label = DisplayTypography.AxisText(text, ThemeBrush(ThemeResourceBindings.PlotText));
+        context.DrawText(label, new Point(Math.Clamp(x - label.Width * anchor, 1, Math.Max(1, Bounds.Width - label.Width - 1)),
+            Math.Clamp(y - label.Height / 2, 1, Math.Max(1, Bounds.Height - label.Height - 1))));
+    }
+
     protected void Write(DrawingContext c, string text, double x, double y, double size = 13,
         double anchor = 0, IBrush? brush = null, bool bold = false)
     {

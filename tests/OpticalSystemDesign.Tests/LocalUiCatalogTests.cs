@@ -185,12 +185,12 @@ public sealed class LocalUiCatalogTests
     }
 
     [Fact]
-    public async Task RealMainWindowLanguageMenuKeepsCommandAndPrescriptionIdentitiesAcrossThreeLanguages()
+    public async Task RealOptionsLanguageSelectorKeepsCommandAndPrescriptionIdentitiesAcrossThreeLanguages()
     {
         var folder = Path.Combine(Path.GetTempPath(), "optical-local-language-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(global::OpticalSystemDesign.App.App));
-        await session.Dispatch(() =>
+        await session.Dispatch(async () =>
         {
             var previous = Environment.GetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_SETTINGS_DIRECTORY");
             Environment.SetEnvironmentVariable("OPTICAL_SYSTEM_DESIGN_SETTINGS_DIRECTORY", Path.Combine(folder, "settings"));
@@ -206,14 +206,22 @@ public sealed class LocalUiCatalogTests
                 var ribbon = main.GetVisualDescendants().OfType<TabControl>().Single(item => item.Classes.Contains("ribbon-tabs"));
                 ribbon.SelectedItem = ribbon.Items.Cast<TabItem>().Single(item => AutomationProperties.GetName(item) == UiLocalization.Text("设置"));
                 Tick(main);
-                var languageButton = main.GetVisualDescendants().OfType<DropDownButton>().Single(item => AutomationProperties.GetAutomationId(item) == "ribbon-language");
-                var flyout = Assert.IsType<MenuFlyout>(languageButton.Flyout);
+                var optionsButton = ribbon.GetVisualDescendants().OfType<Button>().Single(item => AutomationProperties.GetAutomationId(item) == "ribbon-display-settings");
                 foreach (var language in new[] { UiLocalization.English, UiLocalization.Japanese, UiLocalization.Chinese })
                 {
-                    var item = flyout.Items.OfType<MenuItem>().Single(menu => AutomationProperties.GetAutomationId(menu) == "language-" + language);
-                    item.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent)); Tick(main);
-                    Assert.Equal(language, UiLocalization.CurrentLanguage); Assert.Equal(language, settings.Language); Assert.True(item.IsChecked);
-                    Assert.Equal(UiLocalization.Text("语言"), AutomationProperties.GetName(languageButton));
+                    optionsButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick(main);
+                    var options = Assert.Single(main.OwnedWindows.OfType<global::OpticalSystemDesign.App.DisplaySettingsWindow>());
+                    var selector = options.GetVisualDescendants().OfType<ComboBox>().Single(c => c.Name == "OptionsLanguage");
+                    var previousLanguage = settings.Language;
+                    selector.SelectedIndex = UiLocalization.SupportedLanguages.Select(l => l.Code).ToList().IndexOf(language);
+                    Assert.Equal(previousLanguage, UiLocalization.CurrentLanguage);
+                    options.GetVisualDescendants().OfType<Button>().Single(c => c.Name == "OptionsSave")
+                        .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    await Task.Yield();
+                    Tick(main);
+                    Assert.Equal(language, UiLocalization.CurrentLanguage);
+                    Assert.Equal(language, settings.Language);
+                    Assert.Equal(UiLocalization.Text("软件选项"), AutomationProperties.GetName(optionsButton));
                     Assert.Equal(revision, application.Events.Revision); Assert.Equal(surfaces, application.Documents.GetSnapshot().SurfaceCount);
                 }
             }

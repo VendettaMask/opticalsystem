@@ -69,15 +69,15 @@ public sealed class SettingsRibbonTests
                     Assert.Equal(1, tabs.SelectedIndex);
                     var buttons = tabs.GetVisualDescendants().OfType<Button>().Where(b => b.Classes.Contains("ribbon-command")).ToArray();
                     string[] ids = ["enter-sequential-mode", "enter-non-sequential-mode", "convert-to-non-sequential",
-                        "show-system", "compute-settings", "folder-locations",
-                        "show-lens-editor", "show-multiconfig", "scale-lens", "display-settings", "performance-test", "language"];
+                        "show-system", "compute-settings", "display-settings",
+                        "show-lens-editor", "show-field-editor", "show-multiconfig", "scale-lens", "performance-test"];
                     Assert.Equal(ids.Select(id => "ribbon-" + id), buttons.Select(AutomationProperties.GetAutomationId));
                     Assert.Equal(new[] { !sequential, sequential, sequential, true, true, true, sequential, sequential, sequential,
-                        true, sequential, theme != "Isekai" }, buttons.Select(b => b.IsEffectivelyEnabled));
+                        sequential, sequential }, buttons.Select(b => b.IsEffectivelyEnabled));
                     foreach (var b in buttons)
                     {
                         Assert.True(b.IsEffectivelyVisible && b.Bounds.Width > 0);
-                        if (b.IsEnabled || b == buttons[^1]) continue;
+                        if (b.IsEnabled) continue;
                         var source = b == buttons[0] || b == buttons[1] ? "当前工作模式" : "仅在顺序模式下可用";
                         var reason = UiLocalization.Text(source);
                         if (language != "zh-CN") Assert.NotEqual(source, reason);
@@ -137,6 +137,14 @@ public sealed class SettingsRibbonTests
                     Tick();
                     var first = Commands(true);
                     CheckComputeSettings(first[4], true);
+                    Click(first.Single(b => AutomationProperties.GetAutomationId(b) == "ribbon-show-field-editor"));
+                    Tick();
+                    Assert.Single(main.GetVisualDescendants().OfType<FieldEditorPanel>());
+                    if (Environment.GetEnvironmentVariable("OPTICAL_SETTINGS_CAPTURE") is { } editorFolder)
+                    {
+                        using var frame = main.CaptureRenderedFrame()!;
+                        frame.Save(Path.Combine(editorFolder, $"field-editor-{theme}.png"), PngBitmapEncoderOptions.Default);
+                    }
                     if (language != "zh-CN") Assert.NotEqual("转换为非序列", UiLocalization.Text("转换为非序列"));
                     var positions = first.Select(b => (b.TranslatePoint(default, main), b.Bounds.Size)).ToArray();
                     var labels = first.Select(AutomationProperties.GetName).ToArray();

@@ -70,15 +70,25 @@ public sealed class NumericInputChromeTests
                     .GetField("_apertureValue", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(system));
                 Assert.False(aperture.ShowButtonSpinner);
                 display.Show();
-                display.UpdateLayout();
-                foreach (var root in new Control[] { system, display })
+                var systemInputs = system.GetLogicalDescendants().OfType<NumericUpDown>().ToArray();
+                Assert.NotEmpty(systemInputs);
+                Assert.All(systemInputs, input => Assert.False(input.ShowButtonSpinner));
+                foreach (var input in systemInputs.Where(input => input.IsEffectivelyVisible))
+                    AssertNoArrows(input);
+
+                // Each scroll viewer creates its visual subtree when its page is first shown.
+                var visited = new HashSet<NumericUpDown>();
+                foreach (var page in new[] { OptionsPage.Font, OptionsPage.Number, OptionsPage.Export })
                 {
-                    var inputs = root.GetLogicalDescendants().OfType<NumericUpDown>().ToArray();
+                    display.SelectPage(page);
+                    display.UpdateLayout();
+                    var inputs = display.GetVisualDescendants().OfType<NumericUpDown>()
+                        .Where(input => input.IsEffectivelyVisible).ToArray();
                     Assert.NotEmpty(inputs);
-                    Assert.All(inputs, input => Assert.False(input.ShowButtonSpinner));
-                    foreach (var input in inputs.Where(input => input.IsEffectivelyVisible))
-                        AssertNoArrows(input);
+                    Assert.All(inputs, AssertNoArrows);
+                    visited.UnionWith(inputs);
                 }
+                Assert.True(visited.SetEquals(display.GetLogicalDescendants().OfType<NumericUpDown>()));
             }
             finally { display.Close(); window.Close(); }
         }, CancellationToken.None);

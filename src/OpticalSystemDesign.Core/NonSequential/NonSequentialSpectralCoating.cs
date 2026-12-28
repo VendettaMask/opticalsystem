@@ -39,7 +39,7 @@ public sealed class NonSequentialSpectralCoating
         foreach (var wave in wavelengths) Transmission(wave.Nanometers);
     }
 
-    internal double Transmission(double wavelength)
+    public double Transmission(double wavelength)
     {
         foreach (var sample in Samples)
             if (Math.Abs(wavelength - sample.Nanometers) <= NonSequentialWavelengthIndex.ToleranceNanometers)

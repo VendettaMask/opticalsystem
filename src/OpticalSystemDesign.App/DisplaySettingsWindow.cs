@@ -10,7 +10,7 @@ using OpticalSystemDesign.Application.Formatting;
 
 namespace OpticalSystemDesign.App;
 
-public sealed class DisplaySettingsWindow : Window
+public sealed partial class DisplaySettingsWindow : Window
 {
     private const string ProductDefaultFont = "产品默认（推荐）";
 
@@ -29,6 +29,12 @@ public sealed class DisplaySettingsWindow : Window
     };
     private readonly ComboBox _fontShape = new() { MinWidth = 150 };
     private readonly NumericUpDown _fontSize = Number(9, 32, 1);
+    private readonly NumericUpDown _axisFontSize = Number(AppSettings.MinimumAnalysisAxisFontSize, AppSettings.MaximumAnalysisAxisFontSize, 1);
+    private readonly TextBlock _axisPreview = new()
+    {
+        Name = "AnalysisAxisPreview", Text = "X (µm)     −200     0     200", TextWrapping = TextWrapping.Wrap,
+        Margin = new Thickness(130, 0, 0, 0)
+    };
     private readonly ComboBox _analysisColorMap = new() { Name = "AnalysisColorMap", MinWidth = 230 };
     private readonly ComboBox _diagramScale = new() { Name = "DiagramDisplayScale", MinWidth = 230 };
     private readonly ComboBox _diagramAspect = new() { Name = "DiagramAspectRatio", MinWidth = 230 };
@@ -55,38 +61,36 @@ public sealed class DisplaySettingsWindow : Window
     {
         MinHeight = 20
     };
-    private readonly Border _themeSample = new()
-    {
-        Padding = new Thickness(12, 9)
-    };
-    private readonly TextBlock _themeSampleText = new()
-    {
-        Text = "主题预览 · Optical System",
-        VerticalAlignment = VerticalAlignment.Center
-    };
-    private readonly Border _themeSampleAccent = new()
-    {
-        Padding = new Thickness(10, 5),
-        Child = new TextBlock { Text = "强调状态" }
-    };
-    private readonly Button _save = new() { ContentTemplate = LocalIconLabel.Template("file-save"), Content = "应用并保存", MinWidth = 108 };
+    private readonly Button _save = new() { Name = "OptionsSave", Content = "确定", IsDefault = true, MinWidth = 88 };
 
-    public DisplaySettingsWindow(AppSettings settings)
+    public DisplaySettingsWindow(AppSettings settings) : this(settings, () => [], OptionsPage.Language) { }
+
+    internal DisplaySettingsWindow(AppSettings settings, Func<IReadOnlyList<FolderLocation>> folders, OptionsPage page)
     {
         SettingsPanelChrome.ApplyInputStyles(this);
-        Title = "显示格式设置";
-        Width = 560;
-        Height = 630;
+        Title = "软件选项";
+        Width = 980;
+        Height = 690;
         MinWidth = 420;
         MinHeight = 320;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         CanResize = true;
         _validation.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextError);
 
+        _preferredLanguage = UiLocalization.NormalizeLanguage(settings.Language);
+        _language.ItemsSource = UiLocalization.SupportedLanguages.Select(item => item.DisplayName).ToArray();
+        _language.SelectionChanged += (_, _) =>
+        {
+            if (_language.IsEnabled && _language.SelectedIndex >= 0)
+                _preferredLanguage = UiLocalization.SupportedLanguages[_language.SelectedIndex].Code;
+            UpdateLanguagePreview();
+        };
         _decimalPlaces.Value = settings.DecimalPlaces;
         _upperExponent.Value = settings.UpperScientificExponent;
         _lowerExponent.Value = settings.LowerScientificExponent;
         _fontSize.Value = (decimal)settings.FontSize;
+        _axisFontSize.Name = "AnalysisAxisFontSize";
+        _axisFontSize.Value = (decimal)settings.AnalysisAxisFontSize;
         _analysisColorMap.ItemsSource = Enum.GetValues<ScientificColorMap>();
         _analysisColorMap.ItemTemplate = new FuncDataTemplate<ScientificColorMap>((map, _) =>
         {
@@ -194,88 +198,32 @@ public sealed class DisplaySettingsWindow : Window
         _fontShape.ItemsSource = shapes;
         _fontShape.SelectedItem = shapes.First(shape => shape.Value == settings.FontShape);
 
-        var cancel = new Button { ContentTemplate = LocalIconLabel.Template("x"), Content = "取消", MinWidth = 82 };
-        var reset = new Button { ContentTemplate = LocalIconLabel.Template("action-reset-view"), Content = "恢复默认", MinWidth = 92 };
         _save.Classes.Add("accent");
-        cancel.Click += (_, _) => Close(false);
-        reset.Click += (_, _) => ResetControls();
         _save.Click += (_, _) => Save(settings);
 
         Watch(_decimalPlaces);
         Watch(_upperExponent);
         Watch(_lowerExponent);
         Watch(_fontSize);
+        Watch(_axisFontSize);
         _fontFamily.SelectionChanged += (_, _) => UpdatePreview();
         _fontShape.SelectionChanged += (_, _) => UpdatePreview();
 
-        Content = new ScrollViewer
+        _folders = new(this, folders);
+        Content = BuildOptions();
+        SelectPage(page);
+        KeyDown += (_, e) =>
         {
-            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,
-            VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
-            Content = new Grid
+            if (e.Key == Avalonia.Input.Key.F && e.KeyModifiers == Avalonia.Input.KeyModifiers.Control
+                && CurrentPage == OptionsPage.Folders)
             {
-                RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto,Auto,Auto,Auto"),
-                Margin = new Thickness(22),
-                RowSpacing = 14,
-                Children =
-                {
-                    At(Section(
-                        "主题",
-                        SettingRow("界面主题", _theme, "从主题列表选择外观，下方可预览配色"),
-                        BuildThemeSample()), 0),
-                    At(Section(
-                        "数字格式",
-                        SettingRow("小数位数", _decimalPlaces, "普通与科学计数法尾数最多保留的位数"),
-                        SettingRow("以上指数", _upperExponent, "数量级达到此指数时使用科学计数法"),
-                        SettingRow("以下指数", _lowerExponent, "非零数量级低于或等于此指数时使用科学计数法")), 1),
-                    At(Section(
-                        "界面字体",
-                        SettingRow("字体", _fontFamily),
-                        SettingRow("字形", _fontShape),
-                        SettingRow("大小", _fontSize, "单位：DIP"),
-                        _fontLockHint), 2),
-                    At(Section("绘图显示",
-                        SettingRow("图纸显示比例", _diagramScale),
-                        SettingRow("绘图版式", _diagramAspect, "自动按绘图区可用空间选择；仅调整版式，不重新计算数据。", wrapHint: true),
-                        SettingRow("数值色图", _analysisColorMap, "用于二维伪彩色与三维曲面；保留灰度显示。", wrapHint: true),
-                        _colorMapPreview), 3),
-                    At(Section("图像导出",
-                        SettingRow("分辨率预设", _imageExportPreset),
-                        SettingRow("像素宽度", _imageExportWidth),
-                        SettingRow("像素高度", _imageExportHeight),
-                        SettingRow("原图比例", _imageExportAspect, "锁定时完整图框等比居中，不足处留白。", wrapHint: true),
-                        SettingRow("DPI 预设", _imageExportDpiPreset),
-                        SettingRow("导出 DPI", _imageExportDpi, "DPI 用于打印尺寸，不改变所选像素数。", wrapHint: true),
-                        _imageExportPixels), 4),
-                    At(PreviewBox(new Border
-                    {
-                        BorderThickness = new Thickness(1),
-                        Padding = new Thickness(14),
-                        Child = new StackPanel
-                        {
-                            Spacing = 8,
-                            Children =
-                            {
-                                new TextBlock { Text = "预览", FontWeight = FontWeight.SemiBold },
-                                _preview,
-                                _numericPreview,
-                                _validation
-                            }
-                        }
-                    }), 5),
-                    At(new Grid
-                    {
-                        ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto,Auto"),
-                        ColumnSpacing = 8,
-                        Children =
-                        {
-                            InColumn(reset, 0),
-                            InColumn(cancel, 2),
-                            InColumn(_save, 3)
-                        }
-                    }, 6)
-                }
+                _folders.FocusSearch();
+                e.Handled = true;
             }
+        };
+        Activated += async (_, _) =>
+        {
+            if (CurrentPage == OptionsPage.Folders) await _folders.RefreshAsync();
         };
 
         ThemeChrome.ApplyDialogDecoration(this);
@@ -293,6 +241,7 @@ public sealed class DisplaySettingsWindow : Window
         }
 
         var previous = new DisplaySettingsSnapshot(
+            settings.Language,
             settings.DecimalPlaces,
             settings.Theme,
             settings.UpperScientificExponent,
@@ -300,6 +249,7 @@ public sealed class DisplaySettingsWindow : Window
             settings.FontFamily,
             settings.FontShape,
             settings.FontSize,
+            settings.AnalysisAxisFontSize,
             settings.AnalysisColorMap,
             settings.DiagramAspectRatio,
             settings.FitDiagramsToWindow,
@@ -307,6 +257,7 @@ public sealed class DisplaySettingsWindow : Window
             settings.ImageExportPixelHeight,
             settings.ImageExportPixelWidth,
             settings.ImageExportPreserveAspectRatio);
+        settings.Language = _preferredLanguage;
         settings.DecimalPlaces = options.DecimalPlaces;
         settings.Theme = SelectedTheme();
         settings.UpperScientificExponent = options.UpperScientificExponent;
@@ -314,6 +265,7 @@ public sealed class DisplaySettingsWindow : Window
         settings.FontFamily = SelectedFontFamily();
         settings.FontShape = SelectedFontShape();
         settings.FontSize = (double)(_fontSize.Value ?? (decimal)AppSettings.DefaultFontSize);
+        settings.AnalysisAxisFontSize = SelectedAxisFontSize;
         settings.AnalysisColorMap = SelectedColorMap().ToString();
         settings.FitDiagramsToWindow = _diagramScale.SelectedIndex == 0;
         settings.DiagramAspectRatio = DiagramSheetLayout.Normalize(_diagramAspect.SelectedItem as string);
@@ -333,6 +285,7 @@ public sealed class DisplaySettingsWindow : Window
     }
 
     private sealed record DisplaySettingsSnapshot(
+        string Language,
         int DecimalPlaces,
         string Theme,
         int UpperScientificExponent,
@@ -340,6 +293,7 @@ public sealed class DisplaySettingsWindow : Window
         string FontFamily,
         string FontShape,
         double FontSize,
+        double AnalysisAxisFontSize,
         string AnalysisColorMap,
         string DiagramAspectRatio,
         bool FitDiagramsToWindow,
@@ -350,6 +304,7 @@ public sealed class DisplaySettingsWindow : Window
     {
         public void Restore(AppSettings settings)
         {
+            settings.Language = Language;
             settings.DecimalPlaces = DecimalPlaces;
             settings.Theme = Theme;
             settings.UpperScientificExponent = UpperScientificExponent;
@@ -357,6 +312,7 @@ public sealed class DisplaySettingsWindow : Window
             settings.FontFamily = FontFamily;
             settings.FontShape = FontShape;
             settings.FontSize = FontSize;
+            settings.AnalysisAxisFontSize = AnalysisAxisFontSize;
             settings.AnalysisColorMap = AnalysisColorMap;
             settings.DiagramAspectRatio = DiagramAspectRatio;
             settings.FitDiagramsToWindow = FitDiagramsToWindow;
@@ -369,20 +325,46 @@ public sealed class DisplaySettingsWindow : Window
 
     private void ResetControls()
     {
-        _decimalPlaces.Value = AppSettings.DefaultDecimalPlaces;
-        _upperExponent.Value = AppSettings.DefaultUpperScientificExponent;
-        _lowerExponent.Value = AppSettings.DefaultLowerScientificExponent;
-        _theme.SelectedItem = ThemeRegistry.FromSettings(AppSettings.DefaultTheme);
-        _fontFamily.SelectedItem = ProductDefaultFont;
-        _fontShape.SelectedIndex = 0;
-        _fontSize.Value = (decimal)AppSettings.DefaultFontSize;
-        _analysisColorMap.SelectedItem = ScientificColorMap.Viridis;
-        _diagramScale.SelectedIndex = 0;
-        _diagramAspect.SelectedItem = DiagramSheetLayout.Automatic;
-        _imageExportDpi.Value = (decimal)ImageExportResolution.DefaultDpi;
-        _imageExportHeight.Value = ImageExportResolution.DefaultPixelHeight;
-        _imageExportWidth.Value = ImageExportResolution.DefaultPixelWidth;
-        _imageExportAspect.IsChecked = true;
+        foreach (var page in Enum.GetValues<OptionsPage>()) ResetPage(page);
+    }
+
+    private void ResetPage(OptionsPage page)
+    {
+        switch (page)
+        {
+            case OptionsPage.Language:
+                _preferredLanguage = AppSettings.DefaultLanguage;
+                UpdateLanguagePolicy();
+                break;
+            case OptionsPage.Theme:
+                _theme.SelectedItem = ThemeRegistry.FromSettings(AppSettings.DefaultTheme);
+                break;
+            case OptionsPage.Font:
+                if (_fontFamilyLocked) _unlockedFontSelection = ProductDefaultFont;
+                else _fontFamily.SelectedItem = ProductDefaultFont;
+                _fontShape.SelectedIndex = 0;
+                _fontSize.Value = (decimal)AppSettings.DefaultFontSize;
+                _axisFontSize.Value = (decimal)AppSettings.DefaultAnalysisAxisFontSize;
+                break;
+            case OptionsPage.Number:
+                _decimalPlaces.Value = AppSettings.DefaultDecimalPlaces;
+                _upperExponent.Value = AppSettings.DefaultUpperScientificExponent;
+                _lowerExponent.Value = AppSettings.DefaultLowerScientificExponent;
+                break;
+            case OptionsPage.Diagram:
+                _analysisColorMap.SelectedItem = ScientificColorMap.Viridis;
+                _diagramScale.SelectedIndex = 0;
+                _diagramAspect.SelectedItem = DiagramSheetLayout.Automatic;
+                break;
+            case OptionsPage.Export:
+                _imageExportDpi.Value = (decimal)ImageExportResolution.DefaultDpi;
+                _imageExportHeight.Value = ImageExportResolution.DefaultPixelHeight;
+                _imageExportWidth.Value = ImageExportResolution.DefaultPixelWidth;
+                _imageExportAspect.IsChecked = true;
+                break;
+            default:
+                return;
+        }
         UpdatePreview();
     }
 
@@ -418,7 +400,13 @@ public sealed class DisplaySettingsWindow : Window
         _numericPreview.FontSize = _preview.FontSize;
         _numericPreview.FontStyle = _preview.FontStyle;
         _numericPreview.FontWeight = _preview.FontWeight;
+        _axisPreview.FontFamily = _preview.FontFamily;
+        _axisPreview.FontSize = SelectedAxisFontSize;
+        _axisPreview.FontStyle = _preview.FontStyle;
+        _axisPreview.FontWeight = _preview.FontWeight;
     }
+
+    private double SelectedAxisFontSize => (double)(_axisFontSize.Value ?? (decimal)AppSettings.DefaultAnalysisAxisFontSize);
 
     private ScientificColorMap SelectedColorMap() =>
         _analysisColorMap.SelectedItem is ScientificColorMap map ? map : ScientificColorMap.Viridis;
@@ -491,6 +479,7 @@ public sealed class DisplaySettingsWindow : Window
 
     private void UpdateFontPolicy()
     {
+        UpdateLanguagePolicy();
         var locked = (_theme.SelectedItem as ThemeDefinition)?.LocksFontFamily == true;
         if (locked && !_fontFamilyLocked)
         {
@@ -511,44 +500,6 @@ public sealed class DisplaySettingsWindow : Window
 
     private string SelectedTheme() =>
         (_theme.SelectedItem as ThemeDefinition)?.SettingsValue ?? AppSettings.DefaultTheme;
-
-    private Control BuildThemeSample()
-    {
-        _themeSample.Child = new Grid
-        {
-            ColumnDefinitions = new ColumnDefinitions("*,Auto"),
-            ColumnSpacing = 12,
-            Children =
-            {
-                _themeSampleText,
-                InColumn(_themeSampleAccent, 1)
-            }
-        };
-        return _themeSample;
-    }
-
-    private void UpdateThemeSample()
-    {
-        var selected = _theme.SelectedItem as ThemeDefinition;
-        var visualTheme = (selected ?? ThemeRegistry.FromSettings(AppSettings.DefaultTheme))
-            .ResolveVisual(ActualThemeVariant);
-        var palette = visualTheme.Palette ?? ThemePalette.Light;
-        var cardChrome = visualTheme.Chrome[ThemeChromeRole.SettingsCard];
-        var controlChrome = visualTheme.Chrome[ThemeChromeRole.ControlFrame];
-
-        _themeSample.Background = new SolidColorBrush(palette.SettingsSurface);
-        _themeSample.BorderBrush = new SolidColorBrush(palette.Border);
-        _themeSample.BorderThickness = cardChrome.BorderThickness;
-        _themeSample.CornerRadius = cardChrome.CornerRadius;
-        _themeSample.BoxShadow = cardChrome.BoxShadow;
-        _themeSampleText.Foreground = new SolidColorBrush(palette.TextPrimary);
-        _themeSampleAccent.Background = new SolidColorBrush(palette.TextAccent);
-        _themeSampleAccent.CornerRadius = controlChrome.CornerRadius;
-        if (_themeSampleAccent.Child is TextBlock accentText)
-        {
-            accentText.Foreground = new SolidColorBrush(palette.TextOnAccent);
-        }
-    }
 
     private string SelectedFontShape()
     {
@@ -571,7 +522,7 @@ public sealed class DisplaySettingsWindow : Window
 
     private static Control Section(string title, params Control[] controls)
     {
-        var panel = new StackPanel { Spacing = 8 };
+        var panel = new StackPanel { Spacing = 14 };
         panel.Children.Add(new TextBlock
         {
             Text = title,
@@ -586,7 +537,7 @@ public sealed class DisplaySettingsWindow : Window
         return panel;
     }
 
-    private static Control SettingRow(string label, Control editor, string? hint = null, bool wrapHint = false)
+    private static Control SettingRow(string label, Control editor, string? hint = null)
     {
         var grid = new Grid
         {
@@ -594,9 +545,11 @@ public sealed class DisplaySettingsWindow : Window
             RowDefinitions = new RowDefinitions(hint is null ? "Auto" : "Auto,Auto"),
             ColumnSpacing = 10
         };
+        grid.ColumnDefinitions[1].MaxWidth = 440;
         grid.Children.Add(InColumn(new TextBlock
         {
             Text = label,
+            TextWrapping = TextWrapping.Wrap,
             VerticalAlignment = VerticalAlignment.Center
         }, 0));
         grid.Children.Add(InColumn(editor, 1));
@@ -605,7 +558,7 @@ public sealed class DisplaySettingsWindow : Window
             var text = new TextBlock
             {
                 Text = hint,
-                TextWrapping = wrapHint ? TextWrapping.Wrap : TextWrapping.NoWrap,
+                TextWrapping = TextWrapping.Wrap,
                 FontSize = DisplayTypography.RibbonText
             };
             text.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextMuted);

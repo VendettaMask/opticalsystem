@@ -21,6 +21,7 @@ public sealed class SeidelDiagramControl : Control, IInteractiveCanvasAutomation
 
     public SeidelDiagramControl()
     {
+        DisplayTypography.TrackAnalysisAxes(this);
         ClipToBounds = true;
         Focusable = true;
         InteractiveCanvasFocus.Attach(this);
@@ -193,9 +194,12 @@ public sealed class SeidelDiagramControl : Control, IInteractiveCanvasAutomation
         var legendColumns = Math.Clamp((int)(Bounds.Width / DisplayTypography.Scale(82)), 1, Colors.Length);
         var legendRows = (int)Math.Ceiling(Colors.Length / (double)legendColumns);
         var legendRowHeight = DisplayTypography.Scale(48);
-        var plot = new Rect(DisplayTypography.Scale(24), DisplayTypography.Scale(44),
-            Math.Max(1, Bounds.Width - DisplayTypography.Scale(48)),
-            Math.Max(1, Bounds.Height - DisplayTypography.Scale(64) - legendRows * legendRowHeight));
+        var lineHeight = DisplayTypography.AxisText("0", Brushes.Black).Height;
+        var leftMargin = Math.Max(DisplayTypography.Scale(24), lineHeight + 4);
+        var topMargin = Math.Max(DisplayTypography.Scale(44), lineHeight * 2 + DisplayTypography.Scale(2) + 10);
+        var plot = new Rect(leftMargin, topMargin,
+            Math.Max(1, Bounds.Width - leftMargin - DisplayTypography.Scale(24)),
+            Math.Max(1, Bounds.Height - topMargin - DisplayTypography.Scale(20) - legendRows * legendRowHeight));
         PlotBounds = plot;
         var v = Viewport;
         var rowCount = Table.Rows.Count;
@@ -237,7 +241,7 @@ public sealed class SeidelDiagramControl : Control, IInteractiveCanvasAutomation
             var x = GroupLeft(rowIndex);
             if (x > plot.Left && x < plot.Right)
                 context.DrawLine(separatorPen, new Point(x, plot.Top), new Point(x, plot.Bottom));
-            var label = CreateText(Table.Rows[rowIndex][0], groupWidth < DisplayTypography.Scale(34) ? 8 : 10, textBrush);
+            var label = DisplayTypography.AxisText(Table.Rows[rowIndex][0], textBrush);
             var visibleLeft = Math.Max(x, plot.Left);
             var visibleRight = Math.Min(x + groupWidth, plot.Right);
             var left = (visibleLeft + visibleRight - label.Width) / 2;
@@ -285,7 +289,7 @@ public sealed class SeidelDiagramControl : Control, IInteractiveCanvasAutomation
             var format = v.Height < 1e-5 ? "G10" : "G6";
             var low = ValueAt(v.Bottom).ToString(format, CultureInfo.InvariantCulture);
             var high = ValueAt(v.Top).ToString(format, CultureInfo.InvariantCulture);
-            var range = CreateText($"{low} … {high} mm", 10, textBrush);
+            var range = DisplayTypography.AxisText($"{low} … {high} mm", textBrush);
             if (range.Width <= plot.Height)
             {
                 using var rotate = context.PushTransform(Matrix.CreateRotation(-Math.PI / 2));

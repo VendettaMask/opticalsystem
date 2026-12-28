@@ -408,14 +408,33 @@ internal sealed partial class PrescriptionService : WorkbenchServiceBase, IPresc
 
     public void AddField() => MutateTransactional(WorkspaceChangeCategory.Field, Runtime.AddField);
 
-    public void RemoveField(int index) => MutateTransactional(
-        WorkspaceChangeCategory.Field,
-        () => Runtime.RemoveField(ElementAtOrDefault(Runtime.Fields, index)));
+    private void CheckFieldRevision(long? expectedRevision)
+    {
+        if (expectedRevision.HasValue && expectedRevision != Workspace.Revision)
+            throw new InvalidOperationException("工程已变化，请重新选择视场。");
+    }
 
-    public void UpdateField(FieldRowDto field)
+    public void SetFieldDefinition(string definition, long expectedRevision) =>
+        MutateTransactional(WorkspaceChangeCategory.SystemSettings, () =>
+        {
+            CheckFieldRevision(expectedRevision);
+            if (!Runtime.FieldDefinitionNames.Contains(definition))
+                throw new ArgumentOutOfRangeException(nameof(definition));
+            Runtime.SetFieldDefinition(definition, Runtime.CurrentOptic.ObjectSpaceTelecentric);
+        });
+
+    public void RemoveField(int index, long? expectedRevision = null) =>
+        MutateTransactional(WorkspaceChangeCategory.Field, () =>
+        {
+            CheckFieldRevision(expectedRevision);
+            Runtime.RemoveField(ElementAtOrDefault(Runtime.Fields, index));
+        });
+
+    public void UpdateField(FieldRowDto field, long? expectedRevision = null)
     {
         MutateTransactional(WorkspaceChangeCategory.Field, () =>
         {
+            CheckFieldRevision(expectedRevision);
             var target = ElementAtOrDefault(Runtime.Fields, field.Index);
             if (target is null)
             {

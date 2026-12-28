@@ -1,4 +1,3 @@
-using System.Globalization;
 using Avalonia;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -10,8 +9,15 @@ using OpticalSystemDesign.StrayLight;
 
 namespace OpticalSystemDesign.App.Laboratories;
 
-internal sealed partial class StrayLightPlot(bool curve) : TemplatedControl
+internal sealed partial class StrayLightPlot : TemplatedControl
 {
+    private readonly bool curve;
+    internal StrayLightPlot(bool curve)
+    {
+        this.curve = curve;
+        if (curve) DisplayTypography.TrackAnalysisAxes(this);
+    }
+
     private Housing? _model;
     private Dictionary<int, SectionPartColors.Swatch> _colors = [];
     private DirectionResult? _selected;
@@ -177,8 +183,7 @@ internal sealed partial class StrayLightPlot(bool curve) : TemplatedControl
         var warm = new SolidColorBrush(ScientificColorMaps.ColorFor(ScientificColorMap.Inferno, .72));
         void Label(string s, double x, double y)
         {
-            var text = new FormattedText(s, CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
-                new Typeface(FontFamily), FontSize, ink);
+            var text = DisplayTypography.AxisText(s, ink);
             dc.DrawText(text, new(Math.Clamp(x, 1, Math.Max(1, w - text.Width - 2)), y));
         }
         if (curve)
@@ -188,10 +193,12 @@ internal sealed partial class StrayLightPlot(bool curve) : TemplatedControl
             var positive = _rows.Where(r => r.Pst > 0).Select(r => Math.Log10(r.Pst)).ToArray();
             double max = Math.Ceiling(positive.DefaultIfEmpty(0).Max());
             double min = Math.Min(max - 1, Math.Floor(positive.DefaultIfEmpty(-1).Min()));
-            const int left = 68; double bottom = h - 29;
+            var size = DisplayTypography.AnalysisAxisFontSize;
+            var left = Math.Max(68, size * 3.5);
+            var bottom = h - Math.Max(29, 1.5 * size + 5);
             dc.DrawLine(outline, new(left, 15), new(left, bottom));
             dc.DrawLine(outline, new(left, bottom), new(w - 15, bottom));
-            Label($"1e{max:0}", 2, 5); Label($"1e{min:0}", 2, bottom - 28); Label("0", left - 20, bottom - 8);
+            Label($"1e{max:0}", 2, 5); Label($"1e{min:0}", 2, bottom - 21 - size * .6); Label("0", left - size - 4, bottom - size * .6);
             Label($"{lo:G5}°", left - 8, bottom + 3); Label($"θ  {hi:G5}°", w - 80, bottom + 3);
             foreach (var group in _rows.GroupBy(r => r.Theta == 0 ? _selected?.Phi ?? 0 : r.Phi))
             {

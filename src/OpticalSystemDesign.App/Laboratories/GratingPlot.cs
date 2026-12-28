@@ -20,6 +20,7 @@ internal sealed class GratingPlot : TemplatedControl
     internal GratingPlot(bool scan)
     {
         _scan = scan;
+        if (scan) DisplayTypography.TrackAnalysisAxes(this);
         ClipToBounds = true;
         ActualThemeVariantChanged += (_, _) => InvalidateVisual();
         this.BindThemeResource(ForegroundProperty, ThemeResourceBindings.PlotText);
@@ -34,7 +35,8 @@ internal sealed class GratingPlot : TemplatedControl
 
     private void Label(DrawingContext dc, string text, double x, double y, double align = 0, IBrush? color = null)
     {
-        var label = new FormattedText(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
+        var label = _scan ? DisplayTypography.AxisText(text, color ?? Foreground ?? Brushes.Gray)
+            : new FormattedText(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
             new Typeface(FontFamily), FontSize, color ?? Foreground ?? Brushes.Gray);
         dc.DrawText(label, new Point(Math.Clamp(x - align * label.Width, 2, Math.Max(2, Bounds.Width - label.Width - 2)),
             Math.Clamp(y - label.Height / 2, 0, Math.Max(0, Bounds.Height - label.Height))));
@@ -143,7 +145,11 @@ internal sealed class GratingPlot : TemplatedControl
     {
         var d = data.Design;
         var ink = Foreground ?? Brushes.Gray;
-        double x0 = 65, width = w - 125, top = 30, height = h - 64;
+        var size = DisplayTypography.AnalysisAxisFontSize;
+        var x0 = Math.Max(65, size * 4.5);
+        var width = Math.Max(1, w - x0 - Math.Max(60, size * 2.5));
+        var top = Math.Max(30, size * 2);
+        var height = Math.Max(1, h - 2 * top - 4);
         var angles = data.Sweep.Where(r => r.AngleDeg.HasValue).Select(r => r.AngleDeg!.Value).ToArray();
         var lo = angles.Length == 0 ? -90 : angles.Min();
         var hi = angles.Length == 0 ? 90 : angles.Max();
@@ -153,7 +159,7 @@ internal sealed class GratingPlot : TemplatedControl
         Label(dc, "β (°)", x0, 12, .5, Angle);
         if (hasEfficiency) Label(dc, "η (%)", x0 + width, 12, .5, Power);
         Label(dc, d.Scan == GratingScan.Wavelength ? "λ₀ (nm)" : "h (nm)", x0 + width * .5, 12, .5);
-        int ticks = height < 105 ? 2 : 4;
+        int ticks = Math.Clamp((int)(height / (size * 1.75)), 1, 4);
         var guide = new Pen(ink, 1);
         for (int i = 0; i <= ticks; i++)
         {
@@ -163,11 +169,12 @@ internal sealed class GratingPlot : TemplatedControl
             if (angles.Length > 0) Label(dc, (lo + ratio * (hi - lo)).ToString("0.###"), x0 - 7, y, 1, Angle);
             if (hasEfficiency) Label(dc, (100 * ratio).ToString("0"), x0 + width + 7, y, 0, Power);
         }
-        for (int i = 0; i <= 4; i++)
+        int columns = Math.Clamp((int)(width / (size * 4.5)), 1, 4);
+        for (int i = 0; i <= columns; i++)
         {
-            var x = x0 + i * width / 4;
+            var x = x0 + i * width / columns;
             using (dc.PushOpacity(.15)) dc.DrawLine(guide, new(x, top), new(x, top + height));
-            Label(dc, (d.Start + (d.End - d.Start) * (i / 4d)).ToString("G5"), x, h - 15, .5);
+            Label(dc, (d.Start + (d.End - d.Start) * (i / (double)columns)).ToString("G5"), x, h - 15, .5);
         }
         void Curve(Func<GratingOrder, double?> fraction, IBrush color)
         {

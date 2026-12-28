@@ -20,7 +20,7 @@ internal static class OperandRowContextMenu
     internal static void Attach(DataGrid grid, IWorkspaceEventStream events,
         Func<object?, int?> rowNumber, Action<int> insert, Action<int[]> delete, Action<int[]> copy,
         Action<int[]> paste, Func<int[], int> pasteCount, bool pasteValues = false, Func<bool>? isEmpty = null,
-        Action<int, int>? move = null)
+        Action<int, int>? move = null, bool rowClipboardShortcuts = false)
     {
         grid.SelectionMode = DataGridSelectionMode.Extended;
         var above = UiLocalization.BindMenuItem(new MenuItem(), "上插入");
@@ -55,6 +55,34 @@ internal static class OperandRowContextMenu
             pasteItem.Header = Counted(pasteValues ? UiLocalization.Text("粘贴各配置值") : UiLocalization.Text("粘贴"), pasteRows);
         }
         UiLocalization.BindLanguage(menu, UpdateLabels);
+
+        void PasteIfAvailable(int[] indices)
+        {
+            if (pasteCount(indices) > 0) paste(indices);
+        }
+
+        if (rowClipboardShortcuts)
+        {
+            var modifier = OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
+            copyItem.InputGesture = new KeyGesture(Key.C, modifier);
+            pasteItem.InputGesture = new KeyGesture(Key.V, modifier);
+            // Run before DataGrid's native cell copy, but leave text editing to the editor.
+            grid.AddHandler(InputElement.KeyDownEvent, (_, args) =>
+            {
+                if (args.KeyModifiers != modifier || args.Key is not (Key.C or Key.V) || menu.IsOpen ||
+                    args.Source is TextBox || (args.Source as Control)?.FindAncestorOfType<TextBox>() is not null) return;
+                args.Handled = true;
+                if (!grid.CommitEdit(DataGridEditingUnit.Cell, true) ||
+                    !grid.CommitEdit(DataGridEditingUnit.Row, true)) return;
+                var indices = Selected();
+                if (args.Key == Key.C)
+                {
+                    if (indices.Length > 0) copy(indices);
+                }
+                else if (indices.Length > 0 || isEmpty?.Invoke() == true)
+                    PasteIfAvailable(indices);
+            }, RoutingStrategies.Tunnel);
+        }
 
         // Native cells may collapse a selection on right press, before ContextRequested.
         grid.AddHandler(InputElement.PointerPressedEvent, (_, args) =>
@@ -115,7 +143,7 @@ internal static class OperandRowContextMenu
         up.Click += (_, _) => Run(_ => move?.Invoke(anchor, -1));
         down.Click += (_, _) => Run(_ => move?.Invoke(anchor, 1));
         copyItem.Click += (_, _) => Run(copy);
-        pasteItem.Click += (_, _) => Run(indices => { if (pasteCount(indices) > 0) paste(indices); });
+        pasteItem.Click += (_, _) => Run(PasteIfAvailable);
         deleteItem.Click += (_, _) => Run(delete);
         menu.Closed += (_, _) => selection = null;
 

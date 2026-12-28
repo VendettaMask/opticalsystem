@@ -1,0 +1,430 @@
+{
+  "date": "2026-12-28",
+  "scope": "Toolbar navigation and merit function row shortcuts",
+  "baseRevision": "09c89efd28f8f0907ee45ef95570153cf939285d",
+  "workingTree": true,
+  "configuration": "Release (isolated output, active desktop undisturbed)",
+  "platform": "Windows, Avalonia Headless, Skia, net10.0",
+  "finished": "2026-12-28T11:57:28.9413492+08:00",
+  "testFilter": "(AcceptanceScope!=RetiredReference)&(FullyQualifiedName~CompactRibbonTests|FullyQualifiedName~OperandInsertionMenuTests|FullyQualifiedName~MeritOperandRowThemeTests|FullyQualifiedName~UserGuidePanelTests|FullyQualifiedName~IsekaiRibbonDetailsTests|FullyQualifiedName~SettingsRibbonTests|FullyQualifiedName~AnalysisToolbarArtworkTests|FullyQualifiedName~ReferenceWorkbenchLayoutTests)",
+  "receiptSha256": "C28850A8DC536D965AA3778BCA614FA00E9767B3C87AE5CFCA2E5B90692D5632",
+  "total": 81,
+  "passed": 81,
+  "failed": 0,
+  "skipped": 0,
+  "screenshots": [
+    "Dark.png",
+    "Isekai.png",
+    "Light.png",
+    "Lumen.png",
+    "Pixel.png",
+    "menu.png"
+  ],
+  "tests": [
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisToolbarArtworkTests.ApprovedVectorsKeepMenusReachableAcrossThemesAndNarrowWidths(theme: \"Dark\", fontSize: 13, language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:04.9428134"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisToolbarArtworkTests.ApprovedVectorsKeepMenusReachableAcrossThemesAndNarrowWidths(theme: \"Dark\", fontSize: 18, language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:05.2461329"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisToolbarArtworkTests.ApprovedVectorsKeepMenusReachableAcrossThemesAndNarrowWidths(theme: \"Isekai\", fontSize: 13, language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.2577436"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisToolbarArtworkTests.ApprovedVectorsKeepMenusReachableAcrossThemesAndNarrowWidths(theme: \"Light\", fontSize: 13, language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:05.0515025"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisToolbarArtworkTests.ApprovedVectorsKeepMenusReachableAcrossThemesAndNarrowWidths(theme: \"Light\", fontSize: 18, language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.3293014"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisToolbarArtworkTests.ApprovedVectorsKeepMenusReachableAcrossThemesAndNarrowWidths(theme: \"Lumen\", fontSize: 13, language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:04.9468657"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisToolbarArtworkTests.ApprovedVectorsKeepMenusReachableAcrossThemesAndNarrowWidths(theme: \"Pixel\", fontSize: 13, language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.3180394"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisToolbarArtworkTests.RuntimeThemeSwitchPreservesBoundsAndRestoresTheOriginalAfterHudArtwork",
+      "outcome": "Passed",
+      "duration": "00:00:00.3393015"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.CommandsStayHorizontalWithShortSeparatorsAndNativeOverflow(theme: \"Dark\", width: 736, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:01.0006236"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.CommandsStayHorizontalWithShortSeparatorsAndNativeOverflow(theme: \"Isekai\", width: 736, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:00.8626346"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.CommandsStayHorizontalWithShortSeparatorsAndNativeOverflow(theme: \"Light\", width: 640, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:00.9867079"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.CommandsStayHorizontalWithShortSeparatorsAndNativeOverflow(theme: \"Light\", width: 640, fontSize: 18)",
+      "outcome": "Passed",
+      "duration": "00:00:01.0684518"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.CommandsStayHorizontalWithShortSeparatorsAndNativeOverflow(theme: \"Light\", width: 736, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:01.0656384"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.CommandsStayHorizontalWithShortSeparatorsAndNativeOverflow(theme: \"Pixel\", width: 736, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:00.3109686"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.FrameResourcesSurviveThemePageAndSizeChanges(initialTheme: \"Dark\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.8000726"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.FrameResourcesSurviveThemePageAndSizeChanges(initialTheme: \"Isekai\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.6906428"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.FrameResourcesSurviveThemePageAndSizeChanges(initialTheme: \"Light\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.6983110"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.FrameResourcesSurviveThemePageAndSizeChanges(initialTheme: \"Pixel\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.7051606"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.HistoryAvailabilityExplainsDisabledCommandsAndClearsStaleReasons",
+      "outcome": "Passed",
+      "duration": "00:00:00.2933431"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.OverflowArrowsAndMoreReachCommandsAndRestoreVisibleTabs(scale: 1.5)",
+      "outcome": "Passed",
+      "duration": "00:00:02.4284606"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.OverflowArrowsAndMoreReachCommandsAndRestoreVisibleTabs(scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:02.1548191"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.OverflowArrowsAndMoreReachCommandsAndRestoreVisibleTabs(scale: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:02.6640935"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.OverflowDragLeavesTheExactOffsetAndNeverInvokesThePressedCommand(theme: \"Dark\", scale: 1.5)",
+      "outcome": "Passed",
+      "duration": "00:00:03.7147831"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.OverflowDragLeavesTheExactOffsetAndNeverInvokesThePressedCommand(theme: \"Isekai\", scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:03.0499337"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.OverflowDragLeavesTheExactOffsetAndNeverInvokesThePressedCommand(theme: \"Light\", scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:03.1147851"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.OverflowDragLeavesTheExactOffsetAndNeverInvokesThePressedCommand(theme: \"Lumen\", scale: 1.5)",
+      "outcome": "Passed",
+      "duration": "00:00:03.3361139"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.OverflowDragLeavesTheExactOffsetAndNeverInvokesThePressedCommand(theme: \"Pixel\", scale: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:02.3380504"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.RibbonTabLabelsFollowTheConfiguredFontShape(theme: \"Dark\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.9649807"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.RibbonTabLabelsFollowTheConfiguredFontShape(theme: \"Isekai\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.6044387"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.RibbonTabLabelsFollowTheConfiguredFontShape(theme: \"Light\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.8904985"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.RibbonTabLabelsFollowTheConfiguredFontShape(theme: \"Lumen\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.0575591"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.RibbonTabLabelsFollowTheConfiguredFontShape(theme: \"Pixel\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.3635258"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsekaiRibbonDetailsTests.EngravingAndSwordFollowNativeSlotsWithoutMovingOrCoveringCommands(fontSize: 13, scaling: 1.5)",
+      "outcome": "Passed",
+      "duration": "00:00:03.5402808"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsekaiRibbonDetailsTests.EngravingAndSwordFollowNativeSlotsWithoutMovingOrCoveringCommands(fontSize: 13, scaling: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:02.8662373"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsekaiRibbonDetailsTests.EngravingAndSwordFollowNativeSlotsWithoutMovingOrCoveringCommands(fontSize: 13, scaling: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:04.0106950"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsekaiRibbonDetailsTests.EngravingAndSwordFollowNativeSlotsWithoutMovingOrCoveringCommands(fontSize: 18, scaling: 1.5)",
+      "outcome": "Passed",
+      "duration": "00:00:03.6620629"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsekaiRibbonDetailsTests.EngravingAndSwordFollowNativeSlotsWithoutMovingOrCoveringCommands(fontSize: 18, scaling: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:02.9947231"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsekaiRibbonDetailsTests.EngravingAndSwordFollowNativeSlotsWithoutMovingOrCoveringCommands(fontSize: 18, scaling: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:04.7672198"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MeritOperandRowThemeTests.NativeRowPaintSurvivesThemeStatesEditingRecyclingAndDisposal",
+      "outcome": "Passed",
+      "duration": "00:00:18.4278559"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MeritOperandRowThemeTests.NativeToleranceRowsKeepTheirColorsDuringEditingThemeSwitchAndRecycling",
+      "outcome": "Passed",
+      "duration": "00:00:32.2100123"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MeritOperandRowThemeTests.WizardGeneratedRowsKeepTheirClassificationColorsInTheDockedEditor(fromRibbon: False)",
+      "outcome": "Passed",
+      "duration": "00:00:07.1957352"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.MeritOperandRowThemeTests.WizardGeneratedRowsKeepTheirClassificationColorsInTheDockedEditor(fromRibbon: True)",
+      "outcome": "Passed",
+      "duration": "00:00:07.2214301"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.ConfigurationBatchMapsCompatibleTargetsAndCommitsOnlyOneUndoStep",
+      "outcome": "Passed",
+      "duration": "00:00:04.1258156"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.EmptyMeritTableCanInsertItsFirstOperandWithoutAnAddButton",
+      "outcome": "Passed",
+      "duration": "00:00:03.1763154"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritBatchUsesSelectionOrderInTheTableAndRemapsInternalAndExternalReferences",
+      "outcome": "Passed",
+      "duration": "00:00:03.1972987"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritClipboardShortcutsPreserveReferencesAndLeaveCellEditingAlone",
+      "outcome": "Passed",
+      "duration": "00:00:03.8540879"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritCopyPastesAnIndependentOperandBelowTheClickedRowAndDeleteProtectsReferences",
+      "outcome": "Passed",
+      "duration": "00:00:02.8732694"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritInsertionUsesTheRightClickedRowAndPreservesReferences(clicked: 0, above: True)",
+      "outcome": "Passed",
+      "duration": "00:00:03.7981553"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritInsertionUsesTheRightClickedRowAndPreservesReferences(clicked: 1, above: False)",
+      "outcome": "Passed",
+      "duration": "00:00:02.1381362"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritInsertionUsesTheRightClickedRowAndPreservesReferences(clicked: 2, above: True)",
+      "outcome": "Passed",
+      "duration": "00:00:02.0184606"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritInsertionUsesTheRightClickedRowAndPreservesReferences(clicked: 5, above: False)",
+      "outcome": "Passed",
+      "duration": "00:00:04.0639180"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritMoveCommandsFollowTheClickedOperandAndUpdateReferences",
+      "outcome": "Passed",
+      "duration": "00:00:02.3006851"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritTypePickersShareBothEdgesAndFollowColumnWidth",
+      "outcome": "Passed",
+      "duration": "00:00:01.3262452"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.MultiConfigurationInsertionUsesOperandNumbersExcludingAperture",
+      "outcome": "Passed",
+      "duration": "00:00:04.6129624"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.PasteConfigurationValuesIsAtomicAndRespectsCellBindings",
+      "outcome": "Passed",
+      "duration": "00:00:00.3611396"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.RightClickInAnEditingCellKeepsItsValueAndIgnoresRequestsOffTheRow",
+      "outcome": "Passed",
+      "duration": "00:00:01.7360220"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.ToleranceBatchSupportsDisjointSelectionAndIndependentCopies",
+      "outcome": "Passed",
+      "duration": "00:00:03.5055253"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.ToleranceInsertionSelectsAndRenumbersWithoutReplacingExistingOperands",
+      "outcome": "Passed",
+      "duration": "00:00:03.7638670"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReferenceWorkbenchLayoutTests.RealWorkspaceKeepsReferenceChromeWithoutReplacingProductData(theme: \"Dark\", width: 1280, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:04.9456171"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReferenceWorkbenchLayoutTests.RealWorkspaceKeepsReferenceChromeWithoutReplacingProductData(theme: \"Isekai\", width: 1280, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:05.1794493"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReferenceWorkbenchLayoutTests.RealWorkspaceKeepsReferenceChromeWithoutReplacingProductData(theme: \"Light\", width: 1024, fontSize: 18)",
+      "outcome": "Passed",
+      "duration": "00:00:05.8628741"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReferenceWorkbenchLayoutTests.RealWorkspaceKeepsReferenceChromeWithoutReplacingProductData(theme: \"Light\", width: 1280, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:05.9432900"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReferenceWorkbenchLayoutTests.RealWorkspaceKeepsReferenceChromeWithoutReplacingProductData(theme: \"Light\", width: 640, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:05.7988945"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReferenceWorkbenchLayoutTests.RealWorkspaceKeepsReferenceChromeWithoutReplacingProductData(theme: \"Pixel\", width: 1280, fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:01.4518544"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.ConvertLensOpensTheSceneOnlyOnSuccessAndProtectsExistingObjects",
+      "outcome": "Passed",
+      "duration": "00:00:21.5934829"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.DisabledCommandsCannotRunFromSearchOrStaleSelections",
+      "outcome": "Passed",
+      "duration": "00:00:00.0057812"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands(theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:13.5306949"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands(theme: \"Isekai\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:18.3998883"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:21.2653922"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands(theme: \"Lumen\", language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:31.9365859"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands(theme: \"Pixel\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:09.5640471"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuidePanelTests.CalculationFilterNavigationAndEmptySearchStayConsistent",
+      "outcome": "Passed",
+      "duration": "00:00:11.2054747"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuidePanelTests.ChapterContentsMoveWithTheViewportAndKeepWorking",
+      "outcome": "Passed",
+      "duration": "00:00:08.0000192"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuidePanelTests.EveryLocalizedScreenshotIsEmbeddedAndDecodes",
+      "outcome": "Passed",
+      "duration": "00:00:00.5128393"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuidePanelTests.GuideIsSearchableLocalizedAndCoversEveryRegisteredCommand",
+      "outcome": "Passed",
+      "duration": "00:00:13.8400613"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuidePanelTests.ReaderReflowsWithoutShrinkingTextAndScreenshotsCanEnlarge(language: \"en-US\", theme: \"Light\", width: 1200)",
+      "outcome": "Passed",
+      "duration": "00:00:00.6210492"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuidePanelTests.ReaderReflowsWithoutShrinkingTextAndScreenshotsCanEnlarge(language: \"ja-JP\", theme: \"Light\", width: 1200)",
+      "outcome": "Passed",
+      "duration": "00:00:05.2120475"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuidePanelTests.ReaderReflowsWithoutShrinkingTextAndScreenshotsCanEnlarge(language: \"zh-CN\", theme: \"Dark\", width: 1200)",
+      "outcome": "Passed",
+      "duration": "00:00:05.3680899"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuidePanelTests.ReaderReflowsWithoutShrinkingTextAndScreenshotsCanEnlarge(language: \"zh-CN\", theme: \"Light\", width: 1440)",
+      "outcome": "Passed",
+      "duration": "00:00:05.1832899"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuidePanelTests.ReaderReflowsWithoutShrinkingTextAndScreenshotsCanEnlarge(language: \"zh-CN\", theme: \"Light\", width: 520)",
+      "outcome": "Passed",
+      "duration": "00:00:05.0721552"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuidePanelTests.UserGuideIsAPersistableWorkspaceDocumentType",
+      "outcome": "Passed",
+      "duration": "00:00:00.0011858"
+    }
+  ]
+}

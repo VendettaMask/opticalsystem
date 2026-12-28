@@ -22,6 +22,7 @@ internal sealed class TopologyStructurePlot : Control
 
     public TopologyStructurePlot()
     {
+        DisplayTypography.TrackAnalysisAxes(this);
         Focusable = true; ClipToBounds = true; MinHeight = 320;
         AutomationProperties.SetName(this, UiLocalization.Text("镜头结构"));
         ActualThemeVariantChanged += (_, _) => InvalidateVisual();
@@ -36,7 +37,15 @@ internal sealed class TopologyStructurePlot : Control
         Pan = relative - (relative - Pan) * ratio; Zoom = next;
         InvalidateVisual();
     }
-    private Rect PlotBounds => new(56, 24, Math.Max(1, Bounds.Width - 72), Math.Max(1, Bounds.Height - 68));
+    private Rect PlotBounds
+    {
+        get
+        {
+            var size = DisplayTypography.AnalysisAxisFontSize;
+            return new Rect(5 * size, 2 * size, Math.Max(1, Bounds.Width - 6.5 * size),
+                Math.Max(1, Bounds.Height - 5 * size - 10));
+        }
+    }
     internal void PanBy(Vector delta) { if (Data is null) return; Pan += delta; InvalidateVisual(); }
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
@@ -107,7 +116,8 @@ internal sealed class TopologyStructurePlot : Control
             foreach (var edge in scene.LensEdges) context.DrawLine(new Pen(ink, 1.2), Map(edge.Start), Map(edge.End));
         }
         context.DrawRectangle(null, new Pen(ink, .8), plot);
-        for (var i = 0; i <= 4; i++)
+        var stride = plot.Width > DisplayTypography.AnalysisAxisFontSize * 20 ? 1 : 2;
+        for (var i = 0; i <= 4; i += stride)
         {
             var x = plot.Left + i * plot.Width / 4; var y = plot.Top + i * plot.Height / 4;
             var zValue = middle + (x - plot.Center.X - Pan.X) / scale; var yValue = -(y - plot.Center.Y - Pan.Y) / scale;
@@ -115,14 +125,13 @@ internal sealed class TopologyStructurePlot : Control
             if (Math.Abs(yValue) < 1e-12) yValue = 0;
             var xText = Text(zValue.ToString("G4", CultureInfo.CurrentCulture), ink);
             var yText = Text(yValue.ToString("G4", CultureInfo.CurrentCulture), ink);
-            context.DrawText(xText, new(x - xText.Width / 2, plot.Bottom + 5));
-            context.DrawText(yText, new(plot.Left - yText.Width - 7, y - yText.Height / 2));
+            context.DrawText(xText, new(Math.Min(x - xText.Width / 2, Bounds.Width - xText.Width - 2), plot.Bottom + 5));
+            context.DrawText(yText, new(Math.Max(2, plot.Left - yText.Width - 7), y - yText.Height / 2));
         }
         var caption = Text("Z (mm)", ink); context.DrawText(caption, new(plot.Center.X - caption.Width / 2, Bounds.Height - caption.Height - 2));
         context.DrawText(Text("Y (mm)", ink), new(3, 3));
     }
-    private static FormattedText Text(string text, IBrush brush) => new(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
-        DisplayTypography.Typeface(), DisplayTypography.Scale(11), brush);
+    private static FormattedText Text(string text, IBrush brush) => DisplayTypography.AxisText(text, brush);
     private IBrush ThemeBrush(string key) => this.TryFindResource(key, ActualThemeVariant, out var value) && value is IBrush brush ? brush
         : new SolidColorBrush(key == ThemeResourceBindings.PlotBackground ? ThemePalette.Light.PlotBackground : ThemePalette.Light.PlotAxis);
 }

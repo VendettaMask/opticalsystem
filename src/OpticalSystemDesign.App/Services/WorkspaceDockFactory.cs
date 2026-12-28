@@ -30,6 +30,7 @@ public sealed partial class WorkspaceDockFactory : Factory
     private const string DocumentDockGroup = "workspace:document-area";
     private const string ToolDockGroup = "workspace:tool-area";
     public const string LensDocumentId = "document:lens-editor";
+    internal const string FieldEditorDocumentId = "document:field-editor";
     public const string Viewer2DDocumentId = "document:viewer-2d";
     public const string NonSequentialObjectDocumentId = "document:non-sequential-object-editor";
     public const string NonSequentialSceneSettingsDocumentId = "document:non-sequential-scene-settings";
@@ -290,6 +291,7 @@ public sealed partial class WorkspaceDockFactory : Factory
     public override void InitLayout(IDockable layout)
     {
         ConsolidateSinglePageDocuments(layout, WorkspaceDocumentTypes.MaterialLibrary, "材料库", "document:material-library");
+        ConsolidateSinglePageDocuments(layout, WorkspaceDocumentTypes.CoatingLibrary, "膜层库", "document:coating-library");
         ConsolidateSinglePageDocuments(layout, WorkspaceDocumentTypes.OpticalDrawing, "光学制图", "document:optical-drawing");
         ContextLocator = EnumerateDockables(layout)
             .Where(dockable => !string.IsNullOrWhiteSpace(dockable.Id))
@@ -362,6 +364,12 @@ public sealed partial class WorkspaceDockFactory : Factory
         }
     }
 
+    internal void OpenFieldEditor()
+    {
+        if (_application.Modes.CurrentMode == OpticalWorkbenchMode.Sequential)
+            OpenDocument(new(FieldEditorDocumentId, WorkspaceDocumentTypes.FieldEditor, "视场数据编辑器"));
+    }
+
     public Document OpenDocument(WorkspaceDocumentDescriptor descriptor)
     {
         descriptor = NormalizeDocumentDescriptor(descriptor);
@@ -369,7 +377,7 @@ public sealed partial class WorkspaceDockFactory : Factory
             ? null
             : EnumerateDockables(RootLayout).OfType<Document>()
                 .FirstOrDefault(document => document.Id == descriptor.Id
-                    || (descriptor.TypeId is WorkspaceDocumentTypes.MaterialLibrary or WorkspaceDocumentTypes.OpticalDrawing
+                    || (descriptor.TypeId is WorkspaceDocumentTypes.MaterialLibrary or WorkspaceDocumentTypes.CoatingLibrary or WorkspaceDocumentTypes.OpticalDrawing
                         && Descriptor(document.Id)?.TypeId == descriptor.TypeId));
         if (existing is not null)
         {
@@ -810,6 +818,7 @@ public sealed partial class WorkspaceDockFactory : Factory
                 _application.Modes,
                 _application.NonSequentialAnalysis),
             WorkspaceDocumentTypes.MaterialLibrary => new MaterialLibraryPanel(_application.Materials),
+            WorkspaceDocumentTypes.CoatingLibrary => new CoatingLibraryPanel(_application),
             WorkspaceDocumentTypes.LensLibrary => new LensLibraryPanel(
                 _application.Lenses,
                 OpenLensLibraryProjectAsync),
@@ -856,6 +865,8 @@ public sealed partial class WorkspaceDockFactory : Factory
             WorkspaceDocumentTypes.UserGuide => new UserGuidePanel(_userGuideActions()),
             WorkspaceDocumentTypes.OperandHelp => new OperandHelpPanel(_application.Optimization),
             WorkspaceDocumentTypes.MultiConfiguration => new MultiConfigurationPanel(_application.MultiConfiguration, _application.Events),
+            WorkspaceDocumentTypes.FieldEditor => new FieldEditorPanel(
+                _application.Prescription, _application.MultiConfiguration, _application.Events),
             WorkspaceDocumentTypes.UnavailableSampleWindow => new TextBlock
             {
                 Text = UiLocalization.Text(descriptor.Settings?.GetValueOrDefault(GeometricImageImportPolicy.UnsupportedSettingsKey) == "true"
@@ -987,7 +998,8 @@ public sealed partial class WorkspaceDockFactory : Factory
         var panel = new SystemPropertiesPanel(
             _application.Prescription,
             _application.Materials,
-            _application.Events);
+            _application.Events,
+            OpenFieldEditor);
         DisplayTypography.Apply(panel);
         return panel;
     }
