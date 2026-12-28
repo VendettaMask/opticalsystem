@@ -1,5 +1,11 @@
 # 当前实现与验证状态
 
+## 2026-12-28 软件选项主题页
+
+[主题色卡](../validation/rechecks/2026-12-28/software-options-theme/Light-options-theme.png)和下拉框同步选择。光路示意使用候选主题的场景色，导航和页脚沿用当前主题。[窄窗](../validation/rechecks/2026-12-28/software-options-theme/Light-options-theme-compact.png)自动减少列数。点击“确定”应用设置。
+
+[离屏验证记录](../validation/rechecks/2026-12-28/software-options-theme/results.json)覆盖五套主题、跟随系统、中英日界面、鼠标和键盘操作。扩展回归 79/80 通过，既有全局圆角检查在任务进度与两个可制造性组件中失败。使用与桌面 Release 校验值相同的程序集再测软件选项、工作区绑定和短窗可用性，7/7 通过。未操作前台窗口。
+
 ## 2026-12-28 视场数据编辑器
 
 顺序模式下可从“设置 → 视场编辑器”或系统选项侧栏的“视场数据”打开[同一工作区页签](../validation/rechecks/2026-12-28/field-editor/field-editor-Light.png)。支持逐格编辑、视场图双向选中、视场增删、类型与结构切换、撤销重做及工程保存。详见[操作说明](USER_GUIDE.md#视场数据编辑器)。

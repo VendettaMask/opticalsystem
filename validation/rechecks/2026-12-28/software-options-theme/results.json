@@ -1,0 +1,476 @@
+{
+  "date": "2026-12-28",
+  "scope": "Theme picker and optical preview, five visual themes and system preference, three languages, keyboard and pointer selection, draft isolation, layout at 100% and 150%, settings regressions",
+  "baseRevision": "09c89efd28f8f0907ee45ef95570153cf939285d",
+  "workingTree": true,
+  "configuration": "Release, Windows, net10.0, Avalonia headless, Skia",
+  "finished": "2026-12-28T17:39:42.5712125+08:00",
+  "testFilter": "(AcceptanceScope!=RetiredReference)&(FullyQualifiedName~SoftwareOptionsTests|FullyQualifiedName~SettingsRibbonTests|FullyQualifiedName~DisplaySettingsBindingTests|FullyQualifiedName~IsekaiTypographyPolicyTests|FullyQualifiedName~FolderLocationsTests|FullyQualifiedName~LocalUiCatalogTests|FullyQualifiedName~DisplaySettingsRemainReachableInShortWindows|FullyQualifiedName~AnalysisAxisFontTests|FullyQualifiedName~AnalysisFrameDpiTests|FullyQualifiedName~SettingsPreviewDoesNotApplyUntilSaveAndFailedSaveRestoresPreference|FullyQualifiedName~SettingsOfferPreviewSaveRollbackAndResetWithoutChangingOtherPreferences|FullyQualifiedName~MainWindowAppliesDisplaySettingsWithoutRerunningOpenAnalysis|FullyQualifiedName~SystemApertureAndDisplayDialogFollowTheSameNumericRule|FullyQualifiedName~AnalysisSystemAndDisplaySettingsAllUseShadedDropdowns|FullyQualifiedName~DisplaySettingsPreservesCustomFontAndPreviewsSelectedThemeDefault|FullyQualifiedName~CompleteGuidesIncludeTheRegisteredDesktopCommands|FullyQualifiedName~AppUiFontSizesUseTypographyTokens|FullyQualifiedName~AppUiCardsUseSharedChromeTokens|FullyQualifiedName~ThemeSpecificUiCodeStaysInsideRegisteredThemePackages)",
+  "knownFailure": "Card and control radii must come from theme Chrome roles:\r\nControls/TaskProgressHost.cs:151: _card.CornerRadius = new CornerRadius(9);\r\nPanels/LensDfmView.Presentation.cs:82: var box = new Border { Child = content, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(6), ClipToBounds = true };\r\nPanels/ManufacturabilityPanel.Presentation.cs:68: CornerRadius = new CornerRadius(6),",
+  "finalBuildCheck": {
+    "releaseRevision": "ca8735db405ed30a513b7f30be6c311b59933909",
+    "verifiedDesktopAndTestSha256": {
+      "OpticalSystemDesign.App.dll": "5D084827B7A06656F0DAC6A40C7B99E28D9965DE4B32FAF65803DAF8B5B3615E",
+      "OpticalSystemDesign.Application.dll": "277DA6EB584A0AC54CE12B9308D5D83707456505B0E87FCA8628A6F10DDF9B29",
+      "OpticalSystemDesign.Core.dll": "896B87B4736F9E53A3AFD74AEDFEC0FC05DA246294E51131FBF51BF0BD87F541",
+      "OpticalSystemDesign.CoatingDesign.Engine.dll": "A7F4F1869000A2954F62532F5AD46FFC302E0C31B9CAC48D07B9781D8DF86413",
+      "OpticalSystemDesign.Modules.dll": "DD6930A4E50E6F65D327F30A8242FC3D9F9CA0525EC11047C7B6933EC0434721"
+    },
+    "finished": "2026-12-28T17:42:04.7972108+08:00",
+    "passed": 7,
+    "total": 7,
+    "failed": 0,
+    "tests": [
+      {
+        "test": "OpticalSystemDesign.Tests.AccessibilityAndResponsiveLayoutTests.DisplaySettingsRemainReachableInShortWindows",
+        "outcome": "Passed",
+        "duration": "00:00:00.0051421"
+      },
+      {
+        "test": "OpticalSystemDesign.Tests.DisplaySettingsBindingTests.ChangingAppearanceAndLanguageInTheRunningWorkspaceKeepsBindingsValid",
+        "outcome": "Passed",
+        "duration": "00:00:47.9330409"
+      },
+      {
+        "test": "OpticalSystemDesign.Tests.SoftwareOptionsTests.PageDraftsFollowNavigationAndResetWithoutChangingSavedSettings(theme: \"Dark\", language: \"ja-JP\")",
+        "outcome": "Passed",
+        "duration": "00:00:02.5276059"
+      },
+      {
+        "test": "OpticalSystemDesign.Tests.SoftwareOptionsTests.PageDraftsFollowNavigationAndResetWithoutChangingSavedSettings(theme: \"Isekai\", language: \"zh-CN\")",
+        "outcome": "Passed",
+        "duration": "00:00:02.8454706"
+      },
+      {
+        "test": "OpticalSystemDesign.Tests.SoftwareOptionsTests.PageDraftsFollowNavigationAndResetWithoutChangingSavedSettings(theme: \"Light\", language: \"zh-CN\")",
+        "outcome": "Passed",
+        "duration": "00:00:02.3303531"
+      },
+      {
+        "test": "OpticalSystemDesign.Tests.SoftwareOptionsTests.PageDraftsFollowNavigationAndResetWithoutChangingSavedSettings(theme: \"Lumen\", language: \"en-US\")",
+        "outcome": "Passed",
+        "duration": "00:00:00.9617303"
+      },
+      {
+        "test": "OpticalSystemDesign.Tests.SoftwareOptionsTests.PageDraftsFollowNavigationAndResetWithoutChangingSavedSettings(theme: \"Pixel\", language: \"zh-CN\")",
+        "outcome": "Passed",
+        "duration": "00:00:00.9665056"
+      }
+    ]
+  },
+  "total": 80,
+  "passed": 79,
+  "failed": 1,
+  "skipped": 0,
+  "screenshots": [
+    "Light-options-theme.png",
+    "Dark-options-theme.png",
+    "Pixel-options-theme.png",
+    "Lumen-options-theme.png",
+    "Isekai-options-theme.png",
+    "Light-options-preview-dark.png",
+    "Light-options-theme-compact.png"
+  ],
+  "tests": [
+    {
+      "test": "OpticalSystemDesign.Tests.AccessibilityAndResponsiveLayoutTests.DisplaySettingsRemainReachableInShortWindows",
+      "outcome": "Passed",
+      "duration": "00:00:00.0051288"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisAxisFontTests.AxisSizeOnlyRepaintsTheSameFftPsfAndMatchesReportPixels",
+      "outcome": "Passed",
+      "duration": "00:00:01.5004202"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisAxisFontTests.CurvesKeepTheirRangeAndLabelsStayInsideTheSheet",
+      "outcome": "Passed",
+      "duration": "00:00:00.2317543"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisAxisFontTests.DefaultSizeFitsSixRealRayFanPanes",
+      "outcome": "Passed",
+      "duration": "00:00:00.6867425"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisAxisFontTests.LegacySettingsAndResetUseLargerAxesWithoutChangingBodySize",
+      "outcome": "Passed",
+      "duration": "00:00:00.0120016"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisAxisFontTests.PreviewIsLocalAndSaveFailureRestoresTheOriginalSize",
+      "outcome": "Passed",
+      "duration": "00:00:00.6568392"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisFrameDpiTests.FixedCanvasPadsCenteredOrFillsOnlyWhenTheUserUnlocksIt",
+      "outcome": "Passed",
+      "duration": "00:00:00.1603771"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisFrameDpiTests.OldSettingsDefaultTo1080AndIndependent150DpiAndRoundTrip",
+      "outcome": "Passed",
+      "duration": "00:00:00.0119505"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisFrameDpiTests.PresetsPreserveCompleteSourceAndWriteRealLosslessPngDpi(height: 1080, width: 1920, dpi: 96)",
+      "outcome": "Passed",
+      "duration": "00:00:01.5583094"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisFrameDpiTests.PresetsPreserveCompleteSourceAndWriteRealLosslessPngDpi(height: 1440, width: 2560, dpi: 300)",
+      "outcome": "Passed",
+      "duration": "00:00:01.6487430"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisFrameDpiTests.PresetsPreserveCompleteSourceAndWriteRealLosslessPngDpi(height: 2160, width: 3840, dpi: 600)",
+      "outcome": "Passed",
+      "duration": "00:00:02.0701956"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisFrameDpiTests.PrintDpiChangesOnlyMetadataAndJpegPathsCannotOverwriteFiles",
+      "outcome": "Passed",
+      "duration": "00:00:00.3092266"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisFrameDpiTests.SettingsKeepPresetsAndDpiIndependentAndSaveAtomically(language: \"en-US\", theme: \"Dark\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.1904212"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisFrameDpiTests.SettingsKeepPresetsAndDpiIndependentAndSaveAtomically(language: \"ja-JP\", theme: \"Light\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.9381908"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AnalysisFrameDpiTests.SettingsKeepPresetsAndDpiIndependentAndSaveAtomically(language: \"zh-CN\", theme: \"Light\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.7376875"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.DiagramAspectRatioTests.SettingsPreviewDoesNotApplyUntilSaveAndFailedSaveRestoresPreference",
+      "outcome": "Passed",
+      "duration": "00:00:00.9739436"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.DisplaySettingsBindingTests.ChangingAppearanceAndLanguageInTheRunningWorkspaceKeepsBindingsValid",
+      "outcome": "Passed",
+      "duration": "00:00:46.3053036"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FolderLocationsTests.BothRibbonsOpenOneReadOnlyWindow(theme: \"Dark\", language: \"en-US\", mode: Sequential)",
+      "outcome": "Passed",
+      "duration": "00:00:01.4219777"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FolderLocationsTests.BothRibbonsOpenOneReadOnlyWindow(theme: \"Light\", language: \"zh-CN\", mode: NonSequential)",
+      "outcome": "Passed",
+      "duration": "00:00:02.3212167"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FolderLocationsTests.BothRibbonsOpenOneReadOnlyWindow(theme: \"Pixel\", language: \"ja-JP\", mode: NonSequential)",
+      "outcome": "Passed",
+      "duration": "00:00:00.4536363"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FolderLocationsTests.CanFilterCopyAndOpenAndRefreshWithoutWritingDirectories",
+      "outcome": "Passed",
+      "duration": "00:00:00.1620469"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FolderLocationsTests.LocationsFollowActiveServicesAndDoNotCreateAbsentFolders",
+      "outcome": "Passed",
+      "duration": "00:00:00.0956278"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsekaiTypographyPolicyTests.ExistingControlsAndDrawingTypefaceUseRealAlmendraFacesDespiteCustomPreferences",
+      "outcome": "Passed",
+      "duration": "00:00:00.4127099"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsekaiTypographyPolicyTests.OpenPopupSurfacesUseAlmendraAndRestoreTheirPreviousFonts(kind: \"combo\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.1732539"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsekaiTypographyPolicyTests.OpenPopupSurfacesUseAlmendraAndRestoreTheirPreviousFonts(kind: \"context\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.1999771"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsekaiTypographyPolicyTests.OpenPopupSurfacesUseAlmendraAndRestoreTheirPreviousFonts(kind: \"flyout\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.2403382"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsekaiTypographyPolicyTests.OpenPopupSurfacesUseAlmendraAndRestoreTheirPreviousFonts(kind: \"tooltip\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.1456806"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsekaiTypographyPolicyTests.SavedIsekaiStartsInEnglishAndGuardsTheActualRibbonLanguageCommand(preferredLanguage: \"ja-JP\", fontSize: 18, scaling: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:08.0895979"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsekaiTypographyPolicyTests.SavedIsekaiStartsInEnglishAndGuardsTheActualRibbonLanguageCommand(preferredLanguage: \"zh-CN\", fontSize: 13, scaling: 1.5)",
+      "outcome": "Passed",
+      "duration": "00:00:06.4660768"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsekaiTypographyPolicyTests.SequentialExamplesFlyoutsUseAlmendraInBothPopupLevels(scaling: 1.5)",
+      "outcome": "Passed",
+      "duration": "00:00:02.5627379"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsekaiTypographyPolicyTests.SequentialExamplesFlyoutsUseAlmendraInBothPopupLevels(scaling: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:02.3820449"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsekaiTypographyPolicyTests.SequentialExamplesFlyoutsUseAlmendraInBothPopupLevels(scaling: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:02.7727757"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.IsekaiTypographyPolicyTests.SettingsLockShowsAlmendraAndRestoresThePriorFontAfterChangingTheme",
+      "outcome": "Passed",
+      "duration": "00:00:00.5698298"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LayeringArchitectureTests.AppUiCardsUseSharedChromeTokens",
+      "outcome": "Failed",
+      "duration": "00:00:00.2410798"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LayeringArchitectureTests.AppUiFontSizesUseTypographyTokens",
+      "outcome": "Passed",
+      "duration": "00:00:00.0575363"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LayeringArchitectureTests.ThemeSpecificUiCodeStaysInsideRegisteredThemePackages",
+      "outcome": "Passed",
+      "duration": "00:00:00.1155257"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.BundledCatalogHasCompleteLanguagesAndPreservesSlotsNumbersUnitsLinksAndFormulas",
+      "outcome": "Passed",
+      "duration": "00:00:00.1018853"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.ConfigurationTemplatesPreserveArbitraryNames(name: \"構成 自由名\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0004028"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.ConfigurationTemplatesPreserveArbitraryNames(name: \"结构 1号镜头\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000289"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.ConfigurationTemplatesPreserveArbitraryNames(name: \"结构 自定义名称\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002881"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.ConfigurationTemplatesPreserveArbitraryNames(name: \"结构 A/B\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000269"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.ConfigurationTemplatesPreserveArbitraryNames(name: \"Configuration My Lens\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0018530"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.DynamicValuesRemainOpaqueIncludingNamesThatAreTranslatedUiWords(language: \"en-US\", prefix: \"Saved: \", save: \"Save\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0853254"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.DynamicValuesRemainOpaqueIncludingNamesThatAreTranslatedUiWords(language: \"ja-JP\", prefix: \"保存完了：\", save: \"保存\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0448143"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.ExtractorFindsActualLabelsChoicesAndTemplatesWithoutTreatingIdsAndDataAsCaptions",
+      "outcome": "Passed",
+      "duration": "00:00:00.0049430"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.ExtractorFollowsHelpersAcrossPartialFilesWithoutBorrowingUnrelatedClasses",
+      "outcome": "Passed",
+      "duration": "00:00:00.0631849"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: \"保存 {0}\", english: \"Save {1}\", japanese: \"保存 {0}\", reason: \"placeholder\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000135"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: \"厚度 1.25 nm\", english: \"Thickness 1.25 mm\", japanese: \"膜厚 1.25 nm\", reason: \"unit\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002085"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: \"来源 https://example.test/a\", english: \"Source https://example.test/b\", japanese: \"出典 https://example.test/a\", reason: \"URL\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000162"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: \"曝光 10 ms\", english: \"Exposure 11 ms\", japanese: \"露光 10 ms\", reason: \"numeric\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0015108"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: \"输入 {材料ID}\", english: \"Enter {材料ID}\", japanese: \"入力 {材料ID}\", reason: \"untranslated\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000142"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: \"n = n0 + nr2·r²；说明\", english: \"n = n0 + nr3·r³; note\", japanese: \"n = n0 + nr2·r²。説明\", reason: \"formula\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000407"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.LanguageRoundTripsUpdateExistingLateAndPrelocalizedControlsButPreserveActualData",
+      "outcome": "Passed",
+      "duration": "00:00:00.2271409"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.NumericConfigurationCaptionsStillTranslateAndRoundTrip(chinese: \"结构 01*\", english: \"Configuration 01*\", japanese: \"構成 01*\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001981"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.NumericConfigurationCaptionsStillTranslateAndRoundTrip(chinese: \"结构 1\", english: \"Configuration 1\", japanese: \"構成 1\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0012955"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.NumericConfigurationCaptionsStillTranslateAndRoundTrip(chinese: \"结构 2/3\", english: \"Configuration 2/3\", japanese: \"構成 2/3\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000699"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.RealOptionsLanguageSelectorKeepsCommandAndPrescriptionIdentitiesAcrossThreeLanguages",
+      "outcome": "Passed",
+      "duration": "00:00:04.4473307"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.RuntimeRejectsDamagedCatalogsInsteadOfSilentlyDroppingText(damage: \"duplicate\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0010315"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.RuntimeRejectsDamagedCatalogsInsteadOfSilentlyDroppingText(damage: \"empty\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002018"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LocalUiCatalogTests.RuntimeRejectsDamagedCatalogsInsteadOfSilentlyDroppingText(damage: \"placeholder\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000511"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.NumericInputChromeTests.SystemApertureAndDisplayDialogFollowTheSameNumericRule",
+      "outcome": "Passed",
+      "duration": "00:00:01.6368579"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ProductTypographyTests.DisplaySettingsPreservesCustomFontAndPreviewsSelectedThemeDefault",
+      "outcome": "Passed",
+      "duration": "00:00:00.4824929"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ScientificColorMapTests.MainWindowAppliesDisplaySettingsWithoutRerunningOpenAnalysis",
+      "outcome": "Passed",
+      "duration": "00:00:03.6775116"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ScientificColorMapTests.SettingsOfferPreviewSaveRollbackAndResetWithoutChangingOtherPreferences(language: \"en-US\", theme: \"Dark\", size: 18)",
+      "outcome": "Passed",
+      "duration": "00:00:00.5472410"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ScientificColorMapTests.SettingsOfferPreviewSaveRollbackAndResetWithoutChangingOtherPreferences(language: \"ja-JP\", theme: \"Light\", size: 22)",
+      "outcome": "Passed",
+      "duration": "00:00:01.2255064"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ScientificColorMapTests.SettingsOfferPreviewSaveRollbackAndResetWithoutChangingOtherPreferences(language: \"zh-CN\", theme: \"Light\", size: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:01.1980624"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsComboBoxThemeTests.AnalysisSystemAndDisplaySettingsAllUseShadedDropdowns",
+      "outcome": "Passed",
+      "duration": "00:00:01.2654125"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.ConvertLensOpensTheSceneOnlyOnSuccessAndProtectsExistingObjects",
+      "outcome": "Passed",
+      "duration": "00:00:05.7956690"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.DisabledCommandsCannotRunFromSearchOrStaleSelections",
+      "outcome": "Passed",
+      "duration": "00:00:00.0022994"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands(theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:03.6281479"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands(theme: \"Isekai\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:04.8882412"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:06.5475500"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands(theme: \"Lumen\", language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:07.2320382"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands(theme: \"Pixel\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.2499191"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SoftwareOptionsTests.PageDraftsFollowNavigationAndResetWithoutChangingSavedSettings(theme: \"Dark\", language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.5513416"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SoftwareOptionsTests.PageDraftsFollowNavigationAndResetWithoutChangingSavedSettings(theme: \"Isekai\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.9829715"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SoftwareOptionsTests.PageDraftsFollowNavigationAndResetWithoutChangingSavedSettings(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.3417429"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SoftwareOptionsTests.PageDraftsFollowNavigationAndResetWithoutChangingSavedSettings(theme: \"Lumen\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.8943744"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SoftwareOptionsTests.PageDraftsFollowNavigationAndResetWithoutChangingSavedSettings(theme: \"Pixel\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.8798143"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuideMathematicsTests.CompleteGuidesIncludeTheRegisteredDesktopCommands",
+      "outcome": "Passed",
+      "duration": "00:00:03.2703720"
+    }
+  ]
+}
