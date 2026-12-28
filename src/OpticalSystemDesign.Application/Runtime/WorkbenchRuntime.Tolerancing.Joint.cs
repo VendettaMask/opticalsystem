@@ -18,8 +18,8 @@ public partial class WorkbenchRuntime
         TolerancingRequestDto request, int trial, CancellationToken cancellationToken) =>
         new JointToleranceStudy(snapshot, request, cancellationToken).Replay(trial);
 
-    internal static void ValidateJointTolerancing(JointToleranceSnapshot snapshot, TolerancingRequestDto request) =>
-        _ = new JointToleranceStudy(snapshot, request, CancellationToken.None);
+    internal static IReadOnlyList<string> ValidateJointTolerancing(JointToleranceSnapshot snapshot, TolerancingRequestDto request) =>
+        new JointToleranceStudy(snapshot, request, CancellationToken.None).Warnings;
 
     private sealed partial class JointToleranceStudy
     {
@@ -40,6 +40,7 @@ public partial class WorkbenchRuntime
         private readonly CancellationToken _cancellationToken;
         private readonly bool _mtf;
         private readonly int _focusStage;
+        public IReadOnlyList<string> Warnings { get; }
 
         public JointToleranceStudy(JointToleranceSnapshot snapshot, TolerancingRequestDto request, CancellationToken token)
         {
@@ -62,6 +63,9 @@ public partial class WorkbenchRuntime
                 .Concat(_mce.Where(row => row.Row.Compensator).Select(row => row.Row.Stage)).DefaultIfEmpty(1).Max();
             _focusStage = lastStage > 1 ? lastStage + 1 : 1;
             Validate(nominal);
+            Warnings = _selected.SelectMany(number => TolerancingService.SolveWarnings(
+                    nominal[number - 1], _operands, _request.CompensationIterations)
+                .Select(message => $"配置 {number}，{message}")).ToArray();
         }
 
         private Configuration[] Build(ToleranceOperandDto[] operands)
@@ -115,7 +119,7 @@ public partial class WorkbenchRuntime
                             var variable = new DelegateVariable(binding.Name, () => 0, value => binding.Apply(optics, value),
                                 binding.Row.Minimum, binding.Row.Maximum);
                             new VariableRangePerturbation(binding.Name, variable, binding.Row.Minimum, binding.Row.Maximum,
-                                binding.Row.Distribution == ToleranceDistribution.Normal).Apply(shared[0].Optic, random);
+                                Sampling(binding.Row.Distribution)).Apply(shared[0].Optic, random);
                         }
                     });
                 else if (endpoint is { } row)

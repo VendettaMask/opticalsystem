@@ -66,7 +66,8 @@ public partial class WorkbenchRuntime
                 : null;
 
             return new TolerancingResultDto($"多配置联合公差（{string.Join(", ", _selected)}）", sensitivity, trials,
-                $"配置数 {_selected.Length}，Monte Carlo {trials.Length}，失效 {trials.Count(row => !double.IsFinite(row.CriterionValue!.Value))}",
+                string.Join(Environment.NewLine, Warnings.Prepend(
+                    $"配置数 {_selected.Length}，Monte Carlo {trials.Length}，失效 {trials.Count(row => !double.IsFinite(row.CriterionValue!.Value))}")),
                 Statistics(trials, nominalValue), SourceRevision: revision, InverseRows: inverseRows,
                 AdjustedOperands: adjusted, MtfSettings: _mtf ? _request.MtfSettings ?? new() : null,
                 NominalCompensators: nominal.Adjustments, NominalStages: nominal.Stages, WorstSample: worstSample,

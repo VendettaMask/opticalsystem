@@ -9,11 +9,15 @@ public enum ElementAlignmentAxis { DecenterX, DecenterY, TiltX, TiltY }
 /// <summary>One TEDX/Y or TETX/Y row. Endpoints are independent even for repeated axes.</summary>
 public sealed class ElementAlignmentPerturbation : IScaledRangePerturbation
 {
-    private readonly bool _normal;
+    private readonly ToleranceSampling _sampling;
     private CoordinateSystem[]? _original;
 
     public ElementAlignmentPerturbation(string name, int first, int last, ElementAlignmentAxis axis,
         double minimum, double maximum, bool normalDistribution)
+        : this(name, first, last, axis, minimum, maximum, normalDistribution ? ToleranceSampling.Normal() : ToleranceSampling.Uniform) { }
+
+    public ElementAlignmentPerturbation(string name, int first, int last, ElementAlignmentAxis axis,
+        double minimum, double maximum, ToleranceSampling sampling)
     {
         Name = OptimizationGuards.RequireName(name, nameof(name));
         if (first < 1 || last < first) throw new ArgumentOutOfRangeException(nameof(first));
@@ -25,7 +29,7 @@ public sealed class ElementAlignmentPerturbation : IScaledRangePerturbation
         Axis = axis;
         Minimum = minimum;
         Maximum = maximum;
-        _normal = normalDistribution;
+        _sampling = sampling;
     }
 
     public string Name { get; }
@@ -34,7 +38,7 @@ public sealed class ElementAlignmentPerturbation : IScaledRangePerturbation
     public ElementAlignmentAxis Axis { get; }
     public double Minimum { get; }
     public double Maximum { get; }
-    internal double Draw(Random random) => VariableRangePerturbation.SampleDelta(random, Minimum, Maximum, _normal);
+    internal double Draw(Random random) => _sampling.Draw(random, Minimum, Maximum);
 
     public void Apply(Optic optic) => Apply(optic, new Random(1234));
     public void Apply(Optic optic, Random random) => ApplyEndpoint(optic, Draw(random));

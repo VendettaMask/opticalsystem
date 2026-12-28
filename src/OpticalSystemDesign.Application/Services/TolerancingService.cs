@@ -210,7 +210,7 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
                 {
                     messages.Add($"第 {operand.Index} 行的公差类型无效。");
                 }
-                if (!Enum.IsDefined(operand.Distribution))
+                if (!Enum.IsDefined(operand.Distribution) || operand.NormalSigmaSpan is < 1 or > 10)
                 {
                     messages.Add($"第 {operand.Index} 行的概率分布无效。");
                 }
@@ -288,16 +288,14 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
                             messages.Add($"第 {operand.Index} 行的 ISOA 使用截断正态分布。");
                     }
 
-                    if (operand.Kind is ToleranceOperandKind.Thickness or ToleranceOperandKind.Compensator
-                        && surface.Thickness + operand.Minimum < 0)
+                    if (operand.Kind == ToleranceOperandKind.Compensator)
                     {
-                        messages.Add($"第 {operand.Index} 行会产生负的厚度/间隔。");
-                    }
-
-                    if (operand.Kind == ToleranceOperandKind.Compensator
-                        && operand.SurfaceNumber >= surfaceCount - 1)
-                    {
-                        messages.Add($"第 {operand.Index} 行的像面补偿器必须作用于像面之前的间隔。");
+                        if (operand.SurfaceNumber >= surfaceCount - 1 || !double.IsFinite(surface.Thickness))
+                            messages.Add($"第 {operand.Index} 行的补偿器必须作用于像面之前的间隔，且间隔须有限。");
+                        else if (surface.Thickness + operand.Minimum < 0)
+                            messages.Add($"第 {operand.Index} 行会产生负的厚度/间隔。");
+                        if (operand.Minimum > 0 || operand.Maximum < 0)
+                            messages.Add($"第 {operand.Index} 行的补偿范围须包含名义值 0。");
                     }
 
                     if (operand.Kind == ToleranceOperandKind.RefractiveIndex
@@ -315,6 +313,7 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
                 }
             }
 
+            ValidateThicknessRanges(Runtime.CurrentOptic, enabled, messages);
             foreach (var duplicate in enabled
                          .GroupBy(item => (
                              item.Kind,
@@ -349,7 +348,10 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
                 else if (irregularities > 1)
                     messages.Add($"表面 {group.Key} 只能使用一种面形不规则度公差，或联合使用 ISOB 与 ISOC。");
             }
-            return new ToleranceValidationResultDto(messages.Count == 0, messages);
+            return new ToleranceValidationResultDto(messages.Count == 0, messages)
+            {
+                Warnings = SolveWarnings(Runtime.CurrentOptic, enabled, null)
+            };
         }
     }
 
@@ -544,6 +546,7 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
                 linked.Token.ThrowIfCancellationRequested();
                 using var cancellationScope = ComputationCancellation.Push(linked.Token);
                 var nominalSnapshot = request.Trials > 0 ? snapshot.ToSnapshot() : null;
+                var warnings = SolveWarnings(snapshot, request.Operands ?? [], request.CompensationIterations);
                 var worker = new WorkbenchRuntime(snapshot);
                 var view = worker.RunTolerancing(
                     worker.Surfaces.FirstOrDefault(surface => surface.Number == request.SurfaceNumber),
@@ -562,7 +565,7 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
                 linked.Token.ThrowIfCancellationRequested();
                 var trials = view.TrialRows.Select(row => new TolerancingTrialRowDto(
                     row.Trial, row.Merit, row.CompensatedMerit, row.Degradation, row.Fields, row.UncompensatedFields,
-                    row.Compensators, row.Passed, row.AcceptanceMargin, row.CriterionValue, row.Stages)).ToArray();
+                    row.Compensators, row.Passed, row.AcceptanceMargin, row.CriterionValue, row.Stages, Error: row.Error)).ToArray();
                 return new TolerancingResultDto(
                     view.Summary,
                     view.SensitivityRows.Select(row => new TolerancingSensitivityRowDto(
@@ -573,7 +576,7 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
                         row.WorstMerit, row.NegativeFields, row.PositiveFields, row.NegativeCompensators, row.PositiveCompensators,
                         NegativeStages: row.NegativeStages, PositiveStages: row.PositiveStages, Polynomial: row.Polynomial)).ToArray(),
                     trials,
-                    view.Details,
+                    string.Join(Environment.NewLine, warnings.Prepend(view.Details)),
                     view.Statistics is null
                         ? null
                         : new TolerancingStatisticsDto(

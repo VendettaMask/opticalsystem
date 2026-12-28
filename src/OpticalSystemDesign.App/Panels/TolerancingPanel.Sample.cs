@@ -116,6 +116,8 @@ public sealed partial class TolerancingPanel
             builder.AppendLine(UiLocalization.Format("最终评价表 {0}", table.Name));
         builder.AppendLine(UiLocalization.Format("记录的补偿前／后评价值 {0} / {1}", recorded.Merit, recorded.CompensatedMerit));
         builder.AppendLine(UiLocalization.Format("复算的补偿前／后评价值 {0} / {1}", actual.Merit, actual.CompensatedMerit));
+        if (!string.IsNullOrWhiteSpace(recorded.Error)) builder.AppendLine(UiLocalization.Format("记录的失效原因　{0}", recorded.Error));
+        if (!string.IsNullOrWhiteSpace(actual.Error)) builder.AppendLine(UiLocalization.Format("复算的失效原因　{0}", actual.Error));
         AppendFields(builder, "补偿前", actual.UncompensatedFields);
         AppendFields(builder, "补偿后", actual.Fields);
         AppendStages(builder, actual.Stages);

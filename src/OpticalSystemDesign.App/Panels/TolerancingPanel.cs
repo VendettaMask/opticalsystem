@@ -191,6 +191,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         _operandGrid.Columns.Add(new DataGridTextColumn { Header = "最小偏差", Binding = TwoWay(nameof(ToleranceOperandEditorRow.Minimum)), Width = Pixels(110) });
         _operandGrid.Columns.Add(new DataGridTextColumn { Header = "最大偏差", Binding = TwoWay(nameof(ToleranceOperandEditorRow.Maximum)), Width = Pixels(110) });
         _operandGrid.Columns.Add(CreateStatisticsColumn());
+        _operandGrid.Columns.Add(CreateFreezeColumn());
         AddSurfaceFormColumns();
         _operandGrid.Columns.Add(new DataGridTextColumn { Header = "备注", Binding = TwoWay(nameof(ToleranceOperandEditorRow.Comment)), MinWidth = 92, Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
         // Keep the star-sized comment column from squeezing pickers and numeric fields into slivers.
@@ -227,6 +228,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
 
     private void OnOperandsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs args)
     {
+        RefreshStatisticsSources();
         RefreshSurfaceFormColumns(args.Action == NotifyCollectionChangedAction.Add
             ? args.NewItems!.Cast<ToleranceOperandEditorRow>() : null);
         if (args.Action == NotifyCollectionChangedAction.Reset)
@@ -268,8 +270,24 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         MarkDirty();
     }
 
+    private void RefreshStatisticsSources()
+    {
+        ToleranceOperandEditorRow? control = null;
+        foreach (var row in _operands)
+        {
+            row.SetStatisticsSource(control);
+            if (row.Enabled && row.Kind == ToleranceOperandKind.Statistics) control = row;
+        }
+    }
+
     private void OnOperandPropertyChanged(object? sender, PropertyChangedEventArgs args)
     {
+        if (args.PropertyName == nameof(ToleranceOperandEditorRow.StatisticsCell)) return;
+        if (args.PropertyName == nameof(ToleranceOperandEditorRow.Kind)
+            || (sender is ToleranceOperandEditorRow { Kind: ToleranceOperandKind.Statistics }
+                && args.PropertyName is nameof(ToleranceOperandEditorRow.Enabled) or nameof(ToleranceOperandEditorRow.Distribution)
+                    or nameof(ToleranceOperandEditorRow.ParameterIndex)))
+            RefreshStatisticsSources();
         if (args.PropertyName is nameof(ToleranceOperandEditorRow.Kind) or nameof(ToleranceOperandEditorRow.IsoUnit))
             RefreshSurfaceFormColumns();
         if (args.PropertyName != nameof(ToleranceOperandEditorRow.Index))
@@ -409,8 +427,9 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         if (showSuccess && _operationStatus.Kind != OperationStatusKind.Running)
         {
             _operationStatus.MarkSynced("验证通过");
-            _summary.Text = $"验证通过：{_operands.Count(row => row.Enabled && row.Kind is not (ToleranceOperandKind.Compensator or ToleranceOperandKind.TestWavelength))} 个公差，"
-                + $"{_operands.Count(row => row.Enabled && row.Kind == ToleranceOperandKind.Compensator)} 个补偿器。";
+            _summary.Text = $"验证通过，{_operands.Count(row => row.Enabled && row.Kind is not (ToleranceOperandKind.Compensator or ToleranceOperandKind.TestWavelength or ToleranceOperandKind.Statistics))} 个公差，"
+                + $"{_operands.Count(row => row.Enabled && row.Kind == ToleranceOperandKind.Compensator)} 个补偿器。"
+                + string.Join("", result.Warnings.Select(w => Environment.NewLine + w));
         }
 
         return true;
@@ -515,7 +534,8 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
             {
                 rows = rows.Select(row => row.Kind == ToleranceOperandKind.Compensator || row.Kind.UsesIsoUnits()
                     ? row
-                    : row with { Distribution = distribution }).ToArray();
+                    : row with { Distribution = distribution, NormalSigmaSpan = 2,
+                        ParameterIndex = row.Kind == ToleranceOperandKind.Statistics ? 2 : row.ParameterIndex }).ToArray();
             }
 
             var result = await _tolerancing.RunAsync(CreateRequest(options, rows), cancellationToken);
@@ -659,6 +679,9 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         _operandGrid.SelectedItem = _operands[0];
         _summary.Text = UiLocalization.Format("已导入 {0} 行公差数据，未映射并停用 {1} 行。",
             imported.Count, imported.Count(r => r.Kind == ToleranceOperandKind.Unmapped));
+        var validation = _tolerancing.ValidateOperands(imported);
+        foreach (var message in validation.Messages.Concat(validation.Warnings))
+            _summary.Text += Environment.NewLine + message;
     }
 
     private void ResetToleranceDocument()
@@ -972,18 +995,23 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         builder.AppendLine();
         builder.AppendLine(FixedColumns("#", "类型", "位置", "最小", "最大", "统计", "检测波长 (µm)", "面形参数", "标注"));
         double? testWave = null;
+        ToleranceOperandDto? statisticsControl = null;
         foreach (var operand in operands)
         {
             if (operand.Kind == ToleranceOperandKind.TestWavelength && operand.Enabled) testWave = operand.Minimum;
+            if (operand.Kind == ToleranceOperandKind.Statistics && operand.Enabled) statisticsControl = operand;
+            var law = operand.Kind == ToleranceOperandKind.Statistics ? operand : statisticsControl ?? operand;
             builder.AppendLine(FixedColumns(
                 operand.Index.ToString(),
                 ToleranceOperandEditorRow.CodeFor(operand.Kind),
                 ToleranceLocation(operand),
                 FormatNumber(operand.Minimum),
                 FormatNumber(operand.Maximum),
-                operand.Kind is ToleranceOperandKind.TestWavelength or ToleranceOperandKind.Unmapped ? "-"
+                operand.Kind is ToleranceOperandKind.TestWavelength or ToleranceOperandKind.Unmapped or ToleranceOperandKind.Compensator ? "-"
                     : operand.Kind.UsesIsoStatistics() ? ToleranceOperandEditorRow.IsoStatisticsText(operand.IsoStatistics)
-                    : operand.Distribution == ToleranceDistribution.Normal ? "正态" : "均匀",
+                    : operand.Kind == ToleranceOperandKind.IsoPower ? "截断正态"
+                    : ToleranceOperandEditorRow.DistributionName(_distributionOverride ?? law.Distribution,
+                        _distributionOverride.HasValue ? 2 : law.Kind == ToleranceOperandKind.Statistics ? law.ParameterIndex : law.NormalSigmaSpan),
                 operand.Kind == ToleranceOperandKind.TestWavelength ? FormatNumber(operand.Minimum)
                     : ToleranceOperandEditorRow.UsesFringes(operand.Kind, operand.IsoUnit)
                     ? FormatNumber(testWave ?? operand.TestWavelengthMicrometers ?? SurfaceFringePerturbation.DefaultTestWavelengthMicrometers)
@@ -995,7 +1023,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
                     _ when operand.Kind.UsesIsoUnits() => FormatIsoMagnitude(operand),
                     _ => "-"
                 },
-                operand.Comment));
+                operand.FreezeSolve ? $"冻结求解 {operand.Comment}" : operand.Comment));
         }
 
         builder.AppendLine();
@@ -1132,6 +1160,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
                     row.Merit,
                     row.CompensatedMerit,
                     row.Degradation));
+                if (!string.IsNullOrWhiteSpace(row.Error)) builder.AppendLine($"  失效原因　{row.Error}");
                 if (row.Passed.HasValue) builder.AppendLine($"  验收：{(row.Passed.Value ? "合格" : "不合格")}");
                 AppendFields(builder, "补偿前", row.UncompensatedFields);
                 AppendFields(builder, "补偿后", row.Fields);
@@ -1155,7 +1184,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
 
     private static string ToleranceLocation(ToleranceOperandDto operand) => operand.Kind switch
     {
-        ToleranceOperandKind.TestWavelength => "-",
+        ToleranceOperandKind.TestWavelength or ToleranceOperandKind.Statistics => "-",
         ToleranceOperandKind.Thickness when operand.EndSurfaceNumber >= 0 && operand.EndSurfaceNumber != operand.SurfaceNumber =>
             $"{operand.SurfaceNumber} → {operand.EndSurfaceNumber}",
         ToleranceOperandKind.ElementDecenterX
@@ -1279,6 +1308,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         ToleranceOperandKind.IsoRotationalIrregularityPv => "ISO 旋转对称不规则度峰谷值",
         ToleranceOperandKind.IsoIrregularityRms => "ISO 总不规则度 RMS",
         ToleranceOperandKind.TestWavelength => "检测波长 (µm)",
+        ToleranceOperandKind.Statistics => "统计分布 (STAT)",
         ToleranceOperandKind.Unmapped => "未映射（见备注）",
         _ => kind.ToString()
     };

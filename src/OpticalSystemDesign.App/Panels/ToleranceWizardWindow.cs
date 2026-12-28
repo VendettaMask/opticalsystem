@@ -51,7 +51,7 @@ public sealed class ToleranceWizardWindow : Window
     private readonly CheckBox _compensatorEnabled = Check("加入像面焦距补偿器", true);
     private readonly NumericUpDown _compensatorMinimum = Number(-2, -1_000_000, 1_000_000, 0.1m);
     private readonly NumericUpDown _compensatorMaximum = Number(2, -1_000_000, 1_000_000, 0.1m);
-    private readonly ComboBox _distribution = Picker(0, "修正正态（±2σ）", "均匀");
+    private readonly ComboBox _distribution = Picker(0, "修正正态（±2σ）", "均匀", "抛物线");
     private readonly CheckBox _replaceExisting = Check("替换当前公差数据", true);
     private readonly TextBlock _preview = new() { TextWrapping = TextWrapping.Wrap };
 
@@ -267,7 +267,7 @@ public sealed class ToleranceWizardWindow : Window
             _compensatorEnabled.IsChecked == true,
             DoubleValue(_compensatorMinimum, -2),
             DoubleValue(_compensatorMaximum, 2),
-            _distribution.SelectedIndex == 1 ? ToleranceDistribution.Uniform : ToleranceDistribution.Normal,
+            (ToleranceDistribution)Math.Max(0, _distribution.SelectedIndex),
             _replaceExisting.IsChecked == true,
             IncludeConic: _conicEnabled.IsChecked == true,
             ConicTolerance: DoubleValue(_conic, 0.02),
@@ -351,7 +351,7 @@ public sealed class ToleranceWizardWindow : Window
             + (_compensatorEnabled.IsChecked == true ? 1 : 0);
         _preview.Text = $"表面范围：{start}–{end}。{Environment.NewLine}"
             + $"预计最多生成 {maximum} 行；元件项按连续玻璃组生成，平面会跳过 TRAD/TCON，空气面会跳过 TIND/TABB，TPAR 只作用于已有非球面参数。{Environment.NewLine}"
-            + $"统计分布：{(_distribution.SelectedIndex == 1 ? "均匀" : "正态，公差极限为 ±2σ")}。";
+            + $"统计分布　{ToleranceOperandEditorRow.DistributionName((ToleranceDistribution)_distribution.SelectedIndex, 2)}。";
     }
 
     private static Border Group(string title, Control content)

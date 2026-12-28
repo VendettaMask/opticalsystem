@@ -1,0 +1,23 @@
+namespace OpticalSystemDesign.Core.Tolerancing;
+
+/// <summary>Sampling law for one bounded manufacturing error. Endpoints are independent of the law.</summary>
+public readonly record struct ToleranceSampling
+{
+    private readonly int _sigmaSpan;
+    private readonly bool _parabolic;
+
+    public static ToleranceSampling Uniform => default;
+    public static ToleranceSampling Parabolic => new(0, true);
+    public static ToleranceSampling Normal(int sigmaSpan = 2) => sigmaSpan is >= 1 and <= 10
+        ? new(sigmaSpan, false) : throw new ArgumentOutOfRangeException(nameof(sigmaSpan));
+
+    private ToleranceSampling(int sigmaSpan, bool parabolic) => (_sigmaSpan, _parabolic) = (sigmaSpan, parabolic);
+
+    internal double Draw(Random random, double minimum, double maximum)
+    {
+        // On [-1,1] the parabolic CDF is (1 + x³)/2.
+        if (_parabolic)
+            return minimum + (maximum - minimum) * (0.5 + 0.5 * Math.Cbrt(2 * random.NextDouble() - 1));
+        return VariableRangePerturbation.SampleDelta(random, minimum, maximum, _sigmaSpan > 0, _sigmaSpan);
+    }
+}

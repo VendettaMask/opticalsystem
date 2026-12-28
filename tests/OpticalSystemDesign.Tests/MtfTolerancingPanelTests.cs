@@ -687,6 +687,47 @@ public sealed class MtfTolerancingPanelTests
     }
 
     [Fact]
+    public async Task OrderedStatisticsAndFreezeChoiceSurviveEditingAndVersionThirteen()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(MtfTolerancingPanelTests));
+        await session.Dispatch(() =>
+        {
+            ThemeApplicationService.Apply(global::Avalonia.Application.Current!, "Light");
+            using var app = WorkbenchApplication.Create("cooke");
+            using var panel = new TolerancingPanel(app.Documents, app.Prescription, app.Tolerancing, app.Events);
+            var window = new Window { Width = 1120, Height = 760, Content = panel };
+            try
+            {
+                window.Show();
+                var rows = Field<System.Collections.ObjectModel.ObservableCollection<ToleranceOperandEditorRow>>(panel, "_operands");
+                rows.Clear();
+                var control = new ToleranceOperandEditorRow(new(1, true, ToleranceOperandKind.Statistics, 0, 0, 0,
+                    ToleranceDistribution.Parabolic));
+                var radius = new ToleranceOperandEditorRow(new(2, true, ToleranceOperandKind.Radius, 1, -.1, .1,
+                    FreezeSolve: true));
+                rows.Add(control);
+                rows.Add(radius);
+                window.UpdateLayout();
+                Assert.Contains(window.GetVisualDescendants().OfType<TextBlock>(), t => t.Text == "STAT · 抛物线");
+                Assert.Contains("抛物线", panel.BuildToleranceReportText());
+                control.Enabled = false;
+                Assert.Null(radius.StatisticsCell.Label);
+                control.Distribution = ToleranceDistribution.Normal;
+                control.ParameterIndex = 3;
+                control.Enabled = true;
+                Assert.Contains("±3σ", radius.StatisticsCell.Label);
+                var study = panel.BuildStudyFile();
+                Assert.Equal(13, study.SchemaVersion);
+                var restored = panel.ParseStudyFile(JsonSerializer.Serialize(study));
+                Assert.Equal(study.Operands, restored.Operands);
+                Assert.True(restored.Operands[1].FreezeSolve);
+                Assert.Throws<InvalidDataException>(() => panel.ParseStudyFile(JsonSerializer.Serialize(study with { SchemaVersion = 12 })));
+            }
+            finally { window.Close(); }
+        }, CancellationToken.None);
+    }
+
+    [Fact]
     public async Task FringeEditorAppliesWavelengthAndRoundTripsVersionFour()
     {
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(MtfTolerancingPanelTests));

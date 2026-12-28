@@ -2070,13 +2070,15 @@ public enum ToleranceOperandKind
     IsoRotationalIrregularityPv,
     IsoIrregularityRms,
     TestWavelength,
-    Unmapped
+    Unmapped,
+    Statistics
 }
 
 public enum ToleranceDistribution
 {
     Normal,
-    Uniform
+    Uniform,
+    Parabolic
 }
 
 public enum ToleranceCriterion
@@ -2157,7 +2159,9 @@ public sealed record ToleranceOperandDto(
     int MinimumZernikeTerm = 2,
     int MaximumZernikeTerm = 11,
     IsoSurfaceFormUnit IsoUnit = IsoSurfaceFormUnit.Nanometers,
-    IsoSurfaceFormStatistics IsoStatistics = IsoSurfaceFormStatistics.AtMaximum);
+    IsoSurfaceFormStatistics IsoStatistics = IsoSurfaceFormStatistics.AtMaximum,
+    int NormalSigmaSpan = 2,
+    bool FreezeSolve = false);
 
 public sealed record ToleranceWizardSettingsDto(
     int StartSurface,
@@ -2195,7 +2199,10 @@ public sealed record ToleranceWizardSettingsDto(
 
 public sealed record ToleranceValidationResultDto(
     bool IsValid,
-    IReadOnlyList<string> Messages);
+    IReadOnlyList<string> Messages)
+{
+    public IReadOnlyList<string> Warnings { get; init; } = [];
+}
 
 public sealed record TolerancingRequestDto(
     int SurfaceNumber,
@@ -2247,7 +2254,8 @@ public sealed record TolerancingTrialRowDto(
     double? CriterionValue = null,
     IReadOnlyList<ToleranceStageValueDto>? Stages = null,
     IReadOnlyList<ToleranceConfigurationResultDto>? Configurations = null,
-    IReadOnlyList<ToleranceConfigurationResultDto>? UncompensatedConfigurations = null);
+    IReadOnlyList<ToleranceConfigurationResultDto>? UncompensatedConfigurations = null,
+    string Error = "");
 
 public sealed record TolerancingStatisticsDto(
     string Nominal,

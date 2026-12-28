@@ -18,10 +18,13 @@ internal sealed partial class TolerancingService
             {
                 JointToleranceSnapshot snapshot;
                 lock (Gate) snapshot = Runtime.CaptureJointToleranceSnapshot();
-                WorkbenchRuntime.ValidateJointTolerancing(snapshot, request);
+                return new(true, []) { Warnings = WorkbenchRuntime.ValidateJointTolerancing(snapshot, request) };
             }
-            else ValidateRequest(request);
-            return new(true, Array.Empty<string>());
+            lock (Gate)
+            {
+                ValidateRequest(request);
+                return new(true, []) { Warnings = SolveWarnings(Runtime.CurrentOptic, request.Operands ?? [], request.CompensationIterations) };
+            }
         }
         catch (Exception exception) when (exception is ArgumentException or InvalidOperationException or NotSupportedException)
         {

@@ -15,6 +15,7 @@ internal sealed partial class TolerancingService
                 var kind = row.UnmappedSource is not null ? Kind.Unmapped : row.Code switch
                 {
                     "TWAV" => Kind.TestWavelength,
+                    "STAT" => Kind.Statistics,
                     "COMP" => Kind.Compensator,
                     "TRAD" => Kind.Radius,
                     "TCON" => Kind.Conic,
@@ -33,6 +34,9 @@ internal sealed partial class TolerancingService
                     "TEZI" => Kind.StandardZernikeIrregularity,
                     _ => Kind.Unmapped
                 };
+                if (kind == Kind.Statistics)
+                    return new ToleranceOperandDto(index + 1, true, kind, 0, 0, 0,
+                        (ToleranceDistribution)row.First, ParameterIndex: row.Second);
                 bool zernike = kind is Kind.StandardZernikeIrregularity or Kind.FringeZernikeIrregularity;
                 return new ToleranceOperandDto(index + 1, kind != Kind.Unmapped, kind, row.First, row.Minimum, row.Maximum,
                     Comment: row.UnmappedSource ?? (kind == Kind.Unmapped ? row.Code : ""),
@@ -43,17 +47,29 @@ internal sealed partial class TolerancingService
         }
     }
 
-    // TWAV is an ordered instruction, not a fabrication error. Resolve on every validation
-    // and run so moving, editing or disabling a control changes the following fringe rows.
+    // Re-evaluate ordered TDE controls on each run. Keep their original positions in the editor.
     internal static IReadOnlyList<ToleranceOperandDto> ResolveControlRows(IReadOnlyList<ToleranceOperandDto> rows)
     {
         if (rows.Count > MaximumOperandCount)
             throw new ArgumentException($"公差操作数不能超过 {MaximumOperandCount:N0} 行。");
-        if (!rows.Any(r => r.Kind == Kind.TestWavelength)) return rows;
+        if (!rows.Any(r => r.Kind is Kind.TestWavelength or Kind.Statistics or Kind.Unmapped)) return rows;
         var result = new List<ToleranceOperandDto>(rows.Count);
         double? wavelength = null;
+        ToleranceOperandDto? statistics = null;
         foreach (var row in rows)
         {
+            if (row.Kind == Kind.Unmapped && row.Comment.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)
+                is [var tol, var code, ..] && tol.Equals("TOL", StringComparison.OrdinalIgnoreCase)
+                && code.Equals("STAT", StringComparison.OrdinalIgnoreCase))
+                throw new ArgumentException($"第 {row.Index} 行的 STAT 格式或自定义分布暂不支持，请先替换该行。");
+            if (row.Kind == Kind.Statistics)
+            {
+                if (!row.Enabled) continue;
+                if (!Enum.IsDefined(row.Distribution))
+                    throw new ArgumentException($"第 {row.Index} 行的 STAT 分布无效。");
+                statistics = row;
+                continue;
+            }
             if (row.Kind == Kind.TestWavelength)
             {
                 if (!row.Enabled) continue;
@@ -64,7 +80,15 @@ internal sealed partial class TolerancingService
             }
             bool fringes = IsFringeOperand(row.Kind) || row.Kind.SurfaceFormModeFor() is { } mode
                 && SurfaceFormPerturbation.UsesTestWavelength(mode, row.IsoUnit);
-            result.Add(fringes && wavelength.HasValue ? row with { TestWavelengthMicrometers = wavelength } : row);
+            var effective = fringes && wavelength.HasValue ? row with { TestWavelengthMicrometers = wavelength } : row;
+            if (statistics is not null && row.Kind is not (Kind.Compensator or Kind.Unmapped) && !row.Kind.UsesIsoUnits())
+                effective = effective with
+                {
+                    Distribution = statistics.Distribution,
+                    NormalSigmaSpan = statistics.Distribution == ToleranceDistribution.Normal && statistics.ParameterIndex > 0
+                        ? Math.Min(statistics.ParameterIndex, 10) : 2
+                };
+            result.Add(effective);
         }
         if (result.Count == 0) throw new ArgumentException("至少需要一个启用的公差操作数。");
         return result;

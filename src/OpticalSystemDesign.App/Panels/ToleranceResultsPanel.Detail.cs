@@ -12,7 +12,7 @@ internal sealed partial class ToleranceResultsPanel
     {
         var phases = new List<TabItem>
         {
-            Tab("补偿后", DetailGrid(DetailRows(trial.CompensatedMerit, trial.Configurations, trial.Fields, trial.Compensators))),
+            Tab("补偿后", DetailGrid(DetailRows(trial.CompensatedMerit, trial.Configurations, trial.Fields, trial.Compensators, trial.Error))),
             Tab("补偿前", DetailGrid(DetailRows(trial.Merit, trial.UncompensatedConfigurations, trial.UncompensatedFields, null)))
         };
         foreach (var stage in trial.Stages ?? [])

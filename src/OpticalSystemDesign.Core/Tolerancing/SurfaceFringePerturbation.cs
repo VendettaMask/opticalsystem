@@ -15,11 +15,16 @@ public sealed class SurfaceFringePerturbation : IScaledRangePerturbation
     private readonly int _surfaceNumber;
     private readonly SurfaceFringeMode _mode;
     private readonly double _testWavelengthMillimeters;
-    private readonly bool _normalDistribution;
+    private readonly ToleranceSampling _sampling;
     private IGeometry? _original;
 
     public SurfaceFringePerturbation(string name, int surfaceNumber, SurfaceFringeMode mode,
         double testWavelengthMicrometers, double minimum, double maximum, bool normalDistribution)
+        : this(name, surfaceNumber, mode, testWavelengthMicrometers, minimum, maximum,
+            normalDistribution ? ToleranceSampling.Normal() : ToleranceSampling.Uniform) { }
+
+    public SurfaceFringePerturbation(string name, int surfaceNumber, SurfaceFringeMode mode,
+        double testWavelengthMicrometers, double minimum, double maximum, ToleranceSampling sampling)
     {
         if (surfaceNumber <= 0 || !Enum.IsDefined(mode) || !IsValidTestWavelength(testWavelengthMicrometers)
             || !double.IsFinite(minimum) || !double.IsFinite(maximum) || minimum > maximum)
@@ -30,7 +35,7 @@ public sealed class SurfaceFringePerturbation : IScaledRangePerturbation
         _testWavelengthMillimeters = testWavelengthMicrometers * .001;
         Minimum = minimum;
         Maximum = maximum;
-        _normalDistribution = normalDistribution;
+        _sampling = sampling;
     }
 
     public string Name { get; }
@@ -74,7 +79,7 @@ public sealed class SurfaceFringePerturbation : IScaledRangePerturbation
 
     internal (double Fringes, double Angle) DrawFringes(Random random)
     {
-        var value = VariableRangePerturbation.SampleDelta(random, Minimum, Maximum, _normalDistribution);
+        var value = _sampling.Draw(random, Minimum, Maximum);
         return (value, _mode == SurfaceFringeMode.Irregularity ? 360 * random.NextDouble() : 0);
     }
 

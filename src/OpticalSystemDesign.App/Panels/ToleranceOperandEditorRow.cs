@@ -13,6 +13,9 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
     private double _minimum;
     private double _maximum;
     private ToleranceDistribution _distribution;
+    private bool _freezeSolve;
+    private string? _inheritedStatistics;
+    private readonly int _normalSigmaSpan;
     private string _comment = string.Empty;
     private int _endSurfaceNumber;
     private int _parameterIndex;
@@ -31,6 +34,8 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
         Minimum = source.Minimum;
         _maximum = source.Maximum;
         Distribution = source.Distribution;
+        FreezeSolve = source.FreezeSolve;
+        _normalSigmaSpan = source.NormalSigmaSpan;
         Comment = source.Comment;
         EndSurfaceNumber = source.EndSurfaceNumber;
         ParameterIndex = source.ParameterIndex;
@@ -70,6 +75,9 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
                     MinimumZernikeTerm = Math.Min(MinimumZernikeTerm, MaximumZernikeTerm);
                 }
                 OnPropertyChanged(nameof(Code));
+                if (!CanFreezeSolve) FreezeSolve = false;
+                OnPropertyChanged(nameof(CanFreezeSolve));
+                OnPropertyChanged(nameof(StatisticsCell));
                 OnPropertyChanged(nameof(DistributionText));
                 OnPropertyChanged(nameof(HasIsoUnit));
                 OnPropertyChanged(nameof(FringeWavelength));
@@ -211,11 +219,40 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
         }
     }
 
+    public bool CanFreezeSolve => Kind is ToleranceOperandKind.Radius or ToleranceOperandKind.Thickness
+        or ToleranceOperandKind.FringePower or ToleranceOperandKind.IsoPower;
+
+    public bool FreezeSolve
+    {
+        get => _freezeSolve;
+        set => SetField(ref _freezeSolve, value, nameof(FreezeSolve));
+    }
+
+    public (ToleranceOperandKind Kind, string? Label) StatisticsCell => (Kind, _inheritedStatistics);
+
+    internal void SetStatisticsSource(ToleranceOperandEditorRow? control)
+    {
+        string? label = control is null || Kind is ToleranceOperandKind.Statistics or ToleranceOperandKind.TestWavelength
+            or ToleranceOperandKind.Unmapped or ToleranceOperandKind.Compensator || Kind.UsesIsoUnits()
+            ? null : $"STAT · {DistributionName(control.Distribution, control.ParameterIndex)}";
+        if (label == _inheritedStatistics) return;
+        _inheritedStatistics = label;
+        OnPropertyChanged(nameof(StatisticsCell));
+    }
+
+    internal static string DistributionName(ToleranceDistribution value, int? span = null) => value switch
+    {
+        ToleranceDistribution.Uniform => "均匀",
+        ToleranceDistribution.Parabolic => "抛物线",
+        ToleranceDistribution.Normal when span.HasValue => $"正态 ±{(span > 0 ? Math.Min(span.Value, 10) : 2)}σ",
+        _ => "正态"
+    };
+
     public string DistributionText
     {
         get => Kind.UsesIsoStatistics()
             ? IsoStatisticsText(IsoStatistics)
-            : Distribution == ToleranceDistribution.Normal ? "正态" : "均匀";
+            : DistributionName(Distribution);
         set
         {
             if (Kind.UsesIsoStatistics())
@@ -262,7 +299,7 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
         EndSurfaceNumber,
         ParameterIndex,
         UsesFringes(Kind, IsoUnit) ? TestWavelengthMicrometers : null,
-        MinimumZernikeTerm, MaximumZernikeTerm, IsoUnit, IsoStatistics);
+        MinimumZernikeTerm, MaximumZernikeTerm, IsoUnit, IsoStatistics, _normalSigmaSpan, FreezeSolve);
 
     internal static bool UsesFringes(ToleranceOperandKind kind, IsoSurfaceFormUnit unit = IsoSurfaceFormUnit.Nanometers) =>
         kind is ToleranceOperandKind.FringePower or ToleranceOperandKind.FringeIrregularity
@@ -289,6 +326,7 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
         ToleranceOperandKind.AbbeNumber => "TABB",
         ToleranceOperandKind.Compensator => "COMP",
         ToleranceOperandKind.TestWavelength => "TWAV",
+        ToleranceOperandKind.Statistics => "STAT",
         ToleranceOperandKind.Unmapped => "N/A",
         ToleranceOperandKind.FringePower => "TFRN",
         ToleranceOperandKind.FringeIrregularity => "TIRR",
@@ -321,6 +359,7 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
             "TABB" => ToleranceOperandKind.AbbeNumber,
             "COMP" => ToleranceOperandKind.Compensator,
             "TWAV" => ToleranceOperandKind.TestWavelength,
+            "STAT" => ToleranceOperandKind.Statistics,
             "TFRN" => ToleranceOperandKind.FringePower,
             "TIRR" => ToleranceOperandKind.FringeIrregularity,
             "TEXI" => ToleranceOperandKind.FringeZernikeIrregularity,
@@ -338,6 +377,11 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
     private static bool TryParseDistribution(string? text, out ToleranceDistribution distribution)
     {
         var normalized = (text ?? string.Empty).Trim();
+        if (normalized == "抛物线")
+        {
+            distribution = ToleranceDistribution.Parabolic;
+            return true;
+        }
         if (normalized.Contains("均", StringComparison.Ordinal)
             || normalized.Equals("uniform", StringComparison.OrdinalIgnoreCase)
             || normalized.Equals("u", StringComparison.OrdinalIgnoreCase))

@@ -89,18 +89,34 @@ public sealed partial class TolerancingPanel
             var cell = new ContentControl
             {
                 HorizontalContentAlignment = HorizontalAlignment.Stretch,
-                ContentTemplate = new FuncDataTemplate<ToleranceOperandKind>((kind, _) =>
+                ContentTemplate = new FuncDataTemplate<(ToleranceOperandKind Kind, string? Label)>((source, _) =>
                 {
+                    var (kind, label) = source;
+                    if (label is not null) return new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center };
                     if (kind.UsesIsoStatistics())
                         return Choice<IsoSurfaceFormStatistics>(row, nameof(row.IsoStatistics), ToleranceOperandEditorRow.IsoStatisticsText);
                     if (kind == ToleranceOperandKind.IsoPower)
                         return new TextBlock { Text = "截断正态", VerticalAlignment = VerticalAlignment.Center };
                     return Choice<ToleranceDistribution>(row, nameof(row.Distribution),
-                        value => value == ToleranceDistribution.Uniform ? "均匀" : "正态");
+                        value => ToleranceOperandEditorRow.DistributionName(value));
                 })
             };
-            cell.Bind(ContentControl.ContentProperty, new Binding(nameof(row.Kind)) { Source = row });
+            cell.Bind(ContentControl.ContentProperty, new Binding(nameof(row.StatisticsCell)) { Source = row });
             return cell;
+        })
+    };
+
+    private static DataGridTemplateColumn CreateFreezeColumn() => new()
+    {
+        Header = "冻结求解",
+        Width = Pixels(92),
+        CellTemplate = new FuncDataTemplate<ToleranceOperandEditorRow>((row, _) =>
+        {
+            var check = new CheckBox { HorizontalAlignment = HorizontalAlignment.Center };
+            check.Bind(IsVisibleProperty, new Binding(nameof(row.CanFreezeSolve)) { Source = row });
+            check.Bind(CheckBox.IsCheckedProperty, new Binding(nameof(row.FreezeSolve)) { Source = row, Mode = BindingMode.TwoWay });
+            ToolTip.SetTip(check, "仅在公差试算中冻结该行涉及的曲率或间隔求解，不修改处方。");
+            return check;
         })
     };
 

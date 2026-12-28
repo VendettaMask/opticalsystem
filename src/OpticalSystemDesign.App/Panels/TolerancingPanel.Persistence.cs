@@ -5,7 +5,8 @@ namespace OpticalSystemDesign.App.Panels;
 public sealed partial class TolerancingPanel
 {
     internal ToleranceFileDto BuildStudyFile() => new(
-        _polynomialTerms != 0 ? 12
+        _operands.Any(row => RequiresVersion13(row.ToDto())) || _distributionOverride == ToleranceDistribution.Parabolic ? 13
+            : _polynomialTerms != 0 ? 12
             : _operands.Any(row => RequiresVersion11(row.Kind, row.SurfaceNumber, row.EndSurfaceNumber)) ? 11
             : HasBoundMeritTables(_meritTable, _stageObjectives) ? 10
             : UsesSystemMerit((ToleranceCriterion)_criterion.SelectedIndex, _stageObjectives) ? 9
@@ -23,6 +24,9 @@ public sealed partial class TolerancingPanel
         _mtfSettings, _compensationAlgorithm, _additionalCompensators, _configurationSettings, _stageObjectives, _meritTable,
         _polynomialTerms);
 
+    private static bool RequiresVersion13(ToleranceOperandDto row) => row.Kind == ToleranceOperandKind.Statistics
+        || row.FreezeSolve || row.Distribution == ToleranceDistribution.Parabolic || row.NormalSigmaSpan != 2;
+
     private static bool RequiresVersion11(ToleranceOperandKind kind, int first, int last) =>
         kind is ToleranceOperandKind.TestWavelength or ToleranceOperandKind.Unmapped
         || kind == ToleranceOperandKind.Thickness && last >= 0 && last != first
@@ -32,8 +36,11 @@ public sealed partial class TolerancingPanel
     internal ToleranceFileDto ParseStudyFile(string json)
     {
         var document = System.Text.Json.JsonSerializer.Deserialize<ToleranceFileDto>(json, ToleranceJsonOptions);
-        if (document is null || document.SchemaVersion is < 1 or > 12 || document.Operands is null)
+        if (document is null || document.SchemaVersion is < 1 or > 13 || document.Operands is null)
             throw new InvalidDataException("不支持的公差文件版本或操作数表缺失。");
+        if (document.SchemaVersion < 13 && (document.Operands.Any(RequiresVersion13)
+            || document.DistributionOverride == ToleranceDistribution.Parabolic))
+            throw new InvalidDataException("STAT、抛物线分布和冻结求解需要版本 13 公差文件。");
         if (document.SchemaVersion < 12 && document.PolynomialTerms != 0)
             throw new InvalidDataException("灵敏度多项式拟合需要版本 12 公差文件。");
         if (document.SchemaVersion < 11 && document.Operands.Any(row => RequiresVersion11(row.Kind, row.SurfaceNumber, row.EndSurfaceNumber)))

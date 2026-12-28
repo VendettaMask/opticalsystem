@@ -50,7 +50,7 @@ public sealed partial class TolerancingRunWindow : Window
         Math.Max(1, Environment.ProcessorCount),
         1);
     private readonly NumericUpDown _yieldLimit = Number(0, 0, 1_000_000, 0.01m);
-    private readonly ComboBox _distribution = Picker(0, "使用公差数据编辑器定义", "正态（极限为 ±2σ）", "均匀");
+    private readonly ComboBox _distribution = Picker(0, "使用公差数据编辑器定义", "正态（极限为 ±2σ）", "均匀", "抛物线");
     private readonly NumericUpDown _worstCount = Number(0, 0, 100_000, 1);
     private readonly CheckBox _showMonteCarlo = Check("在报告中列出 Monte Carlo 试验", true);
     private readonly NumericUpDown _inverseValue = Number(0.05m, 0.000000001m, 1_000_000, 0.001m);
@@ -189,6 +189,7 @@ public sealed partial class TolerancingRunWindow : Window
         {
             1 => ToleranceDistribution.Normal,
             2 => ToleranceDistribution.Uniform,
+            3 => ToleranceDistribution.Parabolic,
             _ => null
         },
         IntValue(_worstCount, 0),
@@ -221,6 +222,7 @@ public sealed partial class TolerancingRunWindow : Window
         {
             ToleranceDistribution.Normal => 1,
             ToleranceDistribution.Uniform => 2,
+            ToleranceDistribution.Parabolic => 3,
             _ => 0
         };
         _worstCount.Value = options.WorstSensitivityCount;

@@ -24,12 +24,19 @@ public sealed class SurfaceFormPerturbation : IScaledRangePerturbation, ISharedS
     private readonly SurfaceFormMode _mode;
     private readonly (int N, int M)[] _orders;
     private readonly double _sagScale;
-    private readonly bool _normalDistribution;
+    private readonly ToleranceSampling _sampling;
     private readonly IsoSurfaceFormStatistics _isoStatistics;
     private IGeometry? _original;
 
     public SurfaceFormPerturbation(string name, int surfaceNumber, SurfaceFormMode mode,
         double maximum, bool normalDistribution, int minimumTerm, int maximumTerm,
+        IsoSurfaceFormUnit isoUnit, double testWavelengthMicrometers,
+        IsoSurfaceFormStatistics isoStatistics = IsoSurfaceFormStatistics.AtMaximum)
+        : this(name, surfaceNumber, mode, maximum, normalDistribution ? ToleranceSampling.Normal() : ToleranceSampling.Uniform,
+            minimumTerm, maximumTerm, isoUnit, testWavelengthMicrometers, isoStatistics) { }
+
+    public SurfaceFormPerturbation(string name, int surfaceNumber, SurfaceFormMode mode,
+        double maximum, ToleranceSampling sampling, int minimumTerm, int maximumTerm,
         IsoSurfaceFormUnit isoUnit, double testWavelengthMicrometers,
         IsoSurfaceFormStatistics isoStatistics = IsoSurfaceFormStatistics.AtMaximum)
     {
@@ -42,7 +49,7 @@ public sealed class SurfaceFormPerturbation : IScaledRangePerturbation, ISharedS
         Maximum = maximum;
         _surfaceNumber = surfaceNumber;
         _mode = mode;
-        _normalDistribution = normalDistribution;
+        _sampling = sampling;
         _isoStatistics = isoStatistics;
         if (mode == SurfaceFormMode.IsoPower || IsIsoIrregularity(mode))
         {
@@ -180,7 +187,7 @@ public sealed class SurfaceFormPerturbation : IScaledRangePerturbation, ISharedS
         var sumSquares = 0.0;
         for (var i = 0; i < coefficients.Length; i++)
         {
-            var coefficient = VariableRangePerturbation.SampleDelta(random, -1, 1, _normalDistribution);
+            var coefficient = _sampling.Draw(random, -1, 1);
             coefficients[i] = coefficient;
             sumSquares += coefficient * coefficient;
         }

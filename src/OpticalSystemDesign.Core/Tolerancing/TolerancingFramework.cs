@@ -159,7 +159,7 @@ public sealed class VariablePerturbation : ISampledPerturbation
 public sealed class VariableRangePerturbation : IScaledRangePerturbation
 {
     private readonly IOptimizationVariable _variable;
-    private readonly bool _normalDistribution;
+    private readonly ToleranceSampling _sampling;
     private double _previousValue;
 
     public VariableRangePerturbation(
@@ -168,6 +168,10 @@ public sealed class VariableRangePerturbation : IScaledRangePerturbation
         double minimum,
         double maximum,
         bool normalDistribution)
+        : this(name, variable, minimum, maximum, normalDistribution ? ToleranceSampling.Normal() : ToleranceSampling.Uniform) { }
+
+    public VariableRangePerturbation(string name, IOptimizationVariable variable, double minimum, double maximum,
+        ToleranceSampling sampling)
     {
         if (!double.IsFinite(minimum) || !double.IsFinite(maximum) || minimum > maximum)
         {
@@ -178,7 +182,7 @@ public sealed class VariableRangePerturbation : IScaledRangePerturbation
         _variable = variable ?? throw new ArgumentNullException(nameof(variable));
         Minimum = minimum;
         Maximum = maximum;
-        _normalDistribution = normalDistribution;
+        _sampling = sampling;
     }
 
     public string Name { get; }
@@ -206,7 +210,7 @@ public sealed class VariableRangePerturbation : IScaledRangePerturbation
 
     public void Revert(Optic optic) => _variable.Value = _previousValue;
 
-    internal double DrawDelta(Random random) => SampleDelta(random, Minimum, Maximum, _normalDistribution);
+    internal double DrawDelta(Random random) => _sampling.Draw(random, Minimum, Maximum);
 
     internal void ApplyDelta(double delta)
     {
@@ -468,7 +472,7 @@ public sealed class SensitivityAnalysis
             {
                 perturbation.Apply(_optic);
                 cancellationToken.ThrowIfCancellationRequested();
-                var perturbed = CompensatedEvaluation(compensationIterations, cancellationToken);
+                var perturbed = EvaluatePerturbation(compensationIterations, cancellationToken);
                 results.Add(new SensitivityResult(
                     perturbation.Name,
                     perturbed.Merit - baseline.Merit,
@@ -594,7 +598,7 @@ public sealed class SensitivityAnalysis
             }
 
             cancellationToken.ThrowIfCancellationRequested();
-            return CompensatedEvaluation(compensationIterations, cancellationToken);
+            return EvaluatePerturbation(compensationIterations, cancellationToken);
         }
         finally
         {
@@ -705,7 +709,7 @@ public sealed class SensitivityAnalysis
             }
 
             cancellationToken.ThrowIfCancellationRequested();
-            return CompensatedEvaluation(compensationIterations, cancellationToken);
+            return EvaluatePerturbation(compensationIterations, cancellationToken);
         }
         finally
         {
@@ -717,6 +721,16 @@ public sealed class SensitivityAnalysis
             {
                 _optic.RestoreTrustedSnapshot(snapshot);
             }
+        }
+    }
+
+    private ToleranceEvaluation EvaluatePerturbation(int iterations, CancellationToken cancellationToken)
+    {
+        try { return CompensatedEvaluation(iterations, cancellationToken); }
+        catch (OptimizationEvaluationException)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return new(double.PositiveInfinity, HigherIsBetter ? double.NegativeInfinity : double.PositiveInfinity);
         }
     }
 
@@ -749,7 +763,8 @@ public sealed record TolerancingTrialResult(
     IReadOnlyList<ToleranceFieldValue>? Fields = null,
     IReadOnlyList<ToleranceFieldValue>? CompensatedFields = null,
     IReadOnlyList<ToleranceCompensatorValue>? Compensators = null,
-    IReadOnlyList<ToleranceStageValue>? Stages = null)
+    IReadOnlyList<ToleranceStageValue>? Stages = null,
+    string Error = "")
 {
     public bool IsValid =>
         double.IsFinite(Criterion) && double.IsFinite(CompensatedCriterion);
@@ -811,23 +826,8 @@ public sealed class MonteCarlo
             var snapshot = _optic.ToSnapshot();
             try
             {
-                ApplyTrial(_optic, perturbations, random, cancellationToken);
-
-                cancellationToken.ThrowIfCancellationRequested();
-                var uncompensated = _tolerancing.Evaluate();
-                var merit = uncompensated.Merit;
-                var criterion = uncompensated.Criterion;
-                var compensated = CompensatedEvaluation(
-                    compensationIterations,
-                    cancellationToken,
-                    merit,
-                    criterion);
-                results.Add(new TolerancingTrialResult(
-                    trial,
-                    merit,
-                    compensated.Merit,
-                    criterion,
-                    compensated.Criterion, uncompensated.Fields, compensated.Fields, compensated.Compensators, compensated.Stages));
+                results.Add(EvaluateTrial(_optic, _tolerancing, perturbations, trial, random,
+                    compensationIterations, cancellationToken));
             }
             finally
             {
@@ -904,16 +904,30 @@ public sealed class MonteCarlo
     }
 
     internal static TolerancingTrialResult EvaluateSampledTrial(Optic optic, Tolerancing tolerancing,
-        int trial, Random random, int iterations, CancellationToken cancellationToken)
-    {
-        ApplyTrial(optic, tolerancing.TrialPerturbations(), random, cancellationToken);
+        int trial, Random random, int iterations, CancellationToken cancellationToken) =>
+        EvaluateTrial(optic, tolerancing, tolerancing.TrialPerturbations(), trial, random, iterations, cancellationToken);
 
+    private static TolerancingTrialResult EvaluateTrial(Optic optic, Tolerancing tolerancing,
+        IEnumerable<IPerturbation> perturbations, int trial, Random random, int iterations, CancellationToken cancellationToken)
+    {
+        ApplyTrial(optic, perturbations, random, cancellationToken);
         cancellationToken.ThrowIfCancellationRequested();
-        var uncompensated = tolerancing.Evaluate();
-        var merit = uncompensated.Merit;
-        var compensated = tolerancing.EvaluateCompensated(iterations, cancellationToken);
-        return new TolerancingTrialResult(trial, merit, compensated.Merit, uncompensated.Criterion,
-            compensated.Criterion, uncompensated.Fields, compensated.Fields, compensated.Compensators, compensated.Stages);
+        var invalid = tolerancing.HigherIsBetter ? double.NegativeInfinity : double.PositiveInfinity;
+        var uncompensated = new ToleranceEvaluation(double.PositiveInfinity, invalid);
+        try
+        {
+            uncompensated = tolerancing.Evaluate();
+            var compensated = tolerancing.EvaluateCompensated(iterations, cancellationToken);
+            return new(trial, uncompensated.Merit, compensated.Merit, uncompensated.Criterion,
+                compensated.Criterion, uncompensated.Fields, compensated.Fields, compensated.Compensators, compensated.Stages);
+        }
+        catch (OptimizationEvaluationException error)
+        {
+            // A ray can miss the aperture in a perturbed system. Keep the trial in the yield denominator.
+            cancellationToken.ThrowIfCancellationRequested();
+            return new(trial, uncompensated.Merit, double.PositiveInfinity, uncompensated.Criterion,
+                invalid, uncompensated.Fields, Error: error.Message);
+        }
     }
 
     internal static int DeriveTrialSeed(int seed, int trial)
@@ -950,14 +964,5 @@ public sealed class MonteCarlo
             else perturbation.Apply(optic);
         }
         frames?.Apply(optic);
-    }
-
-    private ToleranceEvaluation CompensatedEvaluation(
-        int compensationIterations,
-        CancellationToken cancellationToken,
-        double uncompensatedMerit,
-        double uncompensatedCriterion)
-    {
-        return _tolerancing.EvaluateCompensated(compensationIterations, cancellationToken);
     }
 }

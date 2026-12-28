@@ -12,6 +12,14 @@ namespace OpticalSystemDesign.Application.Runtime;
 
 public partial class WorkbenchRuntime
 {
+    private static ToleranceSampling Sampling(ToleranceDistribution distribution, int sigmaSpan = 2) => distribution switch
+    {
+        ToleranceDistribution.Normal => ToleranceSampling.Normal(sigmaSpan),
+        ToleranceDistribution.Uniform => ToleranceSampling.Uniform,
+        ToleranceDistribution.Parabolic => ToleranceSampling.Parabolic,
+        _ => throw new ArgumentOutOfRangeException(nameof(distribution))
+    };
+
     private Tolerancing BuildConfiguredTolerancingWorker(
         Optic optic,
         IReadOnlyList<ToleranceOperandDto> operands,
@@ -24,9 +32,14 @@ public partial class WorkbenchRuntime
         if (ToleranceGlass.AbbeErrors(optic, operands).FirstOrDefault() is { } error)
             throw new ArgumentException(error);
         var tolerancing = optic.CreateTolerancing();
+        var frozen = operands.Where(row => row.Enabled && row.FreezeSolve).ToArray();
         tolerancing.BindPrescriptionSolves(optic, operands
             .Where(row => row.Enabled && row.Kind == ToleranceOperandKind.Compensator)
-            .Select(row => row.SurfaceNumber));
+            .Select(row => row.SurfaceNumber),
+            frozenRadii: frozen.Where(r => r.Kind is ToleranceOperandKind.Radius or ToleranceOperandKind.FringePower
+                or ToleranceOperandKind.IsoPower).Select(r => r.SurfaceNumber).ToHashSet(),
+            frozenGaps: frozen.Where(r => r.Kind == ToleranceOperandKind.Thickness)
+                .SelectMany(r => new[] { r.SurfaceNumber, r.EndSurfaceNumber }).Where(i => i >= 0).ToHashSet());
         ConfigureToleranceCriterionWorker(optic, tolerancing, criterion, mtfSettings, meritDefinitions);
         ConfigureAdditionalCompensators(optic, tolerancing, algorithm, additionalCompensators);
         foreach (var operand in operands.Where(item => item.Enabled))
@@ -47,7 +60,7 @@ public partial class WorkbenchRuntime
                 };
                 tolerancing.AddPerturbation(new ElementAlignmentPerturbation(ToleranceOperandName(operand),
                     operand.SurfaceNumber, operand.EndSurfaceNumber, axis, operand.Minimum, operand.Maximum,
-                    operand.Distribution == ToleranceDistribution.Normal));
+                    Sampling(operand.Distribution, operand.NormalSigmaSpan)));
             }
             else if (operand.Kind is ToleranceOperandKind.FringePower or ToleranceOperandKind.FringeIrregularity)
             {
@@ -55,13 +68,13 @@ public partial class WorkbenchRuntime
                     ToleranceOperandName(operand), operand.SurfaceNumber,
                     operand.Kind == ToleranceOperandKind.FringePower ? SurfaceFringeMode.Power : SurfaceFringeMode.Irregularity,
                     operand.TestWavelengthMicrometers ?? SurfaceFringePerturbation.DefaultTestWavelengthMicrometers,
-                    operand.Minimum, operand.Maximum, operand.Distribution == ToleranceDistribution.Normal));
+                    operand.Minimum, operand.Maximum, Sampling(operand.Distribution, operand.NormalSigmaSpan)));
             }
             else if (operand.Kind.SurfaceFormModeFor() is { } formMode)
             {
                 tolerancing.AddPerturbation(new SurfaceFormPerturbation(
                     ToleranceOperandName(operand), operand.SurfaceNumber, formMode,
-                    operand.Maximum, operand.Distribution == ToleranceDistribution.Normal,
+                    operand.Maximum, Sampling(operand.Distribution, operand.NormalSigmaSpan),
                     operand.MinimumZernikeTerm, operand.MaximumZernikeTerm, operand.IsoUnit,
                     operand.TestWavelengthMicrometers ?? SurfaceFringePerturbation.DefaultTestWavelengthMicrometers,
                     operand.IsoStatistics));
@@ -73,7 +86,7 @@ public partial class WorkbenchRuntime
                     CreateToleranceVariableWorker(optic, operand),
                     operand.Minimum,
                     operand.Maximum,
-                    operand.Distribution == ToleranceDistribution.Normal));
+                    Sampling(operand.Distribution, operand.NormalSigmaSpan)));
             }
         }
 

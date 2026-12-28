@@ -20,6 +20,25 @@ public sealed class ManufacturingMonteCarloTests
         new($"{start}–{end} {axis}", start, end, axis, value, value, true);
 
     [Fact]
+    public void InvalidOpticalEvaluationsPreserveDirectionButDoNotMaskOtherExceptions()
+    {
+        var optic = CreateOptic();
+        var study = optic.CreateTolerancing();
+        study.HigherIsBetter = true;
+        var failure = true;
+        study.AddOperand(new Operand("MTF", 0, 1, () => failure
+            ? throw new OptimizationEvaluationException("MTF", "No rays")
+            : throw new InvalidOperationException("unexpected")));
+        var monteCarlo = new MonteCarlo(optic, study);
+        var result = Assert.Single(monteCarlo.RunDetailed(1));
+        Assert.Equal(double.NegativeInfinity, result.CompensatedCriterion);
+        Assert.Contains("No rays", result.Error);
+        failure = false;
+        Assert.Throws<InvalidOperationException>(() => monteCarlo.RunDetailed(1));
+        Assert.ThrowsAny<OperationCanceledException>(() => monteCarlo.RunDetailed(1, 1, 0, new CancellationToken(true)));
+    }
+
+    [Fact]
     public void RepeatedAxesConsumeEveryDrawButShareOneCoordinateBreak()
     {
         var optic = CreateOptic();

@@ -23,12 +23,13 @@ internal static partial class ZemaxZmxReader
                 rows.Add(new(code, 0, 0, 0, 0, 0, line));
                 continue;
             }
-            var start = code == "TWAV" ? first : Array.IndexOf(surfaces, first);
+            var start = code is "TWAV" or "STAT" ? first : Array.IndexOf(surfaces, first);
             var end = code is "TTHI" or "TEDX" or "TEDY" or "TETX" or "TETY"
                 ? Array.IndexOf(surfaces, second) : second;
             var supported = code switch
             {
                 "TWAV" => first == 0 && second == 0 && third == 0,
+                "STAT" => first is >= 0 and <= 2 && third == 0 && min == 0 && max == 0,
                 "TEZI" or "TEXI" => true,
                 "TTHI" or "TEDX" or "TEDY" or "TETX" or "TETY" => third == 0,
                 "COMP" or "TRAD" or "TIND" or "TABB" or "TCON" or "TSDX" or "TSDY" or "TFRN" or "TIRR"

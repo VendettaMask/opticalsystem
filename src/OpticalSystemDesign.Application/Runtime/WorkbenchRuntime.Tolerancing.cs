@@ -162,7 +162,7 @@ public partial class WorkbenchRuntime
                     ? AcceptanceMargin(result, higherIsBetter, yieldLimit, mtfSettings) >= 0 : null,
                 HasToleranceAcceptance(higherIsBetter, yieldLimit, mtfSettings)
                     ? AcceptanceMargin(result, higherIsBetter, yieldLimit, mtfSettings) : null,
-                result.CompensatedCriterion, ToStageDtos(result.Stages, stageObjectives)))
+                result.CompensatedCriterion, ToStageDtos(result.Stages, stageObjectives), result.Error))
             .ToArray();
         var values = trialResults
             .Select(result => result.CompensatedCriterion)
@@ -287,7 +287,8 @@ public partial class WorkbenchRuntime
         return new(trial, FormatCriterion(result.Criterion), FormatCriterion(result.CompensatedCriterion),
             Fields: ToFieldDtos(result.CompensatedFields), UncompensatedFields: ToFieldDtos(result.Fields),
             Compensators: ToCompensatorDtos(result.Compensators), Passed: margin is { } value ? value >= 0 : null,
-            AcceptanceMargin: margin, CriterionValue: result.CompensatedCriterion, Stages: ToStageDtos(result.Stages, request.StageObjectives));
+            AcceptanceMargin: margin, CriterionValue: result.CompensatedCriterion,
+            Stages: ToStageDtos(result.Stages, request.StageObjectives), Error: result.Error);
     }
 
     private static IReadOnlyList<ToleranceOperandDto> ApplyInverseResults(

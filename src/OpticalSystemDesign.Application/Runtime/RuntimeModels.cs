@@ -118,7 +118,8 @@ public sealed record TolerancingTrialRow(
     bool? Passed = null,
     double? AcceptanceMargin = null,
     double? CriterionValue = null,
-    IReadOnlyList<ToleranceStageValueDto>? Stages = null);
+    IReadOnlyList<ToleranceStageValueDto>? Stages = null,
+    string Error = "");
 
 public sealed record TolerancingStatistics(
     string Nominal,

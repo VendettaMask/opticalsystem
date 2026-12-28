@@ -15,6 +15,7 @@ internal sealed partial class TolerancingService
     private const int StageObjectiveSampleSchemaVersion = 3;
     private const int SystemMeritSampleSchemaVersion = 4;
     private const int BoundMeritSampleSchemaVersion = 5;
+    private const int PrescriptionSampleSchemaVersion = 6;
     private const long MaximumSampleBytes = BoundedApplicationFile.MaximumExportBytes;
     private static readonly JsonSerializerOptions SampleJson = new()
     {
@@ -76,7 +77,9 @@ internal sealed partial class TolerancingService
         }), SelectWorstTrial(request, trials), JsonSerializer.Serialize(snapshot, SampleJson));
 
     private static int SampleVersion(TolerancingRequestDto request, bool joint) =>
-        HasBoundMeritTables(request) ? BoundMeritSampleSchemaVersion
+        request.Operands?.Any(r => r.FreezeSolve || r.NormalSigmaSpan != 2 || r.Distribution == ToleranceDistribution.Parabolic) == true
+            ? PrescriptionSampleSchemaVersion
+        : HasBoundMeritTables(request) ? BoundMeritSampleSchemaVersion
             : UsesSystemMerit(request) ? SystemMeritSampleSchemaVersion
             : request.StageObjectives is { Count: > 0 } ? StageObjectiveSampleSchemaVersion
             : joint ? JointSampleSchemaVersion : SampleSchemaVersion;

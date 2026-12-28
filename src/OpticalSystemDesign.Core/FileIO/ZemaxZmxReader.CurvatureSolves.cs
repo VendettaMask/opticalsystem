@@ -67,9 +67,35 @@ internal static partial class ZemaxZmxReader
             : optic.Paraxial.EstimateOpticalPower();
     }
 
+    private static ZemaxCurvatureSolve? ActiveCurvatureSolve(Optic optic, int i, int stop)
+    {
+        var surface = optic.SurfaceGroup.Items[i];
+        if (surface.ParaxialSolves is not { } settings || surface.IsReflective
+            || surface.RadiusVariable || stop < 0 || i <= stop) return null;
+        return settings.MarginalSlope is { } slope ? new(2, slope)
+            : settings.FNumber is { } f && optic.Aperture.Kind == ApertureKind.EntrancePupilDiameter
+                ? new(11, f) : null;
+    }
+
+    internal static string? ToleranceSolveName(Optic optic, int number, bool radius)
+    {
+        var surfaces = optic.SurfaceGroup.Items;
+        if (number < 0 || number >= surfaces.Count - 1 || surfaces[number].ParaxialSolves is null) return null;
+        var surface = surfaces[number];
+        if (!radius) return !surface.ThicknessVariable && surface.ParaxialSolves?.MarginalHeight is not null
+            ? "边缘光线高度求解 (MAZH)" : null;
+        return ActiveCurvatureSolve(optic, number, surfaces.ToList().FindIndex(s => s.IsStop)) switch
+        {
+            { Code: 11 } solve => $"F/{solve.Value:G6} 曲率求解",
+            { Code: 2 } => "边缘光线斜率求解",
+            _ => null
+        };
+    }
+
     // Apply the same dependencies to live trial surfaces without rebuilding the
     // prescription: a rebuild would discard alignment, glass and form errors.
-    internal static void ApplyToleranceSolves(Optic optic, IReadOnlySet<int>? compensatedGaps)
+    internal static void ApplyToleranceSolves(Optic optic, IReadOnlySet<int>? compensatedGaps,
+        IReadOnlySet<int>? frozenRadii, IReadOnlySet<int>? frozenGaps)
     {
         var surfaces = optic.SurfaceGroup.Items;
         if (!surfaces.Any(s => s.ParaxialSolves is not null)) return;
@@ -79,11 +105,8 @@ internal static partial class ZemaxZmxReader
         for (var i = 1; i < surfaces.Count - 1; i++)
         {
             var surface = surfaces[i];
-            if (surface.ParaxialSolves is not { } settings || surface.IsReflective
-                || surface.RadiusVariable || stop < 0 || i <= stop) continue;
-            var solve = settings.MarginalSlope is { } slope ? new ZemaxCurvatureSolve(2, slope)
-                : settings.FNumber is { } f && optic.Aperture.Kind == ApertureKind.EntrancePupilDiameter
-                    ? new ZemaxCurvatureSolve(11, f) : null;
+            if (frozenRadii?.Contains(surface.Number) == true) continue;
+            var solve = ActiveCurvatureSolve(optic, i, stop);
             if (solve != null && SolveRadius(optic, i, solve, wavelength) is { } radius)
                 Tolerancing.SurfaceFormPerturbation.SetBaseRadius(surface, radius);
         }
@@ -92,7 +115,8 @@ internal static partial class ZemaxZmxReader
         {
             var surface = surfaces[i];
             if (surface.ParaxialSolves is not { MarginalHeight: { } height } settings
-                || surface.ThicknessVariable || compensatedGaps?.Contains(surface.Number) == true) continue;
+                || surface.ThicknessVariable || compensatedGaps?.Contains(surface.Number) == true
+                || frozenGaps?.Contains(surface.Number) == true) continue;
             var gap = SolveMarginalHeight(optic, i, new ZemaxMarginalRayHeightSolve(height, settings.PupilZone), wavelength);
             optic.SurfaceGroup.SetAxialGap(surface.Number, gap);
         }

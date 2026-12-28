@@ -11,11 +11,16 @@ public sealed partial class Tolerancing
 
     // A controlled gap is free during compensation. Otherwise the marginal-ray
     // solve continues to determine it at each evaluation.
-    public void BindPrescriptionSolves(Optic optic, IEnumerable<int> compensatedGaps)
+    public static string? ActivePrescriptionSolve(Optic optic, int number, bool radius) =>
+        FileIO.ZemaxZmxReader.ToleranceSolveName(optic, number, radius);
+
+    public void BindPrescriptionSolves(Optic optic, IEnumerable<int> compensatedGaps,
+        IReadOnlySet<int>? frozenRadii = null, IReadOnlySet<int>? frozenGaps = null)
     {
         if (!optic.SurfaceGroup.Items.Any(s => s.ParaxialSolves is not null)) return;
         var controlled = compensatedGaps.ToHashSet();
-        _updateSolves += compensate => FileIO.ZemaxZmxReader.ApplyToleranceSolves(optic, compensate ? controlled : null);
+        _updateSolves += compensate => FileIO.ZemaxZmxReader.ApplyToleranceSolves(optic,
+            compensate ? controlled : null, frozenRadii, frozenGaps);
     }
 
     public void IncludePrescriptionSolves(Tolerancing member) => _updateSolves += member._updateSolves;

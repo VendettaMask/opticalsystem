@@ -77,7 +77,7 @@ public sealed partial class TolerancingRunWindow
         var minimum = Number(ToDecimal(row.Minimum), -1_000_000, 1_000_000, .01m);
         var maximum = Number(ToDecimal(row.Maximum), -1_000_000, 1_000_000, .01m);
         var stage = Number(row.Stage, 1, 8, 1);
-        var distribution = Picker((int)row.Distribution, "正态", "均匀");
+        var distribution = Picker((int)row.Distribution, "正态", "均匀", "抛物线");
         var remove = Button("删除", "action-delete");
         var extra = row.Compensator ? Row("补偿阶段", stage) : Row("统计模型", distribution);
         var card = Section(row.Compensator ? "CMCO" : "TMCO", Row("配置编号", configuration),
