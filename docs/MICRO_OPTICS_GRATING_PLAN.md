@@ -4,6 +4,8 @@
 
 ## 选择计算方法与复核条件
 
+二维镜面对称结构局部复核单点最高 25 阶，多点最高 19 阶，实际计算还受内存和工作量限制。[三个窄共振点的高阶核验](../validation/rechecks/2026-12-27/micro-refinement/README.md)将同参数移植差、截断变化、Meep 网格变化和跨方法差异分开列出。574 nm 的软件 21 阶与每微米 120 格 Meep 虽然相差不到 1 个百分点，仍未通过双网格检查。
+
 遵循[项目核心限制](../AGENTS.md)。微纳求解器的数值实现和修复直接迁移参考源码，RCWA 采用 S4，FDTD 采用 Meep。周期结构工作区的 RCWA 已接入 S4 的一维连续栅条、[闭式与 FFT 分解、法向、矢量与 Jones 基、Kottke 亚像素平滑、实验 FMM、Lanczos 和圆形截断](../validation/rechecks/2026-12-27/micro-s4-forms/README.md)、层本征模、层间联立求解与逐级功率计算。[源码对应和对照记录](../validation/rechecks/2026-12-27/micro-s4-rcwa/README.md)分别给出同参数移植差值、三档截断变化和同阶分解差值。FDTD 的迁移进度另行核验。
 
 | 设计问题 | 在哪里算 | 复核什么 |
