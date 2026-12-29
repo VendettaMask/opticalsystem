@@ -134,3 +134,21 @@ write('windows', 'nm,d,pT,pR,sT,sR,airValid,balancePp,lastPpp,lastSpp,stable', w
 write('grids', 'nm,pTPp,pRPp,sTPp,sRPp,maxPp,adjPTPp,adjPRPp,adjSTPp,adjSRPp,adjMaxPp,stable', grids)
 write('comparison', 'nm,highest,rcwaTPercent,meepTPercent,avgTPp,pTPp,pRPp,sTPp,sRPp,maxPp,'
       'ordersPp,gridPp,adjacentPp,withinOnePp,ordersStable,gridStable,passed', checks)
+
+# The last two orders are independent original S4 runs, with no product parity claim.
+extra = s4('native-extra')
+require(extra.keys() == set(itertools.product((23, 25), waves)), extra.keys())
+native = s | extra
+higher = []
+for nm in waves:
+    f = meep[nm, 120, 'p', 340][:2] + meep[nm, 120, 's', 1020][:2]
+    for order in (23, 25):
+        levels = [native[i, nm] for i in (order-4, order-2, order)]
+        drifts = spread(levels)
+        valid = all(map(s4_valid, levels))
+        errors = delta(levels[-1], f)
+        higher.append((nm, order, *drifts, max(drifts), valid, valid and max(drifts) <= 1,
+                       *errors, max(errors)))
+        print('Original S4', nm, order, 'spread', max(drifts), 'pp, Meep difference', max(errors), 'pp')
+write('higher', 'nm,highest,orderPTPp,orderPRPp,orderSTPp,orderSRPp,ordersPp,powerValid,'
+      'ordersStable,pTPp,pRPp,sTPp,sRPp,maxPp', higher)
