@@ -38,7 +38,7 @@ jobs:
       runtimes: ${{ steps.plan.outputs.runtimes }}
       test_package: ${{ steps.plan.outputs.test_package }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - id: plan
         name: Validate version, tag and architecture
         shell: pwsh
@@ -65,8 +65,8 @@ jobs:
       matrix:
         runtime: ${{ fromJSON(needs.plan.outputs.runtimes) }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
           global-json-file: global.json
           cache: true
@@ -137,7 +137,7 @@ jobs:
           package_dir="$(find artifacts/cloud-macos -mindepth 1 -maxdepth 1 -type d -name 'package.*' ! -name '*.partial')"
           python3 scripts/test-macos-ota-install.py "$package_dir/image/Optical System Design.app" artifacts/cloud-macos/.dependencies artifacts/mac-ota-install-work
           cp artifacts/mac-ota-install-work/summary.json artifacts/cloud-verification/mac-ota-install-summary.json
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: ${{ !inputs.validation_only }}
         with:
           name: cloud-package-${{ matrix.runtime }}
@@ -146,7 +146,7 @@ jobs:
           retention-days: 30
       - name: Retain validation records inside Actions, not release attachments
         if: ${{ always() }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: cloud-checks-${{ matrix.runtime }}
           path: |
@@ -162,8 +162,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           pattern: cloud-package-*
           path: distribution
@@ -203,7 +203,7 @@ jobs:
         run: ./scripts/publish-macos-appcast.ps1 -DistributionDirectory distribution
       - name: Retain replacement receipts and previous assets inside Actions
         if: ${{ always() }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: cloud-release-receipt
           path: distribution/release-evidence
