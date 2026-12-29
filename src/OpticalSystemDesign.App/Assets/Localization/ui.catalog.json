@@ -17660,8 +17660,20 @@
   {
     "Source": "自动保存间隔至少为 1 分钟，请输入整数。",
     "Chinese": "自动保存间隔至少为 1 分钟，请输入整数。",
-    "English": "Enter whole numbers for an autosave interval of at least one minute.",
+    "English": "Enter an autosave interval of at least 1 minute in whole minutes.",
     "Japanese": "自動保存の間隔は 1 分以上の整数で入力してください。"
+  },
+  {
+    "Source": "公差引用的表面已删除，负号标记缺失的面号。请重新指定、删除相关行或撤销处方修改。",
+    "Chinese": "公差引用的表面已删除，负号标记缺失的面号。请重新指定、删除相关行或撤销处方修改。",
+    "English": "A surface used by a tolerance was deleted. Negative surface numbers mark missing references. Assign a new surface, delete the affected rows or undo the prescription change.",
+    "Japanese": "公差が参照する面が削除されました。負の面番号は参照先がないことを示します。面を再指定するか、該当行を削除するか、処方の変更を元に戻してください。"
+  },
+  {
+    "Source": "已按处方调整公差引用的面号，请重新运行分析。",
+    "Chinese": "已按处方调整公差引用的面号，请重新运行分析。",
+    "English": "Tolerance surface numbers now match the edited prescription. Run the analysis again.",
+    "Japanese": "処方の変更に合わせて公差の面番号を更新しました。解析を再実行してください。"
   },
   {
     "Source": "仅在工程有未保存的改动时生成独立的 .staropt 副本。正常退出后保留副本，不覆盖原文件。",

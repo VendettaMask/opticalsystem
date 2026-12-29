@@ -23,8 +23,20 @@ public sealed partial class Tolerancing
     {
         if (!optic.SurfaceGroup.Items.Any(s => s.ParaxialSolves is not null)) return;
         var controlled = compensatedGaps.ToHashSet();
-        _updateSolves += compensate => FileIO.ZemaxZmxReader.ApplyToleranceSolves(optic,
-            compensate ? controlled : null, frozenRadii, frozenGaps);
+        _updateSolves += compensate =>
+        {
+            try
+            {
+                FileIO.ZemaxZmxReader.ApplyToleranceSolves(optic,
+                    compensate ? controlled : null, frozenRadii, frozenGaps);
+            }
+            catch (InvalidDataException error)
+            {
+                // A perturbed marginal ray may no longer reach the solved surface.
+                // Use the same optical failure path as a missed ray in the criterion.
+                throw new OptimizationEvaluationException("处方求解", error.Message);
+            }
+        };
     }
 
     public void IncludePrescriptionSolves(Tolerancing member) => _updateSolves += member._updateSolves;

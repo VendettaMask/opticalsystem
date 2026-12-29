@@ -2083,7 +2083,27 @@ public enum ToleranceOperandKind
     IsoIrregularityRms,
     TestWavelength,
     Unmapped,
-    Statistics
+    Statistics,
+    Curvature,
+    ClearSemiDiameter,
+    SurfaceRadialDecenter,
+    SurfaceRunoutX,
+    SurfaceRunoutY,
+    ElementRadialDecenter,
+    ElementTiltZ,
+    RollX,
+    RollY,
+    RollRadial,
+    RollRunoutX,
+    RollRunoutY,
+    RollRunoutRadial,
+    BreakDecenterX,
+    BreakDecenterY,
+    BreakTiltX,
+    BreakTiltY,
+    BreakTiltZ,
+    MechanicalPivot,
+    RandomSeed
 }
 
 public enum ToleranceDistribution
@@ -2175,7 +2195,10 @@ public sealed record ToleranceOperandDto(
     IsoSurfaceFormStatistics IsoStatistics = IsoSurfaceFormStatistics.AtMaximum,
     int NormalSigmaSpan = 2,
     bool FreezeSolve = false,
-    UserDefinedDistribution? DistributionTable = null);
+    UserDefinedDistribution? DistributionTable = null,
+    MechanicalPivot MechanicalPivot = MechanicalPivot.FrontVertex,
+    int? SamplingSeed = null,
+    int SeedBlock = 0);
 
 public sealed record ToleranceWizardSettingsDto(
     int StartSurface,

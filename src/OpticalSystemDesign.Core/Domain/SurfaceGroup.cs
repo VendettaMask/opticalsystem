@@ -30,6 +30,15 @@ public sealed class SurfaceGroup
     public ObservableCollection<OpticalSurface> Items { get; } = new();
     internal void Rebind(Optic owner) => _owner = owner;
 
+    // A single tilted surface must not steer subsequent prescription axes. A coordinate
+    // break, including a return, changes the reference frame for the following group.
+    public CoordinateSystem ReferenceFrameBefore(int surfaceNumber)
+    {
+        for (var i = surfaceNumber - 1; i >= 0; i--)
+            if (Items[i].Placement?.Break is not null) return Items[i].CoordinateSystem;
+        return CoordinateSystem.Global;
+    }
+
     public void SetAxialGap(int surfaceNumber, double value)
     {
         var surface = Items[surfaceNumber];
@@ -39,11 +48,23 @@ public sealed class SurfaceGroup
         var delta = surfaceNumber == 0
             ? (double.IsPositiveInfinity(value) ? 0 : value) - (double.IsPositiveInfinity(previous) ? 0 : previous)
             : value - previous;
-        // An axial gap moves later surfaces without resetting any manufactured or adjusted pose.
-        foreach (var later in Items.Skip(surfaceNumber + 1))
+        // Propagate a translation along the prescription's local axis without resetting
+        // already drawn alignment errors. A full position return resumes the displacement
+        // of its reference, while an orientation-only return retains the incoming origin.
+        var translation = ReferenceFrameBefore(surfaceNumber + 1).ToGlobalDirection(new(0, 0, delta));
+        var shifts = Items.Any(s => s.Placement?.Break?.Return?.Mode == CoordinateReturnMode.PositionAndOrientation)
+            ? new Vector3D[Items.Count] : null;
+        for (var i = surfaceNumber + 1; i < Items.Count; i++)
         {
+            var later = Items[i];
+            if (shifts is not null)
+            {
+                if (later.Placement?.Break?.Return is { Mode: CoordinateReturnMode.PositionAndOrientation } target)
+                    translation = shifts[target.SurfaceNumber];
+                shifts[i] = translation;
+            }
             var coordinate = later.CoordinateSystem;
-            later.CoordinateSystem = coordinate with { Origin = coordinate.Origin with { Z = coordinate.Origin.Z + delta } };
+            later.CoordinateSystem = coordinate with { Origin = coordinate.Origin + translation };
         }
     }
 
@@ -105,6 +126,7 @@ public sealed class SurfaceGroup
     {
         int Remap(int n) => n >= number ? n + count : n;
         if (_owner is not null) SequentialCoordinateEditing.RemapMeritReferences(_owner, Remap);
+        if (_owner is not null) Tolerancing.ToleranceSurfaceReferences.Remap(_owner, Remap);
         SequentialCoordinateEditing.RemapReferences(Items, Remap);
         if (_owner is not null && _owner.GlobalReferenceSurfaceNumber >= number) _owner.GlobalReferenceSurfaceNumber += count;
     }
@@ -151,6 +173,7 @@ public sealed class SurfaceGroup
             var number = Items.IndexOf(surface);
             SequentialCoordinateEditing.ValidateRemoval(Items, number);
             if (_owner is not null) SequentialCoordinateEditing.RemapMeritReferences(_owner, n => n > number ? n - 1 : n, number);
+            if (_owner is not null) Tolerancing.ToleranceSurfaceReferences.Remap(_owner, n => n > number ? n - 1 : n, number);
             SequentialCoordinateEditing.RemapReferences(Items.Where(s => !ReferenceEquals(s, surface)), n => n > number ? n - 1 : n);
             if (_owner is not null && _owner.GlobalReferenceSurfaceNumber > number) _owner.GlobalReferenceSurfaceNumber--;
             Items.Remove(surface);

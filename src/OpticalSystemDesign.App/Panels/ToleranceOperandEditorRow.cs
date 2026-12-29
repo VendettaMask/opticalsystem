@@ -223,7 +223,7 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
         }
     }
 
-    public bool CanFreezeSolve => Kind is ToleranceOperandKind.Radius or ToleranceOperandKind.Thickness
+    public bool CanFreezeSolve => Kind is ToleranceOperandKind.Radius or ToleranceOperandKind.Curvature or ToleranceOperandKind.Thickness
         or ToleranceOperandKind.FringePower or ToleranceOperandKind.IsoPower;
 
     public bool FreezeSolve
@@ -237,6 +237,7 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
     internal void SetStatisticsSource(ToleranceOperandEditorRow? control)
     {
         string? label = control is null || Kind is ToleranceOperandKind.Statistics or ToleranceOperandKind.TestWavelength
+            or ToleranceOperandKind.MechanicalPivot or ToleranceOperandKind.RandomSeed
             or ToleranceOperandKind.Unmapped or ToleranceOperandKind.Compensator || Kind.UsesIsoUnits()
             ? null : $"STAT · {DistributionName(control.Distribution, control.ParameterIndex)}";
         if (label == _inheritedStatistics) return;
@@ -342,7 +343,7 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
         ToleranceOperandKind.IsoIrregularityPv => "ISOB",
         ToleranceOperandKind.IsoRotationalIrregularityPv => "ISOC",
         ToleranceOperandKind.IsoIrregularityRms => "ISOD",
-        _ => kind.ToString().ToUpperInvariant()
+        _ => kind.MechanicalCode() ?? kind.ToString().ToUpperInvariant()
     };
 
     private static bool TryParseCode(string? text, out ToleranceOperandKind kind)
@@ -360,6 +361,26 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
             "TEDY" => ToleranceOperandKind.ElementDecenterY,
             "TETX" => ToleranceOperandKind.ElementTiltX,
             "TETY" => ToleranceOperandKind.ElementTiltY,
+            "TCUR" => ToleranceOperandKind.Curvature,
+            "TSDI" => ToleranceOperandKind.ClearSemiDiameter,
+            "TSDR" => ToleranceOperandKind.SurfaceRadialDecenter,
+            "TIRX" => ToleranceOperandKind.SurfaceRunoutX,
+            "TIRY" => ToleranceOperandKind.SurfaceRunoutY,
+            "TEDR" => ToleranceOperandKind.ElementRadialDecenter,
+            "TETZ" => ToleranceOperandKind.ElementTiltZ,
+            "TARX" => ToleranceOperandKind.RollX,
+            "TARY" => ToleranceOperandKind.RollY,
+            "TARR" => ToleranceOperandKind.RollRadial,
+            "TRLX" => ToleranceOperandKind.RollRunoutX,
+            "TRLY" => ToleranceOperandKind.RollRunoutY,
+            "TRLR" => ToleranceOperandKind.RollRunoutRadial,
+            "TUDX" => ToleranceOperandKind.BreakDecenterX,
+            "TUDY" => ToleranceOperandKind.BreakDecenterY,
+            "TUTX" => ToleranceOperandKind.BreakTiltX,
+            "TUTY" => ToleranceOperandKind.BreakTiltY,
+            "TUTZ" => ToleranceOperandKind.BreakTiltZ,
+            "MPVT" => ToleranceOperandKind.MechanicalPivot,
+            "SEED" => ToleranceOperandKind.RandomSeed,
             "TPAR" => ToleranceOperandKind.AsphereCoefficient,
             "TIND" => ToleranceOperandKind.RefractiveIndex,
             "TABB" => ToleranceOperandKind.AbbeNumber,

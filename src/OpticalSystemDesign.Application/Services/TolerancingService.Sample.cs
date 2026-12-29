@@ -17,6 +17,7 @@ internal sealed partial class TolerancingService
     private const int BoundMeritSampleSchemaVersion = 5;
     private const int PrescriptionSampleSchemaVersion = 6;
     private const int UserDistributionSampleSchemaVersion = 7;
+    private const int MechanicalSampleSchemaVersion = 8;
     private const long MaximumSampleBytes = BoundedApplicationFile.MaximumExportBytes;
     private static readonly JsonSerializerOptions SampleJson = new()
     {
@@ -78,7 +79,9 @@ internal sealed partial class TolerancingService
         }), SelectWorstTrial(request, trials), JsonSerializer.Serialize(snapshot, SampleJson));
 
     private static int SampleVersion(TolerancingRequestDto request, bool joint) =>
-        request.Operands?.Any(r => r.Distribution == ToleranceDistribution.UserDefined) == true
+        request.Operands?.Any(r => r.Kind.MechanicalCode() is not null || r.MechanicalPivot != default || r.SamplingSeed.HasValue) == true
+            ? MechanicalSampleSchemaVersion
+        : request.Operands?.Any(r => r.Distribution == ToleranceDistribution.UserDefined) == true
             ? UserDistributionSampleSchemaVersion
         : request.Operands?.Any(r => r.FreezeSolve || r.NormalSigmaSpan != 2 || r.Distribution == ToleranceDistribution.Parabolic) == true
             ? PrescriptionSampleSchemaVersion

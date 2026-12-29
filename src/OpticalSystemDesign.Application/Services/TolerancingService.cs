@@ -196,6 +196,8 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
                 return new ToleranceValidationResultDto(false, messages);
             }
             var surfaceCount = Runtime.CurrentOptic.SurfaceGroup.Items.Count;
+            foreach (var row in operands.Where(item => !item.Enabled && item.Kind == ToleranceOperandKind.Unmapped))
+                messages.Add($"第 {row.Index} 行未映射，无法完整计算。请修正该行，或确认不参与分析后删除该行。{row.Comment}");
             var enabled = operands.Where(item => item.Enabled).ToArray();
             messages.AddRange(ToleranceGlass.AbbeErrors(Runtime.CurrentOptic, enabled));
             var elementRanges = new HashSet<(int First, int Last)>();
@@ -206,6 +208,7 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
 
             foreach (var operand in enabled)
             {
+                ValidateMechanical(Runtime.CurrentOptic, operand, messages);
                 if (!Enum.IsDefined(operand.Kind) || operand.Kind == ToleranceOperandKind.Unmapped)
                 {
                     messages.Add($"第 {operand.Index} 行的公差类型无效。");
@@ -332,6 +335,12 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
 
             foreach (var group in enabled.GroupBy(row => row.SurfaceNumber))
             {
+                if (group.Any(row => row.Kind == ToleranceOperandKind.Curvature)
+                    && group.Any(row => row.Kind is ToleranceOperandKind.Radius or ToleranceOperandKind.FringePower or ToleranceOperandKind.IsoPower))
+                    messages.Add($"表面 {group.Key} 的 TCUR 与其他曲率误差重复。");
+                if ((group.Any(row => row.Kind == ToleranceOperandKind.TiltX) && group.Any(row => row.Kind == ToleranceOperandKind.SurfaceRunoutY))
+                    || (group.Any(row => row.Kind == ToleranceOperandKind.TiltY) && group.Any(row => row.Kind == ToleranceOperandKind.SurfaceRunoutX)))
+                    messages.Add($"表面 {group.Key} 的单面倾斜和跳动重复定义了同一个旋转轴。");
                 if (group.Any(row => row.Kind == ToleranceOperandKind.FringePower)
                     && group.Any(row => row.Kind == ToleranceOperandKind.Radius))
                     messages.Add($"表面 {group.Key} 的 TRAD 与 TFRN 同时定义了曲率误差。");
@@ -368,11 +377,7 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
     private static bool IsFringeOperand(ToleranceOperandKind kind) =>
         kind is ToleranceOperandKind.FringePower or ToleranceOperandKind.FringeIrregularity;
 
-    private static bool IsElementOperand(ToleranceOperandKind kind) => kind is
-        ToleranceOperandKind.ElementDecenterX
-        or ToleranceOperandKind.ElementDecenterY
-        or ToleranceOperandKind.ElementTiltX
-        or ToleranceOperandKind.ElementTiltY;
+    private static bool IsElementOperand(ToleranceOperandKind kind) => kind.IsElementRange();
 
     private static IReadOnlyList<(int Start, int End)> FindElementGroups(
         IReadOnlyList<OpticalSurface> surfaces,

@@ -30,12 +30,36 @@ public sealed record LoadedOpticalDocument(
     NonSequentialDocument? NonSequentialDocument = null,
     IReadOnlyList<MultiConfigurationOperand>? OperandRows = null,
     IReadOnlyList<MultiConfigurationVariable>? OperandVariables = null,
-    IReadOnlyList<MultiConfigurationPickup>? OperandPickups = null);
+    IReadOnlyList<MultiConfigurationPickup>? OperandPickups = null)
+{
+    // Session-only identity for modeless editors. Kept in undo checkpoints, never serialized.
+    internal IReadOnlyList<int>? SurfaceKeys { get; init; }
+}
 
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public partial class WorkbenchRuntime
 {
     private readonly DocumentUndoRedoManager _undoRedo = new();
+    private static int _nextSurfaceKey = 1;
+    private static int NewSurfaceKey() => Interlocked.Increment(ref _nextSurfaceKey);
+    private IReadOnlyList<int>? _surfaceKeys;
+    internal IReadOnlyList<int> SurfaceKeys
+    {
+        get
+        {
+            if (_surfaceKeys?.Count != Surfaces.Count)
+                _surfaceKeys = Array.AsReadOnly(Enumerable.Range(0, Surfaces.Count).Select(_ => NewSurfaceKey()).ToArray());
+            return _surfaceKeys;
+        }
+    }
+
+    private void InsertSurfaceKeys(int index, int count = 1)
+    {
+        // Called after a successful structural edit. CaptureCurrentState materializes the old keys.
+        var keys = _surfaceKeys!.ToList();
+        keys.InsertRange(index, Enumerable.Range(0, count).Select(_ => NewSurfaceKey()));
+        _surfaceKeys = keys.AsReadOnly();
+    }
     private MultiConfiguration _multiConfiguration;
     private int _activeConfigurationIndex;
     private NonSequentialDocument _nonSequentialDocument;

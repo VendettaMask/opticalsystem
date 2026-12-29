@@ -11,18 +11,24 @@ internal sealed record LocalUiTranslation(string Source, string Chinese, string 
 }
 
 /// <summary>Immutable shipped resources. No network, model, user-file lookup, or numeric conversion.</summary>
-internal sealed class LocalUiCatalog
+internal sealed partial class LocalUiCatalog
 {
     internal const string ResourceName = "OpticalSystemDesign.App.Localization.ui.catalog.json";
     private readonly IReadOnlyDictionary<string, LocalUiTranslation> _entries;
     private readonly IReadOnlyDictionary<string, LocalUiTranslation[]> _aliases;
     private readonly HashSet<string> _invariants;
-    private readonly (LocalUiTranslation Entry, Lazy<Regex> Pattern, string Prefix, string RequiredLiteral, int[] Indices)[] _templates;
+    private sealed record Template(LocalUiTranslation Entry, (string Literal, int? Index)[] Parts, bool Multiline,
+        string Prefix, string RequiredLiteral);
+    private readonly Template[] _templates;
     private readonly Dictionary<string, (string Literal, int? Index)[]> _replacements = new(StringComparer.Ordinal);
-    private static readonly Regex Slots = new(@"(?<!\{)\{(\d+)(?:,[^{}:]+)?(?::[^{}]+)?\}(?!\})", RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(50));
-    private static readonly Regex ConfigurationNumberCaption = new(
-        @"\A(?:结构 |配置 |Configuration |構成 )[0-9]+(?:/[0-9]+)?\*?\z",
-        RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(50));
+    // Only the immutable, embedded catalog goes through this scanner. A short wall-clock
+    // deadline here can poison UiLocalization's type initializer under CPU contention.
+    // Runtime matching of dynamic captions below retains its own limits.
+    [GeneratedRegex(@"(?<!\{)\{(\d+)(?:,[^{}:]+)?(?::[^{}]+)?\}(?!\})", RegexOptions.CultureInvariant)]
+    private static partial Regex CatalogSlots();
+    private static Regex Slots => CatalogSlots();
+    [GeneratedRegex(@"\A(?:结构 |配置 |Configuration |構成 )[0-9]+(?:/[0-9]+)?\*?\z", RegexOptions.CultureInvariant)]
+    private static partial Regex ConfigurationNumberCaption();
 
     private LocalUiCatalog(LocalUiTranslation[] entries, IEnumerable<string>? invariants = null)
     {
@@ -40,7 +46,7 @@ internal sealed class LocalUiCatalog
         _aliases = entries.SelectMany(entry => new[] { entry.Chinese, entry.English, entry.Japanese }.Distinct()
             .Select(value => (Value: value, Entry: entry))).GroupBy(x => x.Value, StringComparer.Ordinal)
             .ToDictionary(group => group.Key, group => group.Select(x => x.Entry).ToArray(), StringComparer.Ordinal);
-        var templates = new List<(LocalUiTranslation, Lazy<Regex>, string, string, int[])>();
+        var templates = new List<Template>();
         foreach (var entry in entries)
             foreach (var sourceTemplate in new[] { entry.Source, entry.Chinese, entry.English, entry.Japanese }.Distinct())
             {
@@ -60,27 +66,17 @@ internal sealed class LocalUiCatalog
                 // Only fixed UI sentences are candidates. A bare value or unit is never a template.
                 var fixedText = Slots.Replace(sourceTemplate, "");
                 if (!fixedText.Any(c => c is >= '\u4e00' and <= '\u9fff') && fixedText.Count(char.IsAsciiLetter) < 3) continue;
-                var pattern = "\\A";
-                var offset = 0;
-                var indices = new List<int>();
-                foreach (Match match in matches)
-                {
-                    pattern += EscapeLiteral(sourceTemplate[offset..match.Index]) + "(.*?)";
-                    indices.Add(int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture));
-                    offset = match.Index + match.Length;
-                }
-                pattern += EscapeLiteral(sourceTemplate[offset..]) + "\\z";
-                // Templates contain only escaped literals and distinct lazy captures.
-                // Numeric report rows must not trigger combinatorial wildcard backtracking.
-                var requiredLiteral = _replacements[sourceTemplate].Select(part => part.Literal)
+                var literals = _replacements[sourceTemplate];
+                if (sourceTemplate.Contains("\r\n", StringComparison.Ordinal))
+                    literals = literals.Select(p => (p.Literal.Replace("\r\n", "\n", StringComparison.Ordinal), p.Index)).ToArray();
+                var requiredLiteral = literals.Select(part => part.Literal)
                     .Where(literal => !literal.Contains('\r') && !literal.Contains('\n'))
                     .OrderByDescending(literal => literal.Length).FirstOrDefault() ?? string.Empty;
-                templates.Add((entry, new Lazy<Regex>(() => new Regex(pattern, RegexOptions.CultureInvariant | RegexOptions.NonBacktracking
-                    | (sourceTemplate.Contains('\n') ? RegexOptions.Singleline : RegexOptions.None), TimeSpan.FromMilliseconds(20))),
-                    sourceTemplate[..matches[0].Index].Split('\n')[0].TrimEnd('\r'), requiredLiteral, indices.ToArray()));
+                templates.Add(new(entry, literals, sourceTemplate.Contains('\n'),
+                    literals[0].Literal.Split('\n')[0], requiredLiteral));
             }
-        _templates = templates.OrderByDescending(x => x.Item3.Length)
-            .ThenByDescending(x => Slots.Replace(x.Item1.Source, string.Empty).Length).ToArray();
+        _templates = templates.OrderByDescending(x => x.Prefix.Length)
+            .ThenByDescending(x => Slots.Replace(x.Entry.Source, string.Empty).Length).ToArray();
     }
 
     public static LocalUiCatalog Load()
@@ -98,8 +94,6 @@ internal sealed class LocalUiCatalog
 
     internal IReadOnlyCollection<LocalUiTranslation> Entries => _entries.Values.ToArray();
     internal static int[] PlaceholderIndices(string text) => Slots.Matches(text).Select(x => int.Parse(x.Groups[1].Value, CultureInfo.InvariantCulture)).Distinct().Order().ToArray();
-    private static string EscapeLiteral(string text) => Regex.Escape(text.Replace("\r\n", "\n", StringComparison.Ordinal))
-        .Replace(@"\n", @"\r?\n", StringComparison.Ordinal);
 
     internal bool TryGet(string source, string language, out string result)
     {
@@ -118,28 +112,53 @@ internal sealed class LocalUiCatalog
     {
         result = source;
         if (source.Length > 32768) return false;
-        foreach (var (entry, pattern, prefix, requiredLiteral, indices) in _templates)
+        var hasNewline = source.Contains('\n');
+        string? normalized = null;
+        int[]? offsets = null;
+        foreach (var (entry, parts, multiline, prefix, requiredLiteral) in _templates)
         {
+            if (multiline != hasNewline) continue;
             if (!source.StartsWith(prefix, StringComparison.Ordinal)) continue;
             if (!source.Contains(requiredLiteral, StringComparison.Ordinal)) continue;
             // These short system captions overlap arbitrary user-entered names.
             // Only their numeric forms are UI; keep the original name opaque.
             if (entry.Source is "结构 {0}" or "结构 {0}{1}" or "结构 {0}/{1}" or "配置 {0}"
-                && !ConfigurationNumberCaption.IsMatch(source)) continue;
-            Match match;
-            try { match = pattern.Value.Match(source); } catch (RegexMatchTimeoutException) { continue; }
-            if (!match.Success) continue;
+                && !ConfigurationNumberCaption().IsMatch(source)) continue;
+            if (normalized is null)
+            {
+                // Match both Windows and Unix report separators, but slice the original
+                // string so CRLF inside an argument survives translation byte for byte.
+                normalized = multiline ? source.Replace("\r\n", "\n", StringComparison.Ordinal) : source;
+                if (normalized.Length != source.Length)
+                {
+                    offsets = new int[normalized.Length + 1];
+                    var original = 0;
+                    for (int i = 0; i < normalized.Length; i++)
+                    {
+                        offsets[i] = original;
+                        original += source[original] == '\r' && normalized[i] == '\n' ? 2 : 1;
+                    }
+                    offsets[^1] = source.Length;
+                }
+            }
+            if (!normalized.StartsWith(parts[0].Literal, StringComparison.Ordinal)
+                || !normalized.EndsWith(parts[^1].Literal, StringComparison.Ordinal)) continue;
+            int start = parts[0].Literal.Length;
             var values = new Dictionary<int, string>();
             var valid = true;
-            for (var index = 0; index < indices.Length; index++)
+            for (var index = 0; index < parts.Length - 1; index++)
             {
-                // Empty arguments are valid, but an absent capture must never
-                // clear an optical result in a translated report.
-                var group = match.Groups[index + 1];
-                if (!group.Success) { valid = false; break; }
-                var value = group.Value;
-                if (values.TryGetValue(indices[index], out var previous) && previous != value) { valid = false; break; }
-                values[indices[index]] = value;
+                // Fixed separators, lazy captures, anchored suffix. Each separator is
+                // consumed once, including adjacent empty slots. Never backtrack.
+                var literal = parts[index + 1].Literal;
+                int end = index + 2 == parts.Length ? normalized.Length - literal.Length
+                    : normalized.IndexOf(literal, start, StringComparison.Ordinal);
+                if (end < start) { valid = false; break; }
+                var value = offsets is null ? source[start..end] : source[offsets[start]..offsets[end]];
+                start = end + literal.Length;
+                var slot = parts[index].Index!.Value;
+                if (values.TryGetValue(slot, out var previous) && previous != value) { valid = false; break; }
+                values[slot] = value;
             }
             if (!valid) continue;
             // Captures already contain the original formatting: never parse/reformat/translate them.

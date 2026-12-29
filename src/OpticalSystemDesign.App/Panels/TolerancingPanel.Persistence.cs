@@ -6,7 +6,8 @@ namespace OpticalSystemDesign.App.Panels;
 public sealed partial class TolerancingPanel
 {
     internal ToleranceFileDto BuildStudyFile() => new(
-        _operands.Any(row => row.Distribution == ToleranceDistribution.UserDefined) ? 14
+        _operands.Any(row => row.Kind.MechanicalCode() is not null) ? 15
+            : _operands.Any(row => row.Distribution == ToleranceDistribution.UserDefined) ? 14
             : _operands.Any(row => RequiresVersion13(row.ToDto())) || _distributionOverride == ToleranceDistribution.Parabolic ? 13
             : _polynomialTerms != 0 ? 12
             : _operands.Any(row => RequiresVersion11(row.Kind, row.SurfaceNumber, row.EndSurfaceNumber)) ? 11
@@ -45,8 +46,10 @@ public sealed partial class TolerancingPanel
     internal ToleranceFileDto ParseStudyFile(string json)
     {
         var document = System.Text.Json.JsonSerializer.Deserialize<ToleranceFileDto>(json, ToleranceJsonOptions);
-        if (document is null || document.SchemaVersion is < 1 or > 14 || document.Operands is null)
+        if (document is null || document.SchemaVersion is < 1 or > 15 || document.Operands is null)
             throw new InvalidDataException("不支持的公差文件版本或操作数表缺失。");
+        if (document.SchemaVersion < 15 && document.Operands.Any(r => r.Kind.MechanicalCode() is not null))
+            throw new InvalidDataException("机械公差需要版本 15 公差文件。");
         if (document.DistributionOverride == ToleranceDistribution.UserDefined)
             throw new InvalidDataException("自定义 UDD 分布需由 STAT 行指定文件名。");
         if (document.SchemaVersion < 14 && document.Operands.Any(r =>

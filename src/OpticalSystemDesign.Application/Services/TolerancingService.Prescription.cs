@@ -49,7 +49,7 @@ internal sealed partial class TolerancingService
             .Select(r => r.SurfaceNumber).ToHashSet();
         foreach (var row in rows.Where(r => r.Enabled))
         {
-            if (row.Kind is Kind.Radius or Kind.FringePower or Kind.IsoPower)
+            if (row.Kind is Kind.Radius or Kind.Curvature or Kind.FringePower or Kind.IsoPower)
                 Check(row, row.SurfaceNumber, true);
             if (row.Kind != Kind.Thickness) continue;
             Check(row, row.SurfaceNumber, false);

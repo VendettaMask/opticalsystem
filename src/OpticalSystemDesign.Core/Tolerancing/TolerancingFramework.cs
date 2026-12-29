@@ -267,6 +267,30 @@ public sealed partial class Tolerancing
     private Func<double>? _criterionEvaluator;
 
     public IReadOnlyList<IPerturbation> Perturbations => _perturbations;
+    private readonly Dictionary<IPerturbation, (int Block, int Seed)> _samplingSeeds = new(ReferenceEqualityComparer.Instance);
+
+    public void BindSamplingSeed(IPerturbation row, int block, int seed)
+        => _samplingSeeds[row] = (block, seed);
+
+    internal Func<IPerturbation, Random> TrialStreams(Random fallback, int trial)
+    {
+        if (_samplingSeeds.Count == 0) return _ => fallback;
+        var streams = new Dictionary<(int Block, int Seed), Random>();
+        return row =>
+        {
+            if (!_samplingSeeds.TryGetValue(row, out var key))
+            {
+                // A paired ISO B/C overlay is synthesized from the B row for each run.
+                if (row is not SurfaceFormPerturbation { Mode: SurfaceFormMode.IsoIrregularityPv } iso
+                    || _perturbations.OfType<SurfaceFormPerturbation>().FirstOrDefault(p =>
+                        p.Mode == iso.Mode && p.SurfaceNumber == iso.SurfaceNumber) is not { } source
+                    || !_samplingSeeds.TryGetValue(source, out key)) return fallback;
+            }
+            if (!streams.TryGetValue(key, out var stream))
+                streams.Add(key, stream = new Random(unchecked(key.Seed + trial)));
+            return stream;
+        };
+    }
     // Install transient sag overlays after changes to the prescription's underlying geometry.
     internal IEnumerable<IPerturbation> TrialPerturbations()
     {
@@ -923,12 +947,12 @@ public sealed class MonteCarlo
         // Isolated sample replay does not pass through the sensitivity analysis.
         if (iterations > 0 && tolerancing.UseRadialFocus && tolerancing.NominalFocus?.Cycles != iterations)
             new SensitivityAnalysis(optic, tolerancing).EvaluateNominal(iterations, cancellationToken);
-        ApplyTrial(optic, perturbations, random, cancellationToken);
-        cancellationToken.ThrowIfCancellationRequested();
         var invalid = tolerancing.HigherIsBetter ? double.NegativeInfinity : double.PositiveInfinity;
         var uncompensated = new ToleranceEvaluation(double.PositiveInfinity, invalid);
         try
         {
+            ApplyTrial(optic, perturbations, tolerancing.TrialStreams(random, trial), cancellationToken);
+            cancellationToken.ThrowIfCancellationRequested();
             uncompensated = tolerancing.Evaluate();
             var compensated = tolerancing.EvaluateCompensated(iterations, cancellationToken);
             return new(trial, uncompensated.Merit, compensated.Merit, uncompensated.Criterion,
@@ -964,18 +988,26 @@ public sealed class MonteCarlo
             throw new ArgumentOutOfRangeException(nameof(compensationIterations));
     }
 
-    private static void ApplyTrial(Optic optic, IEnumerable<IPerturbation> perturbations, Random random,
+    private static void ApplyTrial(Optic optic, IEnumerable<IPerturbation> perturbations, Func<IPerturbation, Random> streams,
         CancellationToken cancellationToken)
     {
         ElementAlignmentDraws? frames = null;
         foreach (var perturbation in perturbations)
         {
             cancellationToken.ThrowIfCancellationRequested();
+            var random = streams(perturbation);
             if (perturbation is ElementAlignmentPerturbation axis)
                 (frames ??= new()).Add(axis, axis.Draw(random));
             else if (perturbation is ISampledPerturbation sampled) sampled.Apply(optic, random);
             else perturbation.Apply(optic);
         }
-        frames?.Apply(optic);
+        if (frames is null) return;
+        try { frames.Apply(optic); }
+        catch (MechanicalGeometryException error)
+        {
+            // Radius and thickness draws can make a previously valid pivot or runout
+            // impossible. Keep that part in the denominator without hiding coding errors.
+            throw new OptimizationEvaluationException("机械支点或滚转", error.Message);
+        }
     }
 }

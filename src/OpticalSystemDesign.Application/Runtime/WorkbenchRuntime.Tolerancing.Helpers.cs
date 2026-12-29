@@ -162,12 +162,9 @@ public partial class WorkbenchRuntime
             ToleranceOperandKind.IsoIrregularityPv => "ISOB",
             ToleranceOperandKind.IsoRotationalIrregularityPv => "ISOC",
             ToleranceOperandKind.IsoIrregularityRms => "ISOD",
-            _ => operand.Kind.ToString()
+            _ => operand.Kind.MechanicalCode() ?? operand.Kind.ToString()
         };
-        var location = operand.Kind is ToleranceOperandKind.ElementDecenterX
-            or ToleranceOperandKind.ElementDecenterY
-            or ToleranceOperandKind.ElementTiltX
-            or ToleranceOperandKind.ElementTiltY
+        var location = operand.Kind.IsElementRange()
             ? $"面 {operand.SurfaceNumber}-{operand.EndSurfaceNumber}"
             : operand.Kind == ToleranceOperandKind.AsphereCoefficient
                 ? $"面 {operand.SurfaceNumber} 参数 {operand.ParameterIndex}"
@@ -175,8 +172,9 @@ public partial class WorkbenchRuntime
         if (operand.Kind == ToleranceOperandKind.Thickness && operand.EndSurfaceNumber >= 0
             && operand.EndSurfaceNumber != operand.SurfaceNumber)
             location += $" → {operand.EndSurfaceNumber}";
-        if (operand.Kind is ToleranceOperandKind.ElementDecenterX or ToleranceOperandKind.ElementDecenterY
-            or ToleranceOperandKind.ElementTiltX or ToleranceOperandKind.ElementTiltY)
+        if (operand.Kind.IsRoll()) location += $"  支点面 {operand.ParameterIndex}";
+        else if (operand.MechanicalPivot != default) location += $"  MPVT {(int)operand.MechanicalPivot}";
+        if (operand.Kind.IsElementRange())
             location += $"  #{operand.Index}";
         return $"{code}  {location}"
             + (string.IsNullOrWhiteSpace(operand.Comment) ? string.Empty : $"  {operand.Comment}");

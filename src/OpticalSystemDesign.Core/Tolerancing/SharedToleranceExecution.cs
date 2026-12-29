@@ -20,6 +20,7 @@ public static class SharedToleranceExecution
             throw new ArgumentException("Shared tolerances must match across configurations.", nameof(configurations));
         var random = new Random(MonteCarlo.DeriveTrialSeed(seed, trial));
         applyLocal?.Invoke(random);
+        var streams = configurations[0].Study.TrialStreams(random, trial);
         var frames = new ElementAlignmentDraws();
         for (var row = 0; row < groups[0].Length; row++)
         {
@@ -27,12 +28,13 @@ public static class SharedToleranceExecution
             if (groups[0][row] is ElementAlignmentPerturbation axis)
             {
                 if (groups.Any(g => g[row] is not ElementAlignmentPerturbation peer ||
-                    (peer.First, peer.Last, peer.Axis) != (axis.First, axis.Last, axis.Axis)))
+                    (peer.First, peer.Last, peer.Axis, peer.Pivot, peer.RollSurface) !=
+                    (axis.First, axis.Last, axis.Axis, axis.Pivot, axis.RollSurface)))
                     throw new ArgumentException("Shared element ranges and axes must match.", nameof(configurations));
-                frames.Add(axis, axis.Draw(random));
+                frames.Add(axis, axis.Draw(streams(axis)));
                 continue;
             }
-            Apply(configurations, groups.Select(group => group[row]).ToArray(), random, false, 1);
+            Apply(configurations, groups.Select(group => group[row]).ToArray(), streams(groups[0][row]), false, 1);
         }
         foreach (var configuration in configurations) frames.Apply(configuration.Optic);
     }

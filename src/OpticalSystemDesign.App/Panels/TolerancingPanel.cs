@@ -148,6 +148,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         Content = content;
 
         _events.Changed += OnWorkspaceChanged;
+        _surfaceKeys = _tolerancing.GetSurfaceKeys();
         LoadInitialOperands();
         AttachDirtyTracking();
         _hasUnsavedChanges = false;
@@ -427,7 +428,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         if (showSuccess && _operationStatus.Kind != OperationStatusKind.Running)
         {
             _operationStatus.MarkSynced("验证通过");
-            _summary.Text = $"验证通过，{_operands.Count(row => row.Enabled && row.Kind is not (ToleranceOperandKind.Compensator or ToleranceOperandKind.TestWavelength or ToleranceOperandKind.Statistics))} 个公差，"
+            _summary.Text = $"验证通过，{_operands.Count(row => row.Enabled && row.Kind is not (ToleranceOperandKind.Compensator or ToleranceOperandKind.TestWavelength or ToleranceOperandKind.Statistics or ToleranceOperandKind.MechanicalPivot or ToleranceOperandKind.RandomSeed))} 个公差，"
                 + $"{_operands.Count(row => row.Enabled && row.Kind == ToleranceOperandKind.Compensator)} 个补偿器。"
                 + string.Join("", result.Warnings.Select(w => Environment.NewLine + w));
         }
@@ -662,8 +663,11 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         InvalidateResults("当前系统已改变，之前的公差分析结果已作废。");
         if (args.Category == WorkspaceChangeCategory.Document && args.FileSwitched)
         {
+            _surfaceKeys = _tolerancing.GetSurfaceKeys();
+            _deletedSurfaceKeys.Clear();
             ResetToleranceDocument();
         }
+        else UpdateSurfaceReferences();
     }
 
     private void LoadInitialOperands()
@@ -1007,7 +1011,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
                 ToleranceLocation(operand),
                 FormatNumber(operand.Minimum),
                 FormatNumber(operand.Maximum),
-                operand.Kind is ToleranceOperandKind.TestWavelength or ToleranceOperandKind.Unmapped or ToleranceOperandKind.Compensator ? "-"
+                operand.Kind is ToleranceOperandKind.TestWavelength or ToleranceOperandKind.Unmapped or ToleranceOperandKind.Compensator or ToleranceOperandKind.MechanicalPivot or ToleranceOperandKind.RandomSeed ? "-"
                     : operand.Kind.UsesIsoStatistics() ? ToleranceOperandEditorRow.IsoStatisticsText(operand.IsoStatistics)
                     : operand.Kind == ToleranceOperandKind.IsoPower ? "截断正态"
                     : ToleranceOperandEditorRow.DistributionName(_distributionOverride ?? law.Distribution,
@@ -1185,12 +1189,12 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
     private static string ToleranceLocation(ToleranceOperandDto operand) => operand.Kind switch
     {
         ToleranceOperandKind.TestWavelength or ToleranceOperandKind.Statistics => "-",
+        ToleranceOperandKind.MechanicalPivot => $"MPVT {operand.ParameterIndex}",
+        ToleranceOperandKind.RandomSeed => $"SEED {operand.ParameterIndex}",
+        _ when operand.Kind.IsRoll() => $"{operand.SurfaceNumber}-{operand.EndSurfaceNumber} / {operand.ParameterIndex}",
         ToleranceOperandKind.Thickness when operand.EndSurfaceNumber >= 0 && operand.EndSurfaceNumber != operand.SurfaceNumber =>
             $"{operand.SurfaceNumber} → {operand.EndSurfaceNumber}",
-        ToleranceOperandKind.ElementDecenterX
-            or ToleranceOperandKind.ElementDecenterY
-            or ToleranceOperandKind.ElementTiltX
-            or ToleranceOperandKind.ElementTiltY =>
+        _ when operand.Kind.IsElementRange() =>
             $"{operand.SurfaceNumber}-{operand.EndSurfaceNumber}",
         ToleranceOperandKind.AsphereCoefficient =>
             $"{operand.SurfaceNumber}:P{operand.ParameterIndex}",
@@ -1295,6 +1299,26 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         ToleranceOperandKind.ElementDecenterY => "元件 Y 偏心",
         ToleranceOperandKind.ElementTiltX => "元件 X 倾斜",
         ToleranceOperandKind.ElementTiltY => "元件 Y 倾斜",
+        ToleranceOperandKind.Curvature => "曲率 (1/mm)",
+        ToleranceOperandKind.ClearSemiDiameter => "通光半径 (mm)",
+        ToleranceOperandKind.SurfaceRadialDecenter => "单面径向偏心 (mm)",
+        ToleranceOperandKind.SurfaceRunoutX => "单面 X 跳动 (mm)",
+        ToleranceOperandKind.SurfaceRunoutY => "单面 Y 跳动 (mm)",
+        ToleranceOperandKind.ElementRadialDecenter => "镜组径向偏心 (mm)",
+        ToleranceOperandKind.ElementTiltZ => "镜组 Z 旋转 (°)",
+        ToleranceOperandKind.RollX => "绕曲率中心 X 向滚转 (°)",
+        ToleranceOperandKind.RollY => "绕曲率中心 Y 向滚转 (°)",
+        ToleranceOperandKind.RollRadial => "绕曲率中心径向滚转 (°)",
+        ToleranceOperandKind.RollRunoutX => "滚转 X 跳动 (mm)",
+        ToleranceOperandKind.RollRunoutY => "滚转 Y 跳动 (mm)",
+        ToleranceOperandKind.RollRunoutRadial => "滚转径向跳动 (mm)",
+        ToleranceOperandKind.BreakDecenterX => "坐标间断 X 偏心 (mm)",
+        ToleranceOperandKind.BreakDecenterY => "坐标间断 Y 偏心 (mm)",
+        ToleranceOperandKind.BreakTiltX => "坐标间断 X 倾斜 (°)",
+        ToleranceOperandKind.BreakTiltY => "坐标间断 Y 倾斜 (°)",
+        ToleranceOperandKind.BreakTiltZ => "坐标间断 Z 旋转 (°)",
+        ToleranceOperandKind.MechanicalPivot => "机械支点 (参数 0–4)",
+        ToleranceOperandKind.RandomSeed => "随机种子 (参数)",
         ToleranceOperandKind.AsphereCoefficient => "非球面参数",
         ToleranceOperandKind.RefractiveIndex => "折射率",
         ToleranceOperandKind.AbbeNumber => "阿贝数",

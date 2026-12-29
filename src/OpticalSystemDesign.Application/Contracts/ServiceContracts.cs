@@ -392,6 +392,7 @@ public interface IOptimizationService
 
 public interface ITolerancingService
 {
+    IReadOnlyList<int> GetSurfaceKeys();
     IReadOnlyList<ToleranceOperandDto> GetImportedOperands();
     void SaveMeritSettings(int fileNumber, TolerancingRequestDto request);
     ToleranceMeritTableDto CaptureMeritTable(string name);

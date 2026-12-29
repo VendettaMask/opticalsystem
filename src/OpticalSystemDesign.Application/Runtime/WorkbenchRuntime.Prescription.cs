@@ -114,6 +114,7 @@ public partial class WorkbenchRuntime
         var insertedSurfaceNumber = _multiConfiguration.AddSurfaceBeforeImage();
         CurrentOptic.Pickups.InsertSurface(insertedSurfaceNumber);
         CurrentOptic.SurfaceGroup.AddDefaultSurface();
+        InsertSurfaceKeys(insertedSurfaceNumber);
         SyncActiveConfigurationFromCurrent();
         SetStatus("已添加表面。");
         SurfaceDataChanged?.Invoke(this, EventArgs.Empty);
@@ -137,6 +138,7 @@ public partial class WorkbenchRuntime
         _multiConfiguration.InsertSurface(insertedSurfaceNumber);
         CurrentOptic.Pickups.InsertSurface(insertedSurfaceNumber);
         CurrentOptic.SurfaceGroup.InsertDefaultSurface(insertedSurfaceNumber);
+        InsertSurfaceKeys(insertedSurfaceNumber);
         SyncActiveConfigurationFromCurrent();
         SetStatus($"已在表面 {surfaceNumber} {(after ? "下方" : "上方")}插入表面。");
         SurfaceDataChanged?.Invoke(this, EventArgs.Empty);
@@ -151,6 +153,7 @@ public partial class WorkbenchRuntime
         _multiConfiguration.InsertSurfaces(insertionNumber, block);
         if (!_multiConfiguration.Configurations.Any(optic => ReferenceEquals(optic, CurrentOptic)))
             block.InsertInto(CurrentOptic, insertionNumber);
+        InsertSurfaceKeys(insertionNumber, block.Count);
         SyncActiveConfigurationFromCurrent();
         SetStatus("已粘贴表面。");
         SurfaceDataChanged?.Invoke(this, EventArgs.Empty);
@@ -176,6 +179,7 @@ public partial class WorkbenchRuntime
         _multiConfiguration.RemoveSurface(index);
         CurrentOptic.Pickups.RemoveSurface(index);
         CurrentOptic.SurfaceGroup.Remove(surface);
+        _surfaceKeys = Array.AsReadOnly(_surfaceKeys!.Where((_, i) => i != index).ToArray());
         SyncActiveConfigurationFromCurrent();
         SetStatus("已删除表面。");
         SurfaceDataChanged?.Invoke(this, EventArgs.Empty);

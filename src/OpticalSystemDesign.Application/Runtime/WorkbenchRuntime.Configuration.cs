@@ -165,7 +165,7 @@ public partial class WorkbenchRuntime
             }
     }
 
-    private void MutateConfigurationOperands(Action<MultiConfiguration> mutation)
+    private void MutateConfigurationOperands(Action<MultiConfiguration> mutation, int? insertedSurface = null)
     {
         SyncActiveConfigurationFromCurrent();
         var candidate = new MultiConfiguration(_multiConfiguration.Configurations, _multiConfiguration.BrokenLinks, _multiConfiguration.OperandRows, _multiConfiguration.OperandVariables, _multiConfiguration.OperandPickups);
@@ -173,6 +173,7 @@ public partial class WorkbenchRuntime
         CaptureCurrentState();
         _multiConfiguration = candidate;
         CurrentOptic = candidate.Configurations[_activeConfigurationIndex].Clone();
+        if (insertedSurface.HasValue) InsertSurfaceKeys(insertedSurface.Value);
         SetStatus("多配置操作数已更新。");
         SurfaceDataChanged?.Invoke(this, EventArgs.Empty);
         OpticChanged?.Invoke(this, EventArgs.Empty);

@@ -9,7 +9,7 @@ public partial class WorkbenchRuntime
     {
         if (surfaceNumber < 0 || surfaceNumber >= Surfaces.Count) throw new ArgumentOutOfRangeException(nameof(surfaceNumber));
         var number = surfaceNumber + (after ? 1 : 0);
-        MutateConfigurationOperands(candidate => candidate.InsertCoordinateBreak(number));
+        MutateConfigurationOperands(candidate => candidate.InsertCoordinateBreak(number), insertedSurface: number);
         SetStatus("已插入坐标间断。");
         return number;
     }

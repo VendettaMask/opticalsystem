@@ -21,7 +21,7 @@ internal static partial class ZemaxZmxReader
             var source = configuredSurfaces[index];
             if (source.CurvatureSolve is not { } solve) continue;
             if (stop < 0 || index <= stop || optic.SurfaceGroup.Items[index].IsReflective
-                || solve.Code == 11 && optic.Aperture.Kind != ApertureKind.EntrancePupilDiameter) continue;
+                || solve.Code == 11 && !HasIndependentPupilDiameter(optic)) continue;
             if (SolveRadius(optic, index, solve, wavelength) is not { } radius) continue;
             source.Radius = radius;
             var converted = ConvertSurfaces(optic, configuredSurfaces, glassCatalogs);
@@ -67,13 +67,18 @@ internal static partial class ZemaxZmxReader
             : optic.Paraxial.EstimateOpticalPower();
     }
 
+    // The solved surface follows the stop. A floating stop determines the entrance pupil
+    // from the optics before it, independently of this surface's optical power.
+    private static bool HasIndependentPupilDiameter(Optic optic) =>
+        optic.Aperture.Kind is ApertureKind.EntrancePupilDiameter or ApertureKind.FloatByStopSize;
+
     private static ZemaxCurvatureSolve? ActiveCurvatureSolve(Optic optic, int i, int stop)
     {
         var surface = optic.SurfaceGroup.Items[i];
         if (surface.ParaxialSolves is not { } settings || surface.IsReflective
             || surface.RadiusVariable || stop < 0 || i <= stop) return null;
         return settings.MarginalSlope is { } slope ? new(2, slope)
-            : settings.FNumber is { } f && optic.Aperture.Kind == ApertureKind.EntrancePupilDiameter
+            : settings.FNumber is { } f && HasIndependentPupilDiameter(optic)
                 ? new(11, f) : null;
     }
 

@@ -220,6 +220,7 @@ public partial class WorkbenchRuntime
 
     private void ReplaceDocumentState(LoadedOpticalDocument document)
     {
+        _surfaceKeys = document.SurfaceKeys;
         _multiConfiguration = new MultiConfiguration(document.Configurations, document.BrokenLinks, document.OperandRows, document.OperandVariables, document.OperandPickups);
         _activeConfigurationIndex = Math.Clamp(
             document.ActiveConfigurationIndex,
@@ -241,7 +242,8 @@ public partial class WorkbenchRuntime
             configurations,
             _activeConfigurationIndex,
             _multiConfiguration.BrokenLinks,
-            _nonSequentialDocument.Clone(), _multiConfiguration.OperandRows.ToArray(), _multiConfiguration.OperandVariables.ToArray(), _multiConfiguration.OperandPickups.ToArray());
+            _nonSequentialDocument.Clone(), _multiConfiguration.OperandRows.ToArray(), _multiConfiguration.OperandVariables.ToArray(), _multiConfiguration.OperandPickups.ToArray())
+            { SurfaceKeys = SurfaceKeys };
     }
 
     internal static WorkbenchRuntime CreateComputationRuntime(LoadedOpticalDocument document)

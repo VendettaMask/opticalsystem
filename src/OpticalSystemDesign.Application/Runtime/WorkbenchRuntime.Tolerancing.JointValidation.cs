@@ -82,9 +82,9 @@ public partial class WorkbenchRuntime
 
                     foreach (var row in _operands)
                     {
-                        var grouped = row.Kind is ToleranceOperandKind.ElementDecenterX or ToleranceOperandKind.ElementDecenterY
-                            or ToleranceOperandKind.ElementTiltX or ToleranceOperandKind.ElementTiltY;
-                        var pose = grouped || row.Kind is ToleranceOperandKind.DecenterX or ToleranceOperandKind.DecenterY
+                        var grouped = row.Kind.IsElementRange();
+                        var pose = grouped || row.Kind.BreakParameter() >= 0 || row.Kind is ToleranceOperandKind.DecenterX or ToleranceOperandKind.DecenterY
+                            or ToleranceOperandKind.SurfaceRadialDecenter or ToleranceOperandKind.SurfaceRunoutX or ToleranceOperandKind.SurfaceRunoutY
                             or ToleranceOperandKind.TiltX or ToleranceOperandKind.TiltY;
                         if (row.Kind != ToleranceOperandKind.Compensator)
                         {

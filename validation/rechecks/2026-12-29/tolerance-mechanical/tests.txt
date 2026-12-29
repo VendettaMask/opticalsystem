@@ -1,0 +1,494 @@
+Release tests, 2026-12-29. Latest outcome by fully qualified test name and parameters.
+Broad run: 490 cases (489 passed). Post-fix targeted run: 81/81 passed. 492 distinct cases passed in their latest run.
+broad     Passed  00:00:00.0026229  OpticalSystemDesign.Tests.AfocalEvaluationContractTests.ReverseCoordinateBreakUndoesCompoundRotationsAndDecenter
+broad     Passed  00:00:06.1815752  OpticalSystemDesign.Tests.AnalysisProgressTests.ToleranceRunMovesAboveTheGridAndCancelsWithoutStartingAnotherRun
+broad     Passed  00:00:00.0033345  OpticalSystemDesign.Tests.ApertureReferenceClosureTests.AZeroThicknessCoordinateBreakStopKeepsItsPupilPlaneAfterSnapshot
+broad     Passed  00:00:01.2759235  OpticalSystemDesign.Tests.BoundMeritTolerancingTests.IndependentTablesDriveAlignmentFocusAndFinalAcceptance(joint: False)
+broad     Passed  00:00:03.1131100  OpticalSystemDesign.Tests.BoundMeritTolerancingTests.IndependentTablesDriveAlignmentFocusAndFinalAcceptance(joint: True)
+broad     Passed  00:00:00.3065388  OpticalSystemDesign.Tests.BundleMetricOperandTests.CoordinateBreakImportPreservesSurfaceNumbersAndImageAlias(sourceSurface: 0)
+broad     Passed  00:00:00.0529730  OpticalSystemDesign.Tests.BundleMetricOperandTests.CoordinateBreakImportPreservesSurfaceNumbersAndImageAlias(sourceSurface: 3)
+broad     Passed  00:00:04.0756480  OpticalSystemDesign.Tests.CoatingDataOperandTests.ApplicationEditorStaroptAndUndoRedoPreserveSystemStateAndOperandSlots
+broad     Passed  00:00:00.2044915  OpticalSystemDesign.Tests.CoordinateBreakEditingTests.CoordinateEditsChangeRealRefractionAndZeroingRestoresThePhysicalRay
+broad     Passed  00:00:00.3425168  OpticalSystemDesign.Tests.CoordinateBreakEditingTests.ImportedCoordinatePickupsRecomputeAndCannotBeOverwrittenByTheEditor
+broad     Passed  00:00:00.0537657  OpticalSystemDesign.Tests.CoordinateBreakEditingTests.ImportedFixedCoordinatesRetainEditablePhysicalParametersAndOrder(tiltFirst: False, unit: "CM", scale: 10)
+broad     Passed  00:00:00.0712461  OpticalSystemDesign.Tests.CoordinateBreakEditingTests.ImportedFixedCoordinatesRetainEditablePhysicalParametersAndOrder(tiltFirst: False, unit: "MM", scale: 1)
+broad     Passed  00:00:00.0020604  OpticalSystemDesign.Tests.CoordinateBreakEditingTests.ImportedFixedCoordinatesRetainEditablePhysicalParametersAndOrder(tiltFirst: True, unit: "CM", scale: 10)
+broad     Passed  00:00:00.0019526  OpticalSystemDesign.Tests.CoordinateBreakEditingTests.ImportedFixedCoordinatesRetainEditablePhysicalParametersAndOrder(tiltFirst: True, unit: "MM", scale: 1)
+broad     Passed  00:00:02.7982358  OpticalSystemDesign.Tests.CoordinateBreakEditingTests.InsertionCoversAllConfigurationsWhileParameterEditsStayInTheSelectedConfiguration
+broad     Passed  00:00:00.1121314  OpticalSystemDesign.Tests.CoordinateBreakEditingTests.InsertionRemapsOnlyTypedMeritSurfaceSlotsAndProtectsReferencedRows
+broad     Passed  00:00:00.0123884  OpticalSystemDesign.Tests.CoordinateBreakEditingTests.LegacyReferenceUpgradeAndInvalidSnapshotDependenciesAreExplicit
+broad     Passed  00:00:01.1620565  OpticalSystemDesign.Tests.CoordinateBreakEditingTests.NeutralInsertionPreservesPhysicalGeometryMediumAndTracedRay
+broad     Passed  00:00:00.0020443  OpticalSystemDesign.Tests.CoordinateBreakEditingTests.ReturnTracksTheReferenceAndSurvivesInsertDeleteAndSnapshots(mode: Orientation)
+broad     Passed  00:00:00.0062503  OpticalSystemDesign.Tests.CoordinateBreakEditingTests.ReturnTracksTheReferenceAndSurvivesInsertDeleteAndSnapshots(mode: PositionAndOrientation)
+broad     Passed  00:00:02.7196157  OpticalSystemDesign.Tests.CoordinateBreakEditingTests.ServiceEditsAreAtomicUndoableRevisionSafeAndPersistent
+broad     Passed  00:00:00.0066761  OpticalSystemDesign.Tests.CoordinateBreakEditingTests.VirtualReturnUsesSignedPropagationWithoutChangingTheRayDirection
+broad     Passed  00:00:19.7240279  OpticalSystemDesign.Tests.CoordinateBreakPanelTests.ActualEditorInsertsEditsAndReturnsCoordinatesInEveryTheme(theme: "Dark", language: "en-US", scale: 1)
+broad     Passed  00:00:18.9075549  OpticalSystemDesign.Tests.CoordinateBreakPanelTests.ActualEditorInsertsEditsAndReturnsCoordinatesInEveryTheme(theme: "Isekai", language: "en-US", scale: 2)
+broad     Passed  00:00:24.5603553  OpticalSystemDesign.Tests.CoordinateBreakPanelTests.ActualEditorInsertsEditsAndReturnsCoordinatesInEveryTheme(theme: "Light", language: "zh-CN", scale: 1)
+broad     Passed  00:00:25.9279094  OpticalSystemDesign.Tests.CoordinateBreakPanelTests.ActualEditorInsertsEditsAndReturnsCoordinatesInEveryTheme(theme: "Lumen", language: "ja-JP", scale: 1)
+broad     Passed  00:00:15.1309286  OpticalSystemDesign.Tests.CoordinateBreakPanelTests.ActualEditorInsertsEditsAndReturnsCoordinatesInEveryTheme(theme: "Pixel", language: "zh-CN", scale: 1.5)
+broad     Passed  00:00:07.6031270  OpticalSystemDesign.Tests.CoordinateBreakPanelTests.CentimeterInputsUsePhysicalMillimetersAndFileSwitchDropsTheOldDraft
+broad     Passed  00:00:00.0360075  OpticalSystemDesign.Tests.CoordinateReferenceMediumTests.GrazingLaunchAtRetainedCoordinateBreakHasZeroSegment
+broad     Passed  00:00:00.0268309  OpticalSystemDesign.Tests.CoreArchitectureTests.UndoRedoRestoresSurfaceState
+broad     Passed  00:00:00.2930893  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Boundary", id: "0014-minus", series: 0)
+broad     Passed  00:00:00.1000323  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Boundary", id: "0014-minus", series: 1)
+broad     Passed  00:00:00.1275673  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Boundary", id: "0014-plus", series: 0)
+broad     Passed  00:00:00.1350608  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Boundary", id: "0014-plus", series: 1)
+broad     Passed  00:00:00.2521005  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Boundary", id: "0472-minus", series: 0)
+broad     Passed  00:00:00.3194196  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Boundary", id: "0472-minus", series: 1)
+broad     Passed  00:00:00.9071620  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Boundary", id: "0472-plus", series: 0)
+broad     Passed  00:00:00.5487818  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Boundary", id: "0472-plus", series: 1)
+broad     Passed  00:00:00.0836434  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Directional", id: "decenter-minus1p5", series: 0)
+broad     Passed  00:00:00.1291889  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Directional", id: "decenter-minus1p5", series: 1)
+broad     Passed  00:00:00.1161602  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Directional", id: "decenter-plus3", series: 0)
+broad     Passed  00:00:00.1787827  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Directional", id: "decenter-plus3", series: 1)
+broad     Passed  00:00:00.1268054  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0014-n64", series: 0)
+broad     Passed  00:00:00.1075274  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0014-n64", series: 1)
+broad     Passed  00:00:00.1685927  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0014-n64-w4", series: 0)
+broad     Passed  00:00:00.1935499  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0014-n64-w4", series: 1)
+broad     Passed  00:00:00.0684638  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0308-n64", series: 0)
+broad     Passed  00:00:00.4270440  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0308-n64", series: 1)
+broad     Passed  00:00:00.1531637  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0308-n64-w2", series: 0)
+broad     Passed  00:00:00.1578280  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0308-n64-w2", series: 1)
+broad     Passed  00:00:00.0901359  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0360-all-waves", series: 0)
+broad     Passed  00:00:00.1448739  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0360-all-waves", series: 1)
+broad     Passed  00:00:00.1137583  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0360-n64", series: 0)
+broad     Passed  00:00:00.1447021  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0360-n64", series: 1)
+broad     Passed  00:00:00.5500452  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0472-n128", series: 0)
+broad     Passed  00:00:00.8434724  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0472-n128", series: 1)
+broad     Passed  00:00:00.2768733  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0472-n64", series: 0)
+broad     Passed  00:00:00.3912306  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0472-n64", series: 1)
+broad     Passed  00:00:00.3341117  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0472-n64-w2", series: 0)
+broad     Passed  00:00:00.2194653  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0472-n64-w2", series: 1)
+broad     Passed  00:00:00.1066494  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0592-all-waves", series: 0)
+broad     Passed  00:00:00.1434562  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0592-all-waves", series: 1)
+broad     Passed  00:00:00.2864801  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0592-n64", series: 0)
+broad     Passed  00:00:00.2066620  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0592-n64", series: 1)
+broad     Passed  00:00:00.5245489  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0852-n64", series: 0)
+broad     Passed  00:00:00.5415401  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0852-n64", series: 1)
+broad     Passed  00:00:01.4696606  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0852-n64-w2", series: 0)
+broad     Passed  00:00:01.1920082  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "0852-n64-w2", series: 1)
+broad     Passed  00:00:04.1097957  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "ms-l7-128", series: 0)
+broad     Passed  00:00:01.3827429  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "ms-l7-128", series: 1)
+broad     Passed  00:00:00.5775979  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "ms-l7-32", series: 0)
+broad     Passed  00:00:00.7249135  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "ms-l7-32", series: 1)
+broad     Passed  00:00:01.0943367  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "ms-l7-64", series: 0)
+broad     Passed  00:00:02.6291933  OpticalSystemDesign.Tests.CumulativeEnergyBoundaryTests.RemainingMatrixAndDirectionalControlsPassTheOriginalEnergyTolerance(fixture: "Matrix", id: "ms-l7-64", series: 1)
+broad     Passed  00:00:00.0554068  OpticalSystemDesign.Tests.DlsModelTests.NonzeroResidualMinimumConvergesWithoutRelaxingTolerance
+broad     Passed  00:00:02.4867792  OpticalSystemDesign.Tests.FringeTolerancingTests.BoundedGroupAdjustmentReducesManufacturedDecenterAndTilt
+broad     Passed  00:00:31.4073885  OpticalSystemDesign.Tests.FringeTolerancingTests.FringeTolerancesChangeTracedMtfAndProduceIdenticalSerialAndParallelTrials
+broad     Passed  00:00:00.1622271  OpticalSystemDesign.Tests.FringeTolerancingTests.FringeValidationRejectsBadWavelengthAndCurvatureOutsideClearAperture
+broad     Passed  00:00:00.0041499  OpticalSystemDesign.Tests.FringeTolerancingTests.PowerAndIrregularityComposeAndRestoreInEitherOrder(irregularityFirst: False)
+broad     Passed  00:00:00.0007769  OpticalSystemDesign.Tests.FringeTolerancingTests.PowerAndIrregularityComposeAndRestoreInEitherOrder(irregularityFirst: True)
+broad     Passed  00:00:00.0492683  OpticalSystemDesign.Tests.FringeTolerancingTests.PowerFringeUsesThePhysicalClearRadiusAndRestoresOriginalSurface(radius: -50)
+broad     Passed  00:00:00.0001218  OpticalSystemDesign.Tests.FringeTolerancingTests.PowerFringeUsesThePhysicalClearRadiusAndRestoresOriginalSurface(radius: 0)
+broad     Passed  00:00:00.0009950  OpticalSystemDesign.Tests.FringeTolerancingTests.PowerFringeUsesThePhysicalClearRadiusAndRestoresOriginalSurface(radius: 50)
+broad     Passed  00:00:00.0003956  OpticalSystemDesign.Tests.FringeTolerancingTests.RigidFrameMovePreservesEveryMemberPointAndNormalUnderCombinedAdjustments
+broad     Passed  00:00:00.0445725  OpticalSystemDesign.Tests.FullReliabilityCoreTests.SerialAndParallelMonteCarloSharePerTrialRandomStreams
+broad     Passed  00:00:00.0000532  OpticalSystemDesign.Tests.FullReliabilityCoreTests.SerialMonteCarloEnforcesTheParallelBudget(trials: -1, iterations: 0)
+broad     Passed  00:00:00.0000358  OpticalSystemDesign.Tests.FullReliabilityCoreTests.SerialMonteCarloEnforcesTheParallelBudget(trials: 1, iterations: -1)
+broad     Passed  00:00:00.0008818  OpticalSystemDesign.Tests.FullReliabilityCoreTests.SerialMonteCarloEnforcesTheParallelBudget(trials: 1, iterations: 501)
+broad     Passed  00:00:00.0003834  OpticalSystemDesign.Tests.FullReliabilityCoreTests.SerialMonteCarloEnforcesTheParallelBudget(trials: 10001, iterations: 0)
+broad     Passed  00:00:00.3778547  OpticalSystemDesign.Tests.GlobalRayOperandTests.ImportedCoordinateBreakPreservesPhysicalAndCoordinateReferences
+broad     Passed  00:00:00.1569952  OpticalSystemDesign.Tests.GridGradientIntegrationTests.OvershootIsRejectedWithoutClampingTheRayOrRelaxingItsTolerance
+broad     Passed  00:00:00.3060091  OpticalSystemDesign.Tests.HighPerformanceTracingTests.ParallelMonteCarloIsDeterministicAcrossParallelismLevels
+broad     Passed  00:00:02.5262506  OpticalSystemDesign.Tests.HighPriorityReliabilityTests.UndoRedoPreservesMultiConfigurationBrokenLinksAfterSavingAndReopening
+broad     Passed  00:00:00.0914268  OpticalSystemDesign.Tests.HighPriorityReliabilityTests.UndoRedoRestoresTheCompleteMultiConfigurationDocument
+broad     Passed  00:00:00.0015251  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.ContinuousPeakToValleyIncludesInteriorExtremaAndRepeatedRoots
+broad     Passed  00:00:12.3818611  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.FixedJointIsoMatchesAnExplicitFringeSagZmxAtIdenticalMtfSettings
+broad     Passed  00:00:13.0892407  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsoIrregularitiesUseTheRealMtfWorkersAndPreserveTheNominalPrescription
+broad     Passed  00:00:00.0008971  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsobEachAngularFamilyMatchesContinuousDiskPeakToValley(order: 0)
+broad     Passed  00:00:00.0385889  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsobEachAngularFamilyMatchesContinuousDiskPeakToValley(order: 1)
+broad     Passed  00:00:00.0386409  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsobEachAngularFamilyMatchesContinuousDiskPeakToValley(order: 2)
+broad     Passed  00:00:00.0044989  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsobEachAngularFamilyMatchesContinuousDiskPeakToValley(order: 3)
+broad     Passed  00:00:00.0029833  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsobEachAngularFamilyMatchesContinuousDiskPeakToValley(order: 4)
+broad     Passed  00:00:00.0026777  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsobEachAngularFamilyMatchesContinuousDiskPeakToValley(order: 5)
+broad     Passed  00:00:00.0021099  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsobEachAngularFamilyMatchesContinuousDiskPeakToValley(order: 6)
+broad     Passed  00:00:00.0059490  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsobEachAngularFamilyMatchesContinuousDiskPeakToValley(order: 7)
+broad     Passed  00:00:00.0013980  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsocMatchesIndependentRadialShapeAndSignedPeakToValley(unit: Fringes, maximum: 2)
+broad     Passed  00:00:00.0036041  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsocMatchesIndependentRadialShapeAndSignedPeakToValley(unit: Micrometers, maximum: 0.63280000000000003)
+broad     Passed  00:00:00.0020265  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsocMatchesIndependentRadialShapeAndSignedPeakToValley(unit: Nanometers, maximum: 632.79999999999995)
+broad     Passed  00:00:00.0534912  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsocMonteCarloAtMaximumUsesDistinctRadialShapes
+broad     Passed  00:00:00.4901876  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.IsodSeparatesCenteredRmsFromVertexDatumAndUsesPositiveTruncatedGaussian
+broad     Passed  00:00:00.1467717  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointIsoCalibratesTotalAndRotationalSagOnTheContinuousAperture(harmonic: 1)
+broad     Passed  00:00:00.1171819  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointIsoCalibratesTotalAndRotationalSagOnTheContinuousAperture(harmonic: 2)
+broad     Passed  00:00:00.1245791  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointIsoCalibratesTotalAndRotationalSagOnTheContinuousAperture(harmonic: 3)
+broad     Passed  00:00:00.2632655  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointIsoCalibratesTotalAndRotationalSagOnTheContinuousAperture(harmonic: 4)
+broad     Passed  00:00:00.1236562  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointIsoCalibratesTotalAndRotationalSagOnTheContinuousAperture(harmonic: 5)
+broad     Passed  00:00:00.0538559  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointIsoCalibratesTotalAndRotationalSagOnTheContinuousAperture(harmonic: 6)
+broad     Passed  00:00:00.0393946  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointIsoCalibratesTotalAndRotationalSagOnTheContinuousAperture(harmonic: 7)
+broad     Passed  00:00:30.2357196  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointRowsRunAndReverseIndependentlyThenShareOneTrialShape
+broad     Passed  00:00:00.6181451  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointSamplingPreservesFeasibleAmplitudes(bStatistics: AtMaximum, cStatistics: TruncatedGaussian)
+broad     Passed  00:00:00.7055414  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointSamplingPreservesFeasibleAmplitudes(bStatistics: TruncatedGaussian, cStatistics: AtMaximum)
+broad     Passed  00:00:00.7719870  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.JointSamplingPreservesFeasibleAmplitudes(bStatistics: TruncatedGaussian, cStatistics: TruncatedGaussian)
+broad     Passed  00:00:00.0063201  OpticalSystemDesign.Tests.IsoIrregularityTolerancingTests.ValidationRejectsCompetingIrregularitiesAndInvalidIsoMetadata
+broad     Passed  00:00:00.3631329  OpticalSystemDesign.Tests.JointConfigurationTolerancingTests.ConfigurationSpecificMtfFieldLimitsDetermineJointAcceptance
+broad     Passed  00:00:01.1046101  OpticalSystemDesign.Tests.JointConfigurationTolerancingTests.ConfigurationThicknessRowsFollowExplicitPickupAndRejectOverlappingWrites
+broad     Passed  00:00:24.6791718  OpticalSystemDesign.Tests.JointConfigurationTolerancingTests.JointInverseReportsDifferentLimitingConfigurationsForOppositeEndpoints
+broad     Passed  00:00:00.1260967  OpticalSystemDesign.Tests.JointConfigurationTolerancingTests.JointPreflightIdentifiesConfigurationAndRowWhenEntityDoesNotMatch
+broad     Passed  00:00:00.0138286  OpticalSystemDesign.Tests.JointConfigurationTolerancingTests.PairedAcceptanceCountsOnlyTrialsThatPassAtBothEnds
+broad     Passed  00:00:00.0034627  OpticalSystemDesign.Tests.JointConfigurationTolerancingTests.SharedIsoRealizationUsesSamePhysicalSagDespiteDifferentApertures
+broad     Passed  00:00:00.0016823  OpticalSystemDesign.Tests.JointConfigurationTolerancingTests.SharedPowerFringesUseTheReferenceAperture
+broad     Passed  00:00:23.4839573  OpticalSystemDesign.Tests.JointConfigurationTolerancingTests.TwoConfigurationStudyUsesOneActuatorAndReplaysTheJointWorstTrial
+broad     Passed  00:00:04.9004428  OpticalSystemDesign.Tests.LegacyGb1991AnnotationTests.RadiusToleranceRemainsSharedButDoesNotLeakIntoLegacyRadiusIndication
+broad     Passed  00:00:15.1662165  OpticalSystemDesign.Tests.LensConfigurationNavigationTests.ActiveStructureAndSelectionTrackUndoRedoAndProjectRoundTrip
+broad     Passed  00:00:04.6656953  OpticalSystemDesign.Tests.LensConfigurationNavigationTests.CountsTrackUndoRedoFileResetAndRejectStaleOrDisposedNavigation
+targeted  Passed  00:00:00.4207099  OpticalSystemDesign.Tests.LocalUiCatalogTests.BundledCatalogHasCompleteLanguagesAndPreservesSlotsNumbersUnitsLinksAndFormulas
+targeted  Passed  00:00:00.0000917  OpticalSystemDesign.Tests.LocalUiCatalogTests.ConfigurationTemplatesPreserveArbitraryNames(name: "Configuration My Lens")
+targeted  Passed  00:00:00.0010458  OpticalSystemDesign.Tests.LocalUiCatalogTests.ConfigurationTemplatesPreserveArbitraryNames(name: "構成 自由名")
+targeted  Passed  00:00:00.0001581  OpticalSystemDesign.Tests.LocalUiCatalogTests.ConfigurationTemplatesPreserveArbitraryNames(name: "结构 1号镜头")
+targeted  Passed  00:00:00.0001372  OpticalSystemDesign.Tests.LocalUiCatalogTests.ConfigurationTemplatesPreserveArbitraryNames(name: "结构 A/B")
+targeted  Passed  00:00:00.0016197  OpticalSystemDesign.Tests.LocalUiCatalogTests.ConfigurationTemplatesPreserveArbitraryNames(name: "结构 自定义名称")
+targeted  Passed  00:00:00.1810407  OpticalSystemDesign.Tests.LocalUiCatalogTests.DynamicValuesRemainOpaqueIncludingNamesThatAreTranslatedUiWords(language: "en-US", prefix: "Saved: ", save: "Save")
+targeted  Passed  00:00:00.2335826  OpticalSystemDesign.Tests.LocalUiCatalogTests.DynamicValuesRemainOpaqueIncludingNamesThatAreTranslatedUiWords(language: "ja-JP", prefix: "保存完了：", save: "保存")
+targeted  Passed  00:00:00.0388907  OpticalSystemDesign.Tests.LocalUiCatalogTests.ExtractorFindsActualLabelsChoicesAndTemplatesWithoutTreatingIdsAndDataAsCaptions
+targeted  Passed  00:00:00.2059614  OpticalSystemDesign.Tests.LocalUiCatalogTests.ExtractorFollowsHelpersAcrossPartialFilesWithoutBorrowingUnrelatedClasses
+targeted  Passed  00:00:00.0001127  OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: "n = n0 + nr2·r²；说明", english: "n = n0 + nr3·r³; note", japanese: "n = n0 + nr2·r²。説明", reason: "formula")
+targeted  Passed  00:00:00.0000255  OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: "保存 {0}", english: "Save {1}", japanese: "保存 {0}", reason: "placeholder")
+targeted  Passed  00:00:00.0010482  OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: "厚度 1.25 nm", english: "Thickness 1.25 mm", japanese: "膜厚 1.25 nm", reason: "unit")
+targeted  Passed  00:00:00.0109377  OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: "曝光 10 ms", english: "Exposure 11 ms", japanese: "露光 10 ms", reason: "numeric")
+targeted  Passed  00:00:00.0000452  OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: "来源 https://example.test/a", english: "Source https://example.test/b", japanese: "出典 https://example.test/a", reason: "URL")
+targeted  Passed  00:00:00.0000209  OpticalSystemDesign.Tests.LocalUiCatalogTests.InvalidTranslationsAreRejected(source: "输入 {材料ID}", english: "Enter {材料ID}", japanese: "入力 {材料ID}", reason: "untranslated")
+targeted  Passed  00:00:01.0498536  OpticalSystemDesign.Tests.LocalUiCatalogTests.LanguageRoundTripsUpdateExistingLateAndPrelocalizedControlsButPreserveActualData
+targeted  Passed  00:00:00.0009384  OpticalSystemDesign.Tests.LocalUiCatalogTests.NumericConfigurationCaptionsStillTranslateAndRoundTrip(chinese: "结构 01*", english: "Configuration 01*", japanese: "構成 01*")
+targeted  Passed  00:00:00.0006743  OpticalSystemDesign.Tests.LocalUiCatalogTests.NumericConfigurationCaptionsStillTranslateAndRoundTrip(chinese: "结构 1", english: "Configuration 1", japanese: "構成 1")
+targeted  Passed  00:00:00.0000697  OpticalSystemDesign.Tests.LocalUiCatalogTests.NumericConfigurationCaptionsStillTranslateAndRoundTrip(chinese: "结构 2/3", english: "Configuration 2/3", japanese: "構成 2/3")
+targeted  Passed  00:00:27.7942856  OpticalSystemDesign.Tests.LocalUiCatalogTests.RealOptionsLanguageSelectorKeepsCommandAndPrescriptionIdentitiesAcrossThreeLanguages
+targeted  Passed  00:00:00.0016716  OpticalSystemDesign.Tests.LocalUiCatalogTests.RuntimeRejectsDamagedCatalogsInsteadOfSilentlyDroppingText(damage: "duplicate")
+targeted  Passed  00:00:00.0013400  OpticalSystemDesign.Tests.LocalUiCatalogTests.RuntimeRejectsDamagedCatalogsInsteadOfSilentlyDroppingText(damage: "empty")
+targeted  Passed  00:00:00.0002409  OpticalSystemDesign.Tests.LocalUiCatalogTests.RuntimeRejectsDamagedCatalogsInsteadOfSilentlyDroppingText(damage: "placeholder")
+targeted  Passed  00:00:00.0012751  OpticalSystemDesign.Tests.LocalUiTemplateReplacementTests.CompiledReplacementPreservesOpaqueValuesRepeatedSlotsAndLiteralBraces
+targeted  Passed  00:00:00.0048420  OpticalSystemDesign.Tests.LocalUiTemplateReplacementTests.ReportSeparatorsAllowBothLineEndingsWithoutChangingMultilineArguments
+targeted  Passed  00:00:00.0449233  OpticalSystemDesign.Tests.LocalUiTemplateReplacementTests.ToleranceCaptionKeepsUnitsAndEmptyAdjacentSlotsWithoutSwallowingAnotherLine
+targeted  Passed  00:00:00.0448848  OpticalSystemDesign.Tests.LocalizationPerformanceTests.MultilineTemplatesAcceptBothLineEndingsWithoutChangingCapturedData
+targeted  Passed  00:00:00.0069167  OpticalSystemDesign.Tests.LocalizationPerformanceTests.NumericNearMatchesCannotBlockTheUiOnAmbiguousWildcards
+targeted  Passed  00:00:00.0015155  OpticalSystemDesign.Tests.LocalizationPerformanceTests.TemplateCapturesKeepOpaqueArgumentsAndRepeatedValues(language: "en-US", heading: "Result")
+targeted  Passed  00:00:00.0002156  OpticalSystemDesign.Tests.LocalizationPerformanceTests.TemplateCapturesKeepOpaqueArgumentsAndRepeatedValues(language: "ja-JP", heading: "結果")
+targeted  Passed  00:00:00.0012752  OpticalSystemDesign.Tests.LocalizationPerformanceTests.TemplateCapturesKeepOpaqueArgumentsAndRepeatedValues(language: "zh-CN", heading: "P")
+broad     Passed  00:00:01.7085758  OpticalSystemDesign.Tests.ManufacturingDrawingTests.OpticalDrawingRejectsInvertedToleranceLimits
+broad     Passed  00:00:00.4410955  OpticalSystemDesign.Tests.ManufacturingMonteCarloTests.ChildPosesAreInTheManufacturedParentFrameIncludingSharedPivotAndUnequalGaps
+broad     Passed  00:00:01.9011960  OpticalSystemDesign.Tests.ManufacturingMonteCarloTests.CrossingRangesAreRejectedAndDuplicatesRemainAvailableForSensitivity
+broad     Passed  00:00:00.0889323  OpticalSystemDesign.Tests.ManufacturingMonteCarloTests.FirstCompensationCycleFindsBoundedQuadraticFocus(focus: -1.8, expected: -1)
+broad     Passed  00:00:00.1103847  OpticalSystemDesign.Tests.ManufacturingMonteCarloTests.FirstCompensationCycleFindsBoundedQuadraticFocus(focus: 0.72999999999999998, expected: 0.72999999999999998)
+broad     Passed  00:00:00.3807652  OpticalSystemDesign.Tests.ManufacturingMonteCarloTests.InvalidOpticalEvaluationsPreserveDirectionButDoNotMaskOtherExceptions
+broad     Passed  00:00:00.0580966  OpticalSystemDesign.Tests.ManufacturingMonteCarloTests.RepeatedAxesConsumeEveryDrawButShareOneCoordinateBreak
+targeted  Passed  00:00:00.8711270  OpticalSystemDesign.Tests.MechanicalToleranceTests.CollapsedPivotFailsOnlyTheAffectedPartAndRestoresTheNominalLens
+targeted  Passed  00:00:00.0335482  OpticalSystemDesign.Tests.MechanicalToleranceTests.FloatingStopResolvesPowerAfterTheApertureChanges
+targeted  Passed  00:00:00.0515763  OpticalSystemDesign.Tests.MechanicalToleranceTests.ImportConvertsLengthInverseLengthAndRollSurfaceOnlyOnce
+targeted  Passed  00:00:02.0399626  OpticalSystemDesign.Tests.MechanicalToleranceTests.ImportedTiltIsEvaluatedAndUnsupportedMixedRowsCannotDisappear
+targeted  Passed  00:00:00.4486527  OpticalSystemDesign.Tests.MechanicalToleranceTests.MechanicalValidationRejectsInvalidInputsBeforeTracing
+targeted  Passed  00:00:03.7753461  OpticalSystemDesign.Tests.MechanicalToleranceTests.PivotAndSeedControlOnlyFollowingRowsAndSampleReplays
+targeted  Passed  00:00:00.0173104  OpticalSystemDesign.Tests.MechanicalToleranceTests.RadialSamplingUsesUniformAzimuthAndSignedZeroMinimum
+targeted  Passed  00:00:01.3380570  OpticalSystemDesign.Tests.MechanicalToleranceTests.RollValidationUsesTheNominalPivotShapeAndAllowsAnAsphericReadFace
+targeted  Passed  00:00:00.0410869  OpticalSystemDesign.Tests.MechanicalToleranceTests.TiltedGapMovesAlongLocalAxisUpToThePositionReturn
+targeted  Passed  00:00:00.0090585  OpticalSystemDesign.Tests.MeritOperandRowPaletteTests.EntireCatalogueIsMappedWithoutPrefixGuessesAndReservedCodesStayLabelled
+targeted  Passed  00:00:00.2468225  OpticalSystemDesign.Tests.MeritOperandRowPaletteTests.EveryEnabledCodeAndInteractionKeepsThemeTextReadableAndErrorSeparate
+targeted  Passed  00:00:00.0000076  OpticalSystemDesign.Tests.MeritOperandRowPaletteTests.FamiliarCodesKeepTheirPhysicalClassification(code: "AXCL", family: "chromatic")
+targeted  Passed  00:00:00.0000300  OpticalSystemDesign.Tests.MeritOperandRowPaletteTests.FamiliarCodesKeepTheirPhysicalClassification(code: "BLNK", family: "comment")
+targeted  Passed  00:00:00.0008724  OpticalSystemDesign.Tests.MeritOperandRowPaletteTests.FamiliarCodesKeepTheirPhysicalClassification(code: "DIFF", family: "math")
+targeted  Passed  00:00:00.0000913  OpticalSystemDesign.Tests.MeritOperandRowPaletteTests.FamiliarCodesKeepTheirPhysicalClassification(code: "DMFS", family: "section")
+targeted  Passed  00:00:00.0000108  OpticalSystemDesign.Tests.MeritOperandRowPaletteTests.FamiliarCodesKeepTheirPhysicalClassification(code: "EFFL", family: "first-order")
+targeted  Passed  00:00:00.0000139  OpticalSystemDesign.Tests.MeritOperandRowPaletteTests.FamiliarCodesKeepTheirPhysicalClassification(code: "MNCA", family: "aperture")
+targeted  Passed  00:00:00.0004778  OpticalSystemDesign.Tests.MeritOperandRowPaletteTests.FamiliarCodesKeepTheirPhysicalClassification(code: "MNEA", family: "edge-thickness")
+targeted  Passed  00:00:00.1910972  OpticalSystemDesign.Tests.MeritOperandRowPaletteTests.FamiliarCodesKeepTheirPhysicalClassification(code: "MXCA", family: "aperture")
+targeted  Passed  00:00:00.0000087  OpticalSystemDesign.Tests.MeritOperandRowPaletteTests.FamiliarCodesKeepTheirPhysicalClassification(code: "OPDX", family: "wavefront")
+targeted  Passed  00:00:00.0000173  OpticalSystemDesign.Tests.MeritOperandRowPaletteTests.FamiliarCodesKeepTheirPhysicalClassification(code: "REAY", family: "ray")
+targeted  Passed  00:00:00.0000167  OpticalSystemDesign.Tests.MeritOperandRowPaletteTests.FamiliarCodesKeepTheirPhysicalClassification(code: "RWFE", family: "wavefront")
+targeted  Passed  00:00:00.0000064  OpticalSystemDesign.Tests.MeritOperandRowPaletteTests.FamiliarCodesKeepTheirPhysicalClassification(code: "THIC", family: "thickness")
+targeted  Passed  00:00:00.0300728  OpticalSystemDesign.Tests.MeritOperandRowPaletteTests.LightMeritTintsStandOutAndEveryToleranceKindHasReadableStates
+broad     Passed  00:00:55.1069397  OpticalSystemDesign.Tests.MeritOperandRowThemeTests.NativeToleranceRowsKeepTheirColorsDuringEditingThemeSwitchAndRecycling
+targeted  Passed  00:00:04.7628674  OpticalSystemDesign.Tests.MtfTolerancingPanelTests.FringeEditorAppliesWavelengthAndRoundTripsVersionFour
+targeted  Passed  00:00:05.4426496  OpticalSystemDesign.Tests.MtfTolerancingPanelTests.IsoIrregularityEditorPersistsUnitsAndItsIndependentStatistics
+targeted  Passed  00:00:08.7986609  OpticalSystemDesign.Tests.MtfTolerancingPanelTests.JointScopeSettingsRemainVisibleAndRoundTripVersionSeven
+targeted  Passed  00:00:14.7449125  OpticalSystemDesign.Tests.MtfTolerancingPanelTests.MeritBindingsCanBeCapturedAcrossDialogVisitsAndRoundTripVersionTen
+targeted  Passed  00:00:14.0774092  OpticalSystemDesign.Tests.MtfTolerancingPanelTests.MtfSettingsFieldsAndCompensatorsRemainEditableAndVisible(theme: "Dark", width: 720)
+targeted  Passed  00:00:17.2722740  OpticalSystemDesign.Tests.MtfTolerancingPanelTests.MtfSettingsFieldsAndCompensatorsRemainEditableAndVisible(theme: "Light", width: 480)
+targeted  Passed  00:00:12.1842532  OpticalSystemDesign.Tests.MtfTolerancingPanelTests.MtfSettingsFieldsAndCompensatorsRemainEditableAndVisible(theme: "Light", width: 720)
+targeted  Passed  00:00:04.2319336  OpticalSystemDesign.Tests.MtfTolerancingPanelTests.OrderedStatisticsAndFreezeChoiceSurviveEditingAndVersionThirteen
+targeted  Passed  00:00:02.7417349  OpticalSystemDesign.Tests.MtfTolerancingPanelTests.ReportPublishesJointYieldIndividualFieldsAndBoundedCompensation
+targeted  Passed  00:00:05.8669222  OpticalSystemDesign.Tests.MtfTolerancingPanelTests.ScriptPreviewBlocksUntilTravelAndTablesAreExplicitlyBound
+targeted  Passed  00:00:14.4997884  OpticalSystemDesign.Tests.MtfTolerancingPanelTests.StageObjectivesStayEditableAndRoundTripStudy(systemMerit: False)
+targeted  Passed  00:00:14.5429374  OpticalSystemDesign.Tests.MtfTolerancingPanelTests.StageObjectivesStayEditableAndRoundTripStudy(systemMerit: True)
+targeted  Passed  00:00:00.1904655  OpticalSystemDesign.Tests.MtfTolerancingPanelTests.StudyVersionThreeRoundTripsMtfCompensationAndMigratesLegacyRms
+targeted  Passed  00:00:04.6677803  OpticalSystemDesign.Tests.MtfTolerancingPanelTests.SurfaceFormEditorAppliesTermsAndIsoUnitsAndRoundTripsVersionFive
+targeted  Passed  00:00:14.6212942  OpticalSystemDesign.Tests.MtfTolerancingPanelTests.ToleranceDataViewerShowsLiveResultsAndDrillsIntoActualTrials(theme: "Dark", width: 560)
+targeted  Passed  00:00:19.6455059  OpticalSystemDesign.Tests.MtfTolerancingPanelTests.ToleranceDataViewerShowsLiveResultsAndDrillsIntoActualTrials(theme: "Light", width: 1080)
+targeted  Passed  00:00:05.6234941  OpticalSystemDesign.Tests.MtfTolerancingPanelTests.WizardGeneratesAStandardZernikeToleranceWithItsOwnUnitsAndTerms
+targeted  Passed  00:00:15.3045865  OpticalSystemDesign.Tests.MtfTolerancingPanelTests.WizardGeneratesPowerAndIrregularityWithSelectedTestWavelength
+broad     Passed  00:00:00.0004590  OpticalSystemDesign.Tests.MtfTolerancingTests.AfocalMtfToleranceRequiresASeparateUnitContract
+broad     Passed  00:00:00.6719009  OpticalSystemDesign.Tests.MtfTolerancingTests.BoundedCompensationReportsRealChangesAndLeavesDocumentUnchanged(algorithm: CoordinatePatternSearch)
+broad     Passed  00:00:00.4017687  OpticalSystemDesign.Tests.MtfTolerancingTests.BoundedCompensationReportsRealChangesAndLeavesDocumentUnchanged(algorithm: DampedLeastSquares)
+broad     Passed  00:00:15.3291379  OpticalSystemDesign.Tests.MtfTolerancingTests.FftMtfCompensationUsesTheFormalObjectiveAndAbsoluteNominalBounds
+broad     Passed  00:00:00.0417979  OpticalSystemDesign.Tests.MtfTolerancingTests.HigherBetterSensitivityAndInverseUseMinimumAndDecrease
+broad     Passed  00:00:00.0007094  OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: "algorithm")
+broad     Passed  00:00:00.0005406  OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: "average-field-limit")
+broad     Passed  00:00:00.0005730  OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: "bad-limit")
+broad     Passed  00:00:00.0044847  OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: "comp-bounds")
+broad     Passed  00:00:00.0019163  OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: "comp-duplicate")
+broad     Passed  00:00:00.0005193  OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: "comp-glass")
+broad     Passed  00:00:00.0015548  OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: "direction")
+broad     Passed  00:00:00.0007902  OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: "duplicate-field")
+broad     Passed  00:00:00.0004684  OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: "frequency")
+broad     Passed  00:00:00.0006003  OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: "method")
+broad     Passed  00:00:00.0007841  OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: "missing-field")
+broad     Passed  00:00:00.0942281  OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: "sampling")
+broad     Passed  00:00:00.0005307  OpticalSystemDesign.Tests.MtfTolerancingTests.InvalidStudyIsRejectedBeforeRunning(fault: "wave")
+broad     Passed  00:00:01.3311682  OpticalSystemDesign.Tests.MtfTolerancingTests.JointFieldAcceptanceRejectsGoodAverageWhenOneFieldFails
+broad     Passed  00:00:00.8045297  OpticalSystemDesign.Tests.MtfTolerancingTests.MissingRayDataFailsButAboveCutoffZeroRemainsValid(kind: Fourier)
+broad     Passed  00:00:00.4706181  OpticalSystemDesign.Tests.MtfTolerancingTests.MissingRayDataFailsButAboveCutoffZeroRemainsValid(kind: Geometric)
+broad     Passed  00:00:17.9113798  OpticalSystemDesign.Tests.MtfTolerancingTests.MtfInverseIncrementEnforcesEachFieldNominalAndRssPredictsDecrease
+broad     Passed  00:00:09.1805143  OpticalSystemDesign.Tests.MtfTolerancingTests.MtfSerialAndParallelWorkersAreDeterministic
+broad     Passed  00:00:00.4116527  OpticalSystemDesign.Tests.MtfTolerancingTests.PhysicalCriterionMatchesFormalMtfForEveryField(kind: Fourier, direction: Average)
+broad     Passed  00:00:00.5489379  OpticalSystemDesign.Tests.MtfTolerancingTests.PhysicalCriterionMatchesFormalMtfForEveryField(kind: Fourier, direction: Minimum)
+broad     Passed  00:00:00.5882214  OpticalSystemDesign.Tests.MtfTolerancingTests.PhysicalCriterionMatchesFormalMtfForEveryField(kind: Fourier, direction: Sagittal)
+broad     Passed  00:00:00.4574974  OpticalSystemDesign.Tests.MtfTolerancingTests.PhysicalCriterionMatchesFormalMtfForEveryField(kind: Fourier, direction: Tangential)
+broad     Passed  00:00:00.3117949  OpticalSystemDesign.Tests.MtfTolerancingTests.PhysicalCriterionMatchesFormalMtfForEveryField(kind: Geometric, direction: Average)
+broad     Passed  00:00:00.4716860  OpticalSystemDesign.Tests.MtfTolerancingTests.PhysicalCriterionMatchesFormalMtfForEveryField(kind: Geometric, direction: Minimum)
+broad     Passed  00:00:00.3126017  OpticalSystemDesign.Tests.MtfTolerancingTests.PhysicalCriterionMatchesFormalMtfForEveryField(kind: Geometric, direction: Sagittal)
+broad     Passed  00:00:00.5289002  OpticalSystemDesign.Tests.MtfTolerancingTests.PhysicalCriterionMatchesFormalMtfForEveryField(kind: Geometric, direction: Tangential)
+broad     Passed  00:00:00.1335140  OpticalSystemDesign.Tests.MtfTolerancingTests.SeparateFieldCompensationIncludesZeroWeightAcceptanceFields
+broad     Passed  00:00:00.0049909  OpticalSystemDesign.Tests.MtfTolerancingTests.YieldChartCountsFailedTrialsAndUsesRawPrecision
+broad     Passed  00:00:01.3264513  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.ApplicationReadsAllConfigurationsAndRoundTripsEditableSlotsWithUndo
+broad     Passed  00:00:00.0016591  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.ClosedIntervalIncludesLastThicknessAndPreservesItsSign
+broad     Passed  00:00:00.1128672  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.ConcurrentSwitchingKeepsEachBatchAndTraceCacheIndependent
+broad     Passed  00:00:00.0013293  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.ConfigurationRowsCannotBeReferencedAsNumericOperands
+broad     Passed  00:00:00.3912952  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.DlsCandidatesPropagateOnlyUnbrokenBaseLinks(broken: False)
+broad     Passed  00:00:00.4178003  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.DlsCandidatesPropagateOnlyUnbrokenBaseLinks(broken: True)
+broad     Passed  00:00:00.5818687  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.DlsRecomputesPickupTargetsInsideOtherConfigurations
+broad     Passed  00:00:00.0175927  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.FieldScaleFollowsSelectedConfigurationAndSameConfigurationRestoresFields
+broad     Passed  00:00:00.0641407  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.InvalidAndCancelledOptimizationLeaveAllConfigurationsUnchanged
+broad     Passed  00:00:00.0009146  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.InvalidConfigurationContextsFailBeforeEvaluation
+broad     Passed  00:00:00.1452313  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.InvalidConfigurationDoesNotSwitchOrHideOptimizationFailure(number: -1)
+broad     Passed  00:00:00.0005451  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.InvalidConfigurationDoesNotSwitchOrHideOptimizationFailure(number: 0)
+broad     Passed  00:00:00.0019023  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.InvalidConfigurationDoesNotSwitchOrHideOptimizationFailure(number: 3)
+broad     Passed  00:00:00.0013450  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.InvalidThicknessInAnotherConfigurationCannotBeSilentlyDropped(thickness: -∞)
+broad     Passed  00:00:00.0005349  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.InvalidThicknessInAnotherConfigurationCannotBeSilentlyDropped(thickness: NaN)
+broad     Passed  00:00:00.0021544  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.InvalidThicknessInAnotherConfigurationCannotBeSilentlyDropped(thickness: ∞)
+broad     Passed  00:00:00.0017283  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.InvalidZoomRangesOrTargetsFail(first: 0, last: 1, target: 0)
+broad     Passed  00:00:00.0006470  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.InvalidZoomRangesOrTargetsFail(first: 1, last: 1, target: -1)
+broad     Passed  00:00:00.0006681  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.InvalidZoomRangesOrTargetsFail(first: 1, last: 1, target: NaN)
+broad     Passed  00:00:00.0008394  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.InvalidZoomRangesOrTargetsFail(first: 1, last: 99, target: 0)
+broad     Passed  00:00:00.0024443  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.InvalidZoomRangesOrTargetsFail(first: 2, last: 1, target: 0)
+broad     Passed  00:00:00.0500736  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.LocalRowsCannotExportUnverifiedNativeColumns(code: "CONF", extension: ".len")
+broad     Passed  00:00:00.0061677  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.LocalRowsCannotExportUnverifiedNativeColumns(code: "CONF", extension: ".seq")
+broad     Passed  00:00:00.2027836  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.LocalRowsCannotExportUnverifiedNativeColumns(code: "CONF", extension: ".txt")
+broad     Passed  00:00:00.0511033  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.LocalRowsCannotExportUnverifiedNativeColumns(code: "CONF", extension: ".zmx")
+broad     Passed  00:00:00.0008578  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.LocalRowsCannotExportUnverifiedNativeColumns(code: "ZTHI", extension: ".len")
+broad     Passed  00:00:00.0007279  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.LocalRowsCannotExportUnverifiedNativeColumns(code: "ZTHI", extension: ".seq")
+broad     Passed  00:00:00.0519591  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.LocalRowsCannotExportUnverifiedNativeColumns(code: "ZTHI", extension: ".txt")
+broad     Passed  00:00:00.1054053  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.LocalRowsCannotExportUnverifiedNativeColumns(code: "ZTHI", extension: ".zmx")
+broad     Passed  00:00:00.0011743  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.NativeRowsRetainRawParametersAndNeverAutoUpgrade(code: "CONF")
+broad     Passed  00:00:00.0014057  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.NativeRowsRetainRawParametersAndNeverAutoUpgrade(code: "ZTHI")
+broad     Passed  00:00:00.0032939  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.OrderedConfigurationSwitchUsesOneBasedNumbersWithoutChangingInputs
+broad     Passed  00:00:00.2500052  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.SavingOnlyActiveOpticCannotLoseCrossConfigurationReferences(extension: ".OPTIC.JSON")
+broad     Passed  00:00:00.2414705  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.SavingOnlyActiveOpticCannotLoseCrossConfigurationReferences(extension: ".zmx")
+broad     Passed  00:00:00.0010410  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.SkippedConfigurationCannotChangeLaterRows(mode: "disabled")
+broad     Passed  00:00:00.0003855  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.SkippedConfigurationCannotChangeLaterRows(mode: "end")
+broad     Passed  00:00:00.0008828  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.SkippedConfigurationCannotChangeLaterRows(mode: "goto")
+broad     Passed  00:00:00.0024505  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.UnverifiedStateCombinationsFailWithoutSwitching(code: "CVIG", argument: 0)
+broad     Passed  00:00:00.0021156  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.UnverifiedStateCombinationsFailWithoutSwitching(code: "IMSF", argument: 0)
+broad     Passed  00:00:00.0591871  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.UnverifiedStateCombinationsFailWithoutSwitching(code: "PRIM", argument: 1)
+broad     Passed  00:00:00.0028925  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.ZoomThicknessReturnsRangeOrTargetAndUsesEveryConfiguration(target: 0, expected: 4)
+broad     Passed  00:00:00.0009835  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.ZoomThicknessReturnsRangeOrTargetAndUsesEveryConfiguration(target: 2, expected: 4)
+broad     Passed  00:00:00.0522571  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.ZoomThicknessReturnsRangeOrTargetAndUsesEveryConfiguration(target: 4, expected: 4)
+broad     Passed  00:00:00.0121932  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.ZoomThicknessReturnsRangeOrTargetAndUsesEveryConfiguration(target: 7, expected: 7)
+broad     Passed  00:00:00.3278416  OpticalSystemDesign.Tests.MultiConfigurationOperandTests.ZthiDlsVariesOnlyTheActiveNonBaseConfiguration
+broad     Passed  00:00:03.7452289  OpticalSystemDesign.Tests.MultiConfigurationThicknessPrecisionTests.BaseEditPreservesIndependentValuesAndPickupDependenciesThroughUndoRedoAndSave
+broad     Passed  00:00:00.7274018  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0014-all-waves", series: 0)
+broad     Passed  00:00:00.7470314  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0014-all-waves", series: 1)
+broad     Passed  00:00:00.0563971  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0014-apochromat-c1-primary-f1-w4-diffraction-encir"···, series: 0)
+broad     Passed  00:00:00.2206797  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0014-apochromat-c1-primary-f1-w4-diffraction-encir"···, series: 1)
+broad     Passed  00:00:00.6788559  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0014-n128", series: 0)
+broad     Passed  00:00:00.7048146  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0014-n128", series: 1)
+broad     Passed  00:00:00.1861659  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0014-n64-w1", series: 0)
+broad     Passed  00:00:00.3362965  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0014-n64-w1", series: 1)
+broad     Passed  00:00:00.2957507  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0014-n64-w2", series: 0)
+broad     Passed  00:00:00.3999890  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0014-n64-w2", series: 1)
+broad     Passed  00:00:00.1584677  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0014-n64-w3", series: 0)
+broad     Passed  00:00:00.1703965  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0014-n64-w3", series: 1)
+broad     Passed  00:00:00.1239358  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0014-n64-w5", series: 0)
+broad     Passed  00:00:00.4703099  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0014-n64-w5", series: 1)
+broad     Passed  00:00:00.3715741  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0014-n64-w6", series: 0)
+broad     Passed  00:00:00.2323061  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0014-n64-w6", series: 1)
+broad     Passed  00:00:00.0843436  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0014-n64-w7", series: 0)
+broad     Passed  00:00:00.2638343  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0014-n64-w7", series: 1)
+broad     Passed  00:00:00.1940550  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0014-n64-w8", series: 0)
+broad     Passed  00:00:00.2688776  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0014-n64-w8", series: 1)
+broad     Passed  00:00:00.2841204  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0308-all-waves", series: 0)
+broad     Passed  00:00:00.1456195  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0308-all-waves", series: 1)
+broad     Passed  00:00:00.2032572  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0308-doublet-c1-primary-f1-w2-diffraction-encircle"···, series: 0)
+broad     Passed  00:00:00.0945725  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0308-doublet-c1-primary-f1-w2-diffraction-encircle"···, series: 1)
+broad     Passed  00:00:00.5201372  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0308-n128", series: 0)
+broad     Passed  00:00:00.6623328  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0308-n128", series: 1)
+broad     Passed  00:00:02.1420735  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0308-n64-w1", series: 0)
+broad     Passed  00:00:00.2261484  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0308-n64-w1", series: 1)
+broad     Passed  00:00:00.2016979  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0308-n64-w3", series: 0)
+broad     Passed  00:00:00.1420725  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0308-n64-w3", series: 1)
+broad     Passed  00:00:00.1576312  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0360-gaussian-quadrature-over-annular-pupils-c1-pr"···, series: 0)
+broad     Passed  00:00:00.1687520  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0360-gaussian-quadrature-over-annular-pupils-c1-pr"···, series: 1)
+broad     Passed  00:00:00.6628452  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0360-n128", series: 0)
+broad     Passed  00:00:00.5531479  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0360-n128", series: 1)
+broad     Passed  00:00:00.1920559  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0412-inverse-telephoto-lens-c1-primary-f1-w2-diffr"···, series: 0)
+broad     Passed  00:00:00.1339176  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0412-inverse-telephoto-lens-c1-primary-f1-w2-diffr"···, series: 1)
+broad     Passed  00:00:01.4333711  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0472-all-waves", series: 0)
+broad     Passed  00:00:01.5637425  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0472-all-waves", series: 1)
+broad     Passed  00:00:00.5464559  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0472-n64-w1", series: 0)
+broad     Passed  00:00:00.6150088  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0472-n64-w1", series: 1)
+broad     Passed  00:00:00.5179793  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0472-n64-w3", series: 0)
+broad     Passed  00:00:00.6853894  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0472-n64-w3", series: 1)
+broad     Passed  00:00:00.7499981  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0472-relay-lens-c1-primary-f1-w2-diffraction-encir"···, series: 0)
+broad     Passed  00:00:00.3745159  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0472-relay-lens-c1-primary-f1-w2-diffraction-encir"···, series: 1)
+broad     Passed  00:00:00.9389413  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0592-n128", series: 0)
+broad     Passed  00:00:00.6465261  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0592-n128", series: 1)
+broad     Passed  00:00:00.1001645  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0592-offner-relay-c1-primary-f1-w1-diffraction-enc"···, series: 0)
+broad     Passed  00:00:00.1118710  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "0592-offner-relay-c1-primary-f1-w1-diffraction-enc"···, series: 1)
+broad     Passed  00:00:00.0395074  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "slit-0014", series: 1)
+broad     Passed  00:00:00.0910050  OpticalSystemDesign.Tests.MultiLensEncircledEnergyTests.OriginalAndIndependentSpectralCurvesRetainTheOriginalEnergyTolerance(id: "slit-0472", series: 1)
+broad     Passed  00:00:18.2204346  OpticalSystemDesign.Tests.NonSequentialFiberGrinTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication
+broad     Passed  00:01:04.4818519  OpticalSystemDesign.Tests.NonSequentialGradiumTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication
+broad     Passed  00:00:59.0199782  OpticalSystemDesign.Tests.NonSequentialGrinPrismTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication
+broad     Passed  00:00:12.4641385  OpticalSystemDesign.Tests.NonSequentialGrinTests.EditUndoRedoTraceRenderAndReopenRunThroughTheApplication
+broad     Passed  00:00:01.3004605  OpticalSystemDesign.Tests.NonSequentialStepOpticsTests.CylinderWithSubToleranceRadiusErrorCannotBePromotedToOptics
+broad     Passed  00:00:09.8695596  OpticalSystemDesign.Tests.NonSequentialSweepTests.EditUndoRedoAndReopenPreserveLiveSolidAndFullScene
+broad     Passed  00:00:13.0746599  OpticalSystemDesign.Tests.NonSequentialTextConfigurationTests.DropdownAndPerColumnEditsSurviveUndoRedoAndReopen
+broad     Passed  00:00:08.0230241  OpticalSystemDesign.Tests.OperandInsertionMenuTests.ToleranceBatchSupportsDisjointSelectionAndIndependentCopies
+broad     Passed  00:00:12.5039141  OpticalSystemDesign.Tests.OperandInsertionMenuTests.ToleranceFitOptionsPersistAndResultsShowSamplesAndFormula
+broad     Passed  00:00:04.7762863  OpticalSystemDesign.Tests.OperandInsertionMenuTests.ToleranceInsertionSelectsAndRenumbersWithoutReplacingExistingOperands
+broad     Passed  00:00:04.1587721  OpticalSystemDesign.Tests.OperandInsertionMenuTests.ToleranceShortcutsCopyDisjointRowsAndRespectCellEditing
+broad     Passed  00:00:00.0092500  OpticalSystemDesign.Tests.OpticalSystemDesignParityTests.MonteCarloCompensatorsReducePerturbedMerit
+broad     Passed  00:00:00.0033201  OpticalSystemDesign.Tests.OpticalSystemDesignParityTests.MonteCarloUsesSeedAndRestoresPerturbedVariables
+broad     Passed  00:00:00.1692867  OpticalSystemDesign.Tests.OpticalSystemDesignParityTests.TolerancingPerturbationRevertsAfterSensitivity
+broad     Passed  00:00:01.1000416  OpticalSystemDesign.Tests.OpticalTestingPropagationTests.NonzeroCoordinateBreakPropagationRetainsNativeFirstOrderPower
+broad     Passed  00:00:01.4532281  OpticalSystemDesign.Tests.PanelContentLayoutTests.DrawingReadsMaterialValuesAndCombinesThemWithEditedTolerances(standard: GbT13323_1991, cemented: False)
+broad     Passed  00:00:02.1824458  OpticalSystemDesign.Tests.PanelContentLayoutTests.DrawingReadsMaterialValuesAndCombinesThemWithEditedTolerances(standard: GbT13323_1991, cemented: True)
+broad     Passed  00:00:00.9634516  OpticalSystemDesign.Tests.PanelContentLayoutTests.DrawingReadsMaterialValuesAndCombinesThemWithEditedTolerances(standard: Iso10110, cemented: False)
+broad     Passed  00:00:01.0636390  OpticalSystemDesign.Tests.PanelContentLayoutTests.DrawingReadsMaterialValuesAndCombinesThemWithEditedTolerances(standard: Iso10110, cemented: True)
+broad     Passed  00:00:10.4383062  OpticalSystemDesign.Tests.ParabasalPupilTests.GridGrinProjectedWavefrontMeetsConvergedNativeTolerance
+broad     Passed  00:00:00.1151166  OpticalSystemDesign.Tests.ParabasalPupilTests.SkewSpectrometerPencilMeetsNativePointTolerance(wavelength: 1, sagittal: -5.6172655433936782, tangential: -161.01700441553783)
+broad     Passed  00:00:00.3758293  OpticalSystemDesign.Tests.ParabasalPupilTests.SkewSpectrometerPencilMeetsNativePointTolerance(wavelength: 3, sagittal: -3.236674218330823, tangential: -90.390896691439863)
+broad     Passed  00:00:00.0016295  OpticalSystemDesign.Tests.ParallelMonteCarloConfigurationTests.ParallelMonteCarloValidatesDegreeAndHonorsCancellation
+broad     Passed  00:00:08.2455035  OpticalSystemDesign.Tests.PrescriptionRepairWindowTests.TolerancePanelLoadsFiftyRowsOnConstructionAndFileSwitch
+broad     Passed  00:00:04.0839858  OpticalSystemDesign.Tests.PrimaryActionPresentationTests.ToleranceModeAndMatchingSelectionExplainExistingDisabledControls
+broad     Passed  00:00:19.1966275  OpticalSystemDesign.Tests.ProjectArchiveWindowTests.WorkspaceOptimizationTolerancesAndAutonomousPlanReopenAsSettings
+broad     Passed  00:00:00.0599570  OpticalSystemDesign.Tests.SequentialExampleTests.PrismExampleLoadsTheNowSupportedCoordinateBreaks
+broad     Passed  00:00:03.6890539  OpticalSystemDesign.Tests.SequentialImportFidelityTests.MaterialEditPropagatesAcrossCoordinateBreaksToTheNextInterface
+broad     Passed  00:00:00.0526849  OpticalSystemDesign.Tests.SharedCalculationConvergenceTests.ManufacturingAndTracingShareTheConicDomainTolerance
+broad     Passed  00:00:00.0353785  OpticalSystemDesign.Tests.SharedInfrastructureRefactorTests.WavelengthLookupRetainsFirstAndNearestRulesAtToleranceBoundaries
+broad     Passed  00:00:26.9038244  OpticalSystemDesign.Tests.StagedTolerancingTests.CookeSwitchesFromRmsToMtfAndReplaysTheSameStages(joint: False)
+broad     Passed  00:00:25.6786629  OpticalSystemDesign.Tests.StagedTolerancingTests.CookeSwitchesFromRmsToMtfAndReplaysTheSameStages(joint: True)
+broad     Passed  00:00:00.3051276  OpticalSystemDesign.Tests.StagedTolerancingTests.EachStageOptimizesOnlyItsOwnVariablesAndKeepsEarlierAdjustment
+broad     Passed  00:00:00.0035595  OpticalSystemDesign.Tests.StagedTolerancingTests.StageObjectivesChangeTheOptimizedResidualsAndLeaveFinalCriterionIndependent
+broad     Passed  00:00:00.0014576  OpticalSystemDesign.Tests.StagedTolerancingTests.UnmeasurableStageInvalidatesTheRunBeforeTheNextActuatorMoves
+broad     Passed  00:00:01.5982647  OpticalSystemDesign.Tests.StagedTolerancingTests.WorstJointIsoSampleReplaysFromFileWithEarlierStagesLocked
+broad     Passed  00:00:00.2099492  OpticalSystemDesign.Tests.StockLensMatcherTests.MatchFiltersDirectionToleranceVendorAndRanksByNormalizedDeviation
+broad     Passed  00:00:03.7523657  OpticalSystemDesign.Tests.SurfaceDrawingSettingsTests.SettingsSurviveUndoRedoAndProjectReopenWithoutChangingPhysicalRays
+broad     Passed  00:00:00.0032708  OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.CoreSerialTrialComposesSurfaceFormWithCurvatureAndRestoresSnapshot
+broad     Passed  00:00:17.2060130  OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.GroupCompensationSharesMechanicalPivotAndIsSeedStableAcrossWorkers
+broad     Passed  00:00:01.0544652  OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.InverseSurfaceFormReusesTheStricterSymmetricLimitAndAcceptsZero
+broad     Passed  00:00:00.0005284  OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.IsoaUnitsAndTruncatedGaussianAgreeWithSagPowerDefinition(units: Fringes, maximum: 2)
+broad     Passed  00:00:00.0014376  OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.IsoaUnitsAndTruncatedGaussianAgreeWithSagPowerDefinition(units: Micrometers, maximum: 0.63280000000000003)
+broad     Passed  00:00:00.0016176  OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.IsoaUnitsAndTruncatedGaussianAgreeWithSagPowerDefinition(units: Nanometers, maximum: 632.79999999999995)
+broad     Passed  00:00:00.0007794  OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.MechanicalPivotMatchesIndependentRigidTransformAndPreservesInternalPose
+broad     Passed  00:00:00.0031222  OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.SurfaceFormValidationRejectsInvalidTermsAndCompetingShapeSpecifications
+broad     Passed  00:00:40.6599128  OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.SurfaceFormsFlowThroughMtfSensitivityAndSeededWorkersWithoutChangingThePrescription
+broad     Passed  00:00:00.0010472  OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.TexiAddsToExistingFringeTermsAtTheirOriginalNormalization
+broad     Passed  00:00:00.0022203  OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.TexiUsesDoublePassSagAndAnalyticNormalOnPhysicalClearAperture
+broad     Passed  00:00:00.0005357  OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.TeziHandlesRadialOrderTwentyAtTheAxisAndClearRim
+broad     Passed  00:00:00.0054548  OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.TeziUsesExactStandardRmsForEndpointsAndMonteCarlo(normalDistribution: False)
+broad     Passed  00:00:00.0015861  OpticalSystemDesign.Tests.SurfaceFormTolerancingTests.TeziUsesExactStandardRmsForEndpointsAndMonteCarlo(normalDistribution: True)
+broad     Passed  00:00:01.7493499  OpticalSystemDesign.Tests.SystemMeritTolerancingTests.CustomMeritDrivesCompensationAndReplaysTheFrozenEditorTable(joint: False)
+broad     Passed  00:00:06.1723368  OpticalSystemDesign.Tests.SystemMeritTolerancingTests.CustomMeritDrivesCompensationAndReplaysTheFrozenEditorTable(joint: True)
+broad     Passed  00:00:00.0027247  OpticalSystemDesign.Tests.SystemMeritTolerancingTests.OrderedResidualsPreserveRowReferencesAndSkipTargets
+broad     Passed  00:00:01.1771422  OpticalSystemDesign.Tests.ThermalExpansionOperandTests.SurfaceEditingPublishesOneRevisionAndSupportsUndoRedo
+broad     Passed  00:00:00.3120771  OpticalSystemDesign.Tests.TiltedSurfaceTests.CompoundCoordinateBreakUsesTheSelectedLocalAxisOrder(order: 0)
+broad     Passed  00:00:00.0015534  OpticalSystemDesign.Tests.TiltedSurfaceTests.CompoundCoordinateBreakUsesTheSelectedLocalAxisOrder(order: 1)
+broad     Passed  00:00:00.0017651  OpticalSystemDesign.Tests.ToleranceDistributionAndFocusTests.FileNamesAreLeafNamesAndTheLimitIsTwoHundredPoints
+broad     Passed  00:00:00.0015718  OpticalSystemDesign.Tests.ToleranceDistributionAndFocusTests.FocusSearchStaysWithinTravelAndRespectsCancellation
+broad     Passed  00:00:02.7499992  OpticalSystemDesign.Tests.ToleranceDistributionAndFocusTests.ImportedTablesAreOrderedAndSaveEnoughInformationForOfflineReplay
+broad     Passed  00:00:00.0020412  OpticalSystemDesign.Tests.ToleranceDistributionAndFocusTests.MalformedInputsFailBeforeSampling(data: "0 -1\n1 1")
+broad     Passed  00:00:00.0000233  OpticalSystemDesign.Tests.ToleranceDistributionAndFocusTests.MalformedInputsFailBeforeSampling(data: "0 0\n1 0")
+broad     Passed  00:00:00.0000083  OpticalSystemDesign.Tests.ToleranceDistributionAndFocusTests.MalformedInputsFailBeforeSampling(data: "0 1\n.5 1\n.5 1\n1 2")
+broad     Passed  00:00:00.0005036  OpticalSystemDesign.Tests.ToleranceDistributionAndFocusTests.MalformedInputsFailBeforeSampling(data: "0 1\n0.9 2")
+broad     Passed  00:00:00.0000059  OpticalSystemDesign.Tests.ToleranceDistributionAndFocusTests.MalformedInputsFailBeforeSampling(data: "0 1\n1 2 3")
+broad     Passed  00:00:00.0000172  OpticalSystemDesign.Tests.ToleranceDistributionAndFocusTests.MalformedInputsFailBeforeSampling(data: "0 1\n1 NaN")
+broad     Passed  00:00:00.0000069  OpticalSystemDesign.Tests.ToleranceDistributionAndFocusTests.MalformedInputsFailBeforeSampling(data: "0.01 2\n1 1")
+broad     Passed  00:00:00.0009695  OpticalSystemDesign.Tests.ToleranceDistributionAndFocusTests.NonuniformSpacingUsesIntegratedWeightsAndSkipsEmptyIntervals
+broad     Passed  00:00:08.2350442  OpticalSystemDesign.Tests.ToleranceDistributionAndFocusTests.OneCycleRecoversTheImageGapInIndependentZemaxTrials(startingGapCm: 8.3294729635104439, expectedGapCm: 8.4707244464112499)
+broad     Passed  00:00:03.5821766  OpticalSystemDesign.Tests.ToleranceDistributionAndFocusTests.OneCycleRecoversTheImageGapInIndependentZemaxTrials(startingGapCm: 8.5514855852800693, expectedGapCm: 8.4707526742152055)
+broad     Passed  00:00:03.9235414  OpticalSystemDesign.Tests.ToleranceDistributionAndFocusTests.OneCycleRecoversTheImageGapInIndependentZemaxTrials(startingGapCm: 8.5672781221732759, expectedGapCm: 8.4708263596492266)
+broad     Passed  00:00:04.9944564  OpticalSystemDesign.Tests.ToleranceDistributionAndFocusTests.OneCycleRecoversTheImageGapInIndependentZemaxTrials(startingGapCm: 8.5673472039209688, expectedGapCm: 8.4708255171575164)
+broad     Passed  00:00:11.7537158  OpticalSystemDesign.Tests.ToleranceDistributionAndFocusTests.OneCycleRecoversTheImageGapInIndependentZemaxTrials(startingGapCm: 8.5904077637698482, expectedGapCm: 8.4707851096674442)
+broad     Passed  00:00:01.1147681  OpticalSystemDesign.Tests.ToleranceOperandTests.InvalidFileAndUnsupportedJointModeRemainExplicit
+broad     Passed  00:00:03.6301567  OpticalSystemDesign.Tests.ToleranceOperandTests.OrdinaryToleranceRunCapturesThePlanAndCanBeUndone
+broad     Passed  00:00:05.5836160  OpticalSystemDesign.Tests.ToleranceOperandTests.SavedPlanUsesTheSameUnformattedSensitivityValuesAsTheFormalStudy
+broad     Passed  00:00:00.2960334  OpticalSystemDesign.Tests.TolerancePrescriptionTests.BothDirectAndLinkedGapsMustStayFiniteAndNonnegative
+broad     Passed  00:00:07.3392682  OpticalSystemDesign.Tests.TolerancePrescriptionTests.FreezingAConflictingSolveAffectsOnlyTheRequestedStudy
+broad     Passed  00:00:03.9249872  OpticalSystemDesign.Tests.TolerancePrescriptionTests.OrderedStatisticsControlTheFollowingRowsAndSurviveRoundTrip
+broad     Passed  00:00:00.0158710  OpticalSystemDesign.Tests.TolerancePrescriptionTests.SamplingHasTheSpecifiedSupportAndSecondMoment
+broad     Passed  00:00:24.1812339  OpticalSystemDesign.Tests.TolerancePrescriptionTests.TraceFailuresCountAgainstYieldAndReproduceByTrial
+broad     Passed  00:00:00.0067402  OpticalSystemDesign.Tests.ToleranceScriptImportTests.ConfigurationCompensatorsUseTheSelectedThicknessRow
+broad     Passed  00:00:00.7157732  OpticalSystemDesign.Tests.ToleranceScriptImportTests.ScriptLoadsSelectedZmxTablesAndRunsTheMappedStages
+broad     Passed  00:00:00.0027268  OpticalSystemDesign.Tests.ToleranceScriptImportTests.UnsafeOrUnmappedLinesNeverProduceAnApplicablePreview
+broad     Passed  00:00:03.2237247  OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.CatalogAbbeRequiresAllWorkingWavelengthsInBand(nm: 2500, valid: True)
+broad     Passed  00:00:11.6796788  OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.CatalogAbbeRequiresAllWorkingWavelengthsInBand(nm: 2501, valid: False)
+broad     Passed  00:00:06.6181345  OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.CatalogAbbeRequiresAllWorkingWavelengthsInBand(nm: 299, valid: False)
+broad     Passed  00:00:00.9512869  OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.CatalogAbbeRequiresAllWorkingWavelengthsInBand(nm: 300, valid: True)
+broad     Passed  00:00:00.0000088  OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.FitsPhysicalPowersOnEquallySpacedSamples(terms: 3, min: -2, max: 1)
+broad     Passed  00:00:00.0004947  OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.FitsPhysicalPowersOnEquallySpacedSamples(terms: 3, min: -3, max: -1)
+broad     Passed  00:00:00.0000379  OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.FitsPhysicalPowersOnEquallySpacedSamples(terms: 5, min: -2, max: 3)
+broad     Passed  00:00:00.0000152  OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.FitsPhysicalPowersOnEquallySpacedSamples(terms: 5, min: -9.9999999999999995E-08, max: 9.9999999999999995E-08)
+broad     Passed  00:00:00.0395309  OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.FitsPhysicalPowersOnEquallySpacedSamples(terms: 5, min: 0.5, max: 1.5)
+broad     Passed  00:00:00.1788086  OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.OutOfBandSecondaryConfigurationIdentifiesTheAffectedConfiguration
+broad     Passed  00:00:00.0100211  OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.ReportsRealLeastSquaresResidualAndDoesNotFabricateDegenerateFits
+broad     Passed  00:00:02.5031897  OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.SamplesMatchIndependentEndpointRunsAndLeaveTrialsAlone(terms: 3, joint: False)
+broad     Passed  00:00:04.2652417  OpticalSystemDesign.Tests.ToleranceSensitivityFitTests.SamplesMatchIndependentEndpointRunsAndLeaveTrialsAlone(terms: 5, joint: True)
+targeted  Passed  00:00:02.5343644  OpticalSystemDesign.Tests.ToleranceSurfaceReferenceTests.ImportedTableFollowsPhysicalFacesThroughEditsUndoAndStarOpt
+targeted  Passed  00:00:01.8413427  OpticalSystemDesign.Tests.ToleranceSurfaceReferenceTests.LiveEditedTableSurvivesPasteDeletionUndoAndReplacementAtSameIndex
+targeted  Passed  00:00:00.0765199  OpticalSystemDesign.Tests.ToleranceSurfaceReferenceTests.OnlySurfaceSlotsMoveIncludingTheRollPivotAndRealAdjustmentGap
+targeted  Passed  00:00:00.0504504  OpticalSystemDesign.Tests.TolerancingPanelRevisionTests.OperandEditsAreDirtyAndDocumentReplacementResetsToleranceState
+targeted  Passed  00:00:00.4633421  OpticalSystemDesign.Tests.TolerancingPanelRevisionTests.WorkspaceChangeCancelsRunAndPreventsStaleResultFromEnteringReport
+broad     Passed  00:00:02.8599508  OpticalSystemDesign.Tests.TolerancingWorkflowTests.ConfiguredToleranceAnalysisReturnsSensitivityTrialsAndStatistics
+broad     Passed  00:00:00.0073422  OpticalSystemDesign.Tests.TolerancingWorkflowTests.EditableToleranceOperandRowExportsCurrentGridValues
+broad     Passed  00:00:00.5402288  OpticalSystemDesign.Tests.TolerancingWorkflowTests.ElementRigidBodyAndAsphereParameterSensitivityRestoreThePrescription
+broad     Passed  00:00:03.5003547  OpticalSystemDesign.Tests.TolerancingWorkflowTests.HighNaZemaxLensKeepsValidRaysForToleranceCriterion
+broad     Passed  00:00:01.6700196  OpticalSystemDesign.Tests.TolerancingWorkflowTests.ImageSpacingCompensatorChangesRealOpticalCriterion
+broad     Passed  00:00:00.0180289  OpticalSystemDesign.Tests.TolerancingWorkflowTests.InvalidCriterionMarksMonteCarloTrialAsInvalid
+broad     Passed  00:00:01.4823881  OpticalSystemDesign.Tests.TolerancingWorkflowTests.InverseIncrementReturnsAdjustedOperandsAndVerifiedSensitivity
+broad     Passed  00:00:00.0061602  OpticalSystemDesign.Tests.TolerancingWorkflowTests.InverseSensitivityNeverLoosensAnEndpointAlreadyWithinTarget
+broad     Passed  00:00:00.0193757  OpticalSystemDesign.Tests.TolerancingWorkflowTests.InverseSensitivityTightensEachEndpointWithoutChangingTheOptic
+broad     Passed  00:00:02.8077458  OpticalSystemDesign.Tests.TolerancingWorkflowTests.ModifiedGaussianUsesToleranceMidpointWithoutEndpointClamping
+broad     Passed  00:00:00.8114975  OpticalSystemDesign.Tests.TolerancingWorkflowTests.MonteCarloRowsAndStatisticsUseActualCriterion
+broad     Passed  00:00:00.0042678  OpticalSystemDesign.Tests.TolerancingWorkflowTests.RangeSensitivityEvaluatesBothLimitsAndRestoresVariable
+broad     Passed  00:00:03.6508185  OpticalSystemDesign.Tests.TolerancingWorkflowTests.SensitivityCanRunWithoutCreatingMonteCarloTrials
+broad     Passed  00:00:00.0019830  OpticalSystemDesign.Tests.TolerancingWorkflowTests.ServiceRejectsTrialsAboveThePublicMonteCarloLimit
+broad     Passed  00:00:00.4126168  OpticalSystemDesign.Tests.TolerancingWorkflowTests.SkipSensitivityRunsOnlyMonteCarlo
+broad     Passed  00:00:00.0024843  OpticalSystemDesign.Tests.TolerancingWorkflowTests.ToleranceHistogramUsesMonteCarloValuesToBuildRealBars
+broad     Passed  00:00:00.0031394  OpticalSystemDesign.Tests.TolerancingWorkflowTests.ToleranceWizardCanGenerateExplicitElementRigidBodyOperands
+broad     Passed  00:00:00.0085969  OpticalSystemDesign.Tests.TolerancingWorkflowTests.ToleranceWizardGeneratesEditableZemaxStyleOperands
+broad     Passed  00:00:00.1754714  OpticalSystemDesign.Tests.TolerancingWorkflowTests.ToleranceYieldUsesCumulativeDistributionAndLimitLine
+broad     Passed  00:00:00.0031227  OpticalSystemDesign.Tests.TolerancingWorkflowTests.TolerancingRejectsInvalidPerturbationInputs
+broad     Passed  00:00:00.8288166  OpticalSystemDesign.Tests.TolerancingWorkflowTests.TolerancingResultRetainsRevisionOfItsImmutableOpticSnapshot
+broad     Passed  00:00:00.0411872  OpticalSystemDesign.Tests.TolerancingWorkflowTests.ValidationRejectsNegativePhysicalSpacingAndImageSurfaceCompensator
+broad     Passed  00:00:00.0040088  OpticalSystemDesign.Tests.TolerancingWorkflowTests.ValidationRejectsUnknownOperandKindsAndDistributions
+targeted  Passed  00:00:04.1614209  OpticalSystemDesign.Tests.UiLocalizationTests.LanguageChangeUpdatesLoadedDynamicAndLaterControlsWithoutChangingUserInput
+targeted  Passed  00:00:00.0094184  OpticalSystemDesign.Tests.UiLocalizationTests.SettingsDefaultToChineseAndNormalizeUnsupportedLanguages
+broad     Passed  00:00:00.4124387  OpticalSystemDesign.Tests.WorkbenchApplicationTests.FileSwitchCancelsRunningTolerancing
+broad     Passed  00:00:00.6103734  OpticalSystemDesign.Tests.WorkbenchApplicationTests.PrescriptionServiceEditsCurrentGlassCatalogsWithUndoSupport
+broad     Passed  00:00:01.1245744  OpticalSystemDesign.Tests.WorkbenchApplicationTests.SurfaceEditPublishesOneRevisionAndSupportsUndoRedo
+broad     Passed  00:00:18.9955892  OpticalSystemDesign.Tests.WorkspaceDockModelTests.ClosingDirtyTolerancingDocumentPreservesItForTheGlobalSaveGuard(theme: "Isekai")
+broad     Passed  00:00:12.0708529  OpticalSystemDesign.Tests.WorkspaceDockModelTests.ClosingDirtyTolerancingDocumentPreservesItForTheGlobalSaveGuard(theme: "Light")
+broad     Passed  00:00:00.0019203  OpticalSystemDesign.Tests.ZemaxImportParameterAndSurfaceMappingTests.CoordinateBreakReferencePlanePrecedesItsThicknessTranslation
+broad     Passed  00:00:00.0030848  OpticalSystemDesign.Tests.ZemaxImportParameterAndSurfaceMappingTests.RealRayCoordinateBreakReferenceRetainsItsOwnTransparentPlane(code: "REAX")
+broad     Passed  00:00:00.0021613  OpticalSystemDesign.Tests.ZemaxImportParameterAndSurfaceMappingTests.RealRayCoordinateBreakReferenceRetainsItsOwnTransparentPlane(code: "REAY")
+broad     Passed  00:00:00.0728463  OpticalSystemDesign.Tests.ZemaxImportParameterAndSurfaceMappingTests.ReferenceToCoordinateBreakRetainsItsDeclaredRow(code: "CENX")
+broad     Passed  00:00:00.0061154  OpticalSystemDesign.Tests.ZemaxImportParameterAndSurfaceMappingTests.ReferenceToCoordinateBreakRetainsItsDeclaredRow(code: "GLCZ")
+broad     Passed  00:00:00.0474372  OpticalSystemDesign.Tests.ZemaxImportTests.ZemaxImportSupportsFloatingStopMirrorAndCoordinateBreak
+broad     Passed  00:00:00.3197978  OpticalSystemDesign.Tests.ZemaxVariableImportTests.VariableIdentityRetainsSourceNumberAlongsideCoordinateBreak
+broad     Passed  00:00:00.0060622  OpticalSystemDesign.Tests.ZemaxVariableImportTests.ZeroThicknessVariableKeepsCoordinateBreakAsEditableReferencePlane
+broad     Passed  00:00:00.1684295  OpticalSystemDesign.Tests.ZmxToleranceImportTests.ControlsAreOrderedAndUnknownRecordsRemainInactive
+broad     Passed  00:00:00.1678705  OpticalSystemDesign.Tests.ZmxToleranceImportTests.GlassOffsetsComposeOnTheCatalogAndRestoreItsOriginalSpectrum
+broad     Passed  00:00:03.2739376  OpticalSystemDesign.Tests.ZmxToleranceImportTests.ImportedRowsPreserveSourceOrderUnitsAndNativeRoundTrip
+broad     Passed  00:00:11.1394032  OpticalSystemDesign.Tests.ZmxToleranceImportTests.ManufacturingSensitivityMatchesBothOpticStudioEndpoints(cycles: 0)
+broad     Passed  00:00:58.4361012  OpticalSystemDesign.Tests.ZmxToleranceImportTests.ManufacturingSensitivityMatchesBothOpticStudioEndpoints(cycles: 1)
+broad     Passed  00:00:00.0292168  OpticalSystemDesign.Tests.ZmxToleranceImportTests.ThicknessToleranceMovesTheAdjustmentGapInTheOppositeDirection
+broad     Passed  00:00:00.6075887  OpticalSystemDesign.Tests.ZmxToleranceImportTests.TolerancePupilDoesNotFoldTheNominalOrDisturbedField

@@ -20,6 +20,7 @@ internal static class MeritOperandRowPalette
             "AXCL" or "LACL" or "SPCH" => "chromatic",
             "BLNK" => "comment",
             "DMFS" => "section",
+            "CMFV" or "UDOC" or "ZPLM" => "compatibility",
             _ => OperandHelpTaxonomy.FamilyFor(code).Id
         };
         return family switch
@@ -48,6 +49,7 @@ internal static class MeritOperandRowPalette
             "flow" or "tolerance" => C("control", "控制 / 流程与扩展", "#A49C88"),
             "comment" => C("comment", "注释 / 空行", "#92908A"),
             "unused" or "unverified" => C("reserved", "保留 / 定义待核实", "#9A929F"),
+            "compatibility" => C("reserved", "保留 / 仅兼容导入", "#9A929F"),
             _ => C("unclassified", "未知 / 中性回退", "#92969C")
         };
     }
@@ -60,18 +62,27 @@ internal static class MeritOperandRowPalette
             or ToleranceOperandKind.IsoRotationalIrregularityPv or ToleranceOperandKind.IsoIrregularityRms
             => C("tolerance-shape", "公差 / 曲率与面形", "#AB70A8"),
         ToleranceOperandKind.Radius or ToleranceOperandKind.Conic or ToleranceOperandKind.AsphereCoefficient
+            or ToleranceOperandKind.Curvature or ToleranceOperandKind.ClearSemiDiameter
             => C("tolerance-shape", "公差 / 曲率与面形", "#A17BC5"),
         ToleranceOperandKind.Thickness => CategoryFor("THIC"),
         ToleranceOperandKind.DecenterX or ToleranceOperandKind.DecenterY
             or ToleranceOperandKind.ElementDecenterX or ToleranceOperandKind.ElementDecenterY
+            or ToleranceOperandKind.SurfaceRadialDecenter or ToleranceOperandKind.ElementRadialDecenter
             => C("tolerance-decenter", "公差 / 偏心", "#548CCB"),
+        ToleranceOperandKind.BreakDecenterX or ToleranceOperandKind.BreakDecenterY
+            => C("tolerance-decenter", "公差 / 坐标间断偏心", "#477EC0"),
         ToleranceOperandKind.TiltX or ToleranceOperandKind.TiltY
             or ToleranceOperandKind.ElementTiltX or ToleranceOperandKind.ElementTiltY
+            or ToleranceOperandKind.ElementTiltZ or ToleranceOperandKind.SurfaceRunoutX or ToleranceOperandKind.SurfaceRunoutY
             => C("tolerance-tilt", "公差 / 倾斜", "#4B9FBA"),
+        ToleranceOperandKind.BreakTiltX or ToleranceOperandKind.BreakTiltY or ToleranceOperandKind.BreakTiltZ
+            or ToleranceOperandKind.MechanicalPivot => C("tolerance-tilt", "公差 / 支点与坐标断点倾斜", "#458EAC"),
+        _ when kind.IsRoll() => C("tolerance-tilt", "公差 / 滚转", "#549E9B"),
         ToleranceOperandKind.RefractiveIndex or ToleranceOperandKind.AbbeNumber => CategoryFor("INDX"),
         ToleranceOperandKind.Compensator => C("tolerance-compensator", "公差 / 补偿", "#879CA8"),
         ToleranceOperandKind.TestWavelength => C("tolerance-wavelength", "TWAV", "#609991"),
         ToleranceOperandKind.Statistics => C("tolerance-statistics", "STAT", "#578B95"),
+        ToleranceOperandKind.RandomSeed => C("tolerance-statistics", "SEED", "#578B95"),
         ToleranceOperandKind.Unmapped => CategoryFor(null),
         _ => CategoryFor(null)
     };
