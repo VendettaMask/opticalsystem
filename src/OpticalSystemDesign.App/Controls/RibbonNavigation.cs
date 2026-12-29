@@ -161,8 +161,9 @@ internal sealed class RibbonNavigation
         }
         var overflow = page.Viewport.Width > 0 &&
             page.Extent.Width > page.Viewport.Width + page.Margin.Left + page.Margin.Right + .5;
-        // Stable gutters keep pointer coordinates unchanged when the opposite arrow appears.
-        page.Margin = new Thickness(overflow ? ArrowWidth : 0, 0);
+        // Keep the same origin as a fitting page. The back arrow overlays the scrolled
+        // edge so its appearance never shifts the commands under a dragging pointer.
+        page.Margin = new Thickness(0, 0, overflow ? ArrowWidth : 0, 0);
         var left = overflow && page.Offset.X > .5;
         var right = overflow && page.Offset.X + page.Viewport.Width < page.Extent.Width - .5;
         if (left != _previous.IsVisible || right != _next.IsVisible || overflow != (page.OpacityMask is not null))
@@ -175,7 +176,7 @@ internal sealed class RibbonNavigation
 
     private static LinearGradientBrush EdgeFade(bool left, bool right) => new()
     {
-        StartPoint = RelativePoint.TopLeft,
+        StartPoint = left ? new RelativePoint(ArrowWidth, 0, RelativeUnit.Absolute) : RelativePoint.TopLeft,
         EndPoint = new RelativePoint(1, 0, RelativeUnit.Relative),
         GradientStops =
         {
@@ -196,8 +197,14 @@ internal sealed class RibbonNavigation
         _dragging = false;
         _press = e.GetPosition(page);
         _pressOffset = page.Offset.X;
-        // Empty space has no button to retain the initial press across the edge of the strip.
-        if (e.Source is not Button && (e.Source as Visual)?.FindAncestorOfType<Button>() is null)
+        // Opacity masks do not participate in hit testing. Treat the masked area
+        // around the back arrow as drag space, even if there is a command under it.
+        if (_previous.IsVisible && _press.X < ArrowWidth)
+        {
+            e.Handled = true;
+            e.Pointer.Capture(page);
+        }
+        else if (e.Source is not Button && (e.Source as Visual)?.FindAncestorOfType<Button>() is null)
             e.Pointer.Capture(page);
     }
 
@@ -269,7 +276,8 @@ internal sealed class RibbonNavigation
             var start = point.X + content.Margin.Left;
             var end = start + button.Bounds.Width;
             if (forward && end > left + width + .5) target = Math.Min(target, end - width + content.Margin.Right);
-            if (!forward && start < left - .5) target = Math.Max(target, start - content.Margin.Left);
+            if (!forward && start < left + ArrowWidth - .5)
+                target = Math.Max(target, start - ArrowWidth - content.Margin.Left);
         }
         _from = page.Offset.X;
         _target = target;

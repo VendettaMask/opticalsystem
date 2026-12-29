@@ -27,7 +27,14 @@ internal sealed partial class FieldEditorPanel : UserControl, IDisplaySettingsAw
     private readonly Button _nextConfiguration = Arrow("NextFieldConfiguration", "下一个结构", true);
     private readonly Button _add = Command("AddField", "action-add", "添加视场");
     private readonly Button _delete = Command("DeleteField", "action-delete", "删除视场");
-    private readonly CheckBox _showMap = new() { Name = "ShowFieldMap", Content = "视场图", IsChecked = true };
+    private readonly Button _showMap = new()
+    {
+        Name = "ShowFieldMap", Padding = new Thickness(0), MinWidth = 0, MinHeight = 0,
+        CornerRadius = new CornerRadius(0), ClipToBounds = true
+    };
+    private readonly LocalIcon _mapArrow = new() { Width = 16, Height = 16, StrokeWidth = 3 };
+    private readonly StackPanel _mapHandle = new() { Spacing = 6 };
+    private readonly LayoutTransformControl _mapCaption = new() { Child = new TextBlock { Text = "视场图" } };
     private readonly TextBlock _error = new() { Name = "FieldError", TextWrapping = TextWrapping.Wrap,
         Margin = new Thickness(10, 4), IsVisible = false };
     private readonly FieldMapControl _map = new() { Name = "FieldMap" };
@@ -42,6 +49,8 @@ internal sealed partial class FieldEditorPanel : UserControl, IDisplaySettingsAw
     private bool _stacked;
     private GridLength _tableWidth = new(3, GridUnitType.Star);
     private GridLength _mapWidth = new(2, GridUnitType.Star);
+    private GridLength _tableHeight = new(2, GridUnitType.Star);
+    private GridLength _mapHeight = new(3, GridUnitType.Star);
 
     internal FieldEditorPanel(IPrescriptionService prescription, IMultiConfigurationService configurations,
         IWorkspaceEventStream events)
@@ -77,10 +86,26 @@ internal sealed partial class FieldEditorPanel : UserControl, IDisplaySettingsAw
         _body.Children.Add(_grid);
         _body.Children.Add(_split);
         _body.Children.Add(_map);
+        _body.Children.Add(_showMap);
         _body.BindThemeResource(Panel.BackgroundProperty, T.Surface);
         _split.BindThemeResource(BackgroundProperty, T.Border);
         _error.BindThemeResource(TextBlock.ForegroundProperty, T.TextError);
-        _showMap.IsCheckedChanged += (_, _) => ArrangePanes();
+        var circle = new Border
+        {
+            Child = _mapArrow, Width = 20, Height = 20, CornerRadius = new CornerRadius(10),
+            BorderThickness = new Thickness(1)
+        };
+        circle.BindThemeResource(Border.BorderBrushProperty, T.TextMuted);
+        _mapHandle.Children.Add(circle);
+        _mapHandle.Children.Add(_mapCaption);
+        _showMap.Content = _mapHandle;
+        _showMap.BindThemeResource(BackgroundProperty, T.Workspace);
+        _showMap.BindThemeResource(BorderBrushProperty, T.Border);
+        _showMap.Click += (_, _) =>
+        {
+            _map.IsVisible = !_map.IsVisible;
+            ArrangePanes();
+        };
         _body.SizeChanged += (_, args) =>
         {
             var stacked = args.NewSize.Width < 840;
@@ -97,8 +122,7 @@ internal sealed partial class FieldEditorPanel : UserControl, IDisplaySettingsAw
                 Group(_previous, _position, _next),
                 Group(_add, _delete),
                 Group(_previousConfiguration, _configuration, _nextConfiguration),
-                Group(new TextBlock { Text = "视场类型", VerticalAlignment = VerticalAlignment.Center }, _definition),
-                _showMap
+                Group(new TextBlock { Text = "视场类型", VerticalAlignment = VerticalAlignment.Center }, _definition)
             }
         };
         var header = new Border { Child = toolbar, BorderThickness = new Thickness(0, 0, 0, 1) };
@@ -142,26 +166,63 @@ internal sealed partial class FieldEditorPanel : UserControl, IDisplaySettingsAw
 
     private void ArrangePanes()
     {
-        if (_body.ColumnDefinitions.Count == 3)
+        if (_body.ColumnDefinitions.Count == 3 && _split.IsVisible)
         {
             _tableWidth = _body.ColumnDefinitions[0].Width;
             _mapWidth = _body.ColumnDefinitions[2].Width;
         }
-        var visible = _showMap.IsChecked == true;
-        _map.IsVisible = _split.IsVisible = visible;
-        var wide = visible && !_stacked;
-        var tall = visible && _stacked;
+        if (_body.RowDefinitions.Count == 3 && _split.IsVisible)
+        {
+            _tableHeight = _body.RowDefinitions[0].Height;
+            _mapHeight = _body.RowDefinitions[2].Height;
+        }
+        var open = _map.IsVisible;
+        _split.IsVisible = open;
+        var wide = open && !_stacked;
+        var tall = open && _stacked;
         _body.ColumnDefinitions = wide ? new ColumnDefinitions
         {
-            new() { Width = _tableWidth, MinWidth = 360 }, new(5, GridUnitType.Pixel),
+            new() { Width = _tableWidth, MinWidth = 360 }, new(4, GridUnitType.Pixel),
             new() { Width = _mapWidth, MinWidth = 320 }
         } : new ColumnDefinitions("*");
-        _body.RowDefinitions = new RowDefinitions(tall ? "2*,5,3*" : "*");
-        _split.ResizeDirection = tall ? GridResizeDirection.Rows : GridResizeDirection.Columns;
+        _body.RowDefinitions = tall ? new RowDefinitions
+        {
+            new() { Height = _tableHeight }, new(4, GridUnitType.Pixel), new() { Height = _mapHeight }
+        } : new RowDefinitions("*");
+        _split.ResizeDirection = _stacked ? GridResizeDirection.Rows : GridResizeDirection.Columns;
         Grid.SetColumn(_split, wide ? 1 : 0);
-        Grid.SetColumn(_map, wide ? 2 : 0);
         Grid.SetRow(_split, tall ? 1 : 0);
-        Grid.SetRow(_map, tall ? 2 : 0);
+        foreach (var view in new Control[] { _map, _showMap })
+        {
+            Grid.SetColumn(view, wide ? 2 : 0);
+            Grid.SetRow(view, tall ? 2 : 0);
+        }
+        _mapHandle.Orientation = _stacked ? Orientation.Horizontal : Orientation.Vertical;
+        _mapCaption.LayoutTransform = _stacked ? null : new RotateTransform(90);
+        _mapArrow.RenderTransform = _stacked ? new RotateTransform(90) : null;
+        _mapArrow.IconName = open ? "action-next" : "action-previous";
+        _showMap.HorizontalAlignment = _stacked ? HorizontalAlignment.Stretch
+            : open ? HorizontalAlignment.Left : HorizontalAlignment.Right;
+        _showMap.VerticalAlignment = !_stacked ? VerticalAlignment.Stretch
+            : open ? VerticalAlignment.Top : VerticalAlignment.Bottom;
+        _showMap.HorizontalContentAlignment = _stacked ? HorizontalAlignment.Left : HorizontalAlignment.Center;
+        _showMap.VerticalContentAlignment = _stacked ? VerticalAlignment.Center : VerticalAlignment.Top;
+        _showMap.BorderThickness = _stacked ? new Thickness(0, 1) : new Thickness(1, 0);
+        _mapHandle.Margin = _stacked ? new Thickness(8, 0) : new Thickness(0, 6);
+        RefreshMapHandle();
+    }
+
+    private void RefreshMapHandle()
+    {
+        var size = Math.Max(28, Math.Ceiling(DisplayTypography.FontSize * 1.6) + 4);
+        _showMap.Width = _stacked ? double.NaN : size;
+        _showMap.Height = _stacked ? size : double.NaN;
+        _map.Margin = _stacked ? new Thickness(0, size, 0, 0) : new Thickness(size, 0, 0, 0);
+        _grid.Margin = _map.IsVisible ? default
+            : _stacked ? new Thickness(0, 0, 0, size) : new Thickness(0, 0, size, 0);
+        var action = UiLocalization.Text(_map.IsVisible ? "收起视场图" : "展开视场图");
+        AutomationProperties.SetName(_showMap, action);
+        ToolTip.SetTip(_showMap, action);
     }
 
     private void SwitchConfiguration(int delta)
@@ -253,12 +314,14 @@ internal sealed partial class FieldEditorPanel : UserControl, IDisplaySettingsAw
         var y = $"Y {kind} ({unit})";
         _grid.Columns[2].Header = x;
         _grid.Columns[3].Header = y;
+        foreach (var column in _grid.Columns.Skip(1))
+            column.MinWidth = DisplayTypography.Scale(78);
         _map.SetFields(_rows, x, y);
+        RefreshMapHandle();
         var state = _configurations.GetNavigationState();
         _configuration.Text = UiLocalization.Text($"结构 {state.ActiveIndex + 1}/{state.Count}");
         SetArrow(_previousConfiguration, state.ActiveIndex > 0, "上一个结构", "已是第一个结构");
         SetArrow(_nextConfiguration, state.ActiveIndex + 1 < state.Count, "下一个结构", "已是最后一个结构");
-        _grid.ColumnHeaderHeight = Math.Max(UiDensity.TableHeaderHeight, DisplayTypography.FontSize * 1.6 + 10);
         _grid.RowHeight = Math.Max(UiDensity.CompactTableRowHeight, DisplayTypography.FontSize * 1.6 + 10);
         RefreshSelection();
     }

@@ -1,10 +1,10 @@
 # UDOC 本机外部程序 API
 
-按用户 2026-12-01 的选择，外部程序使用本软件 API 重新编译。这里没有实现原厂 ZOS-API 的二进制服务器，现有依赖该服务器的 EXE 不能直接互换。
+本篇记录用于读取已有工程和独立程序集调用的接口。这里没有实现原厂 ZOS-API 的二进制服务器，现有依赖该服务器的 EXE 不能直接互换。
 
-在评价函数编辑器点击 **UDOC 程序**，选择程序编号 0..99，再选择已编译的本机程序。绑定包括绝对路径和 SHA-256，随本机设置保存；修改程序后需要重新绑定。绑定不写入 STAROPT，打开工程不会注册外部程序。
+桌面端已移除程序绑定窗口和新增 UDOC 行的入口，打开评价函数编辑器不会恢复旧的本机程序绑定。独立调用方须显式绑定本机程序，绑定不写入 STAROPT 文件。
 
-新建本地 UDOC 行：Prog# 为程序号，Data=0 执行；Data=1..1000 读取同一镜头本轮较早成功调用写入的槽，不再次启动进程。四个传入值由 `session.Arguments` 获取。超时为 ms，0=50000，范围 1..600000。返回数组属于镜头，不属于程序号，不跨候选、配置或评价保留；缺少槽明确报错。原始 ZMX 导入行仍只读。
+已有 UDOC 行的 Prog# 为程序号，Data=0 执行；Data=1..1000 读取同一镜头本轮较早成功调用写入的槽，不再次启动进程。四个传入值由 `session.Arguments` 获取。超时为 ms，0=50000，范围 1..600000。返回数组属于镜头，不属于程序号，不跨候选、配置或评价保留；缺少槽明确报错。原始 ZMX 导入行仍只读。
 
 共享 Core 程序接口位于 `OpticalSystemDesign.Core.Extensions.UserOperandSession`。完整可编译示例在 [`tools/OpticalSystemDesign.UserOperandSample`](../tools/OpticalSystemDesign.UserOperandSample/Program.cs)。新建 .NET 10 控制台程序并引用 Core 项目，或引用安装目录中相同版本的 `OpticalSystemDesign.Core.dll`：
 

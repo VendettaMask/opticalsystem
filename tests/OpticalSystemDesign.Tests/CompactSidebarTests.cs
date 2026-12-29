@@ -9,6 +9,7 @@ using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Dock.Model.Mvvm.Controls;
+using OpticalSystemDesign.App;
 using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Panels;
 using OpticalSystemDesign.App.Services;
@@ -33,8 +34,10 @@ public sealed class CompactSidebarTests
             using var app = WorkbenchApplication.Create("cooke");
             using var sequential = new SystemPropertiesPanel(app.Prescription, app.Materials, app.Events);
             using var scene = new NonSequentialModePanel(app.NonSequential, app.Events);
-            var compute = new ComputeSettingsWindow(settings, app.Prescription);
-            var sceneCompute = new ComputeSettingsWindow(settings, null);
+            var compute = new DisplaySettingsWindow(settings, () => [], OptionsPage.Compute, app.Prescription);
+            DisplaySettingsWindow? sceneCompute = null;
+            static void SaveOptions(Window host) => host.GetVisualDescendants().OfType<Button>()
+                .Single(c => c.Name == "OptionsSave").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             using var psf = new AnalysisPanel(app.Analyses, app.Visualization, app.Documents, app.Events, settings, "PSF",
                 initialSettings: new Dictionary<string, string> { ["Sampling"] = "64 x 64", ["Display"] = "128 x 128" },
                 rememberSettings: false);
@@ -57,15 +60,12 @@ public sealed class CompactSidebarTests
                     c.Text == UiLocalization.Text("高级") || c.Text == UiLocalization.Text("计算后端"));
                 var revision = app.Events.Revision;
                 compute.Show(); Tick(compute);
-                sceneCompute.Show(); Tick(sceneCompute);
-                var toggle = compute.GetVisualDescendants().OfType<CheckBox>().Single();
-                var otherToggle = sceneCompute.GetVisualDescendants().OfType<CheckBox>().Single();
+                var toggle = compute.GetVisualDescendants().OfType<CheckBox>().Single(c => c.Name == "UseGpuAcceleration");
                 var device = compute.GetVisualDescendants().OfType<TextBlock>().Single(text => text.Name == "DetectedAnalysisGpu");
                 Assert.True(toggle.IsEffectivelyVisible);
                 Assert.Equal("UseGpuAcceleration", toggle.Name);
-                var backend = compute.GetVisualDescendants().OfType<ComboBox>().Single();
+                var backend = compute.GetVisualDescendants().OfType<ComboBox>().Single(c => c.Name == "ComputeBackend");
                 Assert.Equal(app.Prescription.GetSystemSettings().Backend, backend.SelectedItem);
-                Assert.Empty(sceneCompute.GetVisualDescendants().OfType<ComboBox>());
                 Assert.True(backend.TranslatePoint(default, compute)!.Value.Y < toggle.TranslatePoint(default, compute)!.Value.Y);
                 Assert.False(toggle.IsChecked);
                 Assert.Equal("CPU", device.Text);
@@ -76,35 +76,48 @@ public sealed class CompactSidebarTests
                 string? RunStatus() => ((TextBlock)status.Children[0]).Text;
                 Assert.Equal(UiLocalization.Text("已同步"), RunStatus());
                 toggle.IsChecked = true;
-                Assert.True(otherToggle.IsChecked);
-                Assert.True(settings.UseGpuAcceleration);
-                Assert.True(AppSettings.Load().UseGpuAcceleration);
+                Assert.False(settings.UseGpuAcceleration);
                 var detected = await Task.Run(() => OpticalSystemDesign.Core.Analysis.AnalysisGpuSession.AvailableDevice);
                 var expected = detected ?? UiLocalization.Text("GPU 不可用，自动模式使用 CPU。");
                 for (var attempt = 0; attempt < 50 && device.Text != expected; attempt++)
                     await Task.Delay(10);
                 Assert.Equal(expected, device.Text);
+                compute.SelectPage(OptionsPage.Language);
+                SaveOptions(compute);
+                Assert.True(settings.UseGpuAcceleration);
+                Assert.True(AppSettings.Load().UseGpuAcceleration);
+                Assert.Equal(revision, app.Events.Revision);
                 Assert.True(await psf.RunForGuiCaptureAsync());
                 Assert.Equal(UiLocalization.Text("已同步") + (detected is null ? "" : " · GPU"), RunStatus());
+                sceneCompute = new DisplaySettingsWindow(settings, () => [], OptionsPage.Compute);
+                sceneCompute.Show(); Tick(sceneCompute);
+                Assert.DoesNotContain(sceneCompute.GetVisualDescendants().OfType<ComboBox>(), c => c.Name == "ComputeBackend");
+                var otherToggle = sceneCompute.GetVisualDescendants().OfType<CheckBox>().Single(c => c.Name == "UseGpuAcceleration");
+                Assert.True(otherToggle.IsChecked);
                 otherToggle.IsChecked = false;
-                Assert.False(toggle.IsChecked);
-                Assert.Equal("CPU", device.Text);
-                Assert.False(AppSettings.Load().UseGpuAcceleration);
+                Tick(sceneCompute);
+                Assert.Equal("CPU", sceneCompute.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Name == "DetectedAnalysisGpu").Text);
+                Assert.True(settings.UseGpuAcceleration);
 
                 var blocker = Path.Combine(directory.Path, "blocked");
                 File.WriteAllText(blocker, "file");
                 Environment.SetEnvironmentVariable(directoryKey, blocker);
-                toggle.IsChecked = true;
-                Assert.False(toggle.IsChecked);
+                SaveOptions(sceneCompute);
+                Assert.True(sceneCompute.IsVisible);
+                Assert.False(otherToggle.IsChecked);
+                Assert.True(settings.UseGpuAcceleration);
+                Assert.Contains(sceneCompute.GetVisualDescendants().OfType<TextBlock>(), text =>
+                    text.IsEffectivelyVisible && text.Text?.Contains("blocked") == true);
+                Environment.SetEnvironmentVariable(directoryKey, directory.Path);
+                SaveOptions(sceneCompute);
+                Assert.False(AppSettings.Load().UseGpuAcceleration);
                 Assert.False(settings.UseGpuAcceleration);
-                Assert.Contains(compute.GetVisualDescendants().OfType<TextBlock>(), text =>
-                    text.IsVisible && text.Text?.StartsWith(UiLocalization.Text("保存设置失败：")) == true);
                 Assert.Equal(revision, app.Events.Revision);
             }
             finally
             {
-                sceneCompute.Close();
-                compute.Close();
+                if (sceneCompute?.IsVisible == true) sceneCompute.Close();
+                if (compute.IsVisible) compute.Close();
                 analysisWindow.Close();
                 window.Close();
                 Environment.SetEnvironmentVariable(directoryKey, previousDirectory);

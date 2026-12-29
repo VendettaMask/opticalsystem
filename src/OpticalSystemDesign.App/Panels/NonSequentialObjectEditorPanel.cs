@@ -857,12 +857,14 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             case MeshObjectParameters p:
                 if (p.Prism is { } prism)
                 {
-                    var editor = new NonSequentialPrismEditor(prism);
+                    var editor = new NonSequentialPrismEditor(prism, p.IdealCoatings);
                     _fields["prism"] = editor;
                     _parameters.Children.Add(editor);
                 }
                 GradientFields(p.Gradient);
                 Field("behavior", "交互", p.Behavior); Field("material", "材料", p.Material); Field("twoSided", "双面相交", p.TwoSided);
+                if (p.Prism is not null)
+                    _parameters.Children.Add(((NonSequentialPrismEditor)_fields["prism"]).CreateMaterialFields());
                 _parameters.Children.Add(new TextBlock
                 {
                     Tag = "mesh-info",
@@ -985,7 +987,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                 Field("shiftWeight", "转换权重", shift.Weight);
             }
         }
-        if (value.IdealCoatings is { } coatings)
+        if (value.IdealCoatings is { } coatings && value is not MeshObjectParameters { Prism: not null })
             foreach (var coating in coatings.Faces)
                 Field("idealT" + coating.FaceNumber, UiLocalization.Format("面 {0} 理想透射率", coating.FaceNumber), coating.Transmittance);
     }
@@ -1129,7 +1131,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
                             WavelengthShift = bulk.WavelengthShift is null ? null : new(I("shiftFrom"), I("shiftTo"), D("shiftWeight"))
                         }
                     };
-                if (row.Parameters.IdealCoatings is { } coatings)
+                if (row.Parameters.IdealCoatings is { } coatings && row.Parameters is not MeshObjectParameters { Prism: not null })
                     parameters = parameters with
                     {
                         IdealCoatings = new(coatings.Faces.Select(c =>
@@ -1426,6 +1428,7 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
             Material = S("material"),
             TwoSided = B("twoSided"),
             Prism = p.Prism is null ? null : ((NonSequentialPrismEditor)_fields["prism"]).Read(),
+            IdealCoatings = p.Prism is null ? p.IdealCoatings : ((NonSequentialPrismEditor)_fields["prism"]).ReadCoatings(),
             Gradient = p.Gradient is null ? null : new(D("grinStep"), D("grinN0"), D("grinA"), D("grinB"), D("grinX"), D("grinY"))
         },
         DetectorRectangleParameters { Polar: not null } p => p with

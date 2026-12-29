@@ -42,10 +42,12 @@ public sealed class OtaUpdatePanelTests
             UiLocalization.InstallGlobalHooks(); UiLocalization.Apply(language);
             DisplayTypography.Configure(new AppSettings { FontSize = fontSize });
             var service = new FixedService(); var downloader = new FakeDownloader(); var installs = 0;
+            var busy = true;
             using var stream = AssetLoader.Open(new Uri("avares://OpticalSystemDesign.App/Assets/Author.jpg"));
             using var portrait = new Bitmap(stream);
             var window = global::OpticalSystemDesign.App.MainWindow.CreateAboutDialog(portrait, service,
-                handoff: _ => { installs++; return Task.FromResult(false); },
+                handoff: _ => WindowsOtaHandoff.ConfirmShutdownAsync(
+                    () => { installs++; return Task.FromResult(false); }, () => busy),
                 downloader: downloader, unavailableReason: () => null);
             window.Show(); Tick(window);
             var panel = Named<SoftwareUpdatePanel>(window, "AboutUpdates");
@@ -82,6 +84,31 @@ public sealed class OtaUpdatePanelTests
                     bitmap.Render(window); bitmap.Save(Path.Combine(capture, $"ota-ready-{language}-{theme}.png"), PngBitmapEncoderOptions.Default);
                 }
                 await panel.InstallAsync(); Tick(window);
+                Assert.True(window.IsVisible);
+                Assert.True(install.IsVisible && install.IsEnabled);
+                Assert.Equal(0, installs);
+                Assert.False(downloader.Prepared!.HandedOff);
+                Assert.True(File.Exists(downloader.Prepared.InstallerPath));
+                var status = Named<TextBlock>(panel, "OtaUpdateStatus");
+                Assert.Equal(UiLocalization.Text("请先关闭本软件的其他窗口（含开发版），再点“安装更新并重启”。无需重新下载。"), status.Text);
+                Assert.True(status.IsVisible);
+                Assert.InRange(status.TranslatePoint(default, window)!.Value.Y + status.Bounds.Height, 0, window.ClientSize.Height);
+                var failure = WindowsOtaHandoff.FailureMessage(new OtaApplicationBusyException(), "handoff-error.log");
+                Assert.StartsWith(UiLocalization.Text("安装尚未开始。请按需保存修改，关闭所有 Optical System Design 窗口（含开发版），再打开安装版检查更新。"), failure);
+                Assert.EndsWith("handoff-error.log", failure);
+                if (language != UiLocalization.Chinese)
+                {
+                    Assert.DoesNotContain("请先关闭", status.Text);
+                    Assert.DoesNotContain("安装尚未开始", failure);
+                }
+                if (!string.IsNullOrWhiteSpace(capture))
+                {
+                    using var bitmap = new RenderTargetBitmap(new((int)window.Width * 2, (int)window.Height * 2), new(192, 192));
+                    bitmap.Render(window); bitmap.Save(Path.Combine(capture, $"ota-busy-{language}-{theme}.png"), PngBitmapEncoderOptions.Default);
+                }
+                busy = false;
+                await panel.InstallAsync(); Tick(window);
+                Assert.Equal(1, downloader.Calls);
                 Assert.Equal(1, installs);
                 Assert.Equal(UiLocalization.Text("更新已取消，未执行安装。"), Named<TextBlock>(panel, "OtaUpdateStatus").Text);
                 Assert.True(File.Exists(downloader.Prepared!.InstallerPath));
@@ -376,6 +403,20 @@ public sealed class OtaUpdatePanelTests
 
 public sealed class OtaShutdownGuardTests
 {
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task AnotherWindowOpenedDuringSaveBlocksHandoffButPreservesCancellation(bool proceed)
+    {
+        var confirmation = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var busy = false;
+        var pending = WindowsOtaHandoff.ConfirmShutdownAsync(() => confirmation.Task, () => busy);
+        busy = true;
+        confirmation.SetResult(proceed);
+        if (proceed) await Assert.ThrowsAsync<OtaApplicationBusyException>(() => pending);
+        else Assert.False(await pending);
+    }
+
     [Theory]
     [InlineData(false, true, false, "save")]
     [InlineData(true, false, false, "save,windows")]

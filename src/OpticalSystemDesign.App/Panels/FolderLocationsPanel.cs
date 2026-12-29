@@ -16,6 +16,7 @@ internal sealed class FolderLocationsPanel : UserControl
 {
     private readonly Func<IReadOnlyList<FolderLocation>> _collect;
     private readonly Func<string, Task<bool>> _open;
+    private readonly AutoSaveDirectoryRow? _autoSave;
     private readonly TextBox _search = new() { Name = "folders-search", MinWidth = 0 };
     private readonly StackPanel _rows = new() { Name = "folders-list" };
     private readonly TextBlock _message = UiLocalization.Preserve(new TextBlock
@@ -30,8 +31,10 @@ internal sealed class FolderLocationsPanel : UserControl
     private int _matchCount;
     private bool _closed;
 
-    internal FolderLocationsPanel(Window owner, Func<IReadOnlyList<FolderLocation>> collect, Func<string, Task<bool>>? open = null)
+    internal FolderLocationsPanel(Window owner, Func<IReadOnlyList<FolderLocation>> collect, Func<string, Task<bool>>? open = null,
+        AutoSaveDirectoryRow? autoSave = null)
     {
+        _autoSave = autoSave;
         _collect = collect;
         _open = open ?? (path => owner.Launcher.LaunchDirectoryInfoAsync(new DirectoryInfo(path)));
         Name = "folder-locations-panel";
@@ -49,7 +52,7 @@ internal sealed class FolderLocationsPanel : UserControl
         };
         Grid.SetColumn(refresh, 1);
         _message.Margin = new Thickness(14, 8);
-        _scroll.Content = _rows;
+        _scroll.Content = autoSave is null ? _rows : new StackPanel { Children = { autoSave, _rows } };
         var body = new Border { Child = _scroll, BorderThickness = new Thickness(0, 1) };
         body.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Surface);
         body.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);
@@ -69,6 +72,12 @@ internal sealed class FolderLocationsPanel : UserControl
     {
         _search.Focus();
         _search.SelectAll();
+    }
+
+    internal void ShowAutoSave()
+    {
+        _search.Text = "";
+        _scroll.Offset = default;
     }
 
     internal async Task RefreshAsync()
@@ -101,7 +110,8 @@ internal sealed class FolderLocationsPanel : UserControl
         bool Matches(string text) => text.Contains(query, StringComparison.OrdinalIgnoreCase);
         var matches = _locations.Where(r => Matches(UiLocalization.Text(r.Item.Group)) || Matches(UiLocalization.Text(r.Item.Label))
             || Matches(r.Item.DirectoryPath)).ToArray();
-        _matchCount = matches.Length;
+        if (_autoSave is not null) _autoSave.IsVisible = _autoSave.Matches(query);
+        _matchCount = matches.Length + (_autoSave?.IsVisible == true ? 1 : 0);
         foreach (var group in matches.GroupBy(r => r.Item.Group))
         {
             var heading = new TextBlock
@@ -117,7 +127,7 @@ internal sealed class FolderLocationsPanel : UserControl
             _rows.Children.Add(band);
             foreach (var (item, available) in group) _rows.Children.Add(BuildRow(item, available));
         }
-        if (matches.Length == 0)
+        if (_matchCount == 0)
             _rows.Children.Add(new TextBlock
             {
                 Name = "folders-no-results",

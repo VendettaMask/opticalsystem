@@ -57,6 +57,8 @@ public sealed class RecoveryPathBoundaryTests : IDisposable
         var entry = new DocumentRecoveryEntry(1, Guid.NewGuid().ToString("N"), "forged", null, 1, 1,
             DateTimeOffset.UtcNow, new string('0', 64));
         Assert.Throws<InvalidDataException>(() => store.DeleteCandidate(new(link, entry)));
+        Assert.False(store.MarkSeen([new(link, entry)]));
+        Assert.Empty(Directory.GetFiles(outside, "*.seen"));
         Assert.Equal("must remain", await File.ReadAllTextAsync(keep));
     }
 

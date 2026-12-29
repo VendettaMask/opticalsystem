@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
@@ -21,6 +22,80 @@ namespace OpticalSystemDesign.Tests;
 [Collection(HeadlessAvaloniaCollection.Name)]
 public sealed class NonSequentialPrismDesignTests
 {
+    [Fact]
+    public async Task PairUsesNormalGapAndFaceSettingsAndUndoesTogether()
+    {
+        using var files = new CameraSensorFileTests.TemporaryFiles();
+        using var app = WorkbenchApplication.Create("blank");
+        app.Modes.SwitchTo(Dto.OpticalWorkbenchMode.NonSequential);
+        var service = app.NonSequential;
+        var pair = Dto.PrismPlacement.Rtir(17.6, 17, 1.25, 1.4);
+        var a = pair[0]; var b = pair[1];
+        var dx = b.X - (a.X - 9.5);
+        Assert.Equal(.017, (b.Z - a.Z - dx) / Math.Sqrt(2), 12);
+        var wedge = b.Design;
+        var corners = wedge.Corners!;
+        Assert.Throws<InvalidDataException>(() => (wedge with { Corners = corners with { B = corners.A } }).BuildAsset());
+        Assert.Throws<InvalidDataException>(() => Dto.PrismPlacement.Rtir(12, 0, 0, 0));
+        Assert.Throws<InvalidDataException>(() => Dto.PrismPlacement.Rtir(12, 5, -26, 0));
+        var blackened = wedge with { Interactions = PrismInteractions.From(n => n is 1 or 3 ? MeshFacetInteraction.Inherit : MeshFacetInteraction.Absorb) };
+        var first = service.AddPrisms(pair);
+        var rows = service.GetDocument().Objects;
+        Assert.Equal(2, rows.Count);
+        Assert.Equal(first, rows[0].Id);
+        Assert.All(rows, row =>
+        {
+            var p = Assert.IsType<Dto.MeshObjectParameters>(row.Parameters);
+            Assert.Equal(service.GetDocument().AmbientMaterial, p.Material);
+            Assert.Null(p.IdealCoatings);
+            Assert.Equal(default, p.Prism!.Interactions);
+        });
+        Assert.True(app.Documents.Undo());
+        Assert.Empty(service.GetDocument().Objects);
+        Assert.True(app.Documents.Redo());
+        var bare = Assert.IsType<Dto.MeshObjectParameters>(rows[1].Parameters);
+        service.UpdateObject(NonSequentialOrganizationTests.Update(rows[1]) with
+        {
+            Parameters = bare with { Material = "H-K9L", Prism = blackened, IdealCoatings = new([new(1, .992), new(3, .992)]) }
+        });
+        var path = files.Path("prisms.staropt");
+        await app.Documents.SaveAsync(path);
+        await app.Documents.OpenAsync(path);
+        var result = service.GetDocument().Objects;
+        var mesh = Assert.IsType<Dto.MeshObjectParameters>(result[1].Parameters);
+        Assert.Equal(blackened, mesh.Prism);
+        Assert.Equal(new[] { 1, 3 }, mesh.IdealCoatings!.Faces.Select(f => f.FaceNumber));
+        Assert.Equal("H-K9L", mesh.Material);
+        Assert.Equal(b.X, result[1].X);
+        Assert.Equal(b.Z, result[1].Z);
+        var edited = blackened with { Corners = corners with { C = new(corners.C.X, 0, corners.C.Z + .1) } };
+        service.UpdateObject(NonSequentialOrganizationTests.Update(result[1]) with { Parameters = mesh with { Prism = edited } });
+        Assert.Equal(edited, Assert.IsType<Dto.MeshObjectParameters>(service.GetDocument().Objects[1].Parameters).Prism);
+    }
+
+    [Theory]
+    [InlineData(MeshFacetInteraction.Absorb, NonSequentialTerminationReason.Absorbed)]
+    [InlineData(MeshFacetInteraction.Reflect, NonSequentialTerminationReason.Escaped)]
+    public void FacetOverridesAffectActualRays(MeshFacetInteraction interaction, NonSequentialTerminationReason termination)
+    {
+        var prism = new NonSequentialPrism
+        {
+            Interactions = PrismInteractions.From(n => n == 1 ? interaction : MeshFacetInteraction.Inherit)
+        };
+        var asset = prism.BuildAsset();
+        Assert.Equal(prism, NonSequentialPrism.FromAsset(asset));
+        var item = new NonSequentialObjectDefinition(Guid.NewGuid(), "Prism", NonSequentialObjectKind.Mesh, true, true,
+            CoordinateSystem.Global, null, null, new MeshObjectParameters(asset.Id, NonSequentialSurfaceBehavior.Refractive, "N-BK7"));
+        var doc = new NonSequentialDocument("test", [new("green", 550, 1, true)], [item], meshAssets: [asset]);
+        var trace = new NonSequentialDocumentTracer().Trace(doc, Optic.CreateBlank().Materials, new(
+            DirectRay: new(new(0, 1, -10), new(0, 0, 1), 550), SplittingMode: NonSequentialSplittingMode.None));
+        var branch = Assert.Single(trace.Branches);
+        Assert.Equal(termination, branch.TerminationReason);
+        var hit = Assert.Single(branch.Segments, s => s.ObjectId == item.Id);
+        Assert.Equal(1, hit.FaceNumber);
+        if (interaction == MeshFacetInteraction.Reflect) Assert.Equal(-1, hit.OutgoingDirection.Z, 10);
+    }
+
     [Theory]
     [InlineData(90, 45, 0, 20)]
     [InlineData(90, 30, 0, 11.547005383792515)]
@@ -197,9 +272,62 @@ public sealed class NonSequentialPrismDesignTests
                 _ = panel.ShowPrismDesignerAsync(window); Tick(window);
                 dialog = Assert.Single(window.OwnedWindows.OfType<NonSequentialPrismWindow>());
                 Tick(dialog);
-                Assert.Equal("N-BK7", Field<ComboBox>(dialog, "nsc-prism-material").SelectedItem);
+                Assert.DoesNotContain(dialog.GetVisualDescendants().OfType<Control>(), c => c.Name is "nsc-prism-material" or "nsc-prism-material-b" or "nsc-prism-transmission");
                 Assert.True(Field<Button>(dialog, "nsc-prism-create").IsEnabled);
                 Capture(dialog, "right");
+                var preview = Field<NonSequentialPrismPreview>(dialog, "nsc-prism-profile");
+                var face = Field<ComboBox>(dialog, "nsc-prism-face");
+                var preset = Field<ComboBox>(dialog, "nsc-prism-preset");
+                preset.SelectedIndex = 4;
+                Field<TextBox>(dialog, "nsc-prism-left").Text = "76";
+                Field<TextBox>(dialog, "nsc-prism-right").Text = "56";
+                Field<TextBox>(dialog, "nsc-prism-top").Text = "4";
+                Tick(dialog);
+                Capture(dialog, "section");
+                Click(dialog, "nsc-prism-3d"); Tick(dialog);
+                Assert.Equal(PrismView.Model, preview.View);
+                Assert.Equal(6, face.ItemCount);
+                Capture(dialog, "model");
+                var middle = preview.TranslatePoint(new Point(preview.Bounds.Width / 2, preview.Bounds.Height / 2), dialog)!.Value;
+                var picked = preview.Hit(new Point(preview.Bounds.Width / 2, preview.Bounds.Height / 2));
+                Assert.NotNull(picked);
+                face.SelectedIndex = 0; Tick(dialog);
+                dialog.MouseMove(middle); dialog.MouseDown(middle, MouseButton.Left); dialog.MouseUp(middle, MouseButton.Left); Tick(dialog);
+                Assert.Equal(picked.Value.Number - 1, face.SelectedIndex);
+                var selected = face.SelectedIndex;
+                dialog.MouseDown(middle, MouseButton.Left);
+                dialog.MouseMove(middle + new Vector(49, 22));
+                dialog.MouseUp(middle + new Vector(49, 22), MouseButton.Left); Tick(dialog);
+                Assert.Equal(selected, face.SelectedIndex);
+                Click(dialog, "nsc-prism-plus"); Tick(dialog);
+                Assert.True(preview.Zoom > 1);
+                Field<CheckBox>(dialog, "nsc-prism-transparent").IsChecked = false;
+                Tick(dialog);
+                Assert.False(preview.IsTransparent);
+                Click(dialog, "nsc-prism-2d"); Tick(dialog);
+                Assert.Equal(PrismView.Section, preview.View);
+                Assert.Equal(selected, face.SelectedIndex);
+                Click(dialog, "nsc-prism-3d"); Tick(dialog);
+                Assert.True(preview.Zoom > 1);
+                Click(dialog, "nsc-prism-fit"); Tick(dialog);
+                Assert.Equal(1, preview.Zoom);
+                Click(dialog, "nsc-prism-2d"); Tick(dialog);
+                preset.SelectedIndex = 6; Tick(dialog);
+                Assert.Equal(11, face.ItemCount);
+                Capture(dialog, "pair");
+                Assert.True(Field<Button>(dialog, "nsc-prism-create").IsEnabled, Field<TextBlock>(dialog, "nsc-prism-validation").Text);
+                Field<TextBox>(dialog, "nsc-prism-gap").Text = "0"; Tick(dialog);
+                Assert.False(Field<Button>(dialog, "nsc-prism-create").IsEnabled);
+                Field<TextBox>(dialog, "nsc-prism-gap").Text = "5"; Tick(dialog);
+                Click(dialog, "nsc-prism-detail"); Tick(dialog);
+                Assert.Equal(PrismView.Gap, preview.View);
+                Capture(dialog, "gap");
+                var pair = Assert.Single(dialog.GetVisualDescendants().OfType<NonSequentialPrismEditor>()).Placements();
+                Assert.Equal(2, pair.Length);
+                Assert.All(pair, p => Assert.Equal(default, p.Design.Interactions));
+                preset.SelectedIndex = 5; Tick(dialog);
+                Capture(dialog, "vertices");
+                preset.SelectedIndex = 0; Tick(dialog);
                 Click(dialog, "nsc-prism-flip"); Tick(dialog);
                 Assert.Equal("45", Field<TextBox>(dialog, "nsc-prism-left").Text);
                 Assert.Equal("90", Field<TextBox>(dialog, "nsc-prism-right").Text);
@@ -227,10 +355,33 @@ public sealed class NonSequentialPrismDesignTests
                 Assert.Equal(8, Assert.IsType<Dto.MeshObjectParameters>(row.Parameters).Prism!.TopWidth);
                 var properties = Assert.IsAssignableFrom<Window>(panel.OpenObjectProperties());
                 Tick(properties);
+                Assert.Equal("Air", Assert.IsType<Dto.MeshObjectParameters>(row.Parameters).Material);
+                Assert.False(Field<ComboBox>(properties, "nsc-field-material").IsEffectivelyVisible);
+                Assert.False(Field<TextBox>(properties, "nsc-prism-transmission").IsEffectivelyVisible);
+                Field<ComboBox>(properties, "nsc-prism-face").SelectedIndex = 1;
+                Click(properties, "nsc-tab-material"); Tick(properties);
+                var material = Field<ComboBox>(properties, "nsc-field-material");
+                Assert.True(material.IsEffectivelyVisible);
+                material.SelectedItem = "N-BK7";
+                Assert.Equal(1, Field<ComboBox>(properties, "nsc-prism-material-face").SelectedIndex);
+                var transmission = Field<TextBox>(properties, "nsc-prism-transmission");
+                Assert.True(transmission.IsEffectivelyVisible);
+                transmission.Text = "99.2"; Tick(properties);
+                Capture(properties, "material");
+                transmission.Text = "100"; Tick(properties);
+                var revision = app.Events.Revision;
+                Click(properties, "nsc-apply"); Tick(properties);
+                Assert.Equal(revision, app.Events.Revision);
+                transmission.Text = "99.2"; Tick(properties);
+                Click(properties, "nsc-apply"); Tick(properties);
+                Click(properties, "nsc-tab-geometry"); Tick(properties);
                 Field<TextBox>(properties, "nsc-prism-depth").Text = "12";
                 Click(properties, "nsc-apply"); Tick(properties);
                 var changed = Assert.Single(app.NonSequential.GetDocument().Objects);
                 Assert.Equal(12, Assert.IsType<Dto.MeshObjectParameters>(changed.Parameters).Prism!.Depth);
+                var saved = Assert.IsType<Dto.MeshObjectParameters>(changed.Parameters);
+                Assert.Equal("N-BK7", saved.Material);
+                Assert.Equal(.992, Assert.Single(saved.IdealCoatings!.Faces).Transmittance, 10);
                 Assert.Equal(row.Id, changed.Id);
                 Capture(properties, "properties");
             }

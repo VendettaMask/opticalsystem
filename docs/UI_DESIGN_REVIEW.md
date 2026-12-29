@@ -1,5 +1,43 @@
 # UI 设计走查记录
 
+## 2026-12-29 功能区首个命令左对齐
+
+从“视图”切换到“分析”时，用户希望从同一位置开始找命令。对照 1462 DIP 宽、175% 缩放下的[视图](../validation/rechecks/2026-12-29/ribbon-left-edge/Light-view.png)和[修复前的分析](../validation/rechecks/2026-12-29/ribbon-left-edge/Light-analysis-before.png)，原来隐藏的左箭头仍占 28 DIP。[修复后的分析](../validation/rechecks/2026-12-29/ribbon-left-edge/Light-analysis.png)与视图共用同一左边界，保留各自图标尺寸和下拉提示。横向滚动后，左箭头显示在渐隐区域内，不推动命令行。
+
+用五套主题的离屏窗口核对初始位置、拖动和回到最左端的状态。另检查左箭头周围的空隙、相邻命令的可见范围、长按和页签切换。见[截图及复测步骤](../validation/rechecks/2026-12-29/ribbon-left-edge/README.md)。
+
+随后逐页对照[顺序模式](../validation/rechecks/2026-12-29/ribbon-all-tabs/Light-Sequential-720.png)、[非序列模式](../validation/rechecks/2026-12-29/ribbon-all-tabs/Light-NonSequential-720.png)和[微纳光学设计](../validation/rechecks/2026-12-29/ribbon-all-tabs/Light-MicroOptics-810.png)。[原来的设置页](../validation/rechecks/2026-12-29/ribbon-all-tabs/Light-Sequential-720-before.png)在窄窗口还会显示一条横向滚动条，覆盖部分按钮。现已恢复共用的滚动方式，保留箭头、滚轮、拖动和原有的按钮尺寸。检查每个页签的首个按钮和图标位置、最右命令能否完整显示，以及滚回左端后的起点。见[逐页检查记录](../validation/rechecks/2026-12-29/ribbon-all-tabs/README.md)。
+
+## 2026-12-29 棱镜设计的视图与材料入口
+
+对照[二维截面](../validation/rechecks/2026-12-29/prism-views/Light-section.png)与[三维预览](../validation/rechecks/2026-12-29/prism-views/Light-model.png)，切换后仍选中右侧面 2。描边和面号一起标识当前面。设计窗口保留几何、位置和选面，玻璃、交互和透射率集中在[对象属性的材料页](../validation/rechecks/2026-12-29/prism-views/Light-material.png)。三维透明开关只改变显示。
+
+[窄窗口](../validation/rechecks/2026-12-29/prism-views/Light-narrow.png)把预览移到参数下方，滚动条独占宽度，避免遮住下拉箭头。取消和添加始终在滚动区外。离屏测试覆盖五套主题和中英日三种语言，包含切换视图、缩放、选面、取消和应用，未操作桌面上的项目。见[测试记录和截图](../validation/rechecks/2026-12-29/prism-views/README.md)。
+
+## Windows 在线更新占用提示
+
+沿用“关于”窗口底部的更新状态区。检测到其他实例后，当前窗口保持打开，明确提示关闭开发版等其他窗口，并保留可重试的“安装更新并重启”按钮。[中文浅色](../validation/rechecks/2026-12-29/windows-ota-busy/ota-busy-zh-CN-Light.png)默认字号下提示为一行。[英文深色](../validation/rechecks/2026-12-29/windows-ota-busy/ota-busy-en-US-Dark.png)和[日文浅色](../validation/rechecks/2026-12-29/windows-ota-busy/ota-busy-ja-JP-Light.png)放大字号后提示换行，操作按钮和完整提示均可见。以上为离屏测试画面，版本号和文件名来自测试数据。
+
+## 自动保存与工程恢复
+
+[文件位置](../validation/rechecks/2026-12-29/autosave-interval/Light-folders.png)只包含文件夹路径及相关操作，顶部可输入自动保存目录或浏览文件夹。[自动保存间隔](../validation/rechecks/2026-12-29/autosave-interval/Light-interval.png)单独排在图像导出之后，沿用小时、分钟输入框。两个页面可以分别重置。[窄窗下拉列表](../validation/rechecks/2026-12-29/autosave-interval/Light-interval-narrow.png)保持相同的末项，另核对[英文深色主题](../validation/rechecks/2026-12-29/autosave-interval/Dark-interval.png)和[日文小窗](../validation/rechecks/2026-12-29/autosave-interval/Pixel-interval-narrow.png)。[恢复窗口](../validation/rechecks/2026-12-29/autosave-recovery/recovery.png)说明关闭后仍能从帮助菜单打开副本。同名且记录时间相近的副本可通过版本号区分。
+
+## 优化工具栏精简
+
+[当前 Light 工具栏](../validation/rechecks/2026-12-29/optimization-cleanup/optimization-Light.png)的“执行优化”与“移除所有变量”之间只有正常的组分隔线。已验证命令搜索、操作数选择和帮助均不再提供这三项。历史行仍显示原代号，能改用常用操作数。下方较早的窗口记录仅对应当时版本。
+
+## 快速调整与评价函数自动更新
+
+[优化功能区](../validation/rechecks/2026-12-29/quick-adjust/ribbon.png)保留快速聚焦、快速调整和滑块，去掉重复的“重新计算”。快速调整与镜头数据并列工作，重复点击回到原窗口。在 [Cooke 三片式镜头](../validation/rechecks/2026-12-29/quick-adjust/Light.png)上，选择面及参数后，评价面列表只显示后续面。两列并排显示当前和试算的间距、光斑 RMS。选[中间评价面](../validation/rechecks/2026-12-29/quick-adjust/angle.png)时可检查折射后的角度 RMS 及边界提示。
+
+当前结果只有在输入、工程及结构均未变化时才能应用。使用主题的主按钮文字色，五套主题共用同一操作布局。参见[离屏验证结果](../validation/rechecks/2026-12-29/quick-adjust/README.md)。
+
+## 软件选项中的计算设置与视场图开关
+
+[计算设置](../validation/rechecks/2026-12-29/compute-field-editor/compute-Light-Sequential.png)并入软件选项的分类列表，共用窄窗选择器和确认区。顺序模式保留处方后端，[非序列模式](../validation/rechecks/2026-12-29/compute-field-editor/compute-Light-NonSequential.png)只显示共享的硬件加速偏好和设备信息。通过搜索和导航进入同一页。确认前开关只改变预览，保存失败保留草稿以便重试。
+
+[视场表](../validation/rechecks/2026-12-29/field-equal-widths/field-editor-Light.png)以瞳孔旋转角为末列，编号列保持窄列，九个可编辑列默认等宽。在展开、收起、拖动分隔条和上下布局的离屏测试中，九列宽度之差不超过 1 DIP。图左边缘的圆形箭头与竖排文字共用一个按钮。首轮截图发现收起后表格会占用开关的位置，现已在[表格右端](../validation/rechecks/2026-12-29/field-equal-widths/collapsed.png)预留开关宽度。拖动分隔条后，用鼠标或空格键开合可恢复分栏比例。[760 DIP 窄窗](../validation/rechecks/2026-12-29/field-equal-widths/narrow.png)使用横条。[150% 缩放](../validation/rechecks/2026-12-29/field-equal-widths/dark.png)下较长的英文标题换行，坐标单位完整可见。
+
 ## 软件选项 · 主题选择
 
 用户需要在切换前看清工作区和光线的配色。保留分栏、下拉框和底部确认操作，主题页为同一幅光路示意提供候选主题预览，各方案用名称、色样和选中标记区分。导航、焦点、页脚使用当前主题资源，示意图使用候选主题的场景色、字体与边框样式。
@@ -96,7 +134,7 @@
 
 ## 2026-12-19 评价函数编辑器与局部优化
 
-按最新反馈，评价函数页直接从表头开始，保留各行底色和底部摘要。上移、下移与删除集中在行菜单。向导、ZPL、UDOC、全息构建光路、重新计算和执行优化位于主窗口“优化”页。局部优化窗口用两列显示算法与实时读数，只有“开始”使用强调色。镜头数据表的曲率、厚度和净口径求解标记在同一宽度的单元内水平、垂直居中。
+评价函数页直接从表头开始，保留各行底色和底部摘要。上移、下移与删除集中在行菜单。评价函数编辑器、优化向导和执行优化位于主窗口“优化”页。局部优化窗口用两列显示算法与实时读数，只有“开始”使用强调色。镜头数据表的曲率、厚度和净口径求解标记在同一宽度的单元内水平、垂直居中。
 
 ## 2026-12-19 操作数多选与批量操作
 

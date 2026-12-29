@@ -95,7 +95,7 @@ public sealed class FolderLocationsTests
     [InlineData("Light", "zh-CN", OpticalWorkbenchMode.NonSequential)]
     [InlineData("Dark", "en-US", OpticalWorkbenchMode.Sequential)]
     [InlineData("Pixel", "ja-JP", OpticalWorkbenchMode.NonSequential)]
-    public async Task BothRibbonsOpenOneReadOnlyWindow(string theme, string language, OpticalWorkbenchMode mode)
+    public async Task BothRibbonsOpenFolderLocationsWithAutoSaveOptions(string theme, string language, OpticalWorkbenchMode mode)
     {
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(global::OpticalSystemDesign.App.App));
         await session.Dispatch(async () =>
@@ -119,6 +119,10 @@ public sealed class FolderLocationsTests
                 Assert.True(ready);
                 var revision = app.Events.Revision;
                 var tabs = main.GetVisualDescendants().OfType<TabControl>().Single(t => t.Classes.Contains("ribbon-tabs"));
+                tabs.SelectedIndex = tabs.ItemCount - 1;
+                Tick(main);
+                Assert.Single(tabs.GetVisualDescendants().OfType<Button>(),
+                    b => AutomationProperties.GetAutomationId(b) == "ribbon-recover-document" && b.IsEffectivelyEnabled);
                 tabs.SelectedItem = tabs.Items.OfType<TabItem>().Single(t => AutomationProperties.GetName(t) == "设置" ||
                     AutomationProperties.GetName(t) == UiLocalization.Text("设置"));
                 Tick(main);
@@ -131,12 +135,25 @@ public sealed class FolderLocationsTests
                 await Field<FolderLocationsPanel>(w, "folder-locations-panel").RefreshAsync(); Tick(w);
                 Assert.Equal(UiLocalization.Text("软件选项"), w.Title);
                 Assert.Equal(NonSequentialSourceLibrary.Default().Root, Field<SelectableTextBlock>(w, "folders-path-sources").Text);
+                Assert.DoesNotContain(w.GetVisualDescendants().OfType<NumericUpDown>(), field =>
+                    field.IsEffectivelyVisible && field.Name is "AutoSaveHours" or "AutoSaveMinutes");
+                Assert.True(Field<TextBox>(w, "AutoSaveDirectory").IsEffectivelyVisible);
                 Assert.Same(w, Assert.Single(main.OwnedWindows.OfType<DisplaySettingsWindow>()));
                 Capture(w, theme + "-folders");
+                var navigation = Field<ListBox>(w, "OptionsNavigation");
+                navigation.SelectedIndex = navigation.ItemCount - 1; Tick(w);
+                Assert.Equal(OptionsPage.AutoSaveInterval, w.CurrentPage);
+                Assert.Equal(2m, Field<NumericUpDown>(w, "AutoSaveHours").Value);
+                Assert.Equal(0m, Field<NumericUpDown>(w, "AutoSaveMinutes").Value);
+                Assert.True(Field<NumericUpDown>(w, "AutoSaveHours").IsEffectivelyVisible);
+                Assert.False(Field<TextBox>(w, "AutoSaveDirectory").IsEffectivelyVisible);
+                Capture(w, theme + "-interval");
+                navigation.SelectedIndex = (int)OptionsPage.Folders; Tick(w);
                 var search = Field<TextBox>(w, "folders-search");
                 search.Text = UiLocalization.Text("光源库");
                 w.Width = 880; w.Height = 362; Tick(w);
                 Assert.Equal(4, w.GetVisualDescendants().OfType<SelectableTextBlock>().Count());
+                Assert.False(Field<TextBox>(w, "AutoSaveDirectory").IsEffectivelyVisible);
                 Capture(w, theme + "-sources");
                 search.Text = "";
                 w.Width = 475; w.Height = 600; Tick(w);
@@ -147,6 +164,10 @@ public sealed class FolderLocationsTests
                     Assert.InRange(p.X + path.Bounds.Width, 1, w.Bounds.Width + .1);
                 }
                 Capture(w, theme + "-narrow");
+                var compact = Field<ComboBox>(w, "OptionsCategory");
+                compact.SelectedIndex = compact.ItemCount - 1; Tick(w);
+                Assert.Equal(OptionsPage.AutoSaveInterval, w.CurrentPage);
+                Capture(w, theme + "-interval-narrow");
                 Assert.Equal(revision, app.Events.Revision);
                 Click(Field<Button>(w, "OptionsCancel"));
                 Assert.Empty(main.OwnedWindows.OfType<DisplaySettingsWindow>());

@@ -12,7 +12,7 @@ using OpticalSystemDesign.App.Theming;
 
 namespace OpticalSystemDesign.App;
 
-internal enum OptionsPage { Language, Theme, Font, Folders, Number, Diagram, Export }
+internal enum OptionsPage { Language, Theme, Font, Folders, Compute, Number, Diagram, Export, AutoSaveInterval }
 
 public sealed partial class DisplaySettingsWindow
 {
@@ -45,9 +45,10 @@ public sealed partial class DisplaySettingsWindow
         _selecting = true;
         _compactNavigation.SelectedIndex = _navigation.SelectedIndex = (int)page;
         for (var i = 0; i < _pages.Children.Count; i++) _pages.Children[i].IsVisible = i == (int)page;
-        _resetPage.IsEnabled = page != OptionsPage.Folders;
         _selecting = false;
         if (page == OptionsPage.Folders && IsVisible) _ = _folders.RefreshAsync();
+        if (page == OptionsPage.Compute && _computePage.Child is null)
+            _computePage.Child = BuildComputePage();
     }
 
     private void UpdateLanguagePolicy()
@@ -84,6 +85,7 @@ public sealed partial class DisplaySettingsWindow
                 SettingRow("分析图坐标轴字号", _axisFontSize, "单位为 DIP，适用于轴标题、刻度和色标。"),
                 _axisPreview, _fontLockHint, Preview(_preview))),
             ("文件位置", "file-open", _folders),
+            ("计算设置", "gauge", _computePage),
             ("数字格式", "report-system-data", Section("数字格式",
                 SettingRow("小数位数", _decimalPlaces, "普通与科学计数法尾数最多保留的位数"),
                 SettingRow("以上指数", _upperExponent, "数量级达到此指数时使用科学计数法"),
@@ -101,7 +103,8 @@ public sealed partial class DisplaySettingsWindow
                 SettingRow("原图比例", _imageExportAspect, "锁定时完整图框等比居中，不足处留白。"),
                 SettingRow("DPI 预设", _imageExportDpiPreset),
                 SettingRow("导出 DPI", _imageExportDpi, "DPI 用于打印尺寸，不改变所选像素数。"),
-                _imageExportPixels))
+                _imageExportPixels)),
+            ("自动保存间隔", "file-save", BuildAutoSaveIntervalPage())
         };
 
         _theme.Name = "OptionsTheme";
@@ -153,6 +156,33 @@ public sealed partial class DisplaySettingsWindow
             root.ColumnDefinitions[0].Width = new GridLength(compact ? 0 : 190);
         };
         return root;
+    }
+
+    private Control BuildAutoSaveIntervalPage()
+    {
+        var interval = new WrapPanel
+        {
+            ItemSpacing = 18, LineSpacing = 6,
+            Children = { Unit(_autoSaveHours, "AutoSaveHours", "小时"), Unit(_autoSaveMinutes, "AutoSaveMinutes", "分钟") }
+        };
+        var note = new TextBlock
+        {
+            Text = "仅在工程有未保存的改动时生成独立的 .staropt 副本。正常退出后保留副本，不覆盖原文件。",
+            TextWrapping = TextWrapping.Wrap
+        };
+        note.BindThemeResource(TextBlock.ForegroundProperty, ThemeResourceBindings.TextSecondary);
+        return Section("自动保存间隔", interval, note);
+
+        static Control Unit(NumericUpDown field, string name, string unit)
+        {
+            field.Name = name;
+            field.Width = 100;
+            AutomationProperties.SetName(field, UiLocalization.Text(unit));
+            return new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children =
+            {
+                field, new TextBlock { Text = unit, VerticalAlignment = VerticalAlignment.Center }
+            }};
+        }
     }
 
     private static ListBoxItem NavigationItem(string title, string icon)

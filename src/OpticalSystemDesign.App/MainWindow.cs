@@ -263,6 +263,7 @@ public sealed partial class MainWindow : Window
                 async () =>
                 {
                     await _panels.SaveCurrentSessionAsync();
+                    await _autoSaveWrite;
                     _recoveryTimer?.Stop();
                     if (_recovery is not null) await _recovery.StopAsync(cleanExit: true);
                 })) return;
@@ -301,6 +302,8 @@ public sealed partial class MainWindow : Window
                 WindowsInstallationLifetime.ShowBlockedStartup(UiLocalization.Text("无法准备更新，未执行安装。"));
             }
         }
+        _autoSaveTimer?.Stop();
+        if (_autoSaveTimer is not null) _autoSaveTimer.Tick -= OnAutoSaveTick;
         _recoveryTimer?.Stop();
         if (_recoveryTimer is not null) _recoveryTimer.Tick -= OnRecoveryTick;
         Opened -= OnOpened;

@@ -361,7 +361,7 @@ public static class NonSequentialDisplayGeometry
     private static Vector3D[][] Mesh(NonSequentialMeshAsset asset, double scale = 1)
     {
         var geometry = asset.GetGeometry();
-        if (asset.SourceFormat == NonSequentialPrism.Format && NonSequentialPrism.DisplayFaces(geometry) is { } faces)
+        if (asset.SourceFormat is NonSequentialPrism.Format or NonSequentialPrism.VertexFormat && NonSequentialPrism.DisplayFaces(geometry) is { } faces)
             return faces;
         return geometry.Triangles
             .Select(triangle => new[]

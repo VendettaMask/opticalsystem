@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-29",
+  "scope": "Optimization command removal, ribbon, operand choices, help, existing row replacement and persistence",
+  "revision": "437be620409a3c9b92375078760b5990a0416970",
+  "workingTree": true,
+  "configuration": "Release, Windows, net10.0, Avalonia headless Skia, default output",
+  "applicationSha256": "25B5924FBF871D2107926862059FEE9923560B5AFEA057FABE007B8E893371EB",
+  "filter": "(AcceptanceScope!=RetiredReference)&(FullyQualifiedName~SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands|FullyQualifiedName~CompactRibbonTests.OverflowDragLeavesTheExactOffsetAndNeverInvokesThePressedCommand|FullyQualifiedName~OperandInsertionMenuTests.ExistingExtensionRowsKeepTheirCodesAndCanBeReplaced|FullyQualifiedName~OperandInsertionMenuTests.MeritTypePickersShareBothEdgesAndFollowColumnWidth|FullyQualifiedName~OperandHelpTests|FullyQualifiedName~ExtendedMeritPersistenceTests)",
+  "total": 34,
+  "passed": 34,
+  "failed": 0,
+  "skipped": 0,
+  "finished": "2026-12-29T11:37:05.4245197+08:00",
+  "screenshots": [
+    "optimization-Light.png"
+  ],
+  "tests": [
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.OverflowDragLeavesTheExactOffsetAndNeverInvokesThePressedCommand(theme: \"Dark\", scale: 1.5)",
+      "outcome": "Passed",
+      "duration": "00:00:02.0979684"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.OverflowDragLeavesTheExactOffsetAndNeverInvokesThePressedCommand(theme: \"Isekai\", scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:01.8758027"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.OverflowDragLeavesTheExactOffsetAndNeverInvokesThePressedCommand(theme: \"Light\", scale: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:02.0040314"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.OverflowDragLeavesTheExactOffsetAndNeverInvokesThePressedCommand(theme: \"Lumen\", scale: 1.5)",
+      "outcome": "Passed",
+      "duration": "00:00:02.1276682"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.CompactRibbonTests.OverflowDragLeavesTheExactOffsetAndNeverInvokesThePressedCommand(theme: \"Pixel\", scale: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:01.6661728"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.ExtendedMacrosAndNativeProgramsRoundtripAndRejectOlderPayloads(userOperand: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0237190"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.ExtendedMacrosAndNativeProgramsRoundtripAndRejectOlderPayloads(userOperand: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0231219"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.ForeignUdocRowsRemainOpaqueAndNativeProgramPathsAreNotStoredInProjects",
+      "outcome": "Passed",
+      "duration": "00:00:00.2620554"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.MalformedMacroTablesFailValidationWithoutNullOrParserExceptions(schema: 14, kind: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001083"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.MalformedMacroTablesFailValidationWithoutNullOrParserExceptions(schema: 14, kind: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003674"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.MalformedMacroTablesFailValidationWithoutNullOrParserExceptions(schema: 14, kind: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0078450"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.MalformedMacroTablesFailValidationWithoutNullOrParserExceptions(schema: 15, kind: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000911"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.MalformedMacroTablesFailValidationWithoutNullOrParserExceptions(schema: 15, kind: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001592"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.MalformedMacroTablesFailValidationWithoutNullOrParserExceptions(schema: 15, kind: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0009630"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.NewlyConnectedNativeDefinitionsDoNotPromoteUnverifiedImportedColumns(code: \"CMFV\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0004274"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.NewlyConnectedNativeDefinitionsDoNotPromoteUnverifiedImportedColumns(code: \"FICL\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0008742"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.NewlyConnectedNativeDefinitionsDoNotPromoteUnverifiedImportedColumns(code: \"LPTD\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0004894"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.NewlyConnectedNativeDefinitionsDoNotPromoteUnverifiedImportedColumns(code: \"OSCD\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003754"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.NewlyConnectedNativeDefinitionsDoNotPromoteUnverifiedImportedColumns(code: \"UDOC\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.1040964"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.NewPhysicalRowsRemainTypedAcrossNativeSaveAndForeignRowsRemainOpaque(code: \"FICL\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0406888"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ExtendedMeritPersistenceTests.NewPhysicalRowsRemainTypedAcrossNativeSaveAndForeignRowsRemainOpaque(code: \"OSCD\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0208600"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandHelpTests.HierarchyCoversEveryPublishedCodeOnceAndSearchKeepsTheGrinFamily",
+      "outcome": "Passed",
+      "duration": "00:00:00.0096642"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandHelpTests.OperandHelpIsARestorableWorkspaceDocument",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006664"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandHelpTests.OperandHelpPanelRendersDetailsAndAdaptsToNarrowWidth(theme: \"Dark\")",
+      "outcome": "Passed",
+      "duration": "00:00:03.6727255"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandHelpTests.OperandHelpPanelRendersDetailsAndAdaptsToNarrowWidth(theme: \"Light\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.9775016"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandHelpTests.OperandReferenceProjectionSearchesDescriptionsCalculationsAndParameters",
+      "outcome": "Passed",
+      "duration": "00:00:00.0004544"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandHelpTests.OptimizationServicePublishesCompleteOperandReferenceText",
+      "outcome": "Passed",
+      "duration": "00:00:00.0010486"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.ExistingExtensionRowsKeepTheirCodesAndCanBeReplaced",
+      "outcome": "Passed",
+      "duration": "00:00:00.4004500"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OperandInsertionMenuTests.MeritTypePickersShareBothEdgesAndFollowColumnWidth",
+      "outcome": "Passed",
+      "duration": "00:00:00.4529243"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands(theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:03.9810517"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands(theme: \"Isekai\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:08.8476427"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:05.7225254"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands(theme: \"Lumen\", language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:07.6639433"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands(theme: \"Pixel\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.2557404"
+    }
+  ]
+}

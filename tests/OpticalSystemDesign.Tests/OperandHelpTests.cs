@@ -30,7 +30,9 @@ public sealed class OperandHelpTests
     public void HierarchyCoversEveryPublishedCodeOnceAndSearchKeepsTheGrinFamily()
     {
         using var application = WorkbenchApplication.Create("cooke");
-        var operands = application.Optimization.GetMeritOperandTypes();
+        var catalog = application.Optimization.GetMeritOperandTypes();
+        var operands = catalog.Where(OperandHelpTaxonomy.IsSelectable).ToList();
+        Assert.Equal(new[] { "CMFV", "UDOC", "ZPLM" }, catalog.Except(operands).Select(o => o.Code).Order());
         var roots = OperandHelpProjection.BuildTree(operands);
         var leaves = roots.SelectMany(root => root.Children).SelectMany(family => family.Children).ToArray();
         Assert.Equal(operands.Count, leaves.Length);

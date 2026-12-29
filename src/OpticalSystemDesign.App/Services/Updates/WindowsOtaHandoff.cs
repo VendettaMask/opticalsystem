@@ -10,10 +10,66 @@ internal sealed record OtaInstallation(string Root, string Version, string Activ
 internal sealed record OtaHandoffTicket(string Envelope, string Nonce, int ParentId, long ParentStartUtcTicks, DateTime CreatedUtc,
     string? InstallationRoot = null, string? ActiveRelease = null);
 
+internal sealed class OtaApplicationBusyException() : IOException("Please save and close other application windows first.");
+
 // Runs a verified copy of the product runtime from the owned update cache.
 // The helper is started ONLY from a successfully closed main window, never on save cancellation.
 internal static class WindowsOtaHandoff
 {
+    // The running editor holds the product mutex itself. Never release it to probe
+    // for peers. This check is advisory; the helper still enforces both gates.
+    internal static bool HasOtherApplication(string? executable)
+    {
+        if (!OperatingSystem.IsWindows() || executable is null ||
+            !string.Equals(Path.GetFileName(executable), OtaHelperRuntime.ExecutableName, StringComparison.OrdinalIgnoreCase))
+            return false;
+
+        using var current = Process.GetCurrentProcess();
+        var processes = Process.GetProcessesByName(Path.GetFileNameWithoutExtension(executable));
+        try
+        {
+            foreach (var process in processes)
+            {
+                if (process.Id == current.Id) continue;
+                try
+                {
+                    if (process.MainModule?.FileName is { } path &&
+                        IsBlockingApplication(path, executable, process.SessionId == current.SessionId))
+                        return true;
+                }
+                // A process may exit while being inspected, or be inaccessible.
+                catch (Exception error) when (IsExpectedFailure(error) || error is KeyNotFoundException) { }
+            }
+            return false;
+        }
+        finally { foreach (var process in processes) process.Dispose(); }
+    }
+
+    internal static bool IsBlockingApplication(string path, string executable, bool sameSession)
+    {
+        if (SamePath(path, executable)) return true; // The installation file gate spans sessions.
+        if (!sameSession) return false;
+        var directory = Path.GetDirectoryName(path)!;
+        // The copied helper has the same EXE name but never enters the application lifetime.
+        if (Path.GetFileName(directory).Equals("helper", StringComparison.OrdinalIgnoreCase) &&
+            Path.GetDirectoryName(directory) is { } operation &&
+            Guid.TryParseExact(Path.GetFileName(operation), "N", out _) &&
+            SamePath(Path.GetDirectoryName(operation)!, OtaDownloader.CacheRoot)) return false;
+        return WindowsInstallationLifetime.ReadProductId(directory) == WindowsInstallationLifetime.ProductId;
+    }
+
+    internal static async Task<bool> ConfirmShutdownAsync(Func<Task<bool>> confirmDocuments, Func<bool>? hasOtherApplication = null)
+    {
+        hasOtherApplication ??= () => HasOtherApplication(Environment.ProcessPath);
+        if (hasOtherApplication()) throw new OtaApplicationBusyException();
+        var confirmation = confirmDocuments();
+        if (confirmation.IsCompleted) return await confirmation;
+        if (!await confirmation) return false;
+        // Saving or waiting for the user's choice may have taken a long time.
+        if (hasOtherApplication()) throw new OtaApplicationBusyException();
+        return true;
+    }
+
     internal static string? UnavailableReason()
     {
         if (!OperatingSystem.IsWindows() || ProductReleaseSource.CurrentRuntime is null)
@@ -93,11 +149,16 @@ internal static class WindowsOtaHandoff
         {
             // This process has no GUI loop. Use an ordinary Windows error, never kill a process.
             var logPath = TryWriteFailureLog(args, exception);
-            WindowsInstallationLifetime.ShowBlockedStartup(UiLocalization.Text("在线更新未完成，请重新打开软件或手动安装；工程和设置不会被删除。") +
-                (logPath is null ? "" : "\n" + UiLocalization.Text("诊断日志：") + logPath));
+            WindowsInstallationLifetime.ShowBlockedStartup(FailureMessage(exception, logPath));
             return 75;
         }
     }
+
+    internal static string FailureMessage(Exception exception, string? logPath) =>
+        UiLocalization.Text(exception is OtaApplicationBusyException
+            ? "安装尚未开始。请按需保存修改，关闭所有 Optical System Design 窗口（含开发版），再打开安装版检查更新。"
+            : "在线更新未完成，请重新打开软件或手动安装；工程和设置不会被删除。") +
+        (logPath is null ? "" : "\n" + UiLocalization.Text("诊断日志：") + logPath);
 
     private static string? TryWriteFailureLog(string[] args, Exception exception)
     {
@@ -162,9 +223,7 @@ internal static class WindowsOtaHandoff
         var current = ReadHandoffInstallation(ticket);
         if (current != installed || !OtaManifest.IsNewer(update.Payload, current.Version, ProductVersionInfo.OtaBuildSequence))
             throw new InvalidDataException("Installation changed during update handoff.");
-        using (WindowsInstallationGate.Maintenance(installed.Root)) { }
-        if (Mutex.TryOpenExisting(WindowsInstallationLifetime.MutexName(WindowsInstallationLifetime.ProductId), out var other))
-        { other.Dispose(); throw new IOException("Please save and close other application windows first."); }
+        CheckInstallationIdle(installed.Root, WindowsInstallationLifetime.ProductId);
         await WaitForExecutableReleaseAsync(installed.Executable).ConfigureAwait(false);
         using var prepared = new PreparedOtaUpdate(directory, update);
         var installerPath = prepared.InstallerPath;
@@ -209,6 +268,14 @@ internal static class WindowsOtaHandoff
             WindowsInstallationLifetime.ReadProductId(Path.GetDirectoryName(installed.Executable)!) != WindowsInstallationLifetime.ProductId)
             throw new InvalidDataException("Original installation changed during handoff.");
         return installed;
+    }
+
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    internal static void CheckInstallationIdle(string root, string productId)
+    {
+        if (Mutex.TryOpenExisting(WindowsInstallationLifetime.MutexName(productId), out var other))
+        { other.Dispose(); throw new OtaApplicationBusyException(); }
+        using var gate = WindowsInstallationGate.Maintenance(root);
     }
 
     internal static async Task WaitForExecutableReleaseAsync(string executable, TimeSpan? timeout = null)

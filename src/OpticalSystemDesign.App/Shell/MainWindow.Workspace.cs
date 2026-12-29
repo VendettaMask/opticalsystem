@@ -155,9 +155,11 @@ public sealed partial class MainWindow
             _settings.FontSize, _settings.DecimalPlaces, _settings.UpperScientificExponent,
             _settings.LowerScientificExponent);
         var dialog = new DisplaySettingsWindow(_settings,
-            () => FolderLocation.Collect(_application, _panels.LayoutFilePath), page);
+            () => FolderLocation.Collect(_application, _panels.LayoutFilePath), page,
+            _application.Modes.CurrentMode == OpticalWorkbenchMode.Sequential ? _application.Prescription : null);
         if (!await dialog.ShowDialog<bool>(this)) return;
 
+        ConfigureAutoSave();
         var previousFontSize = DisplayTypography.FontSize;
         ConfigureDisplaySettings();
         // Axis size and colormap repaint existing plots in ConfigureDisplaySettings, preserving the view.

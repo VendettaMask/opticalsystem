@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-29",
+  "scope": "Separate autosave interval and directory preferences, independent reset, localized navigation and timer change",
+  "revision": "437be620409a3c9b92375078760b5990a0416970",
+  "workingTree": true,
+  "configuration": "Release, Windows, net10.0, Avalonia headless Skia, isolated output while the user project was open",
+  "applicationSha256": "9037405C5F678615B0D2F6394678A11C541FD177BC7662AC453700A1AC6B8F91",
+  "filter": "(AcceptanceScope!=RetiredReference)&(FullyQualifiedName~FolderLocationsTests|FullyQualifiedName~SoftwareOptionsTests|FullyQualifiedName~AutoSaveWindowTests|FullyQualifiedName~ProjectAutoSaveTests|FullyQualifiedName~UserGuidePanelTests|FullyQualifiedName~AppUiFontSizesUseTypographyTokens)",
+  "total": 30,
+  "passed": 30,
+  "failed": 0,
+  "skipped": 0,
+  "finished": "2026-12-29T13:02:50.9471022+08:00",
+  "screenshots": [
+    "Light-folders.png",
+    "Light-interval.png",
+    "Light-interval-narrow.png",
+    "Dark-interval.png",
+    "Pixel-interval-narrow.png"
+  ],
+  "tests": [
+    {
+      "test": "OpticalSystemDesign.Tests.AutoSaveWindowTests.IntervalAndFolderResetIndependentlyAndApplyTogetherOnConfirmation",
+      "outcome": "Passed",
+      "duration": "00:00:02.9441124"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AutoSaveWindowTests.StartupAndManualRecoveryUseDifferentListsAndOnlyOneDialog(action: \"Close\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.9923885"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AutoSaveWindowTests.StartupAndManualRecoveryUseDifferentListsAndOnlyOneDialog(action: \"KeepRecovery\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.1960036"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AutoSaveWindowTests.StartupAndManualRecoveryUseDifferentListsAndOnlyOneDialog(action: \"RestorePrevious\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.3592710"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.AutoSaveWindowTests.StartupAndManualRecoveryUseDifferentListsAndOnlyOneDialog(action: \"RestoreRecovery\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.4069154"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FolderLocationsTests.BothRibbonsOpenFolderLocationsWithAutoSaveOptions(theme: \"Dark\", language: \"en-US\", mode: Sequential)",
+      "outcome": "Passed",
+      "duration": "00:00:01.5930029"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FolderLocationsTests.BothRibbonsOpenFolderLocationsWithAutoSaveOptions(theme: \"Light\", language: \"zh-CN\", mode: NonSequential)",
+      "outcome": "Passed",
+      "duration": "00:00:03.0386870"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FolderLocationsTests.BothRibbonsOpenFolderLocationsWithAutoSaveOptions(theme: \"Pixel\", language: \"ja-JP\", mode: NonSequential)",
+      "outcome": "Passed",
+      "duration": "00:00:00.7708983"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FolderLocationsTests.CanFilterCopyAndOpenAndRefreshWithoutWritingDirectories",
+      "outcome": "Passed",
+      "duration": "00:00:00.1581673"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FolderLocationsTests.LocationsFollowActiveServicesAndDoNotCreateAbsentFolders",
+      "outcome": "Passed",
+      "duration": "00:00:00.0076325"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LayeringArchitectureTests.AppUiFontSizesUseTypographyTokens",
+      "outcome": "Passed",
+      "duration": "00:00:00.1285069"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ProjectAutoSaveTests.ChangedCopiesReopenAfterExitWithoutOverwritingTheProjectOrClearingDirtyState",
+      "outcome": "Passed",
+      "duration": "00:00:00.4064137"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ProjectAutoSaveTests.FailedOrCancelledWriteDoesNotConsumeAnUnsavedRevision",
+      "outcome": "Passed",
+      "duration": "00:00:00.0189878"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ProjectAutoSaveTests.PreferencesDefaultToTwoHoursAndRoundTripCustomValues",
+      "outcome": "Passed",
+      "duration": "00:00:00.0572347"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ProjectAutoSaveTests.UntitledNonSequentialCopySurvivesCleanShutdownAndKeepsItsScene",
+      "outcome": "Passed",
+      "duration": "00:00:00.0524586"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SoftwareOptionsTests.PageDraftsFollowNavigationAndResetWithoutChangingSavedSettings(theme: \"Dark\", language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:03.7918853"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SoftwareOptionsTests.PageDraftsFollowNavigationAndResetWithoutChangingSavedSettings(theme: \"Isekai\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.5969436"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SoftwareOptionsTests.PageDraftsFollowNavigationAndResetWithoutChangingSavedSettings(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:02.9779123"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SoftwareOptionsTests.PageDraftsFollowNavigationAndResetWithoutChangingSavedSettings(theme: \"Lumen\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.2868589"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SoftwareOptionsTests.PageDraftsFollowNavigationAndResetWithoutChangingSavedSettings(theme: \"Pixel\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.8966302"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuidePanelTests.CalculationFilterNavigationAndEmptySearchStayConsistent",
+      "outcome": "Passed",
+      "duration": "00:00:06.1523910"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuidePanelTests.ChapterContentsMoveWithTheViewportAndKeepWorking",
+      "outcome": "Passed",
+      "duration": "00:00:04.7792026"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuidePanelTests.EveryLocalizedScreenshotIsEmbeddedAndDecodes",
+      "outcome": "Passed",
+      "duration": "00:00:00.3363829"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuidePanelTests.GuideIsSearchableLocalizedAndCoversEveryRegisteredCommand",
+      "outcome": "Passed",
+      "duration": "00:00:08.1653514"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuidePanelTests.ReaderReflowsWithoutShrinkingTextAndScreenshotsCanEnlarge(language: \"en-US\", theme: \"Light\", width: 1200)",
+      "outcome": "Passed",
+      "duration": "00:00:00.3249510"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuidePanelTests.ReaderReflowsWithoutShrinkingTextAndScreenshotsCanEnlarge(language: \"ja-JP\", theme: \"Light\", width: 1200)",
+      "outcome": "Passed",
+      "duration": "00:00:03.1936268"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuidePanelTests.ReaderReflowsWithoutShrinkingTextAndScreenshotsCanEnlarge(language: \"zh-CN\", theme: \"Dark\", width: 1200)",
+      "outcome": "Passed",
+      "duration": "00:00:03.2983131"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuidePanelTests.ReaderReflowsWithoutShrinkingTextAndScreenshotsCanEnlarge(language: \"zh-CN\", theme: \"Light\", width: 1440)",
+      "outcome": "Passed",
+      "duration": "00:00:02.9550614"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuidePanelTests.ReaderReflowsWithoutShrinkingTextAndScreenshotsCanEnlarge(language: \"zh-CN\", theme: \"Light\", width: 520)",
+      "outcome": "Passed",
+      "duration": "00:00:02.8329935"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UserGuidePanelTests.UserGuideIsAPersistableWorkspaceDocumentType",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002611"
+    }
+  ]
+}

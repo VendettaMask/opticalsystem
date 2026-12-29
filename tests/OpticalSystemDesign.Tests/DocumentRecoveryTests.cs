@@ -43,6 +43,74 @@ public sealed class DocumentRecoveryTests : IDisposable
     }
 
     [Fact]
+    public async Task KeptCopiesStayAvailableInHelpButDoNotPromptAgainAcrossRestarts()
+    {
+        using var app = WorkbenchApplication.Create("cooke");
+        var root = Path.Combine(_root, "recovery");
+        await using var source = new DocumentRecoveryStore(app.Documents, root);
+        Edit(app, 80); await source.CheckpointAsync();
+        Edit(app, 81); await source.CheckpointAsync();
+        await source.StopAsync(false);
+        var original = Directory.GetFiles(root, "*", SearchOption.AllDirectories)
+            .Where(f => f.EndsWith(".json") || f.EndsWith(".staropt")).ToDictionary(f => f, File.ReadAllBytes);
+        using var observer = WorkbenchApplication.Create();
+        await using var first = new DocumentRecoveryStore(observer.Documents, root);
+        var shown = first.ListCandidates(startupOnly: true);
+        Assert.Equal(2, shown.Count);
+        Assert.True(first.MarkSeen(shown));
+        Assert.True(first.MarkSeen(shown));
+        await first.StopAsync(true);
+        await using var next = new DocumentRecoveryStore(observer.Documents, root);
+        Assert.Empty(next.ListCandidates(startupOnly: true));
+        Assert.Equal(shown, next.ListCandidates());
+        foreach (var (path, data) in original) Assert.Equal(data, File.ReadAllBytes(path));
+
+        // Even a new crash of the same document at the same revision must still prompt.
+        await using var another = new DocumentRecoveryStore(app.Documents, root);
+        await another.CheckpointAsync(); await another.StopAsync(false);
+        var pending = Assert.Single(next.ListCandidates(startupOnly: true));
+        Assert.DoesNotContain(pending, shown);
+        Assert.Equal(3, next.ListCandidates().Count);
+        await next.RestoreAsync(shown[0]);
+        Assert.Equal(81, observer.Prescription.GetSurfaces()[1].Radius);
+        Assert.Equal(pending, Assert.Single(next.ListCandidates(startupOnly: true)));
+    }
+
+    [Fact]
+    public async Task FileSwitchTickCannotStealTheReplacementCheckpointDuringRestore()
+    {
+        using var app = WorkbenchApplication.Create("cooke");
+        var root = Path.Combine(_root, "recovery");
+        await using var source = new DocumentRecoveryStore(app.Documents, root);
+        Edit(app, 91); await source.CheckpointAsync(); await source.StopAsync(false);
+        using var observer = WorkbenchApplication.Create();
+        await using var store = new DocumentRecoveryStore(observer.Documents, root);
+        var candidate = Assert.Single(store.ListCandidates());
+        Task<bool>? queued = null;
+        observer.Events.Changed += (_, args) => { if (args.FileSwitched) queued = store.CheckpointAsync(); };
+        await store.RestoreAsync(candidate);
+        Assert.NotNull(queued);
+        Assert.False(await queued);
+        Assert.Empty(store.ListCandidates());
+        await store.StopAsync(false);
+        await using var next = new DocumentRecoveryStore(observer.Documents, root);
+        Assert.NotEqual(candidate.Entry.Id, Assert.Single(next.ListCandidates(startupOnly: true)).Entry.Id);
+    }
+
+    [Fact]
+    public async Task StaleOrChangedRecoveryEntriesCannotBeSilenced()
+    {
+        using var app = WorkbenchApplication.Create("cooke");
+        var root = Path.Combine(_root, "recovery");
+        await using var source = new DocumentRecoveryStore(app.Documents, root);
+        Edit(app, 88); await source.CheckpointAsync(); await source.StopAsync(false);
+        await using var store = new DocumentRecoveryStore(app.Documents, root);
+        var candidate = Assert.Single(store.ListCandidates());
+        Assert.False(store.MarkSeen([candidate with { Entry = candidate.Entry with { Revision = 0 } }]));
+        Assert.Equal(candidate, Assert.Single(store.ListCandidates(startupOnly: true)));
+    }
+
+    [Fact]
     public async Task ActiveInstancesAreExcludedAndOnlyTwoLatestCheckpointsRemain()
     {
         using var app = WorkbenchApplication.Create("cooke");

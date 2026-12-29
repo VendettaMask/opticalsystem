@@ -1168,6 +1168,8 @@ internal static partial class UiLocalization
         Add("下载更新超时，请检查网络后重试。", "The update download timed out. Check your connection and retry.", "更新のダウンロードがタイムアウトしました。ネットワークを確認して再試行してください。");
         Add("下载或校验失败，未执行安装。请重试或使用发布页。", "Download or verification failed. Nothing was installed. Retry or use the release page.", "ダウンロードまたは検証に失敗しました。インストールは行っていません。再試行するかリリースページをご利用ください。");
         Add("更新已取消，未执行安装。", "Update canceled. Nothing was installed.", "更新を中止しました。インストールは行っていません。");
+        Add("请先关闭本软件的其他窗口（含开发版），再点“安装更新并重启”。无需重新下载。", "Close other Optical System Design windows, including development builds, then click “Install update and restart” again. No new download is needed.", "開発版を含む他の Optical System Design ウィンドウを閉じてから、もう一度「更新して再起動」を押してください。再ダウンロードは不要です。");
+        Add("安装尚未开始。请按需保存修改，关闭所有 Optical System Design 窗口（含开发版），再打开安装版检查更新。", "Installation has not started. Save any changes you want to keep and close all Optical System Design windows, including development builds. Reopen the installed app and check for updates.", "インストールは開始されていません。必要な変更を保存し、開発版を含むすべての Optical System Design ウィンドウを閉じてください。インストール版を開き直して更新を確認してください。");
         Add("无法准备更新，未执行安装。", "Unable to prepare the update. Nothing was installed.", "更新を準備できませんでした。インストールは行っていません。");
         Add("在线更新仅支持已安装的 Windows 版本。", "Online updates require an installed Windows version.", "オンライン更新はインストール済みの Windows 版のみ対応しています。");
         Add("开发版、便携版或安装身份不完整，请使用完整安装包。", "Development, portable or unverified installation: use the full installer.", "開発版・ポータブル版またはインストール情報が不完全です。完全なインストーラーをご利用ください。");

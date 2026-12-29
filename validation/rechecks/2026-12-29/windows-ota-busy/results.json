@@ -1,0 +1,822 @@
+{
+  "date": "2026-12-29",
+  "scope": "Windows OTA preflight, retry, shutdown, installer guards, helper verification and localized update UI. Mock downloads and a non-GUI verification child only, no installation or restart.",
+  "revision": "437be620409a3c9b92375078760b5990a0416970",
+  "workingTree": true,
+  "configuration": "Release, Windows, net10.0, Avalonia headless Skia, default output",
+  "localizationCheck": "The two new messages passed in zh-CN/en-US/ja-JP. Full catalog check reported 48 missing entries outside the update flow and a stale catalog.",
+  "applicationSha256": "4892553694258BBD16156C15C222A60C4A8B7E0F1B91BB86F57DFA00CB4F136B",
+  "filter": "(AcceptanceScope!=RetiredReference)&(FullyQualifiedName~OtaUpdatePanelTests|FullyQualifiedName~OtaShutdownGuardTests|FullyQualifiedName~OtaHelperRuntimeTests|FullyQualifiedName~OtaClientTests|FullyQualifiedName~ReleaseUpdateTests|FullyQualifiedName~WindowsInstallationLifetimeTests|FullyQualifiedName~WindowsInstallationGateTests|FullyQualifiedName~UiLocalizationTests)",
+  "total": 160,
+  "passed": 160,
+  "failed": 0,
+  "skipped": 0,
+  "finished": "2026-12-29T13:43:12.5090182+08:00",
+  "screenshots": [
+    "ota-busy-zh-CN-Light.png",
+    "ota-busy-en-US-Dark.png",
+    "ota-busy-ja-JP-Light.png"
+  ],
+  "tests": [
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.ARedirectLoopHasABoundedRequestCount",
+      "outcome": "Passed",
+      "duration": "00:00:00.0055638"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.CancelingAnActiveStreamRemovesTheOwnedPartialFile",
+      "outcome": "Passed",
+      "duration": "00:00:00.3831455"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.CancellationAndReplayDoNotLeavePartialFiles",
+      "outcome": "Passed",
+      "duration": "00:00:00.0080988"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.DevelopmentInstallationHasAnUnavailableReasonRatherThanThrowing",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006974"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.DownloadIsHashedAndScopedCleanupPreservesUnownedFiles",
+      "outcome": "Passed",
+      "duration": "00:00:00.0101875"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.EmbeddedTrustKeyIsTheConfiguredPublicKeyOnly",
+      "outcome": "Passed",
+      "duration": "00:00:00.0005707"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.EvenAValidSignatureCannotAuthorizeAnUnsafePayload(change: \"commit\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0053058"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.EvenAValidSignatureCannotAuthorizeAnUnsafePayload(change: \"empty\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0032467"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.EvenAValidSignatureCannotAuthorizeAnUnsafePayload(change: \"format\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0029219"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.EvenAValidSignatureCannotAuthorizeAnUnsafePayload(change: \"hash\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0035453"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.EvenAValidSignatureCannotAuthorizeAnUnsafePayload(change: \"metadata\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0030996"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.EvenAValidSignatureCannotAuthorizeAnUnsafePayload(change: \"overflowVersion\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0051201"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.EvenAValidSignatureCannotAuthorizeAnUnsafePayload(change: \"oversized\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0057389"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.EvenAValidSignatureCannotAuthorizeAnUnsafePayload(change: \"prerelease\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0087302"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.EvenAValidSignatureCannotAuthorizeAnUnsafePayload(change: \"product\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0043826"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.EvenAValidSignatureCannotAuthorizeAnUnsafePayload(change: \"releaseId\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0030731"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.EvenAValidSignatureCannotAuthorizeAnUnsafePayload(change: \"repository\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0030726"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.EvenAValidSignatureCannotAuthorizeAnUnsafePayload(change: \"runtime\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0103473"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.EvenAValidSignatureCannotAuthorizeAnUnsafePayload(change: \"tag\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0029155"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.EvenAValidSignatureCannotAuthorizeAnUnsafePayload(change: \"testExe\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0057416"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.EvenAValidSignatureCannotAuthorizeAnUnsafePayload(change: \"traversal\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0101421"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.HandoffRejectsExpiredMismatchedAndReplayedTickets(change: \"expired\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0050825"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.HandoffRejectsExpiredMismatchedAndReplayedTickets(change: \"future\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0034957"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.HandoffRejectsExpiredMismatchedAndReplayedTickets(change: \"nonce\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0058648"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.HandoffRejectsExpiredMismatchedAndReplayedTickets(change: \"parent\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0062731"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.HandoffRejectsExpiredMismatchedAndReplayedTickets(change: \"replay\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0066684"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.HandoffRejectsExpiredMismatchedAndReplayedTickets(change: \"runtime\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0053715"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.HandoffRejectsExpiredMismatchedAndReplayedTickets(change: \"startTime\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0052766"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.HandoffUsesOnlyOwnedCacheAndNonDestructiveInstallerFlags",
+      "outcome": "Passed",
+      "duration": "00:00:00.0049678"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.InstallerSourceCodeMustMatchTheSignedFullCommit(test: False, code: \"aaaaaaaa\", accepted: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0034683"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.InstallerSourceCodeMustMatchTheSignedFullCommit(test: False, code: \"bbbbbbbb\", accepted: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0035314"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.InstallerSourceCodeMustMatchTheSignedFullCommit(test: True, code: \"aaaaaaa\", accepted: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0033780"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.InstallerSourceCodeMustMatchTheSignedFullCommit(test: True, code: \"AAAAaaaa\", accepted: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0035447"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.InstallerSourceCodeMustMatchTheSignedFullCommit(test: True, code: \"aaaaaaaa\", accepted: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0032320"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.InstallerSourceCodeMustMatchTheSignedFullCommit(test: True, code: \"aaaaaaaaa\", accepted: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0038147"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.InstallerSourceCodeMustMatchTheSignedFullCommit(test: True, code: \"bbbbbbbb\", accepted: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0032692"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.InvalidPayloadBytesNeverBecomeAnInstallerAndAreCleaned(condition: \"hash\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0110278"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.InvalidPayloadBytesNeverBecomeAnInstallerAndAreCleaned(condition: \"notExe\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0098730"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.InvalidPayloadBytesNeverBecomeAnInstallerAndAreCleaned(condition: \"oversized\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0285049"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.InvalidPayloadBytesNeverBecomeAnInstallerAndAreCleaned(condition: \"truncated\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0058679"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.OfficialCdnRedirectWorksWithoutCredentials",
+      "outcome": "Passed",
+      "duration": "00:00:00.0153284"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.ReleaseBodyAcceptsTwoArchitecturesButRejectsDuplicateOrDamagedMarkers",
+      "outcome": "Passed",
+      "duration": "00:00:00.0074593"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.SameVersionAndDowngradesCannotUseOta(installed: \"100.0.0\", expected: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001963"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.SameVersionAndDowngradesCannotUseOta(installed: \"98.9.9\", expected: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000808"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.SameVersionAndDowngradesCannotUseOta(installed: \"99.0.0\", expected: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000086"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.SameVersionAndDowngradesCannotUseOta(installed: \"invalid\", expected: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000031"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.SameVersionTestDownloadAndHandoffRejectAlreadyInstalledBuilds(installedBuild: 199, allowed: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0113334"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.SameVersionTestDownloadAndHandoffRejectAlreadyInstalledBuilds(installedBuild: 200, allowed: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0039073"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.SameVersionTestDownloadAndHandoffRejectAlreadyInstalledBuilds(installedBuild: 201, allowed: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0044659"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.SignedReleaseDiscoveryBindsEveryInstallerAndUsesThePinnedKeyByDefault",
+      "outcome": "Passed",
+      "duration": "00:00:00.0042964"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.TamperedBytesWrongKeysAndAmbiguousJsonAreRejected",
+      "outcome": "Passed",
+      "duration": "00:00:00.0533484"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.TestEnvelopesBindTheChannelAndRequireSignedPositiveBuildSequence",
+      "outcome": "Passed",
+      "duration": "00:00:00.0340716"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.TestUpdatesCompareSignedBuildSequencesWithoutAllowingVersionDowngrades(installed: \"100.0.0\", sequence: 0, expected: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0034219"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.TestUpdatesCompareSignedBuildSequencesWithoutAllowingVersionDowngrades(installed: \"98.0.0\", sequence: 999, expected: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0033991"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.TestUpdatesCompareSignedBuildSequencesWithoutAllowingVersionDowngrades(installed: \"99.0.0\", sequence: 199, expected: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0031748"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.TestUpdatesCompareSignedBuildSequencesWithoutAllowingVersionDowngrades(installed: \"99.0.0\", sequence: 200, expected: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0032129"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.TestUpdatesCompareSignedBuildSequencesWithoutAllowingVersionDowngrades(installed: \"99.0.0\", sequence: 201, expected: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0032087"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.UntrustedRedirectsStopBeforeAnySecondRequest(location: \"http://github.com/file\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0045529"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.UntrustedRedirectsStopBeforeAnySecondRequest(location: \"https://example.invalid/file\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0056155"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.UntrustedRedirectsStopBeforeAnySecondRequest(location: \"https://github.com:444/file\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0047140"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.UntrustedRedirectsStopBeforeAnySecondRequest(location: \"https://github.com.evil.invalid/file\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0043906"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaClientTests.UntrustedRedirectsStopBeforeAnySecondRequest(location: \"https://name@github.com/file\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0045851"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaHelperRuntimeTests.CopiesRuntimeBytesAndNativeDependenciesWithoutUserDataOrExamples",
+      "outcome": "Passed",
+      "duration": "00:00:00.0486799"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaHelperRuntimeTests.IncompleteRuntimeCannotBeLaunched(missing: \"OpticalSystemDesign.App.deps.json\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0417072"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaHelperRuntimeTests.IncompleteRuntimeCannotBeLaunched(missing: \"OpticalSystemDesign.App.dll\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0289163"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaHelperRuntimeTests.IncompleteRuntimeCannotBeLaunched(missing: \"OpticalSystemDesign.App.exe\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0274338"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaHelperRuntimeTests.IncompleteRuntimeCannotBeLaunched(missing: \"OpticalSystemDesign.App.runtimeconfig.json\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0279934"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaHelperRuntimeTests.LateApplicationPresenceBlocksInstallationAndReleasesOnExit",
+      "outcome": "Passed",
+      "duration": "00:00:00.0904414"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaHelperRuntimeTests.PreflightRecognizesInstalledAndLocalBuildsButExcludesTheUpdateHelperAndOtherProducts",
+      "outcome": "Passed",
+      "duration": "00:00:00.0027236"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaHelperRuntimeTests.RealProductRunsFromCopyWhileOriginalExecutableIsExclusivelyAvailable",
+      "outcome": "Passed",
+      "duration": "00:00:04.8679156"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaHelperRuntimeTests.RestartWaitsForBothInstallerFileGateAndFinalBootstrapperMarker",
+      "outcome": "Passed",
+      "duration": "00:00:00.0575245"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaHelperRuntimeTests.WaitsForActualFileHandleReleaseAndNeverForcesItClosed",
+      "outcome": "Passed",
+      "duration": "00:00:00.4004976"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaShutdownGuardTests.AnotherWindowOpenedDuringSaveBlocksHandoffButPreservesCancellation(proceed: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0033545"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaShutdownGuardTests.AnotherWindowOpenedDuringSaveBlocksHandoffButPreservesCancellation(proceed: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0009485"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaShutdownGuardTests.FailedSessionPersistenceDoesNotApproveClose",
+      "outcome": "Passed",
+      "duration": "00:00:00.0009175"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaShutdownGuardTests.SaveAndWorkspaceCancellationStopBeforeClose(saved: False, windows: True, expected: False, order: \"save\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0027833"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaShutdownGuardTests.SaveAndWorkspaceCancellationStopBeforeClose(saved: True, windows: False, expected: False, order: \"save,windows\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003183"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaShutdownGuardTests.SaveAndWorkspaceCancellationStopBeforeClose(saved: True, windows: True, expected: True, order: \"save,windows,persist\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000452"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaUpdatePanelTests.ActualUpdateEntryHonorsSaveDiscardAndCancelWithoutSavingTwice(language: \"en-US\", choiceValue: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:01.8041660"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaUpdatePanelTests.ActualUpdateEntryHonorsSaveDiscardAndCancelWithoutSavingTwice(language: \"ja-JP\", choiceValue: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:03.5965618"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaUpdatePanelTests.ActualUpdateEntryHonorsSaveDiscardAndCancelWithoutSavingTwice(language: \"zh-CN\", choiceValue: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:02.6204656"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaUpdatePanelTests.ActualUpdateEntryHonorsSaveDiscardAndCancelWithoutSavingTwice(language: \"zh-CN\", choiceValue: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:03.7195369"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaUpdatePanelTests.ActualUpdateEntryHonorsSaveDiscardAndCancelWithoutSavingTwice(language: \"zh-CN\", choiceValue: 2)",
+      "outcome": "Passed",
+      "duration": "00:00:02.5162118"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaUpdatePanelTests.CancelDownloadEnablesRetryWithoutAnInstallAction",
+      "outcome": "Passed",
+      "duration": "00:00:00.3204547"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaUpdatePanelTests.ClosingCancelsDownloadsAndDuplicateChecksAreIgnored",
+      "outcome": "Passed",
+      "duration": "00:00:00.2659276"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaUpdatePanelTests.InstallationPreparationSuppressesRechecksAndDuplicateInstalls",
+      "outcome": "Passed",
+      "duration": "00:00:00.2509456"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaUpdatePanelTests.ManualDownloadAndCanceledSaveAreLocalizedAndNeverAutoInstall(language: \"en-US\", theme: \"Dark\", fontSize: 18)",
+      "outcome": "Passed",
+      "duration": "00:00:00.4763265"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaUpdatePanelTests.ManualDownloadAndCanceledSaveAreLocalizedAndNeverAutoInstall(language: \"ja-JP\", theme: \"Light\", fontSize: 18)",
+      "outcome": "Passed",
+      "duration": "00:00:01.6835218"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaUpdatePanelTests.ManualDownloadAndCanceledSaveAreLocalizedAndNeverAutoInstall(language: \"zh-CN\", theme: \"Light\", fontSize: 13)",
+      "outcome": "Passed",
+      "duration": "00:00:01.4386120"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaUpdatePanelTests.MissingSignatureOrUnsupportedInstallationNeverDownloads",
+      "outcome": "Passed",
+      "duration": "00:00:00.2394522"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.OtaUpdatePanelTests.VerificationFailureIsVisibleAndNeverReachesInstallation",
+      "outcome": "Passed",
+      "duration": "00:00:00.3540471"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.DiscoverySendsOnlyReadOnlyUnauthenticatedRequestToTheFixedEndpoint",
+      "outcome": "Passed",
+      "duration": "00:00:00.0014659"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.DraftPrereleaseMissingFlagsAndMalformedPayloadAreRejected",
+      "outcome": "Passed",
+      "duration": "00:00:00.0014593"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.EqualOrOlderLatestNeverOffersDowngrade(installed: \"1.0.5\", latest: \"1.0.5\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000229"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.EqualOrOlderLatestNeverOffersDowngrade(installed: \"1.0.5+local\", latest: \"1.0.5\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001100"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.EqualOrOlderLatestNeverOffersDowngrade(installed: \"1.0.6\", latest: \"1.0.5\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001934"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.HttpFailuresAreNotReportedAsAlreadyUpdated(status: 302, expected: \"NetworkError\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002053"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.HttpFailuresAreNotReportedAsAlreadyUpdated(status: 403, expected: \"RateLimited\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000060"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.HttpFailuresAreNotReportedAsAlreadyUpdated(status: 404, expected: \"NoPublishedRelease\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006765"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.HttpFailuresAreNotReportedAsAlreadyUpdated(status: 429, expected: \"RateLimited\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000049"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.HttpFailuresAreNotReportedAsAlreadyUpdated(status: 500, expected: \"NetworkError\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000160"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.IncludingTestsUsesTheBoundedReleaseListWithoutCredentials",
+      "outcome": "Passed",
+      "duration": "00:00:00.0103587"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.IncompleteOrAmbiguousAssetsFailClosed",
+      "outcome": "Passed",
+      "duration": "00:00:00.0004639"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.InstallerUrlMustMatchRepositoryTagAndAssetName(url: \"https://evil.test/setup.exe\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001361"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.InstallerUrlMustMatchRepositoryTagAndAssetName(url: \"https://github.com/VendettaMask/opticalsystem/rele\"···)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000192"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.InstallerUrlMustMatchRepositoryTagAndAssetName(url: \"https://github.com/VendettaMask/opticalsystem/rele\"···)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001527"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.MalformedVersionsAreNotGuessed(value: \" 1.0.3\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000015"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.MalformedVersionsAreNotGuessed(value: \"\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000922"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.MalformedVersionsAreNotGuessed(value: \"01.0.3\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000009"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.MalformedVersionsAreNotGuessed(value: \"1.0.3-rc..1\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000019"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.MalformedVersionsAreNotGuessed(value: \"1.0.3-rc.01\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000027"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.MalformedVersionsAreNotGuessed(value: \"1.0.3.4\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000012"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.MalformedVersionsAreNotGuessed(value: \"1.0.3\\n\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000028"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.MalformedVersionsAreNotGuessed(value: \"1.0\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000006"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.MalformedVersionsAreNotGuessed(value: \"2147483648.0.0\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000113"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.MalformedVersionsAreNotGuessed(value: \"v1.0.3\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000013"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.MalformedVersionsAreNotGuessed(value: null)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000437"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.NetworkFailureTimeoutCallerCancellationAndBodyLimitAreDistinct",
+      "outcome": "Passed",
+      "duration": "00:00:00.0593341"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.NewerStableReleaseSelectsOnlyTheExactFullInstaller(runtime: \"win-arm64\", unsigned: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003638"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.NewerStableReleaseSelectsOnlyTheExactFullInstaller(runtime: \"win-x64\", unsigned: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0077645"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.NewerStableReleaseSelectsOnlyTheExactFullInstaller(runtime: \"win-x64\", unsigned: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000892"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.ReservedInstallerCannotPretendToPerformAnUpgrade",
+      "outcome": "Passed",
+      "duration": "00:00:00.0012486"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.SourceCodedInstallersRequireTheMatchingSignedCommitAndAnUnambiguousAsset(test: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0349668"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.SourceCodedInstallersRequireTheMatchingSignedCommitAndAnUnambiguousAsset(test: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.4962420"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.StableReleaseCanUpgradeAnInstalledPrerelease",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001452"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.TestDiscoveryUsesSignedBuildSequenceAndPreservesStableOnlyChecks(sequence: 199, status: \"UpdateAvailable\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0159639"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.TestDiscoveryUsesSignedBuildSequenceAndPreservesStableOnlyChecks(sequence: 200, status: \"UpToDate\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0146749"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.TestDiscoveryUsesSignedBuildSequenceAndPreservesStableOnlyChecks(sequence: 201, status: \"UpToDate\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0133930"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.TestListSelectionIsIndependentOfApiOrderAndNeverSelectsDraftsOrOldBuilds",
+      "outcome": "Passed",
+      "duration": "00:00:00.0148589"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.UntrustedOrMismatchedReleasePageIsRejected(url: \"file:///C:/payload.exe\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000082"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.UntrustedOrMismatchedReleasePageIsRejected(url: \"http://github.com/VendettaMask/opticalsystem/relea\"···)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000164"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.UntrustedOrMismatchedReleasePageIsRejected(url: \"https://github.com.attacker.test/VendettaMask/opti\"···)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002471"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.UntrustedOrMismatchedReleasePageIsRejected(url: \"https://github.com/another/repo/releases/tag/v1.0.\"···)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000245"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.UntrustedOrMismatchedReleasePageIsRejected(url: \"https://github.com/VendettaMask/opticalsystem/rele\"···)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0057593"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.VersionsUseNumericSemVerPrecedence(left: \"1.0.4-alpha.1\", right: \"1.0.4-alpha.beta\", sign: -1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000065"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.VersionsUseNumericSemVerPrecedence(left: \"1.0.4-alpha.99999999999999999999999999999\", right: \"1.0.4-alpha.100000000000000000000000000000\", sign: -1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000053"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.VersionsUseNumericSemVerPrecedence(left: \"1.0.4-alpha\", right: \"1.0.4-alpha.1\", sign: -1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002357"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.VersionsUseNumericSemVerPrecedence(left: \"1.0.4-rc.1\", right: \"1.0.4\", sign: -1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000069"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.VersionsUseNumericSemVerPrecedence(left: \"1.0.4-rc.9\", right: \"1.0.4-rc.10\", sign: -1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000028"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.VersionsUseNumericSemVerPrecedence(left: \"1.0.4+abc\", right: \"1.0.4+def\", sign: 0)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000188"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.VersionsUseNumericSemVerPrecedence(left: \"1.0.9\", right: \"1.0.10\", sign: -1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0018813"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.VersionsUseNumericSemVerPrecedence(left: \"1.9.0\", right: \"1.10.0\", sign: -1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001881"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.VersionsUseNumericSemVerPrecedence(left: \"2.0.0\", right: \"1.99.99\", sign: 1)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000053"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.ReleaseUpdateTests.WrongArchitectureAndTestPackagesAreNeverOffered",
+      "outcome": "Passed",
+      "duration": "00:00:00.0004666"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UiLocalizationTests.LanguageChangeUpdatesLoadedDynamicAndLaterControlsWithoutChangingUserInput",
+      "outcome": "Passed",
+      "duration": "00:00:00.9430089"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.UiLocalizationTests.SettingsDefaultToChineseAndNormalizeUnsupportedLanguages",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001613"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.WindowsInstallationGateTests.IndependentProcessWithoutLocalMutexBlocksMaintenanceAndHardExitReleasesLock(name: \".application.lock\")",
+      "outcome": "Passed",
+      "duration": "00:00:01.0596833"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.WindowsInstallationGateTests.IndependentProcessWithoutLocalMutexBlocksMaintenanceAndHardExitReleasesLock(name: \".setup.lock\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.9319784"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.WindowsInstallationGateTests.MaintenanceRejectsApplicationAndAnotherMaintenanceThenReleases",
+      "outcome": "Passed",
+      "duration": "00:00:00.0029272"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.WindowsInstallationGateTests.MultipleApplicationsCoexistAndMaintenanceWaitsForAllOfThem",
+      "outcome": "Passed",
+      "duration": "00:00:00.0037148"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.WindowsInstallationGateTests.OtherInstallRootIsIndependent",
+      "outcome": "Passed",
+      "duration": "00:00:00.0028746"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.WindowsInstallationLifetimeTests.InvalidProductIdentityIsRejected(identity: \"../other\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000033"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.WindowsInstallationLifetimeTests.InvalidProductIdentityIsRejected(identity: \"\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001005"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.WindowsInstallationLifetimeTests.InvalidProductIdentityIsRejected(identity: \"a,b\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000063"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.WindowsInstallationLifetimeTests.InvalidProductIdentityIsRejected(identity: \"a\\\\b\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0003788"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.WindowsInstallationLifetimeTests.ProductIdentityHasStableMutexAcrossVersions",
+      "outcome": "Passed",
+      "duration": "00:00:00.0021713"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.WindowsInstallationLifetimeTests.RunningPresenceSurvivesOtherInstanceExit",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002684"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.WindowsInstallationLifetimeTests.SetupPresenceRejectsStartupWithoutKeepingApplicationMarker",
+      "outcome": "Passed",
+      "duration": "00:00:00.0007612"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.WindowsInstallationLifetimeTests.VerificationLoadsLegacySettingsWithoutModifyingThem",
+      "outcome": "Passed",
+      "duration": "00:00:00.1368430"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.WindowsInstallationLifetimeTests.VerificationRequiresExplicitOutputAndBoundsHoldTime",
+      "outcome": "Passed",
+      "duration": "00:00:00.0006151"
+    }
+  ]
+}

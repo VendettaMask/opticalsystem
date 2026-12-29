@@ -4,8 +4,10 @@ using Avalonia.Controls.Templates;
 using Avalonia.Layout;
 using Avalonia.Media;
 using OpticalSystemDesign.App.Controls;
+using OpticalSystemDesign.App.Panels;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
+using OpticalSystemDesign.Application.Contracts;
 using OpticalSystemDesign.Application.Formatting;
 
 namespace OpticalSystemDesign.App;
@@ -13,6 +15,9 @@ namespace OpticalSystemDesign.App;
 public sealed partial class DisplaySettingsWindow : Window
 {
     private const string ProductDefaultFont = "产品默认（推荐）";
+    private readonly AutoSaveDirectoryRow _autoSaveDirectory;
+    private readonly NumericUpDown _autoSaveHours = Number(0, AppSettings.MaxAutoSaveHours, 1);
+    private readonly NumericUpDown _autoSaveMinutes = Number(0, 59, 1);
 
     private readonly NumericUpDown _decimalPlaces = Number(0, 15, 1);
     private readonly NumericUpDown _upperExponent = Number(1, 15, 1);
@@ -65,7 +70,8 @@ public sealed partial class DisplaySettingsWindow : Window
 
     public DisplaySettingsWindow(AppSettings settings) : this(settings, () => [], OptionsPage.Language) { }
 
-    internal DisplaySettingsWindow(AppSettings settings, Func<IReadOnlyList<FolderLocation>> folders, OptionsPage page)
+    internal DisplaySettingsWindow(AppSettings settings, Func<IReadOnlyList<FolderLocation>> folders, OptionsPage page,
+        IPrescriptionService? prescription = null)
     {
         SettingsPanelChrome.ApplyInputStyles(this);
         Title = "软件选项";
@@ -209,7 +215,12 @@ public sealed partial class DisplaySettingsWindow : Window
         _fontFamily.SelectionChanged += (_, _) => UpdatePreview();
         _fontShape.SelectionChanged += (_, _) => UpdatePreview();
 
-        _folders = new(this, folders);
+        _prescription = prescription;
+        _useGpu.IsChecked = settings.UseGpuAcceleration;
+        _autoSaveHours.Value = settings.AutoSaveIntervalMinutes / 60;
+        _autoSaveMinutes.Value = settings.AutoSaveIntervalMinutes % 60;
+        _autoSaveDirectory = new(this, settings.AutoSaveDirectory);
+        _folders = new(this, folders, autoSave: _autoSaveDirectory);
         Content = BuildOptions();
         SelectPage(page);
         KeyDown += (_, e) =>
@@ -240,7 +251,31 @@ public sealed partial class DisplaySettingsWindow : Window
             return;
         }
 
+        if (_autoSaveHours.Value is not { } hours || _autoSaveMinutes.Value is not { } minutes ||
+            hours % 1 != 0 || minutes % 1 != 0 || hours + minutes <= 0)
+        {
+            SelectPage(OptionsPage.AutoSaveInterval);
+            _validation.Text = UiLocalization.Text("自动保存间隔至少为 1 分钟，请输入整数。");
+            return;
+        }
+        string directory;
+        try
+        {
+            directory = _autoSaveDirectory.ReadDirectory();
+            if (directory != settings.AutoSaveDirectory)
+                ProjectAutoSave.CheckWritable(directory);
+        }
+        catch (Exception error) when (error is ArgumentException or IOException or NotSupportedException or UnauthorizedAccessException)
+        {
+            SelectPage(OptionsPage.Folders);
+            _folders.ShowAutoSave();
+            _validation.Text = UiLocalization.Text("保存设置失败：") + error.Message;
+            return;
+        }
         var previous = new DisplaySettingsSnapshot(
+            settings.AutoSaveDirectory,
+            settings.AutoSaveIntervalMinutes,
+            settings.UseGpuAcceleration,
             settings.Language,
             settings.DecimalPlaces,
             settings.Theme,
@@ -257,6 +292,9 @@ public sealed partial class DisplaySettingsWindow : Window
             settings.ImageExportPixelHeight,
             settings.ImageExportPixelWidth,
             settings.ImageExportPreserveAspectRatio);
+        settings.AutoSaveDirectory = directory;
+        settings.AutoSaveIntervalMinutes = (int)(hours * 60 + minutes);
+        settings.UseGpuAcceleration = _useGpu.IsChecked == true;
         settings.Language = _preferredLanguage;
         settings.DecimalPlaces = options.DecimalPlaces;
         settings.Theme = SelectedTheme();
@@ -281,10 +319,25 @@ public sealed partial class DisplaySettingsWindow : Window
             return;
         }
 
+        try
+        {
+            ApplyBackend();
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or ArgumentException)
+        {
+            previous.Restore(settings);
+            _validation.Text = UiLocalization.Text("保存设置失败：") + ex.Message;
+            if (!settings.TrySave(out var rollbackError))
+                _validation.Text += Environment.NewLine + rollbackError;
+            return;
+        }
         Close(true);
     }
 
     private sealed record DisplaySettingsSnapshot(
+        string AutoSaveDirectory,
+        int AutoSaveIntervalMinutes,
+        bool UseGpuAcceleration,
         string Language,
         int DecimalPlaces,
         string Theme,
@@ -304,6 +357,9 @@ public sealed partial class DisplaySettingsWindow : Window
     {
         public void Restore(AppSettings settings)
         {
+            settings.AutoSaveDirectory = AutoSaveDirectory;
+            settings.AutoSaveIntervalMinutes = AutoSaveIntervalMinutes;
+            settings.UseGpuAcceleration = UseGpuAcceleration;
             settings.Language = Language;
             settings.DecimalPlaces = DecimalPlaces;
             settings.Theme = Theme;
@@ -345,6 +401,20 @@ public sealed partial class DisplaySettingsWindow : Window
                 _fontShape.SelectedIndex = 0;
                 _fontSize.Value = (decimal)AppSettings.DefaultFontSize;
                 _axisFontSize.Value = (decimal)AppSettings.DefaultAnalysisAxisFontSize;
+                break;
+            case OptionsPage.Compute:
+                _useGpu.IsChecked = AppSettings.DefaultGpuAcceleration;
+                if (_backend is not null) _backend.SelectedItem = _initialBackend;
+                break;
+            case OptionsPage.Folders:
+                _autoSaveDirectory.Reset();
+                _folders.ShowAutoSave();
+                _validation.Text = string.Empty;
+                break;
+            case OptionsPage.AutoSaveInterval:
+                _autoSaveHours.Value = AppSettings.DefaultAutoSaveIntervalMinutes / 60;
+                _autoSaveMinutes.Value = AppSettings.DefaultAutoSaveIntervalMinutes % 60;
+                _validation.Text = string.Empty;
                 break;
             case OptionsPage.Number:
                 _decimalPlaces.Value = AppSettings.DefaultDecimalPlaces;

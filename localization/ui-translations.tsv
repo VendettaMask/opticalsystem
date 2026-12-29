@@ -2198,3 +2198,34 @@ STAR 光线数据库	STAR ray database	STAR 光線データベース
 替换并转换	Replace and convert	置き換えて変換
 转换将替换现有非序列场景及其中的光源和探测器。顺序镜头保持不变，替换后可撤销。	Conversion replaces the existing non-sequential scene, including its sources and detectors. The sequential lens stays unchanged and the replacement can be undone.	変換すると既存のノンシーケンシャルシーンと光源・検出器が置き換わります。順次レンズは変更されず、置き換えは取り消せます。
 滚轮缩放，Shift 加滚轮横向缩放，Ctrl 加滚轮纵向缩放。左键拖动平移，双击复位。	Use the wheel to zoom, Shift+wheel for horizontal zoom and Ctrl+wheel for vertical zoom. Drag with the left button to pan and double-click to reset.	ホイールで拡大・縮小、Shift＋ホイールで横方向、Ctrl＋ホイールで縦方向に拡大・縮小します。左ドラッグで移動し、ダブルクリックで元に戻します。
+选中面	Selected face	選択面
+{0}  ·  A3 ↔ B1	{0}  ·  A3 ↔ B1	{0}  ·  A3 ↔ B1
+{0} · {1} (mm)	{0} · {1} (mm)	{0} · {1} (mm)
+{0} 的透射率须大于 0 且小于 100，或留空。	Enter a transmittance above 0 and below 100 for {0}, or leave it blank.	{0} の透過率は 0 より大きく 100 未満の値を入力するか、空欄にしてください。
+三维	3D	3D
+二维	2D	2D
+创建两块独立棱镜，A 底面中心 X = 3 mm，Y = −3.4 mm。	Creates two independent prisms. Base centre of A at X = 3 mm, Y = −3.4 mm.	独立したプリズムを 2 個作成。A の底面中心は X = 3 mm、Y = −3.4 mm。
+当前光学面	Optical face	光学面
+拖动旋转，滚轮缩放，单击选面。	Drag to rotate, scroll to zoom, click to select a face.	ドラッグで回転、ホイールで拡大縮小、クリックで面を選択。
+沿配合面法向放大示意。	Enlarged schematic normal to the mating faces.	接合面の法線方向に拡大した模式図です。
+沿面偏移 (mm)	Slide (mm)	面内移動 (mm)
+法向间隙 (μm)	Normal gap (μm)	法線間隔 (μm)
+法向间隙 {0} μm	Normal gap {0} μm	法線間隔 {0} μm
+理想反射	Ideal mirror	理想反射
+理想透射率 (%)	Ideal transmission (%)	理想透過率 (%)
+留空使用材料界面，指定值须大于 0 且小于 100。	Leave blank for the material interface, or enter a value above 0 and below 100.	空欄の場合は材料界面を使用します。入力値は 0 より大きく 100 未満にしてください。
+继承对象	Inherit object	物体設定を継承
+间隙详图	Gap detail	間隔の詳細
+面属性	Face interaction	面の特性
+顶点使用局部 XZ 坐标，沿 Y 轴对称拉伸。	Vertices use local XZ coordinates. Extrusion is symmetric along Y.	頂点はローカル XZ 座標。Y 軸に沿って対称に押し出します。
+未指定	Unspecified	未指定
+底面	Base	底面
+顶面	Top	上面
+左侧面	Left side	左側面
+右侧面	Right side	右側面
+顶点截面 · 四边形	Vertices · Quadrilateral	頂点断面 · 四角形
+双棱镜装配 · RTIR	Prism pair · RTIR	プリズムペア · RTIR
+请检查顶点坐标和棱长。	Check the vertex coordinates and extrusion length.	頂点座標と押し出し長さを確認してください。
+请按逆时针顺序输入凸四边形的四个顶点。	Enter four vertices of a convex quadrilateral counterclockwise.	凸四角形の頂点を反時計回りに入力してください。
+法向间隙必须大于零。	The normal gap must be positive.	法線間隔は正の値にしてください。
+两个配合面须有重叠，请检查沿面偏移。	The mating faces must overlap. Check the slide.	接合面が重なるように面内移動を調整してください。

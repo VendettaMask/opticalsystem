@@ -1,10 +1,13 @@
 using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Styling;
 using Avalonia.VisualTree;
+using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.ViewModels;
 using OpticalSystemDesign.Application.Formatting;
@@ -27,6 +30,24 @@ internal sealed partial class FieldEditorPanel
     private void ConfigureTable()
     {
         _grid.BindThemeResource(DataGrid.BackgroundProperty, ThemeResourceBindings.Surface);
+        _grid.Styles.Add(new Style(s => s.OfType<DataGridColumnHeader>())
+        {
+            Setters =
+            {
+                new Setter(MinHeightProperty, (double)UiDensity.TableHeaderHeight),
+                new Setter(PaddingProperty, new Thickness(4, 3)),
+                new Setter(DataGridColumnHeader.HorizontalContentAlignmentProperty, HorizontalAlignment.Center)
+            }
+        });
+        _grid.Styles.Add(new Style(s => s.OfType<DataGridColumnHeader>().Descendant().OfType<TextBlock>())
+        {
+            Setters =
+            {
+                new Setter(TextBlock.TextWrappingProperty, TextWrapping.Wrap),
+                new Setter(TextBlock.TextAlignmentProperty, TextAlignment.Center),
+                new Setter(TextBlock.TextTrimmingProperty, TextTrimming.None)
+            }
+        });
         _grid.Columns.Add(new DataGridTemplateColumn
         {
             Header = "#", Width = new DataGridLength(40), IsReadOnly = true,
@@ -36,15 +57,15 @@ internal sealed partial class FieldEditorPanel
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
             })
         });
-        AddColumn("标注", 100);
-        Number("X", 94, r => r.X, (r, v) => r.X = v);
-        Number("Y", 94, r => r.Y, (r, v) => r.Y = v);
-        Number("权重", 70, r => r.Weight, (r, v) => r.Weight = v, min: 0);
-        Number("VDX", 68, r => r.VignetteDecenterX, (r, v) => r.VignetteDecenterX = v, "X 瞳孔偏移");
-        Number("VDY", 68, r => r.VignetteDecenterY, (r, v) => r.VignetteDecenterY = v, "Y 瞳孔偏移");
-        Number("VCX", 68, r => r.VignetteFactorX, (r, v) => r.VignetteFactorX = v, "X 渐晕", -1, 1);
-        Number("VCY", 68, r => r.VignetteFactorY, (r, v) => r.VignetteFactorY = v, "Y 渐晕", -1, 1);
-        Number("VAN (°)", 76, r => r.VignetteAngleDegrees, (r, v) => r.VignetteAngleDegrees = v, "瞳孔旋转 (°)");
+        AddColumn("标注");
+        Number("X", r => r.X, (r, v) => r.X = v);
+        Number("Y", r => r.Y, (r, v) => r.Y = v);
+        Number("权重", r => r.Weight, (r, v) => r.Weight = v, min: 0);
+        Number("VDX", r => r.VignetteDecenterX, (r, v) => r.VignetteDecenterX = v, "X 瞳孔偏移");
+        Number("VDY", r => r.VignetteDecenterY, (r, v) => r.VignetteDecenterY = v, "Y 瞳孔偏移");
+        Number("VCX", r => r.VignetteFactorX, (r, v) => r.VignetteFactorX = v, "X 渐晕", -1, 1);
+        Number("VCY", r => r.VignetteFactorY, (r, v) => r.VignetteFactorY = v, "Y 渐晕", -1, 1);
+        Number("瞳孔旋转 (°)", r => r.VignetteAngleDegrees, (r, v) => r.VignetteAngleDegrees = v, "VAN (°)");
         _grid.SelectionChanged += (_, _) => { if (!_busy) RefreshSelection(); };
         _grid.PreparingCellForEdit += (_, args) =>
         {
@@ -64,12 +85,12 @@ internal sealed partial class FieldEditorPanel
         };
 
         static TextBox? Editor(Control control) => control as TextBox ?? control.FindDescendantOfType<TextBox>();
-        void Number(string title, int width, Func<FieldEditorRow, double> read, Action<FieldEditorRow, double> set,
+        void Number(string title, Func<FieldEditorRow, double> read, Action<FieldEditorRow, double> set,
             string? hint = null, double min = -1_000_000, double max = 1_000_000) =>
-            AddColumn(title, width, new(read, set, min, max), hint);
+            AddColumn(title, new(read, set, min, max), hint);
     }
 
-    private void AddColumn(string title, int width, NumericCell? number = null, string? hint = null)
+    private void AddColumn(string title, NumericCell? number = null, string? hint = null)
     {
         object header = title;
         if (hint is not null)
@@ -81,8 +102,8 @@ internal sealed partial class FieldEditorPanel
         string Raw(FieldEditorRow row) => number is null ? row.Label : number.Read(row).ToString("R", CultureInfo.CurrentCulture);
         _grid.Columns.Add(new DataGridTemplateColumn
         {
-            Header = header, Tag = number, Width = new DataGridLength(1, DataGridLengthUnitType.SizeToHeader),
-            MinWidth = width,
+            Header = header, Tag = number,
+            Width = new DataGridLength(1, DataGridLengthUnitType.Star),
             CellTemplate = new FuncDataTemplate<FieldEditorRow>((row, _) =>
             {
                 var text = UiLocalization.Preserve(new TextBlock

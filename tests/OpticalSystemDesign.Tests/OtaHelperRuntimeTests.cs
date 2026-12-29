@@ -55,6 +55,35 @@ public sealed class OtaHelperRuntimeTests : IDisposable
         Assert.Throws<InvalidDataException>(() => OtaHelperRuntime.Stage(source, Folder("operation")));
     }
 
+    [Fact]
+    public void PreflightRecognizesInstalledAndLocalBuildsButExcludesTheUpdateHelperAndOtherProducts()
+    {
+        var installed = Path.Combine(Folder("installed"), OtaHelperRuntime.ExecutableName);
+        var local = Path.Combine(Folder("development"), OtaHelperRuntime.ExecutableName);
+        var helper = Path.Combine(OtaDownloader.CacheRoot, Guid.NewGuid().ToString("N"), "helper", OtaHelperRuntime.ExecutableName);
+        Assert.True(WindowsOtaHandoff.IsBlockingApplication(installed, installed, false));
+        Assert.True(WindowsOtaHandoff.IsBlockingApplication(local, installed, true));
+        Assert.False(WindowsOtaHandoff.IsBlockingApplication(local, installed, false));
+        Assert.False(WindowsOtaHandoff.IsBlockingApplication(helper, installed, true));
+        File.WriteAllText(Path.Combine(Folder("development"), "release.identity.json"), """{"ProductAppId":"SeparateTestProduct"}""");
+        Assert.False(WindowsOtaHandoff.IsBlockingApplication(local, installed, true));
+    }
+
+    [WindowsInstallationFact]
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    public void LateApplicationPresenceBlocksInstallationAndReleasesOnExit()
+    {
+        var root = Folder("installed");
+        var id = "OtaBusyTest-" + Guid.NewGuid().ToString("N");
+        using (WindowsInstallationLifetime.Enter(id))
+            Assert.Throws<OtaApplicationBusyException>(() => WindowsOtaHandoff.CheckInstallationIdle(root, id));
+        using (WindowsInstallationGate.Application(root))
+            Assert.ThrowsAny<IOException>(() => WindowsOtaHandoff.CheckInstallationIdle(root, id));
+        WindowsOtaHandoff.CheckInstallationIdle(root, id);
+        Assert.Equal(UiLocalization.Text("在线更新未完成，请重新打开软件或手动安装；工程和设置不会被删除。"),
+            WindowsOtaHandoff.FailureMessage(new IOException(), null));
+    }
+
     [WindowsInstallationFact]
     public async Task WaitsForActualFileHandleReleaseAndNeverForcesItClosed()
     {
@@ -113,6 +142,8 @@ public sealed class OtaHelperRuntimeTests : IDisposable
             Assert.True(File.Exists(report), process.HasExited ? await process.StandardError.ReadToEndAsync() : "No verification report.");
             Assert.False(process.HasExited);
             Assert.Equal(executable, process.MainModule!.FileName);
+            // The verification child enters the product lifetime, like a second editor.
+            Assert.True(WindowsOtaHandoff.HasOtherApplication(executable));
             // The installer uses this exact access/share combination for the old EXE.
             using var oldProbe = new FileStream(original, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
             Assert.ThrowsAny<IOException>(() => new FileStream(executable, FileMode.Open, FileAccess.ReadWrite, FileShare.None));

@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-29",
+  "scope": "Equal field editor columns, field map toggle and splitter, narrow layout, theme and language checks",
+  "revision": "437be620409a3c9b92375078760b5990a0416970",
+  "workingTree": true,
+  "configuration": "Release, Windows, net10.0, Avalonia headless Skia, default output",
+  "applicationSha256": "6322AD53CD0E3C400E4AC925F9BB47C5598E7B1C060BC56FE0611A33CB79B661",
+  "filter": "(AcceptanceScope!=RetiredReference)&(FullyQualifiedName~FieldEditorPanelTests|FullyQualifiedName~SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands|FullyQualifiedName~AppUiFontSizesUseTypographyTokens)",
+  "total": 11,
+  "passed": 11,
+  "failed": 0,
+  "skipped": 0,
+  "finished": "2026-12-29T11:07:18.5936938+08:00",
+  "screenshots": [
+    "field-editor-Light.png",
+    "collapsed.png",
+    "narrow.png",
+    "dark.png"
+  ],
+  "tests": [
+    {
+      "test": "OpticalSystemDesign.Tests.FieldEditorPanelTests.LocalizedHeadingsAndCoincidentPointsSurviveScaling",
+      "outcome": "Passed",
+      "duration": "00:00:01.3613549"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FieldEditorPanelTests.MapTracksRealFieldsAndSelectionAtBothPaneSizes",
+      "outcome": "Passed",
+      "duration": "00:00:02.3519473"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FieldEditorPanelTests.SidebarAndCommandReuseTheSameDockedEditorAcrossConfigurationSwitches",
+      "outcome": "Passed",
+      "duration": "00:00:04.2248215"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FieldEditorPanelTests.StaleEditorsCannotWriteToAnotherPrescription",
+      "outcome": "Passed",
+      "duration": "00:00:00.0492657"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.FieldEditorPanelTests.TableCommitsIndividualValuesAndPersistsWithoutRoundingNeighbours",
+      "outcome": "Passed",
+      "duration": "00:00:02.4705857"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.LayeringArchitectureTests.AppUiFontSizesUseTypographyTokens",
+      "outcome": "Passed",
+      "duration": "00:00:00.2387844"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands(theme: \"Dark\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:07.0190071"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands(theme: \"Isekai\", language: \"en-US\")",
+      "outcome": "Passed",
+      "duration": "00:00:18.9468173"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands(theme: \"Light\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:09.7286271"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands(theme: \"Lumen\", language: \"ja-JP\")",
+      "outcome": "Passed",
+      "duration": "00:00:12.6913084"
+    },
+    {
+      "test": "OpticalSystemDesign.Tests.SettingsRibbonTests.SwitchingModeKeepsSettingsInPlaceAndDisablesOnlyInapplicableCommands(theme: \"Pixel\", language: \"zh-CN\")",
+      "outcome": "Passed",
+      "duration": "00:00:04.5620870"
+    }
+  ]
+}

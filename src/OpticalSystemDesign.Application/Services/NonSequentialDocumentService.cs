@@ -117,17 +117,30 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
         });
 
     public Guid AddPrism(CorePrism design, string material, double z = 0, int? insertionIndex = null) =>
+        InsertPrisms([new(design, Z: z)], insertionIndex, material);
+
+    public Guid AddPrisms(IReadOnlyList<PrismPlacement> parts, int? insertionIndex = null) =>
+        InsertPrisms(parts, insertionIndex, null);
+
+    private Guid InsertPrisms(IReadOnlyList<PrismPlacement> parts, int? insertionIndex, string? explicitMaterial) =>
         MutateTransactional(WorkspaceChangeCategory.NonSequential, () =>
         {
+            if (parts.Count is < 1 or > 2) throw new ArgumentOutOfRangeException(nameof(parts));
             var document = Runtime.CurrentNonSequentialDocument.Clone();
-            var assetId = document.AddMeshAsset(design.BuildAsset());
-            var item = new CoreObjectDefinition(Guid.NewGuid(), "棱镜", CoreObjectKind.Mesh, true, true,
-                new CoordinateSystem(new(0, 0, z), 0, 0, 0), null, null,
-                new CoreMeshObjectParameters(assetId, CoreSurfaceBehavior.Refractive, material));
-            document.Insert(insertionIndex ?? document.Objects.Count, item);
+            var first = Guid.NewGuid();
+            var index = Math.Clamp(insertionIndex ?? document.Objects.Count, 0, document.Objects.Count);
+            for (int i = 0; i < parts.Count; i++)
+            {
+                var p = parts[i];
+                var assetId = document.AddMeshAsset(p.Design.BuildAsset());
+                var name = parts.Count == 1 ? "棱镜" : i == 0 ? "RTIR A" : "RTIR B";
+                document.Insert(index + i, new CoreObjectDefinition(i == 0 ? first : Guid.NewGuid(), name,
+                    CoreObjectKind.Mesh, true, true, new CoordinateSystem(new(p.X, p.Y, p.Z), 0, 0, 0), null, null,
+                    new CoreMeshObjectParameters(assetId, CoreSurfaceBehavior.Refractive, explicitMaterial ?? document.AmbientMaterial)));
+            }
             ValidateMaterials(document);
             Runtime.ReplaceNonSequentialDocument(document, "已添加棱镜。");
-            return item.Id;
+            return first;
         });
 
     public Guid DuplicateObject(Guid id) => MutateTransactional(
@@ -494,6 +507,7 @@ internal sealed partial class NonSequentialDocumentService : WorkbenchServiceBas
         CoreStandardLensParameters lens => $"CT {lens.CenterThicknessMillimeters:0.###}，SD {lens.SemiDiameterMillimeters:0.###} mm",
         CoreMeshObjectParameters { StepDisplay: { } step } => $"STEP × {step.Scale:G8}",
         CoreMeshObjectParameters mesh when CorePrism.FromAsset(document.FindMeshAsset(mesh.MeshAssetId)) is { } prism =>
+            prism.Corners is not null ? $"XZ × 4 · Y {prism.Depth:G6} mm" :
             $"{prism.BaseWidth:G6} × {prism.Depth:G6} mm · {prism.LeftAngle:G6}° / {prism.RightAngle:G6}°" +
             (prism.TopWidth > 0 ? $" · {prism.TopWidth:G6} mm" : ""),
         CoreMeshObjectParameters mesh => $"STL 资产 {mesh.MeshAssetId:N}，{mesh.Behavior}",

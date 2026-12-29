@@ -53,6 +53,8 @@ public sealed partial class OperandInsertionMenuTests
                     frame.Save(path, PngBitmapEncoderOptions.Default);
                 }
                 var type = grid.GetVisualDescendants().OfType<ComboBox>().Single(p => Equals(p.SelectedItem, "FNUM"));
+                Assert.DoesNotContain(type.Items.OfType<string>(), code => code is "UDOC" or "ZPLM" or "CMFV");
+                Assert.Contains("TOLR", type.Items.OfType<string>());
                 Click(window, type.TranslatePoint(new Point(type.Bounds.Width - 15, type.Bounds.Height / 2), window)!.Value,
                     MouseButton.Left);
                 Assert.True(type.IsDropDownOpen);
@@ -62,6 +64,39 @@ public sealed partial class OperandInsertionMenuTests
                 grid.Columns[1].Width = new DataGridLength(grid.Columns[1].ActualWidth + 40);
                 Layout(window);
                 Assert.Equal(width + 40, PickerWidth(), 1);
+            }
+            finally { window.Close(); }
+        }, CancellationToken.None);
+    }
+
+    [Fact]
+    public async Task ExistingExtensionRowsKeepTheirCodesAndCanBeReplaced()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(OperandInsertionMenuTests));
+        await session.Dispatch(() =>
+        {
+            using var app = WorkbenchApplication.Create("cooke");
+            string[] codes = ["ZPLM", "UDOC", "CMFV"];
+            app.Optimization.SetMeritFunction(codes.Select((code, index) => new MeritOperandRowDto(
+                index + 1, false, code, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, "")).ToArray());
+            using var panel = new OptimizationPanel(app.Prescription, app.Optimization, app.Events);
+            var window = new Window { Content = panel, Width = 1040, Height = 390 };
+            try
+            {
+                window.Show(); Layout(window);
+                var pickers = panel.GetVisualDescendants().OfType<ComboBox>()
+                    .Where(c => c.DataContext is MeritOperandEditorRow).ToArray();
+                foreach (var code in codes)
+                {
+                    var picker = Assert.Single(pickers, c => c.DataContext is MeritOperandEditorRow row && row.Type == code);
+                    Assert.DoesNotContain(code, picker.Items.OfType<string>());
+                    Assert.Contains(picker.GetVisualDescendants().OfType<TextBlock>(),
+                        t => t.IsEffectivelyVisible && t.Text == code);
+                }
+                Assert.Equal(codes, app.Optimization.GetMeritFunction().Select(o => o.Type));
+                pickers.Single(c => c.DataContext is MeritOperandEditorRow row && row.Type == "UDOC").SelectedItem = "EFFL";
+                Layout(window);
+                Assert.Equal(new[] { "ZPLM", "EFFL", "CMFV" }, app.Optimization.GetMeritFunction().Select(o => o.Type));
             }
             finally { window.Close(); }
         }, CancellationToken.None);

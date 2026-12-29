@@ -34,6 +34,7 @@ public interface INonSequentialDocumentService
     Guid AddObject(NonSequentialObjectKind kind, int? insertionIndex = null);
 
     Guid AddPrism(Core.NonSequential.NonSequentialPrism design, string material, double z = 0, int? insertionIndex = null);
+    Guid AddPrisms(IReadOnlyList<PrismPlacement> parts, int? insertionIndex = null);
 
     Guid DuplicateObject(Guid id);
 
@@ -365,6 +366,11 @@ public interface IOptimizationService
 
     Task<QuickFocusResultDto> QuickFocusAsync(
         CancellationToken cancellationToken = default);
+
+    Task<QuickAdjustResultDto> PreviewQuickAdjustAsync(QuickAdjustRequestDto request,
+        CancellationToken cancellationToken = default);
+
+    void ApplyQuickAdjust(QuickAdjustResultDto preview);
 
     Task<OptimizationResultDto> OptimizeSurfaceRadiusAsync(
         int surfaceNumber,

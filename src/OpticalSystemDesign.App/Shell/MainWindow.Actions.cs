@@ -86,10 +86,9 @@ public sealed partial class MainWindow
         _actions.Register("options-language", "界面语言", "设置", () => ShowOptionsAsync(OptionsPage.Language));
         _actions.Register("options-theme", "界面主题", "设置", () => ShowOptionsAsync(OptionsPage.Theme));
         _actions.Register("options-font", "界面字体", "设置", () => ShowOptionsAsync(OptionsPage.Font));
-        _actions.Register("compute-settings", "计算设置", "设置", () =>
-            new ComputeSettingsWindow(_settings, _application.Modes.CurrentMode == OpticalWorkbenchMode.Sequential
-                ? _application.Prescription : null).ShowDialog(this));
+        _actions.Register("compute-settings", "计算设置", "设置", () => ShowOptionsAsync(OptionsPage.Compute));
         _actions.Register("folder-locations", "文件位置", "设置", () => ShowOptionsAsync(OptionsPage.Folders));
+        _actions.Register("options-autosave-interval", "自动保存间隔", "设置", () => ShowOptionsAsync(OptionsPage.AutoSaveInterval));
         _actions.Register("scale-lens", "镜头缩放", "设置", ShowLensScaleAsync, RequiresSequential);
         _actions.Register("performance-test", "性能检验", "诊断", ShowPerformanceTestAsync, RequiresSequential);
         _actions.Register("show-viewer", "显示系统视图", "面板", () => _panels.Show(WorkspacePanelId.Viewer));
@@ -144,11 +143,7 @@ public sealed partial class MainWindow
         _actions.Register("show-analysis", "显示分析面板", "面板", () => _panels.Show(WorkspacePanelId.Analysis));
         _actions.Register("show-optimization", "显示优化面板", "面板", () => _panels.Show(WorkspacePanelId.Optimization));
         _actions.Register("quick-focus", "快速聚焦", "优化", QuickFocusAsync);
-        _actions.Register(
-            "quick-adjust",
-            "快速调整",
-            "优化",
-            () => _panels.Show(WorkspacePanelId.LensEditor));
+        _actions.Register("quick-adjust", "快速调整", "优化", ShowQuickAdjust, RequiresSequential);
         _actions.Register("optimization-slider", "滑块", "优化", ShowOptimizationSliderAsync);
         _actions.Register(
             "show-visual-optimizer",
@@ -170,17 +165,6 @@ public sealed partial class MainWindow
             "执行优化",
             "优化",
             ShowLocalOptimizationAsync);
-        _actions.Register("merit-macros", "ZPL 评价宏", "优化",
-            () => new MeritMacroWindow(_application.Optimization, _application.Events).ShowDialog(this));
-        _actions.Register("user-operand-programs", "UDOC 程序", "优化",
-            () => new UserOperandProgramsWindow(_application.Optimization, _settings).ShowDialog(this));
-        _actions.Register("construction-hologram", "全息构建光路", "优化",
-            () => new ConstructionHologramWindow(_application.Optimization, _application.Events).ShowDialog(this));
-        _actions.Register("recalculate-merit", "重新计算", "优化", () =>
-        {
-            _panels.Show(WorkspacePanelId.Optimization);
-            _panels.Factory.OptimizationEditor.RefreshDisplaySettings();
-        });
         _actions.Register(
             "clear-optimization-variables",
             "移除所有变量",

@@ -1,5 +1,47 @@
 # 当前实现与验证状态
 
+## 2026-12-29 功能区左侧对齐
+
+功能区在最左端不再为隐藏的左箭头预留 28 DIP。向右滚动时左箭头覆盖在渐隐区域，鼠标拖动途中命令不跳位。设置页统一隐藏会遮挡按钮的底部横向滚动条。已对照顺序模式 11 页、非序列模式 10 页和微纳光学设计 10 页，五套主题的宽窗与窄窗均保持首个命令左对齐。55 项 Release 离屏定向测试全部通过。见[原始问题复现](../validation/rechecks/2026-12-29/ribbon-left-edge/README.md)和[全部页签对照](../validation/rechecks/2026-12-29/ribbon-all-tabs/README.md)。
+
+## 2026-12-29 非序列棱镜设计与材料设置
+
+“零件设计 → 棱镜设计”只编辑几何和位置，支持二维截面、三维旋转预览和选面。新对象沿用场景环境介质，默认 Air。需要折射时，在“右键棱镜 → 对象属性 → 材料”选用实际玻璃并应用。该页也管理逐面反射、吸收和理想透射率。修改几何保留已设的材料。RTIR 模板一次添加两个独立对象，初始法向间隙默认 5 μm，之后不维持装配约束。
+
+Release 定向测试 29 项全部通过，见[离屏验证](../validation/rechecks/2026-12-29/prism-views/README.md)。本次新增 31 条三语词条已核对。全项目本地化检查仍有其他模块的 48 条缺译和目录未同步。
+
+## 2026-12-29 Windows 在线更新占用提示
+
+安装版在准备关闭前检查其他实例，包括同一会话内的本地开发版。若检测到占用，保留“关于”窗口和已验证的更新包，关闭其他实例后可直接重试。辅助程序仍按原有安装身份、互斥标记、文件锁和校验规则决定能否安装。若退出后才发现其他实例持有产品标记，弹窗会说明安装尚未开始，并保留诊断日志路径。
+
+默认 Release 输出下的 [160 项定向测试](../validation/rechecks/2026-12-29/windows-ota-busy/results.json)全部通过，覆盖后台进程识别、确认过程中新增窗口、复用已下载文件、保存或放弃修改、取消、安装保护和三语提示。下载为测试数据，未执行实际安装或重启。另行检查全库翻译时，更新以外的界面仍有 48 项缺失，翻译目录尚未同步。
+
+## 2026-12-29 工程自动保存与恢复提醒
+
+顺序和非序列模式的“软件选项”末页为[自动保存间隔](../validation/rechecks/2026-12-29/autosave-interval/Light-interval.png)，[文件位置](../validation/rechecks/2026-12-29/autosave-interval/Light-folders.png)只提供目录设置与查看。默认每 2 小时将尚未备份的已修改工程保存成独立的 STAROPT 副本，不更新原路径和已保存状态，正常退出后副本保留。每 30 秒检查的临时崩溃恢复机制独立运行。关闭[恢复窗口](../validation/rechecks/2026-12-29/autosave-recovery/recovery.png)后只记住列表中的具体副本。两个模式的帮助菜单均可手动找回。恢复时先写入新检查点，避免文件切换触发的并发保存抢先处理同一版本。
+
+用户工程占用默认输出，本次使用独立 Release 目录，未替换运行中的程序。拆分页面后 [30 项定向测试](../validation/rechecks/2026-12-29/autosave-interval/results.json)全部通过，覆盖两种模式、分类顺序、窄窗下拉、分页面重置、错误定位、取消和计时器生效。此前 [63 项离屏及服务测试](../validation/rechecks/2026-12-29/autosave-recovery/results.json)核对默认计时器、设置确认后即时改为 15 分钟、主动触发计时回调、恢复弹窗关闭和重新打开、保留更新版本、非序列副本重开与文件边界。未等待 2 小时实际计时周期。
+
+## 2026-12-29 精简优化工具栏
+
+[优化工具栏](../validation/rechecks/2026-12-29/optimization-cleanup/optimization-Light.png)已删除 ZPL 评价宏、UDOC 程序和全息构建光路的入口、搜索命令及三个窗口。新增操作数列表和帮助同步移除 ZPLM、UDOC、CMFV。桌面端不再恢复本机外部程序绑定。既有工程仍保留原行及其数据，可直接改为其他类型。默认 Release 输出的 [34 项定向测试](../validation/rechecks/2026-12-29/optimization-cleanup/results.json)全部通过。
+
+## 2026-12-29 快速调整
+
+顺序模式的“优化 → 快速调整”可试算指定面的半径、厚度或曲率，在后续面比较光斑或出射角 RMS。结果可应用和撤销。移除“重新计算”按钮和命令，保留评价函数的自动更新。[操作方法](USER_GUIDE.md#快速调整)和[计算方法](OPTIMIZATION_ALGORITHMS.md#快速调整的单参数搜索)已更新。
+
+快速调整 15 项专项测试全部通过，默认 Release 启动器校验通过。扩大检查共 52 项，51 项通过。已有界面直接引用 Core，导致 ShellUiSourcesDoNotReferenceCore 失败。见[测试范围、截图和构建核对](../validation/rechecks/2026-12-29/quick-adjust/README.md)。
+
+## 2026-12-29 视场表默认等宽
+
+[视场表](../validation/rechecks/2026-12-29/field-equal-widths/field-editor-Light.png)保留左侧窄编号列，标注和八个数值列默认等宽，仍可拖动调宽。默认 Release 程序已生成并通过启动器校验，[11 项离屏测试全部通过](../validation/rechecks/2026-12-29/field-equal-widths/results.json)。展开或收起视场图、拖动分隔条、切换窄窗布局及语言后，九列实测宽度之差均不超过 1 DIP。
+
+## 2026-12-29 计算设置与视场编辑器
+
+“设置 → 软件选项 → [计算设置](../validation/rechecks/2026-12-29/compute-field-editor/compute-Light-Sequential.png)”替代独立弹窗，Ctrl+Q 搜索仍可直达。GPU 开关与其他选项一起确认或取消，仅顺序模式显示当前工程的后端。原有视场图复选框改成[侧边开关](../validation/rechecks/2026-12-29/compute-field-editor/field-editor-Light.png)，可[收起](../validation/rechecks/2026-12-29/compute-field-editor/collapsed.png)后再展开，在[窄窗](../validation/rechecks/2026-12-29/compute-field-editor/narrow.png)下横置。视场表止于“瞳孔旋转 (°)”，原角度值与文件格式不变。
+
+[50 项定向测试全部通过](../validation/rechecks/2026-12-29/compute-field-editor/results.json)，覆盖五套主题、三语、顺序与非序列模式、设置保存与回退、分隔条拖动、鼠标与键盘开合、视场数据编辑和工程往返。桌面窗口占用默认输出，使用独立 Release 目录离屏验证。未关闭现有窗口，未验证默认输出。
+
 ## 2026-12-29 序列公差的像面补偿与 STAT 3
 
 平面像面的单轴 RMS 补偿已调整名义起点和迭代方式。制造示例与 OpticStudio 26.1.0 逐件对比，2,000 件第 5 面后间隔平均绝对差从 0.337311 降至 0.000917 µm，最大 0.008129 µm。50 µm 验收线两边均通过 1,942 件。独立的 2,000 件单轴实验最大间隔差为 0.001601 µm。

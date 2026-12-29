@@ -11,8 +11,9 @@ internal sealed record DocumentRecoveryEntry(int FormatVersion, string Id, strin
 
 internal sealed record DocumentRecoveryCandidate(string SessionDirectory, DocumentRecoveryEntry Entry)
 {
-    public override string ToString() => $"{Entry.Name} — {Entry.CapturedAt.LocalDateTime:yyyy-MM-dd HH:mm:ss}\n"
-        + (Entry.OriginalPath ?? "未命名工程");
+    public override string ToString() => $"{Entry.Name} — {Entry.CapturedAt.LocalDateTime:yyyy-MM-dd HH:mm:ss}"
+        + " · " + UiLocalization.Format("版本 {0}", Entry.Revision) + "\n"
+        + (Entry.OriginalPath ?? UiLocalization.Text("未命名工程"));
 }
 
 // Only metadata published after a complete native save is offered for recovery.
@@ -51,51 +52,53 @@ internal sealed class DocumentRecoveryStore : IAsyncDisposable
     internal async Task<bool> CheckpointAsync(CancellationToken cancellationToken = default)
     {
         await _gate.WaitAsync(cancellationToken).ConfigureAwait(false);
-        try
-        {
-            if (_stopped) return false;
-            var before = _documents.GetRecoveryState();
-            RetireOtherGenerations(before);
-            if (!before.IsDirty)
-            {
-                RetireSavedCopies(before);
-                return false;
-            }
-            if (before.Revision == _lastRevision) return false;
-            var id = Guid.NewGuid().ToString("N");
-            var project = Path.Combine(_session, id + ".staropt");
-            var metadataPath = Path.Combine(_session, id + ".json");
-            try
-            {
-                var source = await _documents.WriteRecoveryCopyAsync(project, cancellationToken).ConfigureAwait(false);
-                if (source is null) return false;
-                var current = _documents.GetRecoveryState();
-                if (source.DocumentGeneration != current.DocumentGeneration
-                    || !current.IsDirty && current.Revision >= source.Revision)
-                {
-                    File.Delete(project);
-                    return false;
-                }
-                var entry = new DocumentRecoveryEntry(1, id, source.Name, source.OriginalPath,
-                    source.Revision, source.DocumentGeneration, DateTimeOffset.UtcNow, Hash(project));
-                await BoundedApplicationFile.WriteAllTextAtomicAsync(metadataPath,
-                    JsonSerializer.Serialize(entry), 64 * 1024, "Document recovery metadata", cancellationToken).ConfigureAwait(false);
-                _lastRevision = source.Revision;
-                foreach (var old in OwnEntries().OrderByDescending(e => e.CapturedAt).Skip(2)) DeleteOwn(old);
-                return true;
-            }
-            catch
-            {
-                // An unpublished file is not a recovery checkpoint. Keep the
-                // previous published copies and avoid repeated orphan growth.
-                if (!File.Exists(metadataPath) && File.Exists(project)) File.Delete(project);
-                throw;
-            }
-        }
+        try { return await CheckpointCoreAsync(cancellationToken).ConfigureAwait(false); }
         finally { _gate.Release(); }
     }
 
-    internal IReadOnlyList<DocumentRecoveryCandidate> ListCandidates()
+    private async Task<bool> CheckpointCoreAsync(CancellationToken cancellationToken)
+    {
+        if (_stopped) return false;
+        var before = _documents.GetRecoveryState();
+        RetireOtherGenerations(before);
+        if (!before.IsDirty)
+        {
+            RetireSavedCopies(before);
+            return false;
+        }
+        if (before.Revision == _lastRevision) return false;
+        var id = Guid.NewGuid().ToString("N");
+        var project = Path.Combine(_session, id + ".staropt");
+        var metadataPath = Path.Combine(_session, id + ".json");
+        try
+        {
+            var source = await _documents.WriteRecoveryCopyAsync(project, cancellationToken).ConfigureAwait(false);
+            if (source is null) return false;
+            var current = _documents.GetRecoveryState();
+            if (source.DocumentGeneration != current.DocumentGeneration
+                || !current.IsDirty && current.Revision >= source.Revision)
+            {
+                File.Delete(project);
+                return false;
+            }
+            var entry = new DocumentRecoveryEntry(1, id, source.Name, source.OriginalPath,
+                source.Revision, source.DocumentGeneration, DateTimeOffset.UtcNow, Hash(project));
+            await BoundedApplicationFile.WriteAllTextAtomicAsync(metadataPath,
+                JsonSerializer.Serialize(entry), 64 * 1024, "Document recovery metadata", cancellationToken).ConfigureAwait(false);
+            _lastRevision = source.Revision;
+            foreach (var old in OwnEntries().OrderByDescending(e => e.CapturedAt).Skip(2)) DeleteOwn(old);
+            return true;
+        }
+        catch
+        {
+            // An unpublished file is not a recovery checkpoint. Keep the
+            // previous published copies and avoid repeated orphan growth.
+            if (!File.Exists(metadataPath) && File.Exists(project)) File.Delete(project);
+            throw;
+        }
+    }
+
+    internal IReadOnlyList<DocumentRecoveryCandidate> ListCandidates(bool startupOnly = false)
     {
         var candidates = new List<DocumentRecoveryCandidate>();
         foreach (var session in Directory.EnumerateDirectories(_root))
@@ -103,15 +106,13 @@ internal sealed class DocumentRecoveryStore : IAsyncDisposable
             if (!Guid.TryParseExact(Path.GetFileName(session), "N", out _) || session == _session) continue;
             try
             {
-                CheckPath(session);
-                var lockPath = Path.Combine(session, "owner.lock");
-                using var probe = File.Exists(lockPath)
-                    ? new FileStream(lockPath, FileMode.Open, FileAccess.Read, FileShare.None) : null;
+                using var probe = ProbeSession(session);
                 foreach (var metadata in Directory.EnumerateFiles(session, "*.json"))
                 {
                     try
                     {
                         var entry = ReadEntry(metadata);
+                        if (startupOnly && File.Exists(SeenPath(session, entry))) continue;
                         var project = Path.Combine(session, entry.Id + ".staropt");
                         if (Hash(project) == entry.Sha256)
                         {
@@ -130,39 +131,92 @@ internal sealed class DocumentRecoveryStore : IAsyncDisposable
         return candidates.OrderByDescending(c => c.Entry.CapturedAt).Take(MaximumListedEntries).ToArray();
     }
 
+    // Scope the receipt to the exact checkpoint, never to the project name or path.
+    // Keep it separate so dismissing a prompt cannot rewrite a recovery file.
+    private static string SeenPath(string session, DocumentRecoveryEntry entry) =>
+        Path.Combine(session, $"{entry.Id}.{entry.Sha256}.seen");
+
+    internal bool MarkSeen(IEnumerable<DocumentRecoveryCandidate> entries)
+    {
+        var complete = true;
+        foreach (var candidate in entries)
+        {
+            try
+            {
+                using var probe = ProbeSession(candidate.SessionDirectory);
+                ValidateEntry(candidate);
+                var marker = SeenPath(candidate.SessionDirectory, candidate.Entry);
+                if (File.Exists(marker)) continue;
+                using var receipt = new FileStream(marker, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+            }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException
+                or JsonException or InvalidDataException)
+            {
+                complete = false;
+            }
+        }
+        return complete;
+    }
+
     internal async Task RestoreAsync(DocumentRecoveryCandidate candidate, CancellationToken cancellationToken = default)
     {
-        var project = ValidateCandidate(candidate);
-        await _documents.RestoreRecoveryCopyAsync(project, cancellationToken).ConfigureAwait(false);
-        // Publish a replacement first, so a second crash during recovery loses nothing.
-        if (!await CheckpointAsync(cancellationToken).ConfigureAwait(false))
-            throw new IOException("已恢复工程，但新的恢复副本未写入；原恢复副本保留。");
-        DeleteCandidate(candidate);
+        // Opening the recovered document also queues a checkpoint on the UI thread.
+        // Serialize both steps so that tick cannot consume the new revision first.
+        await _gate.WaitAsync(cancellationToken).ConfigureAwait(false);
+        try
+        {
+            ObjectDisposedException.ThrowIf(_stopped, this);
+            using var probe = ProbeSession(candidate.SessionDirectory);
+            var project = ValidateCandidate(candidate);
+            await _documents.RestoreRecoveryCopyAsync(project, cancellationToken).ConfigureAwait(false);
+            // Publish a replacement first, so a second crash during recovery loses nothing.
+            if (!await CheckpointCoreAsync(cancellationToken).ConfigureAwait(false))
+                throw new IOException("已恢复工程，但新的恢复副本未写入；原恢复副本保留。");
+            DeleteValidatedCopy(candidate);
+        }
+        finally { _gate.Release(); }
     }
 
     internal void DeleteCandidate(DocumentRecoveryCandidate candidate)
     {
+        using var probe = ProbeSession(candidate.SessionDirectory);
+        DeleteValidatedCopy(candidate);
+    }
+
+    private void DeleteValidatedCopy(DocumentRecoveryCandidate candidate)
+    {
         _ = ValidateCandidate(candidate);
         File.Delete(Path.Combine(candidate.SessionDirectory, candidate.Entry.Id + ".json"));
         File.Delete(Path.Combine(candidate.SessionDirectory, candidate.Entry.Id + ".staropt"));
+        File.Delete(SeenPath(candidate.SessionDirectory, candidate.Entry));
     }
 
-    private string ValidateCandidate(DocumentRecoveryCandidate candidate)
+    private FileStream? ProbeSession(string directory)
     {
-        var session = Path.GetFullPath(candidate.SessionDirectory);
-        if (!Guid.TryParseExact(candidate.Entry.Id, "N", out _))
-            throw new InvalidDataException("恢复副本身份无效。");
+        var session = Path.GetFullPath(directory);
         if (!string.Equals(Path.GetDirectoryName(session), _root, PathComparison)
             || !Guid.TryParseExact(Path.GetFileName(session), "N", out _))
             throw new InvalidDataException("恢复副本不属于本恢复目录。");
         CheckPath(session);
         var lockPath = Path.Combine(session, "owner.lock");
-        using var probe = File.Exists(lockPath)
+        CheckPath(lockPath);
+        return File.Exists(lockPath)
             ? new FileStream(lockPath, FileMode.Open, FileAccess.Read, FileShare.None) : null;
-        var entry = ReadEntry(Path.Combine(session, candidate.Entry.Id + ".json"));
+    }
+
+    private void ValidateEntry(DocumentRecoveryCandidate candidate)
+    {
+        if (!Guid.TryParseExact(candidate.Entry.Id, "N", out _))
+            throw new InvalidDataException("恢复副本身份无效。");
+        var entry = ReadEntry(Path.Combine(candidate.SessionDirectory, candidate.Entry.Id + ".json"));
         if (entry != candidate.Entry) throw new InvalidDataException("恢复副本已变化，请重新打开列表。");
-        var project = Path.Combine(session, entry.Id + ".staropt");
-        if (Hash(project) != entry.Sha256) throw new InvalidDataException("恢复副本校验失败；原工程保持不变。");
+    }
+
+    private string ValidateCandidate(DocumentRecoveryCandidate candidate)
+    {
+        ValidateEntry(candidate);
+        var project = Path.Combine(candidate.SessionDirectory, candidate.Entry.Id + ".staropt");
+        if (Hash(project) != candidate.Entry.Sha256) throw new InvalidDataException("恢复副本校验失败；原工程保持不变。");
         return project;
     }
 

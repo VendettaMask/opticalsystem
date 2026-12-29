@@ -265,6 +265,10 @@ internal sealed class SoftwareUpdatePanel : StackPanel, IDisposable
             if (!await _handoff(_prepared) && !_disposed)
                 ShowOtaStatus("更新已取消，未执行安装。");
         }
+        catch (OtaApplicationBusyException)
+        {
+            if (!_disposed) ShowOtaStatus("请先关闭本软件的其他窗口（含开发版），再点“安装更新并重启”。无需重新下载。");
+        }
         catch (Exception exception) when (exception is IOException or InvalidDataException or UnauthorizedAccessException or InvalidOperationException or NotSupportedException or System.Security.SecurityException)
         { if (!_disposed) ShowOtaStatus("无法准备更新，未执行安装。"); }
         finally

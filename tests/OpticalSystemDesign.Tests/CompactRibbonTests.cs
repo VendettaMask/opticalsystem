@@ -15,6 +15,7 @@ using OpticalSystemDesign.App;
 using OpticalSystemDesign.App.Controls;
 using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
+using OpticalSystemDesign.Application.Services;
 using SkiaSharp;
 
 namespace OpticalSystemDesign.Tests;
@@ -258,6 +259,60 @@ public sealed class CompactRibbonTests
     }
 
     [Theory]
+    [InlineData("Light", 1462, 1.75)]
+    [InlineData("Dark", 840, 1.5)]
+    [InlineData("Pixel", 665, 2)]
+    [InlineData("Lumen", 840, 1)]
+    [InlineData("Isekai", 665, 1)]
+    public async Task AnalysisStartsAtTheSameLeftEdgeAsViewEvenWhenItOverflows(string theme, double width, double scale)
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(CompactRibbonTests));
+        await session.Dispatch(() =>
+        {
+            ThemeApplicationService.Apply(Avalonia.Application.Current!, theme);
+            var actions = new ActionManager();
+            foreach (var command in WorkbenchAnalysisCatalog.AllRibbonCommands)
+                actions.Register(command.Id, command.Label, command.Group, () => { });
+            var analysis = Assert.IsType<ScrollViewer>(MainWindow.BuildSequentialAnalysisRibbonPage(actions));
+            var view = MainWindow.BuildRibbonPage(Group("系统布局", true, [
+                Button("layout-2d", "2D视图"), Button("layout-3d", "3D视图"), Button("solid-model", "实体模型")]));
+            var tabs = new TabControl { SelectedIndex = 0, ItemsSource = new[]
+                { MainWindow.RibbonTab("视图", view), MainWindow.RibbonTab("分析", analysis) } };
+            var ribbon = MainWindow.BuildRibbonFrame(tabs);
+            var window = new Window { Width = width, Height = 104,
+                Content = MainWindow.BuildShellLayout(ribbon, new Border(), new Border { Height = 0 }) };
+            DisplayTypography.Apply(window);
+            int LeftPixel(Visual visual) => (int)Math.Round(visual.TranslatePoint(default, window)!.Value.X * scale);
+            static Button FirstCommand(ScrollViewer page) => page.GetVisualDescendants().OfType<Button>()
+                .First(b => b.Classes.Contains("ribbon-command"));
+            try
+            {
+                window.Show(); window.SetRenderScaling(scale); Tick(window);
+                Assert.True(view.Extent.Width <= view.Viewport.Width);
+                var first = FirstCommand(view);
+                var commandLeft = LeftPixel(first);
+                var iconLeft = LeftPixel(first.GetVisualDescendants().OfType<LocalIcon>().Single());
+                CaptureRibbon(window, theme + "-view");
+                tabs.SelectedIndex = 1; Tick(window);
+                Assert.True(analysis.Extent.Width > analysis.Viewport.Width);
+                CaptureRibbon(window, theme + "-analysis");
+                var menu = FirstCommand(analysis);
+                Assert.Equal(commandLeft, LeftPixel(menu));
+                // The 18 and 22 DIP icons can round differently at fractional scales.
+                var icon = menu.GetVisualDescendants().OfType<AnalysisCategoryIcon>().Single();
+                Assert.InRange(Math.Abs(LeftPixel(icon) - iconLeft), 0, 1);
+                analysis.Offset = new Vector(37, 0); Tick(window);
+                Assert.Equal(37, analysis.Offset.X);
+                var scrollPixels = (int)Math.Round(analysis.Offset.X * scale);
+                Assert.InRange(Math.Abs(commandLeft - LeftPixel(menu) - scrollPixels), 0, 1);
+                analysis.Offset = default; Tick(window);
+                Assert.Equal(commandLeft, LeftPixel(menu));
+            }
+            finally { window.Close(); }
+        }, CancellationToken.None);
+    }
+
+    [Theory]
     [InlineData(1)]
     [InlineData(1.5)]
     [InlineData(2)]
@@ -292,6 +347,14 @@ public sealed class CompactRibbonTests
                 await Task.Delay(230);
                 Tick(window);
                 Assert.InRange(page.Offset.X, 0, 1);
+
+                // A command can be obscured by the back arrow while still inside the viewport.
+                var second = buttons[1].TranslatePoint(default, page)!.Value.X;
+                page.Offset = new Vector(second - 12, 0); Tick(window);
+                Assert.True(previous.IsVisible);
+                previous.RaiseEvent(new RoutedEventArgs(Avalonia.Controls.Button.ClickEvent));
+                await Task.Delay(230); Tick(window);
+                Assert.True(buttons[1].TranslatePoint(default, window)!.Value.X >= previous.Bounds.Right);
 
                 var more = Assert.IsType<DropDownButton>(Find("RibbonMoreTabs"));
                 var menu = Assert.IsType<MenuFlyout>(more.Flyout);
@@ -334,14 +397,16 @@ public sealed class CompactRibbonTests
                 Button("optimization-focus", "快速聚焦"), Button("optimization-adjust", "快速调整"),
                 Button("settings-general", "滑块"), Button("optimization-visual", "可视化优化器"),
                 Button("merit-function-editor", "评价函数编辑器"), Button("optimization-wizard", "优化向导"),
-                Button("action-run", "执行优化"), Button("action-recalculate", "重新计算"),
-                Button("file-code", "ZPL 评价宏"), Button("blocks", "UDOC 程序"),
-                Button("ray-path-analysis", "全息构建光路"), Button("optimization-variables-clear", "移除所有变量")
+                Button("action-run", "执行优化"),
+                Button("optimization-variables-clear", "移除所有变量"),
+                Button("radius-variables", "设全部半径变量"), Button("thickness-variables", "设全部厚度变量"),
+                Button("optimization-random-search", "随机扰动搜索")
             };
             int clicks = 0;
             foreach (var command in commands) command.Click += (_, _) => clicks++;
             var page = MainWindow.BuildRibbonPage(Group("手动调整", true, commands[..4]),
-                Group("自动优化", true, commands[4..8]), Group("评价函数", false, commands[8..]));
+                Group("自动优化", true, commands[4..7]), Group("变量", false, commands[7..10]),
+                Group("搜索算法", false, commands[10..]));
             var fitting = MainWindow.BuildRibbonPage(Group("公差分析", false, [Button("tolerance-wizard", "公差向导")]));
             var tabs = new TabControl { SelectedIndex = 0, ItemsSource = new[]
                 { MainWindow.RibbonTab("优化", page), MainWindow.RibbonTab("公差", fitting) } };
@@ -370,13 +435,13 @@ public sealed class CompactRibbonTests
                 Assert.Equal(0, clicks);
                 Assert.Equal(dragged, page.Offset.X);
                 Assert.True(previous.IsVisible);
-                if (Environment.GetEnvironmentVariable("OPTICAL_RIBBON_PAN_CAPTURE") is { } directory)
-                {
-                    Directory.CreateDirectory(directory);
-                    using var frame = window.CaptureRenderedFrame();
-                    Assert.NotNull(frame);
-                    frame.Save(System.IO.Path.Combine(directory, theme + ".png"), PngBitmapEncoderOptions.Default);
-                }
+                CaptureRibbon(window, theme);
+                // The narrow blank strip beside the arrow has a masked command underneath.
+                var masked = previous.TranslatePoint(new Point(previous.Bounds.Width + 1, previous.Bounds.Height / 2), window)!.Value;
+                window.MouseMove(masked); window.MouseDown(masked, MouseButton.Left);
+                window.MouseUp(masked, MouseButton.Left); Tick(window);
+                Assert.Equal(0, clicks);
+                Assert.Equal(dragged, page.Offset.X);
                 var point = Center(commands[2]);
                 window.MouseMove(point); window.MouseDown(point, MouseButton.Left);
                 window.MouseMove(point + new Vector(2, 0), RawInputModifiers.LeftMouseButton);
@@ -463,6 +528,15 @@ public sealed class CompactRibbonTests
         typeof(MainWindow).GetMethods(BindingFlags.Static | BindingFlags.NonPublic)
             .Single(method => method.Name == name && method.GetParameters().Length == arguments.Length)
             .Invoke(null, arguments)!;
+
+    private static void CaptureRibbon(Window window, string name)
+    {
+        if (Environment.GetEnvironmentVariable("OPTICAL_RIBBON_PAN_CAPTURE") is not { } directory) return;
+        Directory.CreateDirectory(directory);
+        using var frame = window.CaptureRenderedFrame();
+        Assert.NotNull(frame);
+        frame.Save(System.IO.Path.Combine(directory, name + ".png"), PngBitmapEncoderOptions.Default);
+    }
 
     private static void Tick(Window window)
     {

@@ -365,7 +365,8 @@ public sealed class AccessibilityAndResponsiveLayoutTests
             var layout = Assert.IsType<Grid>(chrome.Children[0]);
             var body = layout.Children.OfType<Grid>().Single();
             var pages = Assert.Single(body.Children.OfType<Grid>(), g => g.Name == "OptionsPages");
-            Assert.Equal(6, pages.Children.OfType<ScrollViewer>().Count());
+            Assert.Equal(Enum.GetValues<OptionsPage>().Where(page => page != OptionsPage.Folders).Select(page => $"OptionsScroll{page}"),
+                pages.Children.OfType<ScrollViewer>().Select(scroll => scroll.Name));
             Assert.Contains(body.Children.OfType<Border>(), border => Grid.GetRow(border) == 3);
             window.Close();
         }, CancellationToken.None);

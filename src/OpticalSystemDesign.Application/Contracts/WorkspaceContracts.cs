@@ -1898,6 +1898,18 @@ public sealed record OptimizationVariableUpdateResultDto(
     int RadiusVariableCount,
     int ThicknessVariableCount);
 
+public enum QuickAdjustCriterion { Spot, SpotX, SpotY, Angular, AngularX, AngularY }
+
+public sealed record QuickAdjustRequestDto(int SurfaceNumber, OptimizationVariableKind Parameter,
+    int EvaluationSurface, QuickAdjustCriterion Criterion, double Minimum, double Maximum, long Revision);
+
+// Radius and thickness in mm, curvature in 1/mm. RMS is expressed in µm or mrad.
+public sealed record QuickAdjustResultDto(QuickAdjustRequestDto Request, double InitialValue, double FinalValue,
+    double InitialRms, double FinalRms, bool AtLimit)
+{
+    public bool Improved => FinalRms < InitialRms;
+}
+
 public sealed record QuickFocusResultDto(
     int SurfaceNumber,
     double InitialThickness,

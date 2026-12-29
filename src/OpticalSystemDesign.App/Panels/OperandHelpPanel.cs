@@ -56,7 +56,7 @@ public sealed class OperandHelpPanel : UserControl
     public OperandHelpPanel(IOptimizationService optimization)
     {
         ArgumentNullException.ThrowIfNull(optimization);
-        _allOperands = optimization.GetMeritOperandTypes();
+        _allOperands = optimization.GetMeritOperandTypes().Where(OperandHelpTaxonomy.IsSelectable).ToArray();
         _search.TextChanged += (_, _) => ApplyFilter();
         _supportFilter.SelectionChanged += (_, _) => ApplyFilter();
         _operandTree.SelectionChanged += (_, _) =>

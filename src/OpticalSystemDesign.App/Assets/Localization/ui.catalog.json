@@ -1,5 +1,401 @@
 [
   {
+    "Source": "选中面",
+    "Chinese": "选中面",
+    "English": "Selected face",
+    "Japanese": "選択面"
+  },
+  {
+    "Source": "{0}  ·  A3 ↔ B1",
+    "Chinese": "{0}  ·  A3 ↔ B1",
+    "English": "{0}  ·  A3 ↔ B1",
+    "Japanese": "{0}  ·  A3 ↔ B1"
+  },
+  {
+    "Source": "{0} · {1} (mm)",
+    "Chinese": "{0} · {1} (mm)",
+    "English": "{0} · {1} (mm)",
+    "Japanese": "{0} · {1} (mm)"
+  },
+  {
+    "Source": "{0} 的透射率须大于 0 且小于 100，或留空。",
+    "Chinese": "{0} 的透射率须大于 0 且小于 100，或留空。",
+    "English": "Enter a transmittance above 0 and below 100 for {0}, or leave it blank.",
+    "Japanese": "{0} の透過率は 0 より大きく 100 未満の値を入力するか、空欄にしてください。"
+  },
+  {
+    "Source": "三维",
+    "Chinese": "三维",
+    "English": "3D",
+    "Japanese": "3D"
+  },
+  {
+    "Source": "二维",
+    "Chinese": "二维",
+    "English": "2D",
+    "Japanese": "2D"
+  },
+  {
+    "Source": "创建两块独立棱镜，A 底面中心 X = 3 mm，Y = −3.4 mm。",
+    "Chinese": "创建两块独立棱镜，A 底面中心 X = 3 mm，Y = −3.4 mm。",
+    "English": "Creates two independent prisms. Base centre of A at X = 3 mm, Y = −3.4 mm.",
+    "Japanese": "独立したプリズムを 2 個作成。A の底面中心は X = 3 mm、Y = −3.4 mm。"
+  },
+  {
+    "Source": "当前光学面",
+    "Chinese": "当前光学面",
+    "English": "Optical face",
+    "Japanese": "光学面"
+  },
+  {
+    "Source": "拖动旋转，滚轮缩放，单击选面。",
+    "Chinese": "拖动旋转，滚轮缩放，单击选面。",
+    "English": "Drag to rotate, scroll to zoom, click to select a face.",
+    "Japanese": "ドラッグで回転、ホイールで拡大縮小、クリックで面を選択。"
+  },
+  {
+    "Source": "沿配合面法向放大示意。",
+    "Chinese": "沿配合面法向放大示意。",
+    "English": "Enlarged schematic normal to the mating faces.",
+    "Japanese": "接合面の法線方向に拡大した模式図です。"
+  },
+  {
+    "Source": "沿面偏移 (mm)",
+    "Chinese": "沿面偏移 (mm)",
+    "English": "Slide (mm)",
+    "Japanese": "面内移動 (mm)"
+  },
+  {
+    "Source": "法向间隙 (μm)",
+    "Chinese": "法向间隙 (μm)",
+    "English": "Normal gap (μm)",
+    "Japanese": "法線間隔 (μm)"
+  },
+  {
+    "Source": "法向间隙 {0} μm",
+    "Chinese": "法向间隙 {0} μm",
+    "English": "Normal gap {0} μm",
+    "Japanese": "法線間隔 {0} μm"
+  },
+  {
+    "Source": "理想反射",
+    "Chinese": "理想反射",
+    "English": "Ideal mirror",
+    "Japanese": "理想反射"
+  },
+  {
+    "Source": "理想透射率 (%)",
+    "Chinese": "理想透射率 (%)",
+    "English": "Ideal transmission (%)",
+    "Japanese": "理想透過率 (%)"
+  },
+  {
+    "Source": "留空使用材料界面，指定值须大于 0 且小于 100。",
+    "Chinese": "留空使用材料界面，指定值须大于 0 且小于 100。",
+    "English": "Leave blank for the material interface, or enter a value above 0 and below 100.",
+    "Japanese": "空欄の場合は材料界面を使用します。入力値は 0 より大きく 100 未満にしてください。"
+  },
+  {
+    "Source": "继承对象",
+    "Chinese": "继承对象",
+    "English": "Inherit object",
+    "Japanese": "物体設定を継承"
+  },
+  {
+    "Source": "间隙详图",
+    "Chinese": "间隙详图",
+    "English": "Gap detail",
+    "Japanese": "間隔の詳細"
+  },
+  {
+    "Source": "面属性",
+    "Chinese": "面属性",
+    "English": "Face interaction",
+    "Japanese": "面の特性"
+  },
+  {
+    "Source": "顶点使用局部 XZ 坐标，沿 Y 轴对称拉伸。",
+    "Chinese": "顶点使用局部 XZ 坐标，沿 Y 轴对称拉伸。",
+    "English": "Vertices use local XZ coordinates. Extrusion is symmetric along Y.",
+    "Japanese": "頂点はローカル XZ 座標。Y 軸に沿って対称に押し出します。"
+  },
+  {
+    "Source": "未指定",
+    "Chinese": "未指定",
+    "English": "Unspecified",
+    "Japanese": "未指定"
+  },
+  {
+    "Source": "底面",
+    "Chinese": "底面",
+    "English": "Base",
+    "Japanese": "底面"
+  },
+  {
+    "Source": "顶面",
+    "Chinese": "顶面",
+    "English": "Top",
+    "Japanese": "上面"
+  },
+  {
+    "Source": "左侧面",
+    "Chinese": "左侧面",
+    "English": "Left side",
+    "Japanese": "左側面"
+  },
+  {
+    "Source": "右侧面",
+    "Chinese": "右侧面",
+    "English": "Right side",
+    "Japanese": "右側面"
+  },
+  {
+    "Source": "顶点截面 · 四边形",
+    "Chinese": "顶点截面 · 四边形",
+    "English": "Vertices · Quadrilateral",
+    "Japanese": "頂点断面 · 四角形"
+  },
+  {
+    "Source": "双棱镜装配 · RTIR",
+    "Chinese": "双棱镜装配 · RTIR",
+    "English": "Prism pair · RTIR",
+    "Japanese": "プリズムペア · RTIR"
+  },
+  {
+    "Source": "请检查顶点坐标和棱长。",
+    "Chinese": "请检查顶点坐标和棱长。",
+    "English": "Check the vertex coordinates and extrusion length.",
+    "Japanese": "頂点座標と押し出し長さを確認してください。"
+  },
+  {
+    "Source": "请按逆时针顺序输入凸四边形的四个顶点。",
+    "Chinese": "请按逆时针顺序输入凸四边形的四个顶点。",
+    "English": "Enter four vertices of a convex quadrilateral counterclockwise.",
+    "Japanese": "凸四角形の頂点を反時計回りに入力してください。"
+  },
+  {
+    "Source": "法向间隙必须大于零。",
+    "Chinese": "法向间隙必须大于零。",
+    "English": "The normal gap must be positive.",
+    "Japanese": "法線間隔は正の値にしてください。"
+  },
+  {
+    "Source": "两个配合面须有重叠，请检查沿面偏移。",
+    "Chinese": "两个配合面须有重叠，请检查沿面偏移。",
+    "English": "The mating faces must overlap. Check the slide.",
+    "Japanese": "接合面が重なるように面内移動を調整してください。"
+  },
+  {
+    "Source": "试算",
+    "Chinese": "试算",
+    "English": "Preview",
+    "Japanese": "試算"
+  },
+  {
+    "Source": "试算值",
+    "Chinese": "试算值",
+    "English": "Preview",
+    "Japanese": "試算値"
+  },
+  {
+    "Source": "调整面",
+    "Chinese": "调整面",
+    "English": "Adjust surface",
+    "Japanese": "調整面"
+  },
+  {
+    "Source": "调整参数",
+    "Chinese": "调整参数",
+    "English": "Parameter",
+    "Japanese": "調整項目"
+  },
+  {
+    "Source": "评价面",
+    "Chinese": "评价面",
+    "English": "Evaluate at",
+    "Japanese": "評価面"
+  },
+  {
+    "Source": "面 {0}",
+    "Chinese": "面 {0}",
+    "English": "Surface {0}",
+    "Japanese": "面 {0}"
+  },
+  {
+    "Source": "曲率 (1/mm)",
+    "Chinese": "曲率 (1/mm)",
+    "English": "Curvature (1/mm)",
+    "Japanese": "曲率 (1/mm)"
+  },
+  {
+    "Source": "光斑 RMS",
+    "Chinese": "光斑 RMS",
+    "English": "Spot RMS",
+    "Japanese": "スポット RMS"
+  },
+  {
+    "Source": "出射角 RMS",
+    "Chinese": "出射角 RMS",
+    "English": "Outgoing angle RMS",
+    "Japanese": "出射角 RMS"
+  },
+  {
+    "Source": "光斑 RMS · X",
+    "Chinese": "光斑 RMS · X",
+    "English": "Spot RMS · X",
+    "Japanese": "スポット RMS · X"
+  },
+  {
+    "Source": "出射角 RMS · X",
+    "Chinese": "出射角 RMS · X",
+    "English": "Outgoing angle RMS · X",
+    "Japanese": "出射角 RMS · X"
+  },
+  {
+    "Source": "光斑 RMS · Y",
+    "Chinese": "光斑 RMS · Y",
+    "English": "Spot RMS · Y",
+    "Japanese": "スポット RMS · Y"
+  },
+  {
+    "Source": "出射角 RMS · Y",
+    "Chinese": "出射角 RMS · Y",
+    "English": "Outgoing angle RMS · Y",
+    "Japanese": "出射角 RMS · Y"
+  },
+  {
+    "Source": "按视场和波长权重计算，各视场以质心为参考。",
+    "Chinese": "按视场和波长权重计算，各视场以质心为参考。",
+    "English": "Uses field and wavelength weights and the centroid of each field.",
+    "Japanese": "視野と波長の重みを使い、各視野の重心を基準に計算します。"
+  },
+  {
+    "Source": "正在试算…",
+    "Chinese": "正在试算…",
+    "English": "Evaluating…",
+    "Japanese": "試算中…"
+  },
+  {
+    "Source": "请先试算并确认 RMS 降低。",
+    "Chinese": "请先试算并确认 RMS 降低。",
+    "English": "Preview a lower RMS before applying.",
+    "Japanese": "試算で RMS の低下を確認してから適用してください。"
+  },
+  {
+    "Source": "请先添加一个中间面。",
+    "Chinese": "请先添加一个中间面。",
+    "English": "Add an intermediate surface first.",
+    "Japanese": "まず中間面を追加してください。"
+  },
+  {
+    "Source": "下限必须小于上限，且范围须包含当前值。",
+    "Chinese": "下限必须小于上限，且范围须包含当前值。",
+    "English": "Use increasing limits that include the current value.",
+    "Japanese": "下限を上限より小さくし、現在値を範囲に含めてください。"
+  },
+  {
+    "Source": "请为上下限输入有限数值。",
+    "Chinese": "请为上下限输入有限数值。",
+    "English": "Enter finite values for both limits.",
+    "Japanese": "上下限に有限の数値を入力してください。"
+  },
+  {
+    "Source": "评价面必须位于调整面之后。",
+    "Chinese": "评价面必须位于调整面之后。",
+    "English": "Choose an evaluation surface after the adjusted surface.",
+    "Japanese": "調整面より後の面を評価面に指定してください。"
+  },
+  {
+    "Source": "已应用快速调整。",
+    "Chinese": "已应用快速调整。",
+    "English": "Quick adjustment applied.",
+    "Japanese": "クイック調整を適用しました。"
+  },
+  {
+    "Source": "半径范围不能跨越零，平面请选曲率。",
+    "Chinese": "半径范围不能跨越零，平面请选曲率。",
+    "English": "The radius range must exclude zero. Use curvature for a plane.",
+    "Japanese": "半径の範囲にゼロは含められません。平面には曲率を選択してください。"
+  },
+  {
+    "Source": "工程已变化，请重新试算。",
+    "Chinese": "工程已变化，请重新试算。",
+    "English": "The project changed. Run the preview again.",
+    "Japanese": "プロジェクトが変更されました。もう一度試算してください。"
+  },
+  {
+    "Source": "此参数受拾取控制，请选择其他参数。",
+    "Chinese": "此参数受拾取控制，请选择其他参数。",
+    "English": "A pickup controls this parameter. Select another parameter.",
+    "Japanese": "ピックアップで制御されています。別の項目を選択してください。"
+  },
+  {
+    "Source": "视场权重必须为有限非负值。",
+    "Chinese": "视场权重必须为有限非负值。",
+    "English": "Field weights must be finite and nonnegative.",
+    "Japanese": "視野の重みは有限の非負値にしてください。"
+  },
+  {
+    "Source": "多波长权重必须为有限非负值。",
+    "Chinese": "多波长权重必须为有限非负值。",
+    "English": "Wavelength weights must be finite and nonnegative.",
+    "Japanese": "波長の重みは有限の非負値にしてください。"
+  },
+  {
+    "Source": "请设置正权重的视场和波长。",
+    "Chinese": "请设置正权重的视场和波长。",
+    "English": "Set positive weights for at least one field and one wavelength.",
+    "Japanese": "少なくとも一つの視野と波長に正の重みを設定してください。"
+  },
+  {
+    "Source": "没有具有正权重的有效光线。",
+    "Chinese": "没有具有正权重的有效光线。",
+    "English": "No valid rays have positive weight.",
+    "Japanese": "正の重みを持つ有効な光線がありません。"
+  },
+  {
+    "Source": "评价面上的有效光线不足。",
+    "Chinese": "评价面上的有效光线不足。",
+    "English": "Too few valid rays reached the evaluation surface.",
+    "Japanese": "評価面に到達した有効光線が不足しています。"
+  },
+  {
+    "Source": "范围内没有有效候选值，请检查光线或调整范围。",
+    "Chinese": "范围内没有有效候选值，请检查光线或调整范围。",
+    "English": "No valid trial in this range. Check the rays or change the limits.",
+    "Japanese": "有効な候補がありません。光線または範囲を確認してください。"
+  },
+  {
+    "Source": "当前范围内未找到更小的 RMS。",
+    "Chinese": "当前范围内未找到更小的 RMS。",
+    "English": "No lower RMS found within these limits.",
+    "Japanese": "指定した範囲で RMS は改善しませんでした。"
+  },
+  {
+    "Source": "RMS 降低 {0}%。",
+    "Chinese": "RMS 降低 {0}%。",
+    "English": "RMS decreased by {0}%.",
+    "Japanese": "RMS が {0}% 低下しました。"
+  },
+  {
+    "Source": "试算值位于边界，可扩大范围后再试。",
+    "Chinese": "试算值位于边界，可扩大范围后再试。",
+    "English": "The result is at a limit. Try a wider range.",
+    "Japanese": "試算値は範囲の端にあります。範囲を広げて試せます。"
+  },
+  {
+    "Source": "收起视场图",
+    "Chinese": "收起视场图",
+    "English": "Collapse field map",
+    "Japanese": "視野図を折りたたむ"
+  },
+  {
+    "Source": "展开视场图",
+    "Chinese": "展开视场图",
+    "English": "Expand field map",
+    "Japanese": "視野図を展開する"
+  },
+  {
     "Source": "选择主题查看预览，点击“确定”后应用。",
     "Chinese": "选择主题查看预览，点击“确定”后应用。",
     "English": "Select a theme to preview it. Click OK to apply.",
@@ -2664,12 +3060,6 @@
     "Japanese": "透過率ファン"
   },
   {
-    "Source": "UDOC 程序",
-    "Chinese": "UDOC 程序",
-    "English": "UDOC programs",
-    "Japanese": "UDOC プログラム"
-  },
-  {
     "Source": "Uniform circular entrance-pupil grid; all launched power retained in denominator",
     "Chinese": "圆形入瞳均匀网格；分母保留全部发射功率",
     "English": "Uniform circular pupil; all launched power retained in denominator",
@@ -3436,12 +3826,6 @@
     "Chinese": "ZPL 检查输出",
     "English": "ZPL test output",
     "Japanese": "ZPL テスト出力"
-  },
-  {
-    "Source": "ZPL 评价宏",
-    "Chinese": "ZPL 评价宏",
-    "English": "ZPL Merit Macros",
-    "Japanese": "ZPL 評価マクロ"
   },
   {
     "Source": "Zemax NSC 导入检查",
@@ -15252,6 +15636,12 @@
     "Japanese": "安全幅"
   },
   {
+    "Source": "安装尚未开始。请按需保存修改，关闭所有 Optical System Design 窗口（含开发版），再打开安装版检查更新。",
+    "Chinese": "安装尚未开始。请按需保存修改，关闭所有 Optical System Design 窗口（含开发版），再打开安装版检查更新。",
+    "English": "Installation has not started. Save any changes you want to keep and close all Optical System Design windows, including development builds. Reopen the installed app and check for updates.",
+    "Japanese": "インストールは開始されていません。必要な変更を保存し、開発版を含むすべての Optical System Design ウィンドウを閉じてください。インストール版を開き直して更新を確認してください。"
+  },
+  {
     "Source": "安装方式",
     "Chinese": "安装方式",
     "English": "Mount",
@@ -17230,6 +17620,72 @@
     "Chinese": "工程根目录",
     "English": "Project root",
     "Japanese": "プロジェクトルート"
+  },
+  {
+    "Source": "自动保存目录",
+    "Chinese": "自动保存目录",
+    "English": "Autosave folder",
+    "Japanese": "自動保存先"
+  },
+  {
+    "Source": "自动保存间隔",
+    "Chinese": "自动保存间隔",
+    "English": "Autosave interval",
+    "Japanese": "自動保存の間隔"
+  },
+  {
+    "Source": "小时",
+    "Chinese": "小时",
+    "English": "hours",
+    "Japanese": "時間"
+  },
+  {
+    "Source": "分钟",
+    "Chinese": "分钟",
+    "English": "minutes",
+    "Japanese": "分"
+  },
+  {
+    "Source": "选择自动保存目录",
+    "Chinese": "选择自动保存目录",
+    "English": "Choose an autosave folder",
+    "Japanese": "自動保存先を選択"
+  },
+  {
+    "Source": "请选择自动保存文件夹或输入完整路径。",
+    "Chinese": "请选择自动保存文件夹或输入完整路径。",
+    "English": "Choose an autosave folder or enter its full path.",
+    "Japanese": "自動保存先を選択するか、絶対パスを入力してください。"
+  },
+  {
+    "Source": "自动保存间隔至少为 1 分钟，请输入整数。",
+    "Chinese": "自动保存间隔至少为 1 分钟，请输入整数。",
+    "English": "Enter whole numbers for an autosave interval of at least one minute.",
+    "Japanese": "自動保存の間隔は 1 分以上の整数で入力してください。"
+  },
+  {
+    "Source": "仅在工程有未保存的改动时生成独立的 .staropt 副本。正常退出后保留副本，不覆盖原文件。",
+    "Chinese": "仅在工程有未保存的改动时生成独立的 .staropt 副本。正常退出后保留副本，不覆盖原文件。",
+    "English": "A separate .staropt copy is saved only when the project has unsaved changes. Copies remain after you exit. The original file stays unchanged.",
+    "Japanese": "未保存の変更がある場合のみ .staropt のコピーを作成します。終了後もコピーは残り、元のファイルは上書きされません。"
+  },
+  {
+    "Source": "已自动保存工程副本：{0}",
+    "Chinese": "已自动保存工程副本：{0}",
+    "English": "Project copy saved automatically to {0}",
+    "Japanese": "プロジェクトのコピーを自動保存しました。{0}"
+  },
+  {
+    "Source": "工程自动保存失败：{0}",
+    "Chinese": "工程自动保存失败：{0}",
+    "English": "Project autosave failed. {0}",
+    "Japanese": "プロジェクトの自動保存に失敗しました。{0}"
+  },
+  {
+    "Source": "未命名工程",
+    "Chinese": "未命名工程",
+    "English": "Untitled project",
+    "Japanese": "無題のプロジェクト"
   },
   {
     "Source": "工程自动恢复",
@@ -25836,10 +26292,22 @@
     "Japanese": "検査 R 値"
   },
   {
-    "Source": "检测到上次未正常结束时的工程副本。恢复后作为未保存工程打开，请另存；原文件保持不变。",
-    "Chinese": "检测到上次未正常结束时的工程副本。恢复后作为未保存工程打开，请另存；原文件保持不变。",
-    "English": "A project copy from an abnormal shutdown was found. Recovery opens an unsaved project; save it separately. The original file is unchanged.",
-    "Japanese": "異常終了時のプロジェクトコピーが見つかりました。復元後は未保存プロジェクトとして開くため、別名保存してください。元ファイルは変更しません。"
+    "Source": "恢复后请另存工程，原文件保持不变。关闭后不再提醒列表中的副本，仍可从“帮助 → 恢复未保存工程”打开。",
+    "Chinese": "恢复后请另存工程，原文件保持不变。关闭后不再提醒列表中的副本，仍可从“帮助 → 恢复未保存工程”打开。",
+    "English": "Save recovered projects separately. The originals stay unchanged. Closing stops reminders for the listed copies. You can still open them from Help → Recover Unsaved Project.",
+    "Japanese": "復元後は別名で保存してください。元のファイルは変更されません。閉じると一覧のコピーは次回から通知されません。「ヘルプ → 未保存プロジェクトを復元」から開けます。"
+  },
+  {
+    "Source": "未能记录部分副本的提醒状态，下次启动时可能再次提示。",
+    "Chinese": "未能记录部分副本的提醒状态，下次启动时可能再次提示。",
+    "English": "Some reminder settings could not be saved. You may see these copies again at startup.",
+    "Japanese": "一部のコピーの通知設定を保存できませんでした。次回起動時に再表示される場合があります。"
+  },
+  {
+    "Source": "工程恢复失败：{0}",
+    "Chinese": "工程恢复失败：{0}",
+    "English": "Project recovery failed. {0}",
+    "Japanese": "プロジェクトの復元に失敗しました。{0}"
   },
   {
     "Source": "检测到遮挡，请检查支承和通光余量。",
@@ -34696,6 +35164,12 @@
     "Chinese": "请先停止并保存当前任务",
     "English": "Stop and Save the Current Task First",
     "Japanese": "先に現在のタスクを停止して保存してください"
+  },
+  {
+    "Source": "请先关闭本软件的其他窗口（含开发版），再点“安装更新并重启”。无需重新下载。",
+    "Chinese": "请先关闭本软件的其他窗口（含开发版），再点“安装更新并重启”。无需重新下载。",
+    "English": "Close other Optical System Design windows, including development builds, then click “Install update and restart” again. No new download is needed.",
+    "Japanese": "開発版を含む他の Optical System Design ウィンドウを閉じてから、もう一度「更新して再起動」を押してください。再ダウンロードは不要です。"
   },
   {
     "Source": "请先启用固定后焦距。",

@@ -64,19 +64,12 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
     public OptimizationPanel(
         IPrescriptionService prescription,
         IOptimizationService optimization,
-        IWorkspaceEventStream events,
-        AppSettings? settings = null)
+        IWorkspaceEventStream events)
     {
         _optimization = optimization;
         _events = events;
-        foreach (var binding in settings?.UserOperandPrograms ?? [])
-        {
-            if (binding is null) continue;
-            try { _optimization.RestoreUserOperandProgram(binding); }
-            catch (Exception exception) when (exception is ArgumentException or NotSupportedException) { }
-        }
         var operandTypes = optimization.GetMeritOperandTypes();
-        _operandCodes = operandTypes.Select(type => type.Code).ToArray();
+        _operandCodes = operandTypes.Where(OperandHelpTaxonomy.IsSelectable).Select(type => type.Code).ToArray();
         _operandTypes = operandTypes.ToDictionary(type => type.Code, StringComparer.OrdinalIgnoreCase);
         _grid = CreateGrid();
         _rowAppearance = new(_grid);
@@ -174,6 +167,8 @@ public sealed partial class OptimizationPanel : UserControl, IDisposable, IDispl
             var picker = new ComboBox
             {
                 ItemsSource = _operandCodes,
+                // Keep existing project codes visible even when they cannot be added from the picker.
+                PlaceholderText = row?.Type,
                 Classes = { OperandRowAppearance.TypeEditorClass },
                 Background = Brushes.Transparent,
                 HorizontalAlignment = HorizontalAlignment.Stretch,

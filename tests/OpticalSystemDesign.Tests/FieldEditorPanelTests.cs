@@ -38,6 +38,8 @@ public sealed class FieldEditorPanelTests
                 window.Show(); Tick(window);
                 var grid = Find<DataGrid>(panel, "FieldDataGrid");
                 Assert.Equal(10, grid.Columns.Count);
+                AssertEqualDataWidths(grid);
+                Assert.Equal("瞳孔旋转 (°)", Assert.IsType<TextBlock>(grid.Columns[9].Header).Text);
                 Assert.Equal(3, grid.ItemsSource!.Cast<FieldEditorRow>().Count());
                 var initial = app.Prescription.GetFields()[1];
                 Edit(1, "边缘 A");
@@ -122,7 +124,10 @@ public sealed class FieldEditorPanelTests
                 window.Show(); Tick(window);
                 var grid = Find<DataGrid>(panel, "FieldDataGrid");
                 var map = Find<FieldMapControl>(panel, "FieldMap");
-                var toggle = Find<CheckBox>(panel, "ShowFieldMap");
+                var toggle = Find<Button>(panel, "ShowFieldMap");
+                Assert.InRange(toggle.Bounds.Width, 20, 40);
+                Assert.True(toggle.Bounds.Left >= grid.Bounds.Right && toggle.Bounds.Right <= map.Bounds.Left);
+                Assert.InRange(grid.Bounds.Width - grid.Columns.Sum(c => c.ActualWidth), -2, 2);
                 var type = Find<ComboBox>(panel, "FieldDefinition");
                 var revision = app.Events.Revision;
                 var xy = Points(map);
@@ -135,10 +140,38 @@ public sealed class FieldEditorPanelTests
                 Assert.Equal(2, grid.SelectedIndex);
                 Click(window, panel, "PreviousField");
                 Assert.Equal(1, grid.SelectedIndex);
-                toggle.IsChecked = false; Tick(window);
+                var splitter = Assert.Single(panel.GetVisualDescendants().OfType<GridSplitter>());
+                var start = splitter.TranslatePoint(new Point(splitter.Bounds.Width / 2, 100), window)!.Value;
+                var beforeDrag = grid.Bounds.Width;
+                window.MouseMove(start); window.MouseDown(start, MouseButton.Left);
+                window.MouseMove(start + new Vector(36, 0)); window.MouseUp(start + new Vector(36, 0), MouseButton.Left);
+                Tick(window);
+                Assert.True(grid.Bounds.Width > beforeDrag);
+                AssertEqualDataWidths(grid);
+                var expandedWidth = grid.Bounds.Width;
+                var handle = toggle.TranslatePoint(new Point(toggle.Bounds.Width / 2, 16), window)!.Value;
+                window.MouseMove(handle); window.MouseDown(handle, MouseButton.Left); window.MouseUp(handle, MouseButton.Left);
+                Tick(window);
                 Assert.False(map.IsVisible);
+                Assert.True(toggle.IsEffectivelyVisible);
                 Assert.True(grid.Bounds.Width > 1500);
-                toggle.IsChecked = true; Tick(window);
+                Assert.Equal(grid.Bounds.Right, toggle.Bounds.Left, 1);
+                Assert.Equal(window.Bounds.Width, toggle.Bounds.Right, 1);
+                Assert.InRange(grid.Bounds.Width - grid.Columns.Sum(c => c.ActualWidth), -2, 2);
+                AssertEqualDataWidths(grid);
+                Capture(window, "collapsed");
+                var reopen = toggle.TranslatePoint(new Point(toggle.Bounds.Width / 2, 16), window)!.Value;
+                window.MouseMove(reopen); window.MouseDown(reopen, MouseButton.Left); window.MouseUp(reopen, MouseButton.Left);
+                Tick(window);
+                Assert.True(map.IsVisible);
+                Assert.Equal(expandedWidth, grid.Bounds.Width, 1);
+                Click(window, panel, "ShowFieldMap");
+                toggle.Focus();
+                window.KeyPress(Key.Space, RawInputModifiers.None, PhysicalKey.None, null);
+                window.KeyRelease(Key.Space, RawInputModifiers.None, PhysicalKey.None, null);
+                Tick(window);
+                Assert.True(map.IsVisible);
+                Assert.Equal(expandedWidth, grid.Bounds.Width, 1);
                 Assert.Equal(revision, app.Events.Revision);
                 Click(window, panel, "AddField");
                 Assert.Equal(4, app.Prescription.GetFields().Count);
@@ -155,8 +188,18 @@ public sealed class FieldEditorPanelTests
                 xy = Points(map);
                 Assert.Equal(xy[0].Y - xy[1].Y, xy[0].X - xy[1].X, 6);
                 window.Width = 760; Tick(window);
+                Assert.True(toggle.Bounds.Top >= grid.Bounds.Bottom && toggle.Bounds.Bottom <= map.Bounds.Top);
+                Assert.InRange(toggle.Bounds.Height, 20, 40);
+                Click(window, panel, "ShowFieldMap");
+                Assert.False(map.IsVisible);
+                Assert.True(toggle.IsEffectivelyVisible);
+                Assert.Equal(grid.Bounds.Bottom, toggle.Bounds.Top, 1);
+                Assert.Equal(window.Bounds.Height, toggle.TranslatePoint(new Point(0, toggle.Bounds.Height), window)!.Value.Y, 1);
+                Click(window, panel, "ShowFieldMap");
+                Assert.True(map.IsVisible);
                 Assert.True(map.Bounds.Top >= grid.Bounds.Bottom);
                 Assert.True(map.Bounds.Height > 160 && grid.Bounds.Height > 100);
+                AssertEqualDataWidths(grid);
                 Capture(window, "narrow");
                 Click(window, panel, "DeleteField");
                 Click(window, panel, "DeleteField");
@@ -240,11 +283,13 @@ public sealed class FieldEditorPanelTests
                 var definition = Find<ComboBox>(panel, "FieldDefinition");
                 definition.SelectedItem = "近轴像高"; Tick(window);
                 Assert.Equal("X Paraxial Image Height (mm)", grid.Columns[2].Header);
+                AssertEqualDataWidths(grid);
                 Assert.Equal("Field Data Editor", UiLocalization.Text("视场数据编辑器"));
                 Assert.Contains(grid.GetVisualDescendants().OfType<TextBlock>(), t => t.Text == "角度");
                 Capture(window, "dark");
                 UiLocalization.Apply("ja-JP"); Tick(window);
                 Assert.Equal("X 近軸像高 (mm)", grid.Columns[2].Header);
+                AssertEqualDataWidths(grid);
                 Assert.Equal("視野図", UiLocalization.Text("视场图"));
                 Assert.Equal("角度", app.Prescription.GetFields()[1].Label);
             }
@@ -268,6 +313,16 @@ public sealed class FieldEditorPanelTests
 
     private static T Find<T>(Control root, string name) where T : Control =>
         root.GetVisualDescendants().OfType<T>().Single(c => c.Name == name);
+
+    private static void AssertEqualDataWidths(DataGrid grid)
+    {
+        var widths = grid.Columns.Skip(1).Select(c => c.ActualWidth).ToArray();
+        Assert.Equal(9, widths.Length);
+        Assert.True(grid.CanUserResizeColumns);
+        Assert.True(grid.Columns[0].ActualWidth < widths.Min());
+        Assert.InRange(widths.Max() - widths.Min(), 0, 1);
+        Assert.True(grid.Columns.Sum(c => c.ActualWidth) >= grid.Bounds.Width - 2);
+    }
 
     private static void Configure()
     {

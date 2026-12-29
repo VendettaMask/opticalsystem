@@ -211,7 +211,8 @@ public sealed partial class MainWindow
             if (_closed || _closeInProgress || _pendingOtaUpdate is not null) return false;
             // Updating and saving are separate choices. Keep About and its verified
             // download open when the user cancels this prompt or a chosen save.
-            if (!await ConfirmUnsavedChangesAsync("安装更新并重启程序", dialog)) return false;
+            if (!await WindowsOtaHandoff.ConfirmShutdownAsync(
+                () => ConfirmUnsavedChangesAsync("安装更新并重启程序", dialog))) return false;
             if (_closed || _closeInProgress || dialog?.IsVisible != true) return false;
             _pendingOtaUpdate = prepared;
             prepared.HandedOff = true; // Closing About must not delete the verified download.
@@ -230,6 +231,7 @@ public sealed partial class MainWindow
                     async () =>
                     {
                         await _panels.SaveCurrentSessionAsync();
+                        await _autoSaveWrite;
                         _recoveryTimer?.Stop();
                         if (_recovery is not null)
                         {

@@ -7,6 +7,9 @@ internal sealed record OperandHelpFamily(string Id, string Category, string Name
 
 internal static class OperandHelpTaxonomy
 {
+    internal static bool IsSelectable(MeritOperandTypeDto operand) =>
+        operand.Code is not ("ZPLM" or "UDOC" or "CMFV");
+
     internal static IReadOnlyList<OperandHelpFamily> Families { get; } =
     [
         new("focal", "一阶与系统数据", "焦距与光焦度", "EFFL EFLA EFLX EFLY POWR POWF POWP CARD"),
@@ -59,12 +62,11 @@ internal static class OperandHelpTaxonomy
         new("skew-gaussian", "光束与专项", "斜光线高斯光束", "GBSD GBSP GBSR GBSS GBSW"),
         new("physical-optics", "光束与专项", "物理光学传播与光纤耦合", "POPD POPI FICL FICP"),
         new("ghost", "光束与专项", "鬼像聚焦", "GAOI GPIM GPRT GPRX GPRY GPSX GPSY"),
-        new("hologram", "光束与专项", "光学制造全息图", "CMFV"),
 
         new("math", "数学与控制", "数学运算", "ABSO ACOS ASIN ATAN CONS COSI DIFF DIVB DIVI LOGE LOGT MAXX MINN OSUM PROB PROD QSUM RECI SQRT SUMM SINE TANG"),
         new("row-constraint", "数学与控制", "操作数行约束", "ABGT ABLT EQUA OPGT OPLT OPVA"),
         new("flow", "数学与控制", "评价函数控制", "BLNK DMFS ENDX GOTO OOFF SKIN SKIS USYM REQS"),
-        new("tolerance", "数学与控制", "公差与扩展程序", "TOLR ZPLM UDOC"),
+        new("tolerance", "数学与控制", "公差分析", "TOLR"),
 
         new("local", "扩展与保留", "本程序扩展", "FNUM RADI THIC RWFE", "本程序提供的自定义操作数。"),
         new("unused", "扩展与保留", "官方未用名称", "BIPF COSA HACG QOAC TRAN", "官方标记 Unused，仅保存历史文件中的名称与参数，不列入待实现功能。"),

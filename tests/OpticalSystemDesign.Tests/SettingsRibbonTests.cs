@@ -69,10 +69,10 @@ public sealed class SettingsRibbonTests
                     Assert.Equal(1, tabs.SelectedIndex);
                     var buttons = tabs.GetVisualDescendants().OfType<Button>().Where(b => b.Classes.Contains("ribbon-command")).ToArray();
                     string[] ids = ["enter-sequential-mode", "enter-non-sequential-mode", "convert-to-non-sequential",
-                        "show-system", "compute-settings", "display-settings",
+                        "show-system", "display-settings",
                         "show-lens-editor", "show-field-editor", "show-multiconfig", "scale-lens", "performance-test"];
                     Assert.Equal(ids.Select(id => "ribbon-" + id), buttons.Select(AutomationProperties.GetAutomationId));
-                    Assert.Equal(new[] { !sequential, sequential, sequential, true, true, true, sequential, sequential, sequential,
+                    Assert.Equal(new[] { !sequential, sequential, sequential, true, true, sequential, sequential, sequential,
                         sequential, sequential }, buttons.Select(b => b.IsEffectivelyEnabled));
                     foreach (var b in buttons)
                     {
@@ -105,12 +105,17 @@ public sealed class SettingsRibbonTests
                 {
                     Click(command);
                     Tick();
-                    var dialog = Assert.Single(main.OwnedWindows.OfType<ComputeSettingsWindow>());
+                    var dialog = Assert.Single(main.OwnedWindows.OfType<DisplaySettingsWindow>());
                     try
                     {
                         dialog.UpdateLayout();
-                        Assert.Equal(UiLocalization.Text("计算设置"), dialog.Title);
-                        if (language != "zh-CN") Assert.NotEqual("计算设置", dialog.Title);
+                        Assert.Equal(UiLocalization.Text("软件选项"), dialog.Title);
+                        var nav = dialog.GetVisualDescendants().OfType<ListBox>().Single(c => c.Name == "OptionsNavigation");
+                        nav.SelectedIndex = (int)OptionsPage.Compute;
+                        Tick(); dialog.UpdateLayout();
+                        Assert.Equal(OptionsPage.Compute, dialog.CurrentPage);
+                        Assert.Contains(dialog.GetVisualDescendants().OfType<TextBlock>(), c =>
+                            c.IsEffectivelyVisible && c.Text == UiLocalization.Text("计算设置"));
                         var controls = dialog.GetVisualDescendants().OfType<Control>().ToArray();
                         Assert.Equal(sequential, controls.Any(c => c.Name == "ComputeBackend"));
                         var toggle = controls.OfType<CheckBox>().Single(c => c.Name == "UseGpuAcceleration");
@@ -137,6 +142,35 @@ public sealed class SettingsRibbonTests
                     Tick();
                     var first = Commands(true);
                     CheckComputeSettings(first[4], true);
+                    if (theme == "Light")
+                    {
+                        var actions = Assert.IsType<ActionManager>(typeof(MainWindow)
+                            .GetField("_actions", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(main));
+                        Assert.DoesNotContain(actions.Actions, action => action.Id is
+                            "merit-macros" or "user-operand-programs" or "construction-hologram");
+                        Ribbon().SelectedIndex = 4;
+                        Tick();
+                        var optimization = Ribbon().GetVisualDescendants().OfType<Button>()
+                            .Where(b => b.Classes.Contains("ribbon-command")).Select(AutomationProperties.GetAutomationId).ToArray();
+                        var runIndex = Array.IndexOf(optimization, "ribbon-run-optimization");
+                        Assert.InRange(runIndex, 0, optimization.Length - 2);
+                        Assert.Equal("ribbon-clear-optimization-variables", optimization[runIndex + 1]);
+                        if (Environment.GetEnvironmentVariable("OPTICAL_SETTINGS_CAPTURE") is { } capture)
+                        {
+                            using var frame = main.CaptureRenderedFrame();
+                            Assert.NotNull(frame);
+                            frame.Save(Path.Combine(capture, "optimization-Light.png"), PngBitmapEncoderOptions.Default);
+                        }
+                        Ribbon().SelectedIndex = 1;
+                        Tick();
+                        var direct = Assert.Single(actions.Search("计算设置"), a => a.Id == "compute-settings");
+                        var invocation = actions.ExecuteAsync(direct);
+                        Tick();
+                        var options = Assert.Single(main.OwnedWindows.OfType<DisplaySettingsWindow>());
+                        Assert.Equal(OptionsPage.Compute, options.CurrentPage);
+                        options.Close(false);
+                        Assert.True(await invocation);
+                    }
                     Click(first.Single(b => AutomationProperties.GetAutomationId(b) == "ribbon-show-field-editor"));
                     Tick();
                     Assert.Single(main.GetVisualDescendants().OfType<FieldEditorPanel>());
@@ -166,10 +200,12 @@ public sealed class SettingsRibbonTests
                     main.Width = 720;
                     Tick();
                     var page = Assert.IsType<ScrollViewer>(Assert.IsType<TabItem>(Ribbon().SelectedItem).Content);
-                    Assert.Equal(ScrollBarVisibility.Auto, page.HorizontalScrollBarVisibility);
+                    Assert.Equal(ScrollBarVisibility.Hidden, page.HorizontalScrollBarVisibility);
                     Assert.True(page.Extent.Width > page.Viewport.Width);
+                    Assert.True(main.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "RibbonNext").IsVisible);
                     page.Offset = new Vector(page.Extent.Width, 0);
                     Tick();
+                    Assert.True(main.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "RibbonPrevious").IsVisible);
                     var last = restored[^1];
                     var left = last.TranslatePoint(default, page)!.Value.X;
                     Assert.InRange(left, 0, page.Bounds.Width - last.Bounds.Width + 1);

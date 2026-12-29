@@ -92,12 +92,7 @@ public sealed partial class MainWindow
                             "show-optimization-wizard",
                             "optimization-wizard",
                             "优化向导"),
-                        RibbonButton("run-optimization", "action-run", "执行优化"),
-                        RibbonButton("recalculate-merit", "action-recalculate", "重新计算")),
-                    RibbonGroup("评价函数",
-                        RibbonButton("merit-macros", "file-code", "ZPL 评价宏"),
-                        RibbonButton("user-operand-programs", "blocks", "UDOC 程序"),
-                        RibbonButton("construction-hologram", "ray-path-analysis", "全息构建光路")),
+                        RibbonButton("run-optimization", "action-run", "执行优化")),
                     RibbonGroup("变量",
                         RibbonButton(
                             "clear-optimization-variables",
@@ -156,12 +151,7 @@ public sealed partial class MainWindow
                     RibbonGroup("布局",
                         RibbonButton("save-default-layout", "save-default-layout", "保存默认"),
                         RibbonButton("restore-default-layout", "load-default-layout", "载入默认")))),
-                RibbonTab("帮助", BuildRibbonPage(
-                    RibbonGroup("支持",
-                        RibbonButton("show-user-guide", "user-guide", "用户指南"),
-                        RibbonButton("show-operand-help", "operand-help", "操作数帮助"),
-                        RibbonButton("recover-document", "recover-unsaved-project", "恢复未保存工程"),
-                        RibbonButton("about", "about", "关于"))))
+                BuildHelpRibbonTab()
             }
         };
         return BuildRibbonFrame(tabs);
@@ -207,15 +197,18 @@ public sealed partial class MainWindow
                         RibbonButton("analysis-clone", "clone-analysis", "克隆分析"),
                         RibbonButton("toggle-page-lock", "toggle-page-lock", "切换锁定"),
                         RibbonButton("close-all-pages", "close-other-pages", "关闭其他页")))),
-                RibbonTab("帮助", BuildRibbonPage(
-                    RibbonGroup("支持",
-                        RibbonButton("show-user-guide", "user-guide", "用户指南"),
-                        RibbonButton("show-operand-help", "operand-help", "操作数帮助"),
-                        RibbonButton("about", "about", "关于"))))
+                BuildHelpRibbonTab()
             }
         };
         return BuildRibbonFrame(tabs);
     }
+
+    private TabItem BuildHelpRibbonTab() => RibbonTab("帮助", BuildRibbonPage(
+        RibbonGroup("支持",
+            RibbonButton("show-user-guide", "user-guide", "用户指南"),
+            RibbonButton("show-operand-help", "operand-help", "操作数帮助"),
+            RibbonButton("recover-document", "recover-unsaved-project", "恢复未保存工程"),
+            RibbonButton("about", "about", "关于"))));
 
     private TabItem BuildSettingsRibbonTab()
     {
@@ -230,14 +223,12 @@ public sealed partial class MainWindow
                 RibbonButton("convert-to-non-sequential", "file-export", "转换为非序列")),
             RibbonGroup("系统",
                 system,
-                RibbonButton("compute-settings", "settings-general", "计算设置"),
                 RibbonButton("display-settings", "format-font", "软件选项"),
                 RibbonButton("show-lens-editor", "lens-prescription", "镜头数据"),
                 RibbonButton("show-field-editor", "field-settings", "视场编辑器"),
                 RibbonButton("show-multiconfig", "configuration-matrix", "多重结构")),
             RibbonGroup("镜头工具", RibbonButton("scale-lens", "scaling", "镜头缩放")),
             RibbonGroup("诊断", RibbonButton("performance-test", "gauge", "性能检验")));
-        page.HorizontalScrollBarVisibility = ScrollBarVisibility.Auto;
         _settingsRibbonTab = RibbonTab("设置", page);
         return _settingsRibbonTab;
     }

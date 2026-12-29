@@ -47,6 +47,18 @@ public sealed partial class MainWindow
         _panels.ShowViewer(OpticSceneViewMode.TwoDimensional);
     }
 
+    private void ShowQuickAdjust()
+    {
+        if (OwnedWindows.OfType<QuickAdjustWindow>().FirstOrDefault() is { } existing)
+        {
+            if (existing.WindowState == Avalonia.Controls.WindowState.Minimized)
+                existing.WindowState = Avalonia.Controls.WindowState.Normal;
+            existing.Activate();
+            return;
+        }
+        new QuickAdjustWindow(_application).Show(this);
+    }
+
     private async Task ShowOptimizationSliderAsync()
     {
         await new OptimizationVariableSliderWindow(_application.Prescription)
