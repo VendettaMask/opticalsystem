@@ -36,6 +36,18 @@ public sealed record NanoStructure(string Name, NanoShape Shape, NanoMaterial Ma
 
 public sealed record NanoBlochBand(int FirstNm, int LastNm, bool AutoExtend = true);
 
+// Meep v1.25.0 scheme/meep.scm.in: pml with the default u^2 profile.
+// Thickness is physical and is held fixed across mesh refinements.
+public sealed record NanoPmlOptions(double ThicknessNm, double AsymptoticReflection = 1e-15, double MeanStretch = 1)
+{
+    internal void Validate()
+    {
+        if (!NanoScene.Positive(ThicknessNm) || !(AsymptoticReflection is > 0 and < 1) ||
+            !double.IsFinite(MeanStretch) || MeanStretch < 1 || !double.IsFinite(4 * (MeanStretch - 1)))
+            throw new InvalidDataException("PML 厚度须为正数，渐近反射系数须在 0 和 1 之间，平均拉伸须不小于 1。");
+    }
+}
+
 public sealed record NanoScene(NanoStructure[] Structures, double BaseX, double BaseY, double Thickness,
     NanoMaterial BaseMaterial, double SourceZ, double MonitorZ, double Margin, double MeshStep, double Wavelength)
 {
@@ -47,7 +59,13 @@ public sealed record NanoScene(NanoStructure[] Structures, double BaseX, double 
     public bool SubpixelInterfaces { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool CheckMesh { get; init; }
-    // Null keeps the broadband pulse recorded by earlier projects.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NanoPmlOptions? Pml { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NanoFiniteDomain? Finite { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NanoFieldMonitor? FieldMonitor { get; init; }
+    // Null keeps the full 450-750 nm range recorded by earlier projects.
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public NanoBlochBand? BlochBand { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -56,8 +74,11 @@ public sealed record NanoScene(NanoStructure[] Structures, double BaseX, double 
     public NanoS4Options? S4 { get; init; }
     [JsonIgnore] public NanoS4Options RcwaOptions => Precision?.CircularNormals == true
         ? new(NanoS4Form.Normal) : S4 ?? new();
-    internal bool UsesBloch => BlochBand != null || Precision != null;
+    [JsonIgnore] public bool UsesBloch => UsesFrequencyMaterial || IncidenceDegrees != 0;
+    internal bool UsesFrequencyMaterial => BlochBand != null || Precision != null || SubpixelInterfaces;
     public double TimeWindowFs { get; init; } = 600;
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? GaussianWidthFs { get; init; }
     public double IncidenceDegrees { get; init; }
     public double AzimuthDegrees { get; init; }
     public NanoDetector TransmittedDetector { get; init; } = new();
@@ -86,6 +107,9 @@ public sealed record NanoScene(NanoStructure[] Structures, double BaseX, double 
     {
         Precision?.Validate();
         S4?.Validate();
+        Pml?.Validate();
+        FieldMonitor?.Validate();
+        Finite?.Validate(this);
         if (Precision?.CircularNormals == true && S4 != null)
             throw new InvalidDataException("请检查 S4 分解选项、分辨率和 Lanczos 参数。");
         if (BlochBand is { } band && (band.FirstNm < NanoSpectrumSolver.FirstNm ||
@@ -97,6 +121,8 @@ public sealed record NanoScene(NanoStructure[] Structures, double BaseX, double 
             throw new InvalidDataException("方位角须在 −360° 到 360° 之间。");
         if (TransmittedDetector is not { Valid: true } || ReflectedDetector is not { Valid: true })
             throw new InvalidDataException("探测倾角和接收半角须在 0° 到 90° 之间，方位角须在 −360° 到 360° 之间。");
+        if (GaussianWidthFs is { } width && (!double.IsFinite(width) || width <= 0))
+            throw new InvalidDataException("高斯脉冲宽度须为正数。");
         if (!double.IsFinite(TimeWindowFs) || TimeWindowFs is < 100 or > 3000)
             throw new InvalidDataException("FDTD 采样时长须为 100 到 3000 fs。");
         if (string.IsNullOrWhiteSpace(Name) || Name.Length > 96 || Structures == null || Structures.Length > 64 ||
@@ -140,6 +166,11 @@ public static class NanoSceneFile
     private const string StandardFormat = "micro-optics-scene-v4";
     private const string PrecisionFormat = "micro-optics-scene-v5";
     private const string S4Format = "micro-optics-scene-v6";
+    private const string PmlFormat = "micro-optics-scene-v7";
+    private const string FieldFormat = "micro-optics-scene-v8";
+    private const string TraceFormat = "micro-optics-scene-v9";
+    private const string PulseFormat = "micro-optics-scene-v10";
+    private const string FiniteFormat = "micro-optics-scene-v11";
     private const int Limit = 256 * 1024;
     private static readonly JsonSerializerOptions Options = new()
     {
@@ -149,13 +180,26 @@ public static class NanoSceneFile
         Converters = { new JsonStringEnumConverter<NanoShape>(allowIntegerValues: false),
             new JsonStringEnumConverter<NanoSolver>(allowIntegerValues: false),
             new JsonStringEnumConverter<NanoS4Form>(allowIntegerValues: false),
+            new JsonStringEnumConverter<NanoFieldPlane>(allowIntegerValues: false),
+            new JsonStringEnumConverter<NanoFieldComponent>(allowIntegerValues: false),
             new JsonStringEnumConverter<NanoMaterial>(allowIntegerValues: false) }
+    };
+
+    private static string FormatFor(NanoScene scene) => scene switch
+    {
+        { Finite: not null } => FiniteFormat,
+        { GaussianWidthFs: not null } => PulseFormat,
+        { FieldMonitor.Probe: not null } => TraceFormat,
+        { FieldMonitor: not null } => FieldFormat,
+        { Pml: not null } => PmlFormat,
+        { S4: not null } => S4Format,
+        { Precision: not null } => PrecisionFormat,
+        _ => StandardFormat
     };
 
     public static Task SaveAsync(string path, NanoScene scene) =>
         BoundedApplicationFile.WriteAllTextAtomicAsync(path, JsonSerializer.Serialize(
-            new FileData(scene.S4 != null ? S4Format : scene.Precision == null ? StandardFormat : PrecisionFormat,
-                scene.Validate()), Options), Limit, "Micro optics JSON");
+            new FileData(FormatFor(scene), scene.Validate()), Options), Limit, "Micro optics JSON");
 
     public static async Task<NanoScene> LoadAsync(string path)
     {
@@ -163,10 +207,11 @@ public static class NanoSceneFile
         try
         {
             var data = JsonSerializer.Deserialize<FileData>(text, Options);
-            if (data is not { Format: S4Format or StandardFormat or PrecisionFormat or "micro-optics-scene-v3" or "micro-optics-scene-v2" or "micro-optics-scene-v1", Scene: not null } ||
-                (data.Format == S4Format) != (data.Scene.S4 != null) ||
-                (data.Format != S4Format && (data.Format == PrecisionFormat) != (data.Scene.Precision != null))) throw new JsonException();
-            return (data.Format is StandardFormat or PrecisionFormat or S4Format ? data.Scene : data.Scene with { AutoMesh = false }).Validate();
+            if (data is not { Scene: not null }) throw new JsonException();
+            bool legacy = data.Format is "micro-optics-scene-v3" or "micro-optics-scene-v2" or "micro-optics-scene-v1";
+            var scene = data.Scene;
+            if (FormatFor(scene) != (legacy ? StandardFormat : data.Format)) throw new JsonException();
+            return (legacy ? scene with { AutoMesh = false } : scene).Validate();
         }
         catch (JsonException e) { throw new InvalidDataException("微纳工程文件无效或版本不受支持。", e); }
     }

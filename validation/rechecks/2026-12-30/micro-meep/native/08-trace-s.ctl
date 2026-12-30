@@ -1,0 +1,38 @@
+(set! dimensions 3)
+(set! geometry-lattice (make lattice (size 0.02 0.02 2.08)))
+(set! resolution 100)
+(set! Courant 0.47149516679144476)
+(define-param nm 600)
+(define f0 (/ 1000.0 nm))
+(set! k-point (vector3 (* f0 0.5647205848508179) (* f0 0.4255474838907525) 0))
+(define (phase-at r) (exp (* 0+1i 6.283185307179586 (vector3-dot k-point r))))
+(set! eps-averaging? false)
+(set! pml-layers (list (make pml (direction Z) (thickness 0.16))))
+(set! sources (list
+  (make source (src (make gaussian-src (frequency f0) (width 1.6) (cutoff 6)))
+    (component Ex) (amplitude -0.6018150231520483) (amp-func phase-at)
+    (center 0 0 0.76) (size 0.02 0.02 0))
+  (make source (src (make gaussian-src (frequency f0) (width 1.6) (cutoff 6)))
+    (component Ey) (amplitude 0.7986355100472928) (amp-func phase-at)
+    (center 0 0 0.76) (size 0.02 0.02 0))
+))
+(define mat-Silica (make medium (epsilon 1) (E-susceptibilities
+  (make lorentzian-susceptibility (frequency 10.566451610600422) (gamma 0) (sigma 1.09759195))
+)))
+(set! geometry (list
+  (make block (material mat-Silica) (center 0 0 -0.464999999) (size infinity infinity 0.3))
+))
+
+; Same raw get-field-point convention. Use the original Scheme decay
+; windows as a diagnostic only. Always finish the complete record.
+(define point (vector3 0.003 -0.002 0.0006))
+(define comp Hy)
+(define decay (stop-when-fields-decayed 2.99792458 comp point 1e-6))
+(run-until (lambda ()
+  (decay)
+  (>= (meep-fields-t-get fields) 16662))
+  (lambda ()
+    (let ((step (meep-fields-t-get fields)))
+      (if (or (= (modulo step 997) 0) (= step 16662))
+          (let ((z (get-field-point comp point)))
+            (print "sample," step "," (meep-time) "," (real-part z) "," (imag-part z) "\n"))))))

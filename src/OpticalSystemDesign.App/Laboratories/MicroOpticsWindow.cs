@@ -71,11 +71,13 @@ internal sealed partial class MicroOpticsWindow : Window
         Closed += (_, _) =>
         {
             _closed = true;
+            _fieldPlot.Dispose();
+            _exportCancellation?.Cancel();
             _spectrumCancellation?.Cancel();
         };
         LoadDesign(new());
         BindLanguage(this, () => { Recalculate(); ShowGrating(_inGrating); });
-        StartSpectrum();
+        ResetSpectrum();
     }
 
     // Compact display never rounds the authoritative value of an untouched field.

@@ -114,6 +114,15 @@ internal sealed class NanoViewport : NanoDrawing
         var m = _model;
         double ax = Math.Cos(_yaw), ay = Math.Sin(_yaw), sin = Math.Sin(_tilt), cos = Math.Cos(_tilt);
         double x = m.BaseX / 2, y = m.BaseY / 2, high = Math.Max(m.SourceZ, m.MonitorZ), low = -m.Thickness;
+        var domain = m.Finite?.HalfExtents(m.MeshStep, m.Pml);
+        bool substrate = m.Finite?.IncludeSubstrate != false;
+        if (domain is { } size)
+        {
+            x = Math.Max(size.X, substrate ? x : 0);
+            y = Math.Max(size.Y, substrate ? y : 0);
+            high = size.Z;
+            low = -Math.Max(size.Z, substrate ? m.Thickness : 0);
+        }
         foreach (var obj in m.Structures)
         {
             x = Math.Max(x, Math.Abs(obj.X) + ((obj.CountX - 1) * obj.PitchX + obj.SizeX) / 2);
@@ -121,11 +130,11 @@ internal sealed class NanoViewport : NanoDrawing
             high = Math.Max(high, obj.Z + obj.Height / 2);
             low = Math.Min(low, obj.Z - obj.Height / 2);
         }
-        double rx = x + m.Margin * .5, ry = y + m.Margin * .5;
+        double rx = domain?.X ?? x + m.Margin * .5, ry = domain?.Y ?? y + m.Margin * .5;
         var mid = (high + low) / 2;
         // Fit the whole orbit, not the projected bounds of the current frame.
         // Yaw sweeps a disk in XY, and tilt can project its radius and half-height onto Y.
-        var radiusXY = Math.Sqrt(rx * rx + ry * ry);
+        var radiusXY = Math.Sqrt(Math.Pow(Math.Max(x, rx), 2) + Math.Pow(Math.Max(y, ry), 2));
         var halfHeight = (high - low) / 2;
         var radius3D = Math.Sqrt(radiusXY * radiusXY + halfHeight * halfHeight);
         var scale = _zoom * Math.Min(.958 * w / (2 * radiusXY), .902 * h / (2 * radius3D));
@@ -160,22 +169,51 @@ internal sealed class NanoViewport : NanoDrawing
             { new GradientStop(Color.Parse("#4B16466A"), 0), new GradientStop(Color.Parse("#00234F76"), 1) }
         };
         var center = Project(0, 0, -m.Thickness);
-        c.DrawEllipse(shadow, null, center, .54 * w * _zoom, .29 * h * _zoom);
+        if (substrate) c.DrawEllipse(shadow, null, center, .54 * w * _zoom, .29 * h * _zoom);
         var glass = Fade("#BEA9DBF8", "#A660B5DD", true);
         glass.GradientStops.Insert(1, new GradientStop(Color.Parse("#C467A7C9"), .18));
         glass.GradientStops.Insert(2, new GradientStop(Color.Parse("#D0BEF3FF"), .42));
         glass.GradientStops.Insert(3, new GradientStop(Color.Parse("#B579B4D0"), .77));
-        Prism(m.BaseX / 2, m.BaseY / 2, -m.Thickness, 0, 0, 0,
-            Fade("#86AAE2FF", "#D3D5F0FB"), glass,
-            new Pen(_selected == -1 ? Brushes.Orange : Ink("#79ACD2"), .9));
+        if (substrate)
+            Prism(m.BaseX / 2, m.BaseY / 2, -m.Thickness, 0, 0, 0,
+                Fade("#86AAE2FF", "#D3D5F0FB"), glass,
+                new Pen(_selected == -1 ? Brushes.Orange : Ink("#79ACD2"), .9));
         var region = new Pen(Ink("#3889FF"), 1.1, new DashStyle([5, 4], 0));
         var upper = Face(rx, ry, high); var lower = Face(rx, ry, low);
-        if (ShowRegion)
+        if (domain is { } box)
+        {
+            void Frame(double a, double b, double z, Pen pen)
+            {
+                var top = Face(a, b, z);
+                var bottom = Face(a, b, -z);
+                Poly(c, null, pen, top);
+                Poly(c, null, pen, bottom);
+                for (int i = 0; i < 4; i++) c.DrawLine(pen, top[i], bottom[i]);
+            }
+            if (ShowRegion) Frame(rx, ry, box.Z, new Pen(Ink("#8A6685B7"), 1));
+            double a = rx - box.Pml, b = ry - box.Pml, z = box.Z - box.Pml;
+            if (Math.Min(a, Math.Min(b, z)) > 0)
+            {
+                if (ShowRegion) Frame(a, b, z, region);
+                if (ShowMonitor && m.FieldMonitor is { } monitor)
+                {
+                    double d = monitor.OffsetNm;
+                    Point[] points = monitor.Plane switch
+                    {
+                        NanoFieldPlane.XZ => [Project(-a, d, -z), Project(a, d, -z), Project(a, d, z), Project(-a, d, z)],
+                        NanoFieldPlane.YZ => [Project(d, -b, -z), Project(d, b, -z), Project(d, b, z), Project(d, -b, z)],
+                        _ => Face(a, b, d)
+                    };
+                    Poly(c, Fade("#7843EBFC", "#225DDCEF"), new Pen(Ink("#269DB6"), 1), points);
+                }
+            }
+        }
+        else if (ShowRegion)
         {
             Poly(c, null, region, upper);
             for (int i = 0; i < 4; i++) if (lower[i].Y < center.Y) c.DrawLine(region, upper[i], lower[i]);
         }
-        if (ShowMonitor)
+        if (ShowMonitor && domain == null)
             Poly(c, Fade("#7843EBFC", "#225DDCEF"), new Pen(Ink("#6490DAF5"), .7), Face(x, y, m.MonitorZ));
 
         var objects = new List<(int Id, int I, int J, double X, double Y, double Sort)>();
@@ -220,7 +258,7 @@ internal sealed class NanoViewport : NanoDrawing
             double ryCell = r * sin;
             var body = new Rect(top.X - r, top.Y, 2 * r, Math.Max(0, bottom.Y - top.Y));
             _hits.Add((new Rect(body.X, body.Y - ryCell, body.Width, body.Height + 2 * ryCell), cell.Id, cell.I, cell.J, null));
-            if (objects.Count < 512 && s.Z - s.Height / 2 == 0)
+            if (substrate && objects.Count < 512 && s.Z - s.Height / 2 == 0)
             {
                 c.DrawEllipse(shadow, null, bottom + new Point(r * .25, 3), 2.2 * r, ryCell * 3);
                 var reflection = Fade("#63034266", "#0008587B");
@@ -236,7 +274,7 @@ internal sealed class NanoViewport : NanoDrawing
             }
             c.DrawEllipse(tops[s.Material], pick ? highlight : edge, top, r, ryCell);
         }
-        if (ShowRegion)
+        if (ShowRegion && domain == null)
         {
             for (int i = 0; i < 4; i++)
             {
@@ -245,7 +283,19 @@ internal sealed class NanoViewport : NanoDrawing
                 if (lower[j].X > lower[i].X) c.DrawLine(region, lower[i], lower[j]);
             }
         }
-        if (ShowIllumination)
+        if (ShowIllumination && m.Finite?.Dipole is { } source)
+        {
+            var at = Project(source.XNm, source.YNm, source.ZNm);
+            var direction = source.Axis switch
+            {
+                NanoFieldComponent.Ex => new Point(ax, ay * sin),
+                NanoFieldComponent.Ey => new Point(ay, -ax * sin),
+                _ => new Point(0, -cos)
+            };
+            Dipole(c, at, direction * 16);
+            Write(c, source.Axis.ToString(), at.X, at.Y - 25, 14, .5, Ink(DarkPlot ? "#FFBC72" : "#924314"), true);
+        }
+        else if (ShowIllumination)
         {
             var beam = m.Incident;
             var tip = Project(0, 0, m.SourceZ);
@@ -309,6 +359,13 @@ internal sealed class NanoViewport : NanoDrawing
         double half = (alongY ? m.BaseY : m.BaseX) / 2;
         var min = plan ? -m.BaseY / 2 : -m.Thickness;
         var max = plan ? m.BaseY / 2 : Math.Max(m.SourceZ, m.MonitorZ);
+        var domain = m.Finite?.HalfExtents(m.MeshStep, m.Pml);
+        if (domain is { } size)
+        {
+            half = alongY ? size.Y : size.X;
+            max = plan ? size.Y : size.Z;
+            min = -max;
+        }
         foreach (var s in m.Structures)
         {
             half = Math.Max(half, alongY ? Math.Abs(s.Y) + (s.SizeY + s.PitchY * (s.CountY - 1)) / 2
@@ -317,7 +374,7 @@ internal sealed class NanoViewport : NanoDrawing
             double span = plan ? (s.SizeY + s.PitchY * (s.CountY - 1)) / 2 : s.Height / 2;
             min = Math.Min(min, y - span); max = Math.Max(max, y + span);
         }
-        int levels = w > 290 ? 8 : 4;
+        int levels = chart.Height >= 165 ? 8 : chart.Height >= 84 ? 4 : 2;
         if (!plan)
         {
             double unit = Math.Pow(10, Math.Floor(Math.Log10((max - min) / 5)));
@@ -325,12 +382,12 @@ internal sealed class NanoViewport : NanoDrawing
             max = Math.Ceiling(max / step) * step;
             min = Math.Floor(min / step) * step;
             levels = (int)Math.Round((max - min) / step);
-            if (h < 110) levels = 2;
+            if (chart.Height < 18 * levels) levels = chart.Height >= 84 ? 4 : 2;
         }
         double sx = chart.Width / (half * 2) * _zoom, sy = chart.Height / (max - min) * _zoom;
         double X(double u) => chart.Center.X + sx * u;
         double Y(double v) => chart.Center.Y - sy * (v - (min + max) / 2);
-        int steps = w > 290 ? 8 : 4;
+        int steps = chart.Width >= 400 ? 8 : chart.Width >= 188 ? 4 : 2;
         var grid = new Pen(ThemeBrush(ThemeResourceBindings.PlotGrid), .7);
         var axes = new Pen(ThemeBrush(ThemeResourceBindings.PlotAxis), 1);
         for (int i = 0; i <= steps; i++)
@@ -348,7 +405,29 @@ internal sealed class NanoViewport : NanoDrawing
         }
         using (c.PushClip(chart))
         {
-            if (!plan)
+            if (domain is { } box)
+            {
+                double a = alongY ? box.Y : box.X, b = plan ? box.Y : box.Z;
+                Rect Area(double x, double y) => new(X(-x), Y(y), 2 * x * sx, 2 * y * sy);
+                if (ShowRegion) c.DrawRectangle(null, new Pen(Ink("#866685B7"), 1.5), Area(a, b));
+                a -= box.Pml;
+                b -= box.Pml;
+                if (a > 0 && b > 0)
+                {
+                    if (ShowRegion)
+                        c.DrawRectangle(null, new Pen(Ink("#3889FF"), 1, new DashStyle([4, 3], 0)), Area(a, b));
+                    if (ShowMonitor && m.FieldMonitor is { } monitor)
+                    {
+                        var pen = new Pen(Ink("#269DB6"), 1.3);
+                        var normal = monitor.Plane switch { NanoFieldPlane.XZ => 'Y', NanoFieldPlane.YZ => 'X', _ => 'Z' };
+                        double d = monitor.OffsetNm;
+                        if (_view[0] == normal) c.DrawLine(pen, new(X(d), Y(-b)), new(X(d), Y(b)));
+                        else if (_view[1] == normal) c.DrawLine(pen, new(X(-a), Y(d)), new(X(a), Y(d)));
+                        else c.DrawRectangle(Ink("#2643EBFC"), pen, Area(a, b));
+                    }
+                }
+            }
+            if (!plan && m.Finite?.IncludeSubstrate != false)
             {
                 double left = (alongY ? m.BaseY : m.BaseX) / 2;
                 c.DrawRectangle(Fade("#A1DFFF", "#65A6CA"), null, new Rect(X(-left), Y(0), 2 * left * sx, m.Thickness * sy));
@@ -373,7 +452,14 @@ internal sealed class NanoViewport : NanoDrawing
                     }
             }
         }
-        if (ShowIllumination && m.IncidenceDegrees != 0)
+        if (ShowIllumination && m.Finite?.Dipole is { } source)
+        {
+            var at = new Point(X(alongY ? source.YNm : source.XNm), Y(plan ? source.YNm : source.ZNm));
+            var axis = "XYZ"[(int)source.Axis];
+            using (c.PushClip(chart))
+                Dipole(c, at, new Point(_view[0] == axis ? 10 : 0, _view[1] == axis ? -10 : 0));
+        }
+        else if (ShowIllumination && m.IncidenceDegrees != 0)
         {
             var beam = m.Incident;
             var direction = plan ? new Point(sx * beam.X, -sy * beam.Y)
@@ -389,6 +475,13 @@ internal sealed class NanoViewport : NanoDrawing
             Axes(c, new(13, h - 25), false);
             Write(c, "(μm)", w - 3, h - 8, 10.5, 1);
         }
+    }
+
+    private static void Dipole(DrawingContext c, Point at, Point direction)
+    {
+        var orange = Ink("#F58712");
+        c.DrawLine(new Pen(orange, 3), at - direction, at + direction);
+        c.DrawEllipse(orange, new Pen(Brushes.White, 1.5), at, 4.5, 4.5);
     }
 
     private static void DrawBeam(DrawingContext c, Point tip, Point delta, double length, double spacing)

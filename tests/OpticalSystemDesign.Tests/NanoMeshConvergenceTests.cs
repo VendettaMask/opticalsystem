@@ -68,14 +68,14 @@ public sealed class NanoMeshConvergenceTests
                 {
                     double x = 20 * i - 70 + (axis == 0 ? 10 : 0);
                     double y = 20 * j - 60 + (axis == 1 ? 10 : 0);
-                    double projection = NanoFdtd.FillEdge(cell, x, y, 60, 20, 20, 20, axis, fill);
+                    double projection = NanoHistoricalGrid.FillEdge(cell, x, y, 60, 20, 20, 20, axis, fill);
                     Assert.InRange(projection, 0, 1);
                     Assert.InRange(fill.Sum(), 0, 1);
                     area += 400 * fill[(int)body.Material];
                 }
             Assert.Equal(shape == NanoShape.Box ? 77 * 56 : Math.PI * 41 * 41, area, 7);
         }
-        NanoFdtd.FillEdge(cell, 68, 57, 0, 20, 20, 20, 2, fill);
+        NanoHistoricalGrid.FillEdge(cell, 68, 57, 0, 20, 20, 20, 2, fill);
         Assert.Equal(.5, fill[(int)body.Material], 12);
         Assert.Equal(.5, fill[(int)NanoMaterial.Silica], 12);
     }
@@ -88,7 +88,7 @@ public sealed class NanoMeshConvergenceTests
             Structures = [NanoStructure.Pillars with { Material = NanoMaterial.Silicon, Height = 50, Z = 20 }]
         });
         var fill = new double[4];
-        double normal = NanoFdtd.FillEdge(cell, 0, 0, 0, 20, 20, 20, 2, fill);
+        double normal = NanoHistoricalGrid.FillEdge(cell, 0, 0, 0, 20, 20, 20, 2, fill);
         Assert.Equal(1, normal);
         Assert.Equal(.75, fill[(int)NanoMaterial.Silicon], 12);
         Assert.Equal(.25, fill[(int)NanoMaterial.Silica], 12);

@@ -75,16 +75,25 @@ public sealed class NanoObliqueFdtdTests
             ReflectedDetector = new(14.5, 270, .1)
         };
         var data = NanoSpectrumSolver.Calculate(scene);
-        var sample = data[150];
+        var cutoff = data[600 - NanoSpectrumSolver.FirstNm];
+        Assert.False(cutoff.Resolved);
+        Assert.NotNull(cutoff.Cutoff);
+        var sample = cutoff.OriginalSample();
         Assert.True(sample.Resolved);
+        Assert.Same(sample.Orders, cutoff.Orders);
+        Assert.DoesNotContain(sample.Orders, o => o.N == -2); // grazing at 600 nm
         Assert.Contains(data[0].Orders, o => o.N == -2 && o.Transmission > .01);
-        Assert.Equal(2, sample.Orders.Count); // n = -2 is exactly grazing at 600 nm
+        Assert.Equal(2, sample.Orders.Count);
         var zero = Assert.Single(sample.Orders, o => o.N == 0);
         var first = Assert.Single(sample.Orders, o => o.N == -1);
         Assert.Equal(-.25, first.Direction.Y, 12);
         Assert.Equal(zero.Transmission, sample.DetectedTransmission);
         Assert.Equal(first.Reflection, sample.DetectedReflection);
-        Assert.InRange(Math.Abs(sample.PowerBalance), 0, .001);
+        // A single-grid reading away from cutoff can balance power but still
+        // fail the independent grid test below.
+        Assert.InRange(Math.Abs(data[640 - NanoSpectrumSolver.FirstNm].PowerBalance), 0, .001);
+        // Preserve the original five-order comparison at 600 nm as a diagnostic
+        // of the raw pulse. Agreement cannot certify a grazing sample.
         var reference = new NanoRcwa(new NanoUnitCell(scene), 5).Sample(600);
         foreach (var order in sample.Orders)
         {
@@ -92,12 +101,67 @@ public sealed class NanoObliqueFdtdTests
             Assert.InRange(Math.Abs(order.Transmission - expected.Transmission), 0, .015);
             Assert.InRange(Math.Abs(order.Reflection - expected.Reflection), 0, .015);
         }
-        var opposite = NanoSpectrumSolver.Calculate(scene with { IncidenceDegrees = -30 })[150];
+        var negative = NanoSpectrumSolver.Calculate(scene with { IncidenceDegrees = -30 });
+        var oppositeCutoff = negative[600 - NanoSpectrumSolver.FirstNm];
+        Assert.False(oppositeCutoff.Resolved);
+        Assert.NotNull(oppositeCutoff.Cutoff);
+        var opposite = oppositeCutoff.OriginalSample();
         Assert.True(opposite.Resolved);
         Assert.Equal(0, opposite.DetectedTransmission);
         var reversed = Assert.Single(opposite.Orders, o => o.N == 1);
         Assert.Equal(.25, reversed.Direction.Y, 12);
         Assert.InRange(Math.Abs(first.Transmission - reversed.Transmission), 0, .001);
+        CheckMirrorOrders(data[640 - NanoSpectrumSolver.FirstNm], negative[640 - NanoSpectrumSolver.FirstNm]);
+    }
+
+    private static void CheckMirrorOrders(NanoSpectrumSample positive, NanoSpectrumSample negative)
+    {
+        Assert.Equal(positive.Resolved, negative.Resolved);
+        Assert.Equal(2, positive.Orders.Count);
+        Assert.Equal(positive.Orders.Count, negative.Orders.Count);
+        foreach (var order in positive.Orders)
+        {
+            var mirror = Assert.Single(negative.Orders, o => o.N == -order.N && o.M == order.M);
+            Assert.Equal(-order.Direction.Y, mirror.Direction.Y, 12);
+            Assert.InRange(Math.Abs(order.Transmission - mirror.Transmission), 0, 1e-8);
+            Assert.InRange(Math.Abs(order.Reflection - mirror.Reflection), 0, 1e-8);
+        }
+    }
+
+    [Fact]
+    public void UnsmoothedBlochRidgeHasTheSamePowerInMirrorOrders()
+    {
+        var scene = MicroOpticsExamples.Structures().Single(e => e.Id == "silica-grating").Scene with
+        {
+            Solver = NanoSolver.Fdtd, BlochBand = new(640, 640),
+            IncidenceDegrees = 30, AzimuthDegrees = 90, TimeWindowFs = 250
+        };
+        var positive = Assert.Single(NanoSpectrumSolver.Calculate(scene));
+        var negative = Assert.Single(NanoSpectrumSolver.Calculate(scene with { IncidenceDegrees = -30 }));
+        CheckMirrorOrders(positive, negative);
+    }
+
+    [Fact]
+    public void SilicaGratingSeparatesGrazingOrdersFromInsufficientGridResolution()
+    {
+        var scene = MicroOpticsExamples.Structures().Single(e => e.Id == "silica-grating").Scene with
+        {
+            Solver = NanoSolver.Fdtd, CheckMesh = true, MeshStep = 20,
+            IncidenceDegrees = 30, AzimuthDegrees = 90, TimeWindowFs = 250
+        };
+        var data = NanoSpectrumSolver.Calculate(scene);
+        var grazing = data[600 - NanoSpectrumSolver.FirstNm];
+        Assert.False(grazing.Resolved);
+        Assert.True(grazing.MeshReview!.NearCutoff);
+        Assert.True(grazing.MeshReview.TimeStable);
+        Assert.InRange(grazing.MeshReview.MaximumPowerChange, 0, .01);
+        var peak = data[640 - NanoSpectrumSolver.FirstNm];
+        Assert.False(peak.Resolved);
+        Assert.False(peak.MeshReview!.NearCutoff);
+        Assert.True(peak.MeshReview.TimeStable);
+        Assert.True(peak.MeshReview.MaximumPowerChange > .01);
+        Assert.Same(peak.MeshReview.Fine, peak.OriginalSample());
+        Assert.Same(peak.Orders, peak.OriginalSample().Orders);
     }
 
     [Fact]
@@ -157,7 +221,7 @@ public sealed class NanoObliqueFdtdTests
     }
 
     [Fact]
-    public void ObliqueCutoffRetainsThePulseAndVerifiesBothSidesWithoutOpeningAGrazingOrder()
+    public void ObliqueCutoffKeepsOnlyMeasuredPulseOrdersAndLeavesAGap()
     {
         var scene = MicroOpticsExamples.Structures().Single(m => m.Id == "step-grating").Scene with
         {
@@ -169,7 +233,7 @@ public sealed class NanoObliqueFdtdTests
             AzimuthDegrees = 90
         };
         var spectrum = NanoSpectrumSolver.Calculate(scene);
-        foreach (int nm in new[] { 600, 650, 700, 750 })
+        foreach (int nm in new[] { 650, 700, 750 })
         {
             var point = spectrum[nm - NanoSpectrumSolver.FirstNm];
             Assert.True(point.Resolved, $"{nm} nm");
@@ -179,16 +243,14 @@ public sealed class NanoObliqueFdtdTests
             Assert.Equal(point.Transmission, order.Transmission, 10);
             Assert.Equal(point.Reflection, order.Reflection, 10);
         }
-        // Independent S4 samples for the same structure and illumination.
-        // Do not interpolate through the Rayleigh anomaly.
-        foreach (var (nm, power) in new[] { (598, .575951), (599, .527588), (600, .119966), (601, .521798), (602, .528652) })
+        foreach (int nm in Enumerable.Range(598, 5))
         {
             var sample = spectrum[nm - NanoSpectrumSolver.FirstNm];
-            Assert.True(sample.Resolved);
-            Assert.InRange(Math.Abs(sample.Transmission - power), 0, .005);
-            Assert.InRange(Math.Abs(sample.Reflection - (1 - power)), 0, .005);
+            Assert.False(sample.Resolved);
             var review = Assert.IsType<NanoCutoffReview>(sample.Cutoff);
-            Assert.True(review.VerifiedStepNm is > 0 and <= 5);
+            Assert.Equal(review.Pulse.Transmission, sample.Transmission);
+            Assert.Equal(review.Pulse.Reflection, sample.Reflection);
+            Assert.Same(review.Pulse.Orders, sample.Orders);
             Assert.Null(review.Pulse.Cutoff);
             Assert.Equal(nm, review.Pulse.Wavelength);
             Assert.Equal(nm < 600 ? 2 : 1, sample.Orders.Count);
@@ -229,13 +291,13 @@ public sealed class NanoObliqueFdtdTests
         }
         var checkedData = Review(scene);
         var cutoff = checkedData[480 - 450];
-        Assert.True(cutoff.Resolved);
-        Assert.NotNull(cutoff.Cutoff?.VerifiedStepNm);
-        Assert.Single(cutoff.Orders);
-        Assert.Contains(checkedData[479 - 450].Orders, o => o.N == 1);
+        Assert.False(cutoff.Resolved);
+        Assert.NotNull(cutoff.Cutoff);
+        Assert.Empty(cutoff.Orders);
+        Assert.Equal(.4, cutoff.Transmission);
+        Assert.Equal(.6, cutoff.Reflection);
+        Assert.NotNull(checkedData[479 - 450].Cutoff);
         Assert.Null(checkedData[600 - 450].Cutoff);
-        var target = new NanoRcwa(new NanoUnitCell(scene), 25).Sample(480);
-        Assert.InRange(Math.Abs(cutoff.Transmission - target.Transmission), 0, .01);
         var ridge = Assert.Single(scene.Structures);
         var rotated = Review(scene with
         {
@@ -248,14 +310,15 @@ public sealed class NanoObliqueFdtdTests
             }]
         });
         Assert.Equal(cutoff.Transmission, rotated[480 - 450].Transmission, 10);
-        Assert.Contains(rotated[479 - 450].Orders, o => o.M == 1 && o.N == 0);
+        Assert.NotNull(rotated[479 - 450].Cutoff);
+        Assert.Empty(rotated[479 - 450].Orders);
         var conical = Review(scene with { AzimuthDegrees = 75 });
         Assert.Contains(conical, s => s.Cutoff != null);
         Assert.All(conical.Where(s => s.Cutoff != null), s =>
         {
             Assert.False(s.Resolved);
             Assert.True(s.OriginalSample().Resolved);
-            Assert.Null(s.Cutoff!.VerifiedStepNm);
+            Assert.Same(s.OriginalSample().Orders, s.Orders);
         });
         var pillar = Review(NanoScene.Example with
         {
@@ -265,7 +328,7 @@ public sealed class NanoObliqueFdtdTests
             TimeWindowFs = 200
         })[0];
         Assert.False(pillar.Resolved);
-        Assert.Null(pillar.Cutoff!.VerifiedStepNm);
+        Assert.NotNull(pillar.Cutoff);
         Assert.Equal(.4, pillar.Cutoff.Pulse.Transmission);
         Assert.ThrowsAny<OperationCanceledException>(() => Review(scene, new CancellationToken(true)));
     }

@@ -113,6 +113,10 @@ public sealed class NanoBlochTests
             Assert.Equal(review.RequestedSteps, review.P.Steps);
             Assert.Equal(review.RequestedSteps, review.S.Steps);
             var flux = Assert.IsType<NanoPolarizedFlux>(point.Polarized);
+            Assert.Equal(flux.PT, review.P.MonitorT, 12);
+            Assert.Equal(flux.PR, review.P.MonitorR, 12);
+            Assert.Equal(flux.ST, review.S.MonitorT, 12);
+            Assert.Equal(flux.SR, review.S.MonitorR, 12);
             double n = Math.Sqrt(NanoOpticalConstants.Permittivity(scene.BaseMaterial, point.Wavelength).Real);
             double ci = Math.Cos(Math.PI / 6), ct = Math.Sqrt(1 - .25 / (n * n));
             double phase = 2 * Math.PI * n * ct * scene.Thickness / point.Wavelength;
@@ -155,8 +159,10 @@ public sealed class NanoBlochTests
         Assert.InRange(a.Transmission + a.Reflection, .995, 1.001);
     }
 
-    [Fact]
-    public void MirroredHalfEdgesAndVerticesRecoverBothDiffractedOrders()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void MirroredHalfEdgesAndVerticesRecoverBothDiffractedOrders(bool forceComplex)
     {
         var scene = Plate with
         {
@@ -171,26 +177,34 @@ public sealed class NanoBlochTests
                 Material = NanoMaterial.SiliconNitride, Radius = 42, PitchX = 600, PitchY = 120, Height = 100, Z = 50
             }]
         };
-        var point = Assert.Single(NanoSpectrumSolver.Calculate(scene));
+        var halfCell = new NanoUnitCell(scene) { ForceComplexFields = forceComplex };
+        var point = Assert.Single(NanoFdtd.Scan(halfCell, null, default));
         Assert.True(point.Resolved);
         Assert.Equal([-1, 0, 1], point.Orders.Select(o => o.M));
         var left = point.Orders[0];
         var right = point.Orders[2];
         Assert.Equal(left.Transmission, right.Transmission, 11);
         Assert.Equal(left.Reflection, right.Reflection, 11);
-        // Compare with a full cell whose axes are exchanged. An infinitesimal
-        // nonzero X momentum prevents X mirror reduction in the rotated run.
-        var full = Assert.Single(NanoSpectrumSolver.Calculate(scene with
+        // Compare at exactly zero momentum using the same real current.
+        // Also retain the original 1e-9 degree comparison, explicitly using
+        // Meep's force-complex-fields? on the zero-momentum side.
+        var rotated = scene with
         {
-            IncidenceDegrees = 1e-9,
+            IncidenceDegrees = forceComplex ? 1e-9 : 0,
             AzimuthDegrees = 0,
             Structures = [scene.Structures[0] with { PitchX = 120, PitchY = 600 }]
-        }));
+        };
+        var fullCell = new NanoUnitCell(rotated) { UseXMirror = false };
+        var full = Assert.Single(NanoFdtd.Scan(fullCell, null, default));
         Assert.True(full.Resolved);
         Assert.Equal(point.Polarized!.PT, full.Polarized!.ST, 8);
         Assert.Equal(point.Polarized.ST, full.Polarized.PT, 8);
         Assert.Equal(left.Transmission, full.Orders[0].Transmission, 8);
         Assert.Equal(right.Reflection, full.Orders[2].Reflection, 8);
+        Assert.Equal(point.BlochReview!.P.MonitorT, full.BlochReview!.S.MonitorT, 8);
+        Assert.Equal(point.BlochReview.S.MonitorT, full.BlochReview.P.MonitorT, 8);
+        Assert.Equal(point.BlochReview.P.MonitorR, full.BlochReview.S.MonitorR, 8);
+        Assert.Equal(point.BlochReview.S.MonitorR, full.BlochReview.P.MonitorR, 8);
     }
 
     [Fact]
@@ -320,7 +334,12 @@ public sealed class NanoBlochTests
             geometry.Average(x, y, 0, 0, new double[4], out _, out var material);
             return material;
         }
-        Assert.Equal(NanoMaterial.Silica, new NanoUnitCell(NanoScene.Example).MaterialAt(94, 0, 0));
+        var pointGrid = new NanoYeeGeometry(new NanoUnitCell(NanoScene.Example), new(10, 10, 10, 10, 1));
+        Assert.Equal(NanoMaterial.Titania, pointGrid.Point(9.4, 0, 0));
+        // libctl tests abs(p.z - center.z) <= height/2 in micrometres.
+        // The exact reference coordinates give -.3 - (-.45) > .15 by one ulp.
+        Assert.Null(pointGrid.Point(9.6, 0, 0));
+        Assert.Equal(NanoMaterial.Silica, pointGrid.Point(9.6, 0, -.5));
         Assert.Equal(NanoMaterial.Titania, Point(pillar, 8.5, 0));
         Assert.NotEqual(NanoMaterial.Titania, Point(pillar with { Z = 301 }, .5, 0));
         Assert.Equal(NanoMaterial.Titania, Point(pillar with { Z = -300 }, .5, 0));
@@ -350,10 +369,11 @@ public sealed class NanoBlochTests
             MeshStep = 20
         };
         var point = Assert.Single(NanoSpectrumSolver.Calculate(scene));
-        Assert.True(point.Resolved);
+        Assert.Equal(nm != 600, point.Resolved);
         if (nm == 600)
         {
-            Assert.True(point.Cutoff?.Verified);
+            Assert.NotNull(point.Cutoff);
+            Assert.Same(point.OriginalSample().Orders, point.Orders);
             Assert.NotNull(point.OriginalSample().Polarized);
             Assert.Equal(point.Transmission, .5 * (point.Polarized!.PT + point.Polarized.ST), 12);
             Assert.Single(point.Orders);

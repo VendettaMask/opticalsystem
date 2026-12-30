@@ -1,0 +1,67 @@
+{
+  "Format": "micro-optics-scene-v9",
+  "Scene": {
+    "Structures": [
+      {
+        "Name": "\u77F3\u82F1\u6805\u6761",
+        "Shape": "Box",
+        "Material": "Silica",
+        "Radius": 95,
+        "Width": 2400,
+        "Length": 400,
+        "Height": 320,
+        "PitchX": 2400,
+        "PitchY": 800,
+        "CountX": 1,
+        "CountY": 5,
+        "X": 0,
+        "Y": 0,
+        "Z": 160
+      }
+    ],
+    "BaseX": 2400,
+    "BaseY": 4000,
+    "Thickness": 300,
+    "BaseMaterial": "Silica",
+    "SourceZ": 1080,
+    "MonitorZ": 850,
+    "Margin": 120,
+    "MeshStep": 20,
+    "Wavelength": 600,
+    "Name": "\u77F3\u82F1\u6D6E\u96D5\u5149\u6805 \u00B7 800 nm",
+    "Solver": "Fdtd",
+    "FourierOrder": 25,
+    "AutoMesh": true,
+    "FieldMonitor": {
+      "Plane": "YZ",
+      "OffsetNm": 0,
+      "Component": "Hy",
+      "WavelengthNm": 600,
+      "IsS": false,
+      "Probe": {
+        "XNm": 0,
+        "YNm": 0,
+        "ZNm": 120,
+        "WindowFs": 10
+      }
+    },
+    "BlochBand": {
+      "FirstNm": 600,
+      "LastNm": 600,
+      "AutoExtend": false
+    },
+    "TimeWindowFs": 150,
+    "IncidenceDegrees": 0,
+    "AzimuthDegrees": 0,
+    "TransmittedDetector": {
+      "TiltDegrees": 0,
+      "AzimuthDegrees": 0,
+      "HalfAngleDegrees": 90
+    },
+    "ReflectedDetector": {
+      "TiltDegrees": 0,
+      "AzimuthDegrees": 0,
+      "HalfAngleDegrees": 90
+    }
+  }
+}

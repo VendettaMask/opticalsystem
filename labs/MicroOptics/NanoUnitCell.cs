@@ -5,6 +5,10 @@ namespace OpticalSystemDesign.MicroOptics;
 internal sealed class NanoUnitCell
 {
     internal NanoScene Scene { get; }
+    // Native comparison controls. Setting a nonzero Bloch momentum merely
+    // to disable mirror symmetry also changes Meep's real/complex source.
+    internal bool UseXMirror { get; init; } = true;
+    internal bool ForceComplexFields { get; init; }
     internal double X { get; }
     internal double Y { get; }
     internal NanoStructure[] Objects { get; }
@@ -14,17 +18,20 @@ internal sealed class NanoUnitCell
     internal bool UniformX { get; }
     internal bool UniformY { get; }
 
-    internal NanoUnitCell(NanoScene scene)
+    internal NanoUnitCell(NanoScene scene, bool centerFirst = true)
     {
         Scene = scene.Validate();
+        if (scene.Finite != null) throw new InvalidDataException("有限器件请使用有限区域场仿真。");
         var origin = scene.Structures.FirstOrDefault();
         X = origin?.PitchX ?? 300;
         Y = origin?.PitchY ?? 300;
-        // Translating the entire cell changes order phases but not power.
+        // The editor anchors its periodic cell at the first solid. When
+        // importing an already positioned Yee lattice, retain its origin:
+        // a fractional-cell translation changes point sampling at a contact.
         Objects = scene.Structures.Select(s => s with
         {
-            X = Wrap(s.X - origin!.X, X),
-            Y = Wrap(s.Y - origin!.Y, Y)
+            X = Wrap(s.X - (centerFirst ? origin!.X : 0), X),
+            Y = Wrap(s.Y - (centerFirst ? origin!.Y : 0), Y)
         }).ToArray();
         for (int i = 0; i < Objects.Length; i++)
         {
@@ -63,19 +70,4 @@ internal sealed class NanoUnitCell
     }
 
     internal NanoMaterial? Background(double z) => z <= 0 && z > -Scene.Thickness ? Scene.BaseMaterial : null;
-
-    internal NanoMaterial? MaterialAt(double x, double y, double z)
-    {
-        foreach (var s in Objects)
-        {
-            if (z > s.Z + s.Height / 2 || z <= s.Z - s.Height / 2) continue;
-            double a = Wrap(x - s.X, X), b = Wrap(y - s.Y, Y);
-            // If both edges fall on Yee sites, including both would add a whole
-            // grid line of material. Full-width ridges also include the wrap seam.
-            if (s.Shape == NanoShape.Cylinder ? a * a + b * b <= s.Radius * s.Radius
-                : (s.Width == X || (a >= -s.Width / 2 && a < s.Width / 2)) &&
-                  (s.Length == Y || (b >= -s.Length / 2 && b < s.Length / 2))) return s.Material;
-        }
-        return Background(z);
-    }
 }

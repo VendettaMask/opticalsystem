@@ -20,6 +20,21 @@ internal sealed partial class MicroOpticsWindow
     private readonly NanoViewport[] _views = [new("3D"), new("XY"), new("XZ"), new("YZ")];
     private readonly NanoSpectrum _spectrum = new() { Name = "nano-spectrum" };
     private readonly NanoSpectrum _expandedSpectrum = new() { Name = "nano-expanded-spectrum" };
+    private readonly NanoFieldPlot _fieldPlot = new() { Name = "nano-field-plot" };
+    private Control _fieldPage = null!, _tracePage = null!;
+    private readonly NanoTimePlot _timePlot = new() { Name = "nano-time-plot" };
+    private readonly TextBlock _probeInfo = Caption("");
+    private readonly DataGrid _decayTable = new()
+    {
+        Name = "nano-decay-table", IsVisible = false, IsReadOnly = true, AutoGenerateColumns = false,
+        CanUserSortColumns = false, HeadersVisibility = DataGridHeadersVisibility.Column,
+        RowHeight = UiDensity.DenseTableRowHeight, ColumnHeaderHeight = UiDensity.TableHeaderHeight
+    };
+    private readonly CheckBox _pauseFields = new()
+    {
+        Name = "nano-pause-fields", Content = Text("暂停显示"), IsEnabled = false, Margin = new(8, 0)
+    };
+    private bool CanShowField => _scene is { Solver: NanoSolver.Fdtd, FieldMonitor: not null };
     private readonly TextBlock _message = Label("就绪");
     private readonly StackPanel _viewTabs = new() { Orientation = Orientation.Horizontal };
     private readonly StackPanel _outputTabs = new() { Orientation = Orientation.Horizontal };
@@ -127,24 +142,44 @@ internal sealed partial class MicroOpticsWindow
             ("LowR", "低阶 R"), ("MiddleR", "中阶 R"), ("HighR", "高阶 R"),
             ("DirectT", "直接法 T"), ("DirectR", "直接法 R"), ("DirectChange", "分解方法差上限"),
             ("BlochReview.P.DurationFs", "p 总时长 (fs)"), ("BlochReview.S.DurationFs", "s 总时长 (fs)"),
+            ("BlochReview.P.IncidentMismatch", "p 空场差"), ("BlochReview.S.IncidentMismatch", "s 空场差"),
+            ("BlochReview.P.MonitorT", "p 整面 T"), ("BlochReview.P.MonitorR", "p 整面 R"),
+            ("BlochReview.S.MonitorT", "s 整面 T"), ("BlochReview.S.MonitorR", "s 整面 R"),
             ("MeshCheck", "网格核验"), ("PowerChange", "功率差上限"),
             ("PPowerChange", "p 网格差上限"), ("SPowerChange", "s 网格差上限"),
             ("CoarseT", "粗网格 T"), ("CoarseR", "粗网格 R"),
-            ("PulseT", "时域 T"), ("PulseR", "时域 R"), ("PulseCheck", "时域检查") })
+            ("PulseT", "时域 T"), ("PulseR", "时域 R"), ("PulseCheck", "时域检查"), ("PulseReason", "时域未通过原因") })
             _previewTable.Columns.Add(new DataGridTextColumn
             {
                 Header = Text(label),
                 Binding = new Binding(key)
                 {
-                    StringFormat = key is "Wavelength" or "Method" or "PulseCheck" or "MeshCheck" ? "{0}" :
-                        key is "PowerChange" or "OrderP" or "OrderS" or "DirectChange" || IsPolarizedMeshColumn(key) ? "{0:P3}" : "{0:G6}"
+                    StringFormat = key is "Wavelength" or "Method" or "PulseCheck" or "PulseReason" or "MeshCheck" ? "{0}" :
+                        key is "PowerChange" or "OrderP" or "OrderS" or "DirectChange" || IsPolarizedMeshColumn(key) ||
+                        key.EndsWith(".IncidentMismatch", StringComparison.Ordinal) ? "{0:P3}" : "{0:G6}"
                 },
                 IsVisible = !IsPulseColumn(key) && !IsMeshColumn(key) && !IsPolarizedMeshColumn(key) && !IsOrderColumn(key) &&
                     !key.StartsWith("BlochReview.", StringComparison.Ordinal),
-                MinWidth = key is "Method" or "MeshCheck" or "PowerChange" or "OrderP" or "OrderS" or "DirectChange" || IsPolarizedMeshColumn(key) ||
+                MinWidth = key == "PulseReason" ? 340 : key is "Method" or "MeshCheck" or "PowerChange" or "OrderP" or "OrderS" or "DirectChange" || IsPolarizedMeshColumn(key) ||
                     key.StartsWith("BlochReview.", StringComparison.Ordinal) ? 144 : 96,
                 Width = new DataGridLength(1, DataGridLengthUnitType.Star)
             });
+        var fieldMode = Choices("field-mode", "场幅值", "相位 (°)", "实部", "虚部", "折射率 n");
+        ToolTip.SetTip((Control)fieldMode.Items[4]!, Text("折射率取自选定波长的网格介电常数。洛伦兹材料可悬停读取消光系数。"));
+        fieldMode.Name = "nano-field-mode";
+        AutomationProperties.SetName(fieldMode, Text("场分布"));
+        fieldMode.SelectedIndex = 0;
+        ToolTip.SetTip(fieldMode, Text("相位图用灰色标记幅值不超过本帧峰值百万分之一的位置。"));
+        ToolTip.SetTip(_pauseFields, Text("只暂停瞬时场显示，仿真和场采集继续进行。"));
+        fieldMode.SelectionChanged += (_, _) => _fieldPlot.SetMode(fieldMode.SelectedIndex);
+        var aspect = new CheckBox { Name = "nano-field-aspect", Content = Text("等比例"), Margin = new(10, 0) };
+        aspect.IsCheckedChanged += (_, _) => _fieldPlot.SetAspect(aspect.IsChecked == true);
+        var fieldTools = new StackPanel
+        {
+            Orientation = Orientation.Horizontal, Margin = new(8, 2), Children = { fieldMode, aspect, _pauseFields }
+        };
+        _fieldPage = Rows("Auto,*", ScrollTools(fieldTools), _fieldPlot);
+        _tracePage = BuildTracePage();
         var upper = Rows("Auto,*", TabsBand(_viewTabs), _canvas);
         upper.RowSpacing = 4;
         var lower = Rows("Auto,*", TabsBand(_outputTabs), Frame(_output, new(1, 0, 1, 1)));
@@ -208,25 +243,85 @@ internal sealed partial class MicroOpticsWindow
             edge.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.TextAccent);
             var button = Flat(prefix + i, labels[i], edge, () => change(index),
                 i == selected ? ThemeResourceBindings.Surface : null);
-            if (labels[i] == "场分布")
-                ControlAvailability.Set(button, false, Text("当前输出光谱与角度，尚未保存场分布。"));
+            if (prefix == "view-tab-" && i == 1 && !CanShowField)
+                ControlAvailability.Set(button, false, Text("请在监视器中启用场监视器，选择 FDTD 后运行。"));
             host.Children.Add(button);
         }
     }
 
     private void SelectView(int index)
     {
+        if (index == 1 && !CanShowField || index == 2 && _scene.Finite != null) index = 0;
         _activeView = index;
-        _canvas.Content = index == 0 ? _four : _expandedSpectrum;
-        Tabs(_viewTabs, "view-tab-", ["结构视图", "场分布", "光谱"], index, SelectView);
+        _canvas.Content = index switch { 0 => _four, 1 => _fieldPage, _ => _expandedSpectrum };
+        Tabs(_viewTabs, "view-tab-", _scene.Finite == null ? ["结构视图", "场分布", "光谱"] : ["结构视图", "场分布"], index, SelectView);
+    }
+
+    private Control BuildTracePage()
+    {
+        var mode = Choices("probe-mode", "场幅值", "实部", "虚部", "衰减窗口");
+        mode.Name = "nano-probe-mode";
+        AutomationProperties.SetName(mode, Text("时域探针"));
+        foreach (var (path, label) in new[] { ("Step", "时间步"), ("TimeFs", "窗口终点 (fs)"),
+            ("PeakSquared", "窗口峰值 |F|²"), ("MaximumSquared", "历史峰值 |F|²"), ("Ratio", "衰减比") })
+            _decayTable.Columns.Add(new DataGridTextColumn
+            {
+                Header = Text(label), Binding = new Binding(path) { StringFormat = path == "Step" ? "{0}" : "{0:G7}" },
+                MinWidth = path == "Step" ? 90 : 145, Width = new DataGridLength(1, DataGridLengthUnitType.Star)
+            });
+        mode.SelectionChanged += (_, _) =>
+        {
+            _decayTable.IsVisible = mode.SelectedIndex == 3;
+            _timePlot.IsVisible = !_decayTable.IsVisible;
+            if (_timePlot.IsVisible) _timePlot.SetMode(mode.SelectedIndex);
+        };
+        _probeInfo.Margin = new(12, 0, 8, 0);
+        ToolTip.SetTip(_probeInfo, Text("衰减比为本窗口和历史的场幅值平方峰值之比。仅作单点诊断，不改变光谱收敛判定。"));
+        var tools = new StackPanel
+        {
+            Orientation = Orientation.Horizontal, Margin = new(8, 2), Children = { mode, _probeInfo }
+        };
+        return Rows("Auto,*", ScrollTools(tools), new Grid { Children = { _timePlot, _decayTable } });
+    }
+
+    private void PublishTrace(NanoFieldSlice? field)
+    {
+        var trace = field?.Trace;
+        _timePlot.ShowTrace(trace);
+        _decayTable.ItemsSource = trace?.Windows;
+        if (trace == null)
+        {
+            _probeInfo.Text = "";
+            if (_outputTabs.Children.Count == 5) SelectOutput(_resultPage == 4 ? 0 : _resultPage);
+            return;
+        }
+        var p = trace.Probe;
+        var m = field!.Monitor;
+        string pol = field.DipoleAxis is { } axis ? $"{Text("电偶极子")} {axis}" : m.IsS ? "s" : "p";
+        string summary = trace.Windows.Count == 0 ? Text("无完整窗口") :
+            Text("末窗衰减比") + "  " + (trace.Windows[^1].Ratio?.ToString("G4") ?? "—");
+        _probeInfo.Text = $"{m.Component} ({pol})  ·  ({p.XNm:G5}, {p.YNm:G5}, {p.ZNm:G5}) nm  ·  Δt {trace.DtFs:G5} fs  ·  {summary}";
+        SelectOutput(_resultPage);
     }
 
     private void SelectOutput(int index)
     {
+        if (_scene.Finite != null)
+        {
+            bool trace = _timePlot.Trace != null;
+            _resultPage = index == 4 && trace ? 4 : 2;
+            _center.RowDefinitions[2].MinHeight = _resultPage == 4 ? 162 : 111;
+            _output.Content = _resultPage == 4 ? _tracePage : _messages;
+            Tabs(_outputTabs, "finite-output-", trace ? ["运行日志", "时域探针"] : ["运行日志"],
+                _resultPage == 4 ? 1 : 0, i => SelectOutput(i == 1 ? 4 : 2));
+            return;
+        }
         _resultPage = index;
-        _center.RowDefinitions[2].MinHeight = index == 3 ? 162 : 111;
-        _output.Content = index switch { 1 => _previewTable, 2 => _messages, 3 => _anglePage, _ => _spectrum };
-        Tabs(_outputTabs, "output-tab-", ["光谱分析", "数据表", "运行日志", "角度探测"], index, SelectOutput);
+        _center.RowDefinitions[2].MinHeight = index is 3 or 4 ? 162 : 111;
+        _output.Content = index switch { 1 => _previewTable, 2 => _messages, 3 => _anglePage, 4 => _tracePage, _ => _spectrum };
+        string[] labels = ["光谱分析", "数据表", "运行日志", "角度探测"];
+        if (_timePlot.Trace != null) labels = [.. labels, "时域探针"];
+        Tabs(_outputTabs, "output-tab-", labels, index, SelectOutput);
     }
 
     private readonly TextBlock _modeInfo = Caption("", 12);
@@ -238,7 +333,14 @@ internal sealed partial class MicroOpticsWindow
         _message.FontSize = DisplayTypography.BodySmall;
         _message.TextWrapping = TextWrapping.NoWrap;
         _message.TextTrimming = TextTrimming.CharacterEllipsis;
-        var foot = Frame(Pair(Pair(led, _message, "Auto,*"), _modeInfo, "*,Auto"), new(0, 1, 0, 0));
+        _footerStop.Height = 26;
+        _footerStop.MinHeight = 0;
+        _footerStop.Padding = new(10, 0);
+        _footerStop.Content = Text("停止");
+        BindLanguage(_footerStop, () => _footerStop.Content = Text("停止"));
+        _footerStop.Click += (_, _) => StopSpectrum();
+        _stopCommands.Add(_footerStop);
+        var foot = Frame(Pair(Pair(led, _message, "Auto,*"), Pair(_footerStop, _modeInfo, "Auto,Auto"), "*,Auto"), new(0, 1, 0, 0));
         foot.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.StatusBarBackground);
         _modeInfo.Margin = new(0, 0, 14, 0);
         return foot;
@@ -258,7 +360,9 @@ internal sealed partial class MicroOpticsWindow
 
     internal void ShowGrating(bool show)
     {
+        if (show && IsRunning) return;
         _inGrating = show;
+        UpdateFdtdExport();
         _content.Content = show ? _gratingPage : _workspace;
         UpdateStudioTitle();
         _modeInfo.Text = show ? Text("一维二元光栅") : ModeLabel;

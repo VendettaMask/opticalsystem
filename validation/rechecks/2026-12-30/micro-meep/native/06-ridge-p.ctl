@@ -1,0 +1,42 @@
+(set! dimensions 3)
+(set! geometry-lattice (make lattice (size 0.04 0.02 2.40)))
+(set! resolution 100)
+(set! Courant 0.47149516679144476)
+(define-param nm 600)
+(define f0 (/ 1000.0 nm))
+(set! k-point (vector3 0 0 0))
+(set! eps-averaging? false)
+(set! pml-layers (list (make pml (direction Z) (thickness 0.32) (R-asymptotic 1e-12) (mean-stretch 2.0))))
+(set! sources (list (make source
+  (src (make gaussian-src (frequency (/ 1.0 0.5625)) (width 0.5) (cutoff 6)))
+  (component Ex) (center 0 0 0.76) (size 0.04 0.02 0))))
+(define mat-Silica (make medium (epsilon 1) (E-susceptibilities
+  (make lorentzian-susceptibility (frequency 10.566451610600422) (gamma 0) (sigma 1.09759195))
+)))
+(set! geometry (list
+  (make block (material mat-Silica) (center 0 0 -0.464999999) (size infinity infinity 0.3))
+  (make block (material mat-Silica) (center -1e-9 -1e-9 -0.284999999) (size 0.02 infinity 0.06))
+))
+
+
+; Per-step complex field DFT with Meep time staggering and dft_chunk scale.
+; Ex and Hy are interpolated by get-field-point at the same physical location.
+(define dt (/ Courant resolution))
+(define omega (* 6.283185307179586 f0))
+(define z0 (vector3 0 0 -0.285))
+(define ex-sum 0)
+(define hy-sum 0)
+(define (record-point)
+  (let ((step (meep-fields-t-get fields)))
+    (if (> step 0)
+      (let* ((scale (/ dt (sqrt 6.283185307179586)))
+             (e (* scale (exp (* 0+1i omega dt step))))
+             (h (* scale (exp (* 0+1i omega dt (- step 0.5))))))
+        (set! ex-sum (+ ex-sum (* e (get-field-point Ex z0))))
+        (set! hy-sum (+ hy-sum (* h (get-field-point Hy z0))))))))
+(run-until (lambda () (>= (meep-fields-t-get fields) 8904)) record-point)
+(display "phasor,8904")
+(for-each (lambda (v)
+  (display ",") (display (real-part v)) (display ",") (display (imag-part v)))
+  (list ex-sum hy-sum))
+(newline)

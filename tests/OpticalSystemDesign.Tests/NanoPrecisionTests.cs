@@ -328,7 +328,9 @@ public sealed class NanoPrecisionTests
         Assert.All(points, s =>
         {
             Assert.False(s.Resolved);
-            Assert.False(s.Cutoff!.Verified);
+            Assert.NotNull(s.Cutoff);
+            Assert.Equal(.8, s.Transmission);
+            Assert.Equal(.2, s.Reflection);
             Assert.Equal(s.Wavelength, s.OriginalSample().Wavelength);
             Assert.True(s.OriginalSample().Resolved);
         });

@@ -50,11 +50,21 @@ internal sealed partial class NanoFdtd
             (int)((offset + weight * p.Completed / p.Total) * 1000000), 1000000));
     }
 
-    internal static NanoSpectrumSample[] Scan(NanoUnitCell cell, IProgress<NanoProgress>? progress, CancellationToken token)
+    internal static NanoSpectrumSample[] Scan(NanoUnitCell cell, IProgress<NanoProgress>? progress, CancellationToken token,
+        IProgress<NanoFieldSlice>? live = null)
     {
         var (fine, coarse) = PlanPair(cell);
+        CheckMonitor(cell, fine);
         if (cell.Scene.UsesBloch)
-            return ScanBloch(cell, fine, coarse, progress, token);
+        {
+            var band = cell.Scene.BlochBand;
+            var precision = cell.Scene.Precision;
+            int count = precision?.Count ?? (band == null ? Count : band.LastNm - band.FirstNm + 1);
+            double[] wavelengths = Enumerable.Range(0, count)
+                .Select(i => precision?.At(i) ?? (band?.FirstNm ?? FirstNm) + i).ToArray();
+            return ScanBloch(cell, fine, coarse, wavelengths, progress, token, live);
+        }
+        var monitor = cell.Scene.FieldMonitor;
         NanoSpectrumSample[]? prior = null;
         var initial = new PolarizedPower();
         var refined = new PolarizedPower();
@@ -68,9 +78,9 @@ internal sealed partial class NanoFdtd
             if (progress != null) finalProgress = new PhaseProgress(progress, part, 1 - part);
         }
 
-        var samples = Simulate(cell, fine, coarse == null ? null : refined, finalProgress, token);
+        var samples = Simulate(cell, fine, coarse == null ? null : refined, finalProgress, token, monitor, live);
         token.ThrowIfCancellationRequested();
-        if (fine.Orders.Count > 1 && (cell.Scene.IncidenceDegrees != 0 || (!cell.UniformX && !cell.UniformY)))
+        if (fine.Orders.Count > 1)
             ReviewCutoffs(cell, fine, samples, token);
         if (coarse != null && prior != null)
         {
@@ -79,17 +89,15 @@ internal sealed partial class NanoFdtd
                 var sample = samples[i];
                 var check = new NanoMeshReview(coarse.Mesh.Step, fine.Mesh.Step, prior[i],
                     sample.OriginalSample(), initial.Change(refined, i), sample.Cutoff != null);
-                // A frequency-domain check cannot certify the FDTD pair. Keep
-                // the two diagnostics and their acceptance decisions distinct.
                 samples[i] = sample with
                 {
                     MeshReview = check,
-                    Resolved = sample.Cutoff != null ? sample.Resolved : check.Consistent
+                    Resolved = check.Consistent
                 };
             }
         }
         token.ThrowIfCancellationRequested();
-        int total = coarse == null ? fine.Mesh.Steps * Polarizations(cell) : 1000000;
+        int total = coarse == null ? fine.Mesh.Steps * (monitor?.IsS == true ? 2 : Polarizations(cell)) : 1000000;
         progress?.Report(new(total, total));
         return samples;
     }

@@ -1,6 +1,12 @@
-namespace OpticalSystemDesign.MicroOptics;
+using OpticalSystemDesign.MicroOptics;
+using System.Runtime.CompilerServices;
 
-internal sealed partial class NanoFdtd
+namespace OpticalSystemDesign.Tests;
+
+// Isolated identities for the pre-Meep stencil and analytic voxel tests.
+// Never linked into the application or used to compute a reference spectrum.
+
+internal static class NanoHistoricalGrid
 {
     // Integrate the actual periodic solid over a voxel centred on an electric
     // edge. Air is the unoccupied fraction. Subtract displaced substrate even
@@ -99,4 +105,18 @@ internal sealed partial class NanoFdtd
                 + r * r * (Math.Asin(u / r) - Math.Asin(start / r)));
         return Math.CopySign(area, x * y);
     }
+
+    // At full weight this is the staggered (27,-1)/24 derivative.
+    // With variable weights the backward operator must be the negative
+    // transpose, including at the last smooth edge before an interface.
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal static double Forward(double[] e, double[] w, int m, int i, int p, int pp)
+    {
+        double d = e[p] - e[i];
+        return d + w[i] * (d - (e[i] - e[m])) + w[p] * (d - (e[pp] - e[p]));
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal static double Backward(double[] h, double[] w, int mm, int m, int i, int p) =>
+        (1 + 2 * w[i]) * (h[i] - h[m]) - w[m] * (h[m] - h[mm]) - w[p] * (h[p] - h[i]);
 }

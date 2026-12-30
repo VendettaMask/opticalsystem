@@ -104,16 +104,28 @@ public sealed class MicroOpticsExamplesTests
     }
 
     [Fact]
-    public void YeeGridCountsEveryRidgeEdgeOnce()
+    public void YeeGridSamplesBothClosedRidgeFacesAndTheStaggeredInterior()
     {
         var scene = MicroOpticsExamples.Structures().Single(m => m.Id == "nitride-grating").Scene;
         var cell = new NanoUnitCell(scene);
-        var row = Enumerable.Range(0, 16).Select(i => cell.MaterialAt(-1200, i * 20 - 160, 100));
-        Assert.Equal(8, row.Count(m => m == NanoMaterial.SiliconNitride));
+        var mesh = new NanoMeshPlan(20, 20, 20, 20, 1);
+        var geometry = new NanoYeeGeometry(cell, mesh);
+        // libctl 4.5.1 geom.c:303-306. The 160 nm ridge includes both
+        // endpoints at y = ±80 nm. A half-staggered row has no endpoints.
+        foreach (int sign in new[] { -1, 1 })
+        {
+            Assert.Equal(NanoMaterial.SiliconNitride, geometry.Point(0, sign * 4, 5));
+            Assert.Null(geometry.Point(0, sign * 4.5, 5));
+            Assert.Equal(NanoMaterial.SiliconNitride, geometry.Point(0, sign * 20, 5));
+        }
+        var row = Enumerable.Range(-8, 16).ToArray();
+        Assert.Equal(9, row.Count(i => geometry.Point(0, i, 5) == NanoMaterial.SiliconNitride));
+        Assert.Equal(8, row.Count(i => geometry.Point(0, i + .5, 5) == NanoMaterial.SiliconNitride));
         var film = new NanoUnitCell(MicroOpticsExamples.Structures().Single(m => m.Id == "multilayer").Scene);
         Assert.True(film.UniformX && film.UniformY);
-        Assert.Equal(NanoMaterial.Silica, film.MaterialAt(-1200, 1200, 120));
-        Assert.Equal(NanoMaterial.SiliconNitride, film.MaterialAt(1200, -1200, 200));
+        var stack = new NanoYeeGeometry(film, mesh);
+        Assert.Equal(NanoMaterial.Silica, stack.Point(-60, 60, 6));
+        Assert.Equal(NanoMaterial.SiliconNitride, stack.Point(60, -60, 10));
     }
 
     [Fact]

@@ -6,6 +6,21 @@ public static class MicroOpticsExamples
 {
     public sealed record Model(string Id, NanoScene Scene);
 
+    public static Model FiniteDipole() => new("finite-dipole", NanoScene.Example with
+    {
+        Name = "有限石英阵列 · 3 × 3",
+        Structures = [NanoStructure.Pillars with
+        {
+            Material = NanoMaterial.Silica, Radius = 21, Height = 46, Z = 23,
+            PitchX = 54, PitchY = 53, CountX = 3, CountY = 3
+        }],
+        BaseX = 174, BaseY = 158, Thickness = 70, Solver = NanoSolver.Fdtd,
+        MeshStep = 20, AutoMesh = false, GaussianWidthFs = .5, TimeWindowFs = 100,
+        Finite = new(400, 360, 440, true, new(NanoFieldComponent.Ey, 7, -14, 73)),
+        Pml = new(80, 1e-10, 1.6),
+        FieldMonitor = new(NanoFieldPlane.XY, 20, NanoFieldComponent.Hy, 600) { Probe = new(40, 40, 20, 5) }
+    });
+
     public static Model[] Structures()
     {
         var pillar = NanoStructure.Pillars;

@@ -23,6 +23,495 @@ public sealed class LaboratoryRibbonTests
         .UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
 
     [Fact]
+    public async Task MicroOpticsOnlyRunsOnRequestAndLocksAllMutationPathsUntilExit()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(LaboratoryRibbonTests));
+        await session.Dispatch(async () =>
+        {
+            var lab = new MicroOpticsWindow();
+            try
+            {
+                lab.Show();
+                T Find<T>(string key) where T : Control =>
+                    lab.GetVisualDescendants().OfType<T>().Single(c => c.Name == "nano-" + key);
+                void Click(string key) => Find<Button>(key).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                var ribbon = lab.GetVisualDescendants().OfType<TabControl>().Single(t => t.Classes.Contains("ribbon-tabs"));
+                void Page(int tab)
+                {
+                    ribbon.SelectedIndex = tab;
+                    Dispatcher.UIThread.RunJobs();
+                    lab.UpdateLayout();
+                }
+                void Capture(string state)
+                {
+                    if (Environment.GetEnvironmentVariable("OPTICAL_LAB_CAPTURE") is not { } dir) return;
+                    AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+                    using var frame = lab.CaptureRenderedFrame();
+                    Assert.NotNull(frame);
+                    frame.Save(Path.Combine(dir, $"fdtd-{state}.png"), PngBitmapEncoderOptions.Default);
+                }
+                Page(1);
+                var neverRun = lab.SpectrumCalculation;
+                var radius = Find<TextBox>("radius");
+                radius.Text = "90";
+                radius.RaiseEvent(new Avalonia.Input.KeyEventArgs
+                    { RoutedEvent = Avalonia.Input.InputElement.KeyDownEvent, Key = Avalonia.Input.Key.Enter });
+                Assert.Equal(90, lab.Scene.Structures[0].Radius);
+                Click("tool-new");
+                Assert.Empty(lab.Scene.Structures);
+                Page(0);
+                Click("tool-undo");
+                Assert.Equal(90, lab.Scene.Structures[0].Radius);
+                Page(4);
+                Click("tool-solver");
+                Click("node-source");
+                Page(4);
+                var z = Find<TextBox>("source-z");
+                var original = z.Text;
+                z.Text = "1";
+                Click("tool-run");
+                Assert.Same(neverRun, lab.SpectrumCalculation);
+                Assert.True(Find<Button>("apply").IsEffectivelyEnabled);
+                Find<TextBox>("source-z").Text = original;
+                Click("apply");
+                Assert.Same(neverRun, lab.SpectrumCalculation);
+                Page(4);
+                Capture("ready");
+                var snapshot = lab.Scene;
+                var examples = Assert.IsType<MenuFlyout>(Find<Button>("tool-examples").Flyout);
+                Click("tool-run");
+                var active = lab.SpectrumCalculation;
+                Assert.NotSame(neverRun, active);
+                Page(4);
+                Capture("running");
+                examples.Items.OfType<MenuItem>().First().RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                Page(0);
+                foreach (var name in new[] { "new", "open", "undo", "redo", "examples" })
+                    Assert.False(Find<Button>("tool-" + name).IsEnabled);
+                Click("tool-undo");
+                Page(1);
+                foreach (var name in new[] { "box", "cylinder", "array", "scan", "run" })
+                    Assert.False(Find<Button>("tool-" + name).IsEnabled);
+                Click("tool-box");
+                Click("node-obj-0");
+                Page(1);
+                Assert.False(Find<TextBox>("radius").IsEffectivelyEnabled);
+                Click("apply");
+                Assert.Same(snapshot, lab.Scene);
+                Click("tool-stop");
+                Assert.False(Find<Button>("tool-box").IsEnabled);
+                await active;
+                Dispatcher.UIThread.RunJobs();
+                Assert.True(Find<TextBox>("radius").IsEffectivelyEnabled);
+                Assert.True(Find<Button>("tool-box").IsEnabled);
+                Assert.Empty(Find<NanoSpectrum>("spectrum").Data);
+                Click("tool-run");
+                var closing = lab.SpectrumCalculation;
+                lab.Close();
+                await closing;
+                Assert.True(closing.IsCompletedSuccessfully);
+            }
+            finally { if (lab.IsVisible) lab.Close(); }
+        }, CancellationToken.None);
+    }
+
+    [Fact]
+    public async Task MicroOpticsCutoffKeepsRawPowerOutOfThePlotAndAngularResults()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(LaboratoryRibbonTests));
+        await session.Dispatch(async () =>
+        {
+            var lab = new MicroOpticsWindow();
+            try
+            {
+                lab.Show();
+                T Find<T>(string key) where T : Control =>
+                    lab.GetVisualDescendants().OfType<T>().Single(c => c.Name == "nano-" + key);
+                void Click(string key) => Find<Button>(key).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                void Update() { Dispatcher.UIThread.RunJobs(); lab.UpdateLayout(); }
+                lab.GetVisualDescendants().OfType<TabControl>().Single(t => t.Classes.Contains("ribbon-tabs")).SelectedIndex = 4;
+                Update();
+                var menu = Assert.IsType<MenuFlyout>(Find<Button>("tool-examples").Flyout);
+                menu.Items.OfType<MenuItem>().Single(m => m.Name == "nano-example-step-grating")
+                    .RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                Click("node-source");
+                Update();
+                Find<TextBox>("incidence").Text = "30";
+                Find<TextBox>("azimuth").Text = "90";
+                Click("tool-solver");
+                Click("tool-region");
+                Update();
+                Find<CheckBox>("bloch").IsChecked = true;
+                Find<CheckBox>("bloch-extend").IsChecked = false;
+                Find<TextBox>("bloch-first").Text = Find<TextBox>("bloch-last").Text = "600";
+                Find<TextBox>("time-fs").Text = "100";
+                Click("tool-run");
+                await lab.SpectrumCalculation;
+                Update();
+                var point = Assert.Single(Find<NanoSpectrum>("spectrum").Data);
+                Assert.NotNull(point.Cutoff);
+                Assert.False(point.Resolved);
+                Click("output-tab-1");
+                Update();
+                var table = Find<DataGrid>("preview-table");
+                var row = Assert.Single(table.ItemsSource.Cast<object>());
+                object? Read(string name) => row.GetType().GetProperty(name)!.GetValue(row);
+                Assert.Equal(UiLocalization.Text("截止未核验"), Read("Method"));
+                Assert.Equal(point.OriginalSample().Transmission, Read("PulseT"));
+                Assert.Equal(point.OriginalSample().Reflection, Read("PulseR"));
+                foreach (var key in new[] { "Transmission", "Reflection", "PowerBalance", "DetectedTransmission", "DetectedReflection" })
+                    Assert.Null(Read(key));
+                Assert.Contains(table.Columns, c => c.IsVisible && Equals(c.Header, UiLocalization.Text("时域 T")));
+                Click("output-tab-3");
+                Update();
+                Assert.Empty(Find<DataGrid>("angle-orders").ItemsSource.Cast<object>());
+                Assert.True(Find<Button>("tool-run").IsEnabled);
+            }
+            finally { lab.Close(); }
+        }, CancellationToken.None);
+    }
+
+    [Fact]
+    public async Task MicroOpticsFiniteArrayRunsOnlyOnRequestAndPublishesFieldsWithoutSpectra()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(LaboratoryRibbonTests));
+        await session.Dispatch(async () =>
+        {
+            var lab = new MicroOpticsWindow();
+            try
+            {
+                lab.Show();
+                T Find<T>(string key) where T : Control =>
+                    lab.GetVisualDescendants().OfType<T>().Single(c => c.Name == "nano-" + key);
+                void Render()
+                {
+                    Dispatcher.UIThread.RunJobs();
+                    lab.UpdateLayout();
+                    AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+                }
+                void Click(string key)
+                {
+                    Find<Button>(key).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Render();
+                }
+                var ribbon = Assert.Single(lab.GetVisualDescendants().OfType<TabControl>(), t => t.Classes.Contains("ribbon-tabs"));
+                ribbon.SelectedIndex = 4;
+                Render();
+                ribbon.SelectedIndex = 0;
+                Render();
+                var export = Find<Button>("tool-export-fdtd");
+                var exportMenu = Assert.IsType<MenuFlyout>(export.Flyout);
+                Assert.False(export.IsEnabled);
+                ribbon.SelectedIndex = 4;
+                Render();
+                var examples = Assert.IsType<MenuFlyout>(Find<Button>("tool-examples").Flyout);
+                void Capture(string suffix)
+                {
+                    Render();
+                    if (Environment.GetEnvironmentVariable("OPTICAL_LAB_CAPTURE") is not { } dir) return;
+                    using var image = lab.CaptureRenderedFrame();
+                    Assert.NotNull(image);
+                    image.Save(Path.Combine(dir, $"meep-field-{suffix}.png"), PngBitmapEncoderOptions.Default);
+                }
+                var idle = lab.SpectrumCalculation;
+                examples.Items.OfType<MenuItem>().Single(i => i.Name == "nano-example-finite-dipole")
+                    .RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                Render();
+                Assert.Same(idle, lab.SpectrumCalculation);
+                Assert.Equal(9, NanoFiniteSolver.Plan(lab.Scene).ObjectCount);
+                Assert.False(Find<Button>("tool-rcwa").IsEnabled);
+                Assert.Contains("20 × 18 × 22", Find<TextBlock>("finite-preview").Text);
+                Assert.NotNull(Find<Button>("finite-output-0"));
+                Assert.DoesNotContain(lab.GetVisualDescendants(), c => c is Button { Name: "nano-output-tab-0" });
+                Capture("finite");
+                Click("node-source");
+                Assert.Equal(1, Find<ComboBox>("dipole-axis").SelectedIndex);
+                Assert.Equal("73", Find<TextBox>("dipole-z").Text);
+                Assert.Same(idle, lab.SpectrumCalculation);
+                Click("tool-run");
+                Assert.False(Find<TextBox>("dipole-z").IsEffectivelyEnabled);
+                Assert.False(Find<Button>("tool-periodic").IsEnabled);
+                Assert.False(export.IsEnabled);
+                await lab.SpectrumCalculation;
+                Render();
+                var plot = Find<NanoFieldPlot>("field-plot");
+                var frame = Assert.IsType<NanoFieldSlice>(plot.Frame);
+                Assert.Equal(NanoFieldComponent.Ey, frame.DipoleAxis);
+                Assert.Equal(3973, frame.Step);
+                Assert.Equal(0.04389046789860518, frame.Values[7 * 13 + 8].Real, 11);
+                Assert.True(export.IsEnabled);
+                Assert.Equal(2, exportMenu.Items.OfType<MenuItem>().Count(i => i.IsEnabled));
+                var trace = Find<NanoTimePlot>("time-plot").Trace;
+                Assert.NotNull(trace);
+                Assert.Same(trace, frame.Trace);
+                Assert.Equal(frame.Step + 1, trace.Samples.Count);
+                Capture("finite-map");
+                if (Environment.GetEnvironmentVariable("OPTICAL_LAB_CAPTURE") is { } directory)
+                {
+                    await NanoSceneFile.SaveAsync(Path.Combine(directory, "finite-3x3.micro.json"), lab.Scene);
+                    foreach (var table in new[] { NanoFdtdTable.Field, NanoFdtdTable.Trace })
+                        await NanoFdtdCsv.ExportAsync(Path.Combine(directory, $"finite-{table}.csv"), table, frame);
+                }
+                var completed = lab.SpectrumCalculation;
+                Find<TextBox>("dipole-z").Text = "81";
+                Click("apply");
+                Assert.Equal(81, lab.Scene.Finite!.Dipole.ZNm);
+                Assert.Same(completed, lab.SpectrumCalculation);
+                Assert.Null(plot.Frame);
+                Assert.False(export.IsEnabled);
+                Assert.DoesNotContain(lab.GetVisualDescendants(), c => c is Button { Name: "nano-finite-output-1" });
+                Click("tool-run");
+                Click("tool-stop");
+                await lab.SpectrumCalculation;
+                Render();
+                Assert.Null(plot.Frame);
+                Assert.False(export.IsEnabled);
+                Click("tool-periodic");
+                Assert.Null(lab.Scene.Finite);
+                Assert.True(Find<Button>("tool-rcwa").IsEnabled);
+                Assert.Empty(Find<NanoSpectrum>("spectrum").Data);
+                Click("tool-finite");
+                Assert.NotNull(lab.Scene.Finite);
+                Assert.False(Find<Button>("tool-stop").IsEnabled);
+                ribbon.SelectedIndex = 0;
+                Render();
+                Click("tool-new");
+                Assert.Empty(lab.Scene.Structures);
+                Assert.False(lab.Scene.AutoMesh);
+            }
+            finally { lab.Close(); }
+        }, CancellationToken.None);
+    }
+
+    [Fact]
+    public async Task MicroOpticsFieldMonitorOnlyPublishesTheSelectedRunAndClearsStaleMaps()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(LaboratoryRibbonTests));
+        await session.Dispatch(async () =>
+        {
+            var lab = new MicroOpticsWindow();
+            try
+            {
+                lab.Show();
+                T Find<T>(string key) where T : Control =>
+                    lab.GetVisualDescendants().OfType<T>().Single(c => c.Name == "nano-" + key);
+                void Render()
+                {
+                    Dispatcher.UIThread.RunJobs();
+                    lab.UpdateLayout();
+                    AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+                }
+                void Click(string key)
+                {
+                    Find<Button>(key).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Render();
+                }
+                var ribbon = Assert.Single(lab.GetVisualDescendants().OfType<TabControl>(), t => t.Classes.Contains("ribbon-tabs"));
+                ribbon.SelectedIndex = 4;
+                Render();
+                ribbon.SelectedIndex = 0;
+                Render();
+                var export = Find<Button>("tool-export-fdtd");
+                var exportMenu = Assert.IsType<MenuFlyout>(export.Flyout);
+                Assert.False(export.IsEnabled);
+                ribbon.SelectedIndex = 4;
+                Render();
+                var examples = Assert.IsType<MenuFlyout>(Find<Button>("tool-examples").Flyout);
+                examples.Items.OfType<MenuItem>().Single(i => i.Name == "nano-example-silica-grating")
+                    .RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                Render();
+                var idle = lab.SpectrumCalculation;
+                Click("tool-region");
+                Find<TextBox>("time-fs").Text = "150";
+                Find<CheckBox>("bloch").IsChecked = true;
+                Find<CheckBox>("bloch-extend").IsChecked = false;
+                Find<TextBox>("bloch-first").Text = Find<TextBox>("bloch-last").Text = "600";
+                Click("tool-solver");
+                Assert.False(Find<Button>("view-tab-1").IsEnabled);
+                Click("node-field");
+                Find<CheckBox>("record-field").IsChecked = true;
+                Find<ComboBox>("field-plane").SelectedIndex = (int)NanoFieldPlane.YZ;
+                Find<ComboBox>("field-component").SelectedIndex = (int)NanoFieldComponent.Hy;
+                Find<CheckBox>("record-probe").IsChecked = true;
+                Find<TextBox>("probe-z").Text = "120";
+                Click("apply");
+                Assert.True(Find<Button>("view-tab-1").IsEnabled);
+                Assert.Same(idle, lab.SpectrumCalculation);
+                Assert.Null(Find<NanoFieldPlot>("field-plot").Frame);
+                Click("tool-run");
+                Assert.False(Find<CheckBox>("record-field").IsEffectivelyEnabled);
+                Assert.False(Find<TextBox>("probe-z").IsEffectivelyEnabled);
+                Assert.False(export.IsEnabled);
+                var running = lab.SpectrumCalculation;
+                var pause = Find<CheckBox>("pause-fields");
+                Assert.True(pause.IsEffectivelyEnabled);
+                pause.IsChecked = true;
+                Assert.Same(running, lab.SpectrumCalculation);
+                await running;
+                Assert.False(pause.IsChecked);
+                Assert.False(pause.IsEnabled);
+                Render();
+                var plot = Find<NanoFieldPlot>("field-plot");
+                var sample = Assert.Single(Find<NanoSpectrum>("spectrum").Data);
+                var frame = Assert.IsType<NanoFieldSlice>(plot.Frame);
+                Assert.Same(sample.Field, frame);
+                Assert.True(frame.IsFrequencyDomain);
+                Assert.Equal(NanoFieldComponent.Hy, frame.Monitor.Component);
+                Assert.Contains(frame.Values, z => z.Magnitude > 0);
+                Assert.True(double.IsNaN(NanoFieldPlot.DisplayPhase(System.Numerics.Complex.Zero, 0)));
+                Assert.True(double.IsNaN(NanoFieldPlot.DisplayPhase(new(0, 1e-7), 1)));
+                Assert.Equal(90, NanoFieldPlot.DisplayPhase(System.Numerics.Complex.ImaginaryOne, 1), 9);
+                var completed = lab.SpectrumCalculation;
+                Assert.True(export.IsEnabled);
+                var options = exportMenu.Items.OfType<MenuItem>().ToArray();
+                Assert.Equal(5, options.Length);
+                Assert.All(options, item => Assert.True(item.IsEnabled));
+                if (Environment.GetEnvironmentVariable("OPTICAL_LAB_CAPTURE") is { } csv)
+                    foreach (var table in Enum.GetValues<NanoFdtdTable>())
+                        await NanoFdtdCsv.ExportAsync(Path.Combine(csv, $"fdtd-{table.ToString().ToLowerInvariant()}.csv"), table, [sample]);
+                Assert.Same(completed, lab.SpectrumCalculation);
+                Assert.False(frame.Dielectric!.UsesLorentzPoles);
+                Assert.Equal(frame.Values.Count, frame.Dielectric.Permittivity.Count);
+                foreach (var i in new[] { 0, 1, 2, 3, 4 })
+                {
+                    Find<ComboBox>("field-mode").SelectedIndex = i;
+                    Render();
+                    Assert.Same(completed, lab.SpectrumCalculation);
+                    if (Environment.GetEnvironmentVariable("OPTICAL_LAB_CAPTURE") is not { } dir) continue;
+                    using var capture = lab.CaptureRenderedFrame();
+                    Assert.NotNull(capture);
+                    capture.Save(Path.Combine(dir, $"meep-field-{i}.png"), PngBitmapEncoderOptions.Default);
+                }
+                Click("output-tab-4");
+                var timePlot = Find<NanoTimePlot>("time-plot");
+                var trace = Assert.IsType<NanoTimeTrace>(timePlot.Trace);
+                Assert.Same(frame.Trace, trace);
+                Assert.Equal(frame.Step + 1, trace.Samples.Count);
+                Assert.Equal(120, trace.Probe.ZNm);
+                var marker = Assert.IsType<Avalonia.Point>(NanoFieldPlot.ProbePosition(frame));
+                Assert.Equal(.5125, marker.X, 10);
+                Assert.Equal(1 - (120 - frame.BottomNm + frame.DvNm / 2) / (frame.Height * frame.DvNm), marker.Y, 10);
+                Assert.Null(NanoFieldPlot.ProbePosition(frame with { Monitor = frame.Monitor with { OffsetNm = 1 } }));
+                Assert.NotEmpty(trace.Windows);
+                Find<ComboBox>("field-mode").SelectedIndex = 0;
+                foreach (var i in new[] { 0, 1, 2, 3 })
+                {
+                    Find<ComboBox>("probe-mode").SelectedIndex = i;
+                    Render();
+                    Assert.Same(completed, lab.SpectrumCalculation);
+                    if (i == 3) Assert.Same(trace.Windows, Find<DataGrid>("decay-table").ItemsSource);
+                    if (Environment.GetEnvironmentVariable("OPTICAL_LAB_CAPTURE") is not { } folder) continue;
+                    using var image = lab.CaptureRenderedFrame();
+                    Assert.NotNull(image);
+                    image.Save(Path.Combine(folder, $"meep-field-probe{i}.png"), PngBitmapEncoderOptions.Default);
+                }
+                Find<ComboBox>("probe-mode").SelectedIndex = 0;
+                lab.WindowState = WindowState.Normal;
+                lab.Width = 1150;
+                lab.Height = 760;
+                Render();
+                Assert.Same(completed, lab.SpectrumCalculation);
+                if (Environment.GetEnvironmentVariable("OPTICAL_LAB_CAPTURE") is { } compact)
+                {
+                    using var image = lab.CaptureRenderedFrame();
+                    Assert.NotNull(image);
+                    image.Save(Path.Combine(compact, "meep-field-compact.png"), PngBitmapEncoderOptions.Default);
+                }
+                Find<TextBox>("field-offset").Text = "25";
+                Click("apply");
+                Assert.Null(plot.Frame);
+                Assert.Null(timePlot.Trace);
+                Assert.False(export.IsEnabled);
+                Assert.DoesNotContain(lab.GetVisualDescendants().OfType<Button>(), b => b.Name == "nano-output-tab-4");
+                Click("tool-run");
+                Find<Button>("tool-stop").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                await lab.SpectrumCalculation;
+                Render();
+                Assert.Null(plot.Frame);
+                Assert.False(export.IsEnabled);
+                Find<CheckBox>("record-field").IsChecked = false;
+                Click("apply");
+                Assert.False(Find<Button>("view-tab-1").IsEnabled);
+            }
+            finally { lab.Close(); }
+        }, CancellationToken.None);
+    }
+
+    [Fact]
+    public async Task MicroOpticsPmlCanBePreviewedClearedAndUndoneWithoutStartingTheSolver()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(LaboratoryRibbonTests));
+        await session.Dispatch(() =>
+        {
+            var lab = new MicroOpticsWindow();
+            try
+            {
+                lab.Show();
+                T Find<T>(string key) where T : Control =>
+                    lab.GetVisualDescendants().OfType<T>().Single(c => c.Name == "nano-" + key);
+                void Click(string key)
+                {
+                    Find<Button>(key).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Dispatcher.UIThread.RunJobs();
+                    lab.UpdateLayout();
+                }
+                var idle = lab.SpectrumCalculation;
+                var ribbon = Assert.Single(lab.GetVisualDescendants().OfType<TabControl>(), t => t.Classes.Contains("ribbon-tabs"));
+                ribbon.SelectedIndex = 4;
+                Dispatcher.UIThread.RunJobs();
+                Click("tool-region");
+                Assert.False(Find<CheckBox>("custom-pml").IsChecked);
+                Find<CheckBox>("custom-pml").IsChecked = true;
+                var thickness = Find<TextBox>("pml-thickness");
+                Assert.Equal("160", thickness.Text);
+                thickness.Text = "320";
+                Find<TextBox>("pml-reflection").Text = "1E-12";
+                Find<TextBox>("pml-stretch").Text = "2";
+                Click("tool-solver");
+                var options = new NanoPmlOptions(320, 1e-12, 2);
+                Assert.Equal(options, lab.Scene.Pml);
+                Click("tool-mesh");
+                Assert.Contains("320 nm", Find<TextBlock>("mesh-preview").Text);
+                Click("tool-region");
+                Find<TextBox>("pml-stretch").Text = "0";
+                Click("apply");
+                Assert.Equal(options, lab.Scene.Pml);
+                Find<CheckBox>("custom-pml").IsChecked = false;
+                Click("apply");
+                Assert.Null(lab.Scene.Pml);
+                ribbon.SelectedIndex = 0;
+                Dispatcher.UIThread.RunJobs();
+                Click("tool-undo");
+                Assert.Equal(options, lab.Scene.Pml);
+                Click("node-source");
+                Assert.False(Find<CheckBox>("custom-pulse").IsChecked);
+                Find<CheckBox>("custom-pulse").IsChecked = true;
+                Find<TextBox>("pulse-width").Text = "2.5";
+                Click("apply");
+                Assert.Equal(2.5, lab.Scene.GaussianWidthFs);
+                if (Environment.GetEnvironmentVariable("OPTICAL_LAB_CAPTURE") is { } dir)
+                {
+                    using var capture = lab.CaptureRenderedFrame();
+                    Assert.NotNull(capture);
+                    capture.Save(Path.Combine(dir, "meep-field-source.png"), PngBitmapEncoderOptions.Default);
+                }
+                Find<TextBox>("pulse-width").Text = "-1";
+                Click("apply");
+                Assert.Equal(2.5, lab.Scene.GaussianWidthFs);
+                Find<CheckBox>("custom-pulse").IsChecked = false;
+                Click("apply");
+                Assert.Null(lab.Scene.GaussianWidthFs);
+                Click("tool-undo");
+                Assert.Equal(2.5, lab.Scene.GaussianWidthFs);
+                Assert.Same(idle, lab.SpectrumCalculation);
+                Assert.Empty(Find<NanoSpectrum>("spectrum").Data);
+                return Task.CompletedTask;
+            }
+            finally { lab.Close(); }
+        }, CancellationToken.None);
+    }
+
+    [Fact]
     public async Task MicroOpticsS4ControlsApplySelectedFormAndDisableIgnoredOptions()
     {
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(LaboratoryRibbonTests));
@@ -32,7 +521,8 @@ public sealed class LaboratoryRibbonTests
             try
             {
                 lab.Show();
-                await lab.SpectrumCalculation;
+                Assert.True(lab.SpectrumCalculation.IsCompletedSuccessfully);
+                Dispatcher.UIThread.RunJobs();
                 T Find<T>(string key) where T : Control =>
                     lab.GetVisualDescendants().OfType<T>().Single(c => c.Name == "nano-" + key);
                 void Click(string key) => Find<Button>(key).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -82,6 +572,7 @@ public sealed class LaboratoryRibbonTests
                     frame.Save(Path.Combine(dir, $"s4-options-{width}.png"), PngBitmapEncoderOptions.Default);
                 }
                 Click("tool-rcwa");
+                Click("tool-run");
                 await lab.SpectrumCalculation;
                 Dispatcher.UIThread.RunJobs();
                 Assert.Equal(new NanoS4Options(NanoS4Form.FftJones, 8, true, 1.25, 2, true), lab.Scene.S4);
@@ -107,7 +598,8 @@ public sealed class LaboratoryRibbonTests
             try
             {
                 lab.Show();
-                await lab.SpectrumCalculation;
+                Assert.True(lab.SpectrumCalculation.IsCompletedSuccessfully);
+                Dispatcher.UIThread.RunJobs();
                 T Find<T>(string key) where T : Control => lab.GetVisualDescendants().OfType<T>().Single(c => c.Name == "nano-" + key);
                 void Render()
                 {
@@ -125,6 +617,7 @@ public sealed class LaboratoryRibbonTests
                 Find<CheckBox>("circular-normals").IsChecked = true;
                 Find<TextBox>("precision-order").Text = "4";
                 Click("tool-rcwa");
+                Click("tool-run");
                 await lab.SpectrumCalculation;
                 Render();
                 Assert.NotNull(Assert.Single(Find<NanoSpectrum>("spectrum").Data).OrderReview!.Direct);
@@ -146,6 +639,7 @@ public sealed class LaboratoryRibbonTests
                 Find<TextBox>("precision-step").Text = "0.25";
                 Find<TextBox>("time-fs").Text = "100";
                 Click("tool-rcwa");
+                Click("tool-run");
                 await lab.SpectrumCalculation;
                 Render();
                 var data = Find<NanoSpectrum>("spectrum").Data;
@@ -162,6 +656,7 @@ public sealed class LaboratoryRibbonTests
                 selector.SelectedIndex = 1;
                 Assert.Equal(573.25, selector.SelectedItem);
                 Click("tool-solver");
+                Click("tool-run");
                 await lab.SpectrumCalculation;
                 Render();
                 Click("output-tab-0");
@@ -181,6 +676,7 @@ public sealed class LaboratoryRibbonTests
                 Render();
                 Find<CheckBox>("precision").IsChecked = false;
                 Click("tool-rcwa");
+                Click("tool-run");
                 await lab.SpectrumCalculation;
                 Render();
                 Assert.Null(lab.Scene.Precision);
@@ -200,7 +696,8 @@ public sealed class LaboratoryRibbonTests
             try
             {
                 lab.Show();
-                await lab.SpectrumCalculation;
+                Assert.True(lab.SpectrumCalculation.IsCompletedSuccessfully);
+                Dispatcher.UIThread.RunJobs();
                 T Find<T>(string key) where T : Control => lab.GetVisualDescendants().OfType<T>()
                     .Single(c => c.Name == "nano-" + key);
                 void Render()
@@ -223,12 +720,14 @@ public sealed class LaboratoryRibbonTests
                 Find<CheckBox>("subpixel").IsChecked = true;
                 Find<CheckBox>("check-mesh").IsChecked = true;
                 Click("tool-solver");
+                Click("tool-run");
                 await lab.SpectrumCalculation;
                 Render();
                 Assert.True(lab.Scene.CheckMesh && lab.Scene.SubpixelInterfaces);
                 var data = Find<NanoSpectrum>("spectrum").Data;
                 Assert.Equal(301, data.Count);
                 Assert.True(data[150].MeshReview!.Consistent);
+                Assert.NotNull(data[150].OriginalSample().BlochReview);
                 Click("output-tab-1");
                 Render();
                 var table = Find<DataGrid>("preview-table");
@@ -245,6 +744,7 @@ public sealed class LaboratoryRibbonTests
                 Find<TextBox>("bloch-last").Text = "574";
                 Find<TextBox>("time-fs").Text = "100";
                 Click("tool-solver");
+                Click("tool-run");
                 await lab.SpectrumCalculation;
                 Render();
                 var point = Assert.Single(Find<NanoSpectrum>("spectrum").Data);
@@ -261,6 +761,7 @@ public sealed class LaboratoryRibbonTests
                 Assert.Contains(table.Columns, c => c.IsVisible && Equals(c.Header, UiLocalization.Text("p 网格差上限")));
                 Assert.Contains(table.Columns, c => c.IsVisible && Equals(c.Header, UiLocalization.Text("s 网格差上限")));
                 Click("tool-rcwa");
+                Click("tool-run");
                 await lab.SpectrumCalculation;
                 Render();
                 Click("output-tab-1");
@@ -331,6 +832,9 @@ public sealed class LaboratoryRibbonTests
                         .Single(c => c.Name == "grating-" + name);
                     lab.WindowState = WindowState.Normal;
                     lab.Width = 1586; lab.Height = 992;
+                    Render();
+                    Assert.Empty(Studio<NanoSpectrum>("spectrum").Data);
+                    Click("tool-run");
                     await lab.SpectrumCalculation;
                     Render("studio");
                     if (language == "zh-CN")
@@ -382,6 +886,7 @@ public sealed class LaboratoryRibbonTests
                         tools.SelectedIndex = 4;
                         Render("default-rcwa");
                         Click("tool-solver");
+                        Click("tool-run");
                         await lab.SpectrumCalculation;
                         Render("default-fdtd");
                         Assert.Equal(301, spectrum.Data.Count);
@@ -392,6 +897,7 @@ public sealed class LaboratoryRibbonTests
                         Assert.InRange(Math.Abs(spectrum.Data[150].Transmission - .8659226899), 0, .0005);
                         Assert.InRange(Math.Abs(spectrum.Data[150].Reflection - .1343091983), 0, .0005);
                         Click("tool-rcwa");
+                        Click("tool-run");
                         await lab.SpectrumCalculation;
                         Assert.Equal(initial, spectrum.Data);
                         tools.SelectedIndex = 1;
@@ -445,6 +951,9 @@ public sealed class LaboratoryRibbonTests
                     Click("tool-undo");
                     Assert.Equal(7, lab.Scene.Structures[0].CountX);
                     Click("tool-redo");
+                    Assert.Empty(spectrum.Data);
+                    tools.SelectedIndex = 1; Render();
+                    Click("tool-run");
                     await lab.SpectrumCalculation;
                     Assert.Equal(5, lab.Scene.Structures[0].CountX);
                     Assert.Equal(new NanoRcwa(new NanoUnitCell(lab.Scene), 3).Sample(600), spectrum.Data[150]);
@@ -499,30 +1008,57 @@ public sealed class LaboratoryRibbonTests
                     Assert.Equal("600", Studio<TextBox>("time-fs").Text);
                     Studio<TextBox>("time-fs").Text = "350";
                     Studio<TextBox>("order").Text = "1";
+                    var beforeRun = lab.SpectrumCalculation;
                     Click("tool-solver");
+                    Assert.Same(beforeRun, lab.SpectrumCalculation);
+                    Assert.Empty(spectrum.Data);
+                    Assert.False(Studio<Button>("tool-stop").IsEnabled);
+                    Click("tool-run");
                     Assert.Equal(NanoSolver.Fdtd, lab.Scene.Solver);
                     Assert.Equal(350, lab.Scene.TimeWindowFs);
                     Assert.True(Studio<Button>("tool-stop").IsEnabled);
+                    Assert.True(Studio<Button>("footer-stop").IsVisible);
+                    Assert.False(Studio<Button>("apply").IsEffectivelyEnabled);
                     Click("tool-stop");
+                    Assert.False(Studio<Button>("tool-stop").IsEnabled);
+                    Assert.False(Studio<Button>("tool-run").IsEnabled);
+                    Assert.False(Studio<Button>("apply").IsEffectivelyEnabled);
                     await lab.SpectrumCalculation;
+                    Assert.True(Studio<Button>("apply").IsEffectivelyEnabled);
+                    Assert.False(Studio<Button>("footer-stop").IsVisible);
                     Assert.Empty(spectrum.Data);
                     Assert.False(Studio<Button>("tool-stop").IsEnabled);
                     Click("tool-run");
                     Assert.Equal(NanoSolver.Fdtd, lab.Scene.Solver);
                     var pending = lab.SpectrumCalculation;
+                    Assert.False(Studio<Button>("tool-rcwa").IsEnabled);
+                    Assert.False(Studio<Button>("tool-examples").IsEnabled);
                     Click("tool-rcwa");
-                    await Task.WhenAll(pending, lab.SpectrumCalculation);
+                    Click("tool-run");
+                    Assert.Same(pending, lab.SpectrumCalculation);
+                    Assert.Equal(NanoSolver.Fdtd, lab.Scene.Solver);
+                    Click("footer-stop");
+                    await pending;
+                    Assert.True(Studio<Button>("tool-rcwa").IsEnabled);
+                    Click("tool-rcwa");
+                    Click("tool-run");
+                    await lab.SpectrumCalculation;
                     Assert.Equal(NanoSolver.Rcwa, lab.Scene.Solver);
                     Assert.Equal(1, lab.Scene.FourierOrder);
                     Assert.Equal(new NanoRcwa(new NanoUnitCell(lab.Scene), 1).Sample(600), spectrum.Data[150]);
                     Render("rcwa");
                     var references = Assert.IsType<MenuFlyout>(Studio<Button>("tool-examples").Flyout);
                     var models = references.Items.OfType<MenuItem>().ToArray();
-                    Assert.Equal(9, models.Length);
+                    Assert.Equal(10, models.Length);
+                    Assert.Contains(models, m => m.Name == "nano-example-finite-dipole");
                     foreach (var id in new[] { "silica-grating", "step-grating", "multilayer", "plate" })
                     {
                         var item = Assert.Single(models, m => m.Name == "nano-example-" + id);
+                        var lastRun = lab.SpectrumCalculation;
                         item.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                        Assert.Same(lastRun, lab.SpectrumCalculation);
+                        Assert.Empty(spectrum.Data);
+                        Click("tool-run");
                         await lab.SpectrumCalculation;
                         Render("reference-" + id);
                         Assert.Equal(301, spectrum.Data.Count);
@@ -536,6 +1072,7 @@ public sealed class LaboratoryRibbonTests
                     Studio<TextBox>("incidence").Text = "45";
                     Studio<TextBox>("azimuth").Text = "37";
                     Click("tool-solver");
+                    Click("tool-run");
                     await lab.SpectrumCalculation;
                     Assert.Equal(NanoSolver.Fdtd, lab.Scene.Solver);
                     Assert.Equal(301, spectrum.Data.Count);
@@ -562,6 +1099,8 @@ public sealed class LaboratoryRibbonTests
                     Studio<TextBox>("incidence").Text = "30";
                     Studio<TextBox>("azimuth").Text = "90";
                     Click("apply");
+                    Assert.Empty(spectrum.Data);
+                    Click("tool-run");
                     await lab.SpectrumCalculation;
                     Click("show-angles");
                     Render("angle-source");
@@ -606,7 +1145,7 @@ public sealed class LaboratoryRibbonTests
                     Assert.Equal(2, lab.Scene.TransmittedDetector.HalfAngleDegrees);
                     Assert.Equal("92", Studio<TextBox>("t-half").Text);
                     Studio<TextBox>("t-half").Text = "90";
-                    Click("apply");
+                    Click("tool-run");
                     await lab.SpectrumCalculation;
                     Render();
                     Click("output-tab-0"); Click("node-base");

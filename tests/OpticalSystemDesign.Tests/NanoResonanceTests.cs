@@ -116,12 +116,12 @@ public sealed class NanoResonanceTests
         for (int i = 0; i < e.Length; i++)
         {
             int Wrap(int offset) => (i + offset + e.Length) % e.Length;
-            sum += h[i] * NanoFdtd.Forward(e, w, Wrap(-1), i, Wrap(1), Wrap(2));
-            sum += e[i] * NanoFdtd.Backward(h, w, Wrap(-2), Wrap(-1), i, Wrap(1));
+            sum += h[i] * NanoHistoricalGrid.Forward(e, w, Wrap(-1), i, Wrap(1), Wrap(2));
+            sum += e[i] * NanoHistoricalGrid.Backward(h, w, Wrap(-2), Wrap(-1), i, Wrap(1));
         }
         Assert.Equal(0, sum, 13);
-        Assert.Equal(e[1] - e[0], NanoFdtd.Forward(e, w, 6, 0, 1, 2), 13);
-        Assert.Equal((27 * (e[3] - e[2]) - e[4] + e[1]) / 24, NanoFdtd.Forward(e, w, 1, 2, 3, 4), 13);
+        Assert.Equal(e[1] - e[0], NanoHistoricalGrid.Forward(e, w, 6, 0, 1, 2), 13);
+        Assert.Equal((27 * (e[3] - e[2]) - e[4] + e[1]) / 24, NanoHistoricalGrid.Forward(e, w, 1, 2, 3, 4), 13);
     }
 
     [Fact]
@@ -160,7 +160,7 @@ public sealed class NanoResonanceTests
     };
 
     [Fact]
-    public void HighContrastCutoffRefinesOnlyTheStableLimitAndLeavesNearbyResonancesOpen()
+    public void HighContrastCutoffCannotReplaceTimeDomainSamplesWithRcwa()
     {
         var scene = NanoScene.Example with
         {
@@ -171,17 +171,19 @@ public sealed class NanoResonanceTests
             SubpixelInterfaces = true
         };
         var data = Review(scene);
-        Assert.True(data[0].Resolved);
-        Assert.Equal(9, data[0].Cutoff!.VerifiedFourierOrder);
-        Assert.Single(data[0].Orders);
-        // S4, 19 x 19 Fourier basis, p and s averaged, December 19 rerun.
-        Assert.InRange(Math.Abs(data[0].Transmission - .5445762735493316), 0, 1e-6);
-        Assert.All(data[1..3], s =>
+        Assert.All(data[..3], s =>
         {
             Assert.False(s.Resolved);
-            Assert.False(s.Cutoff!.Verified);
+            Assert.NotNull(s.Cutoff);
+            Assert.Empty(s.Orders);
+            Assert.Equal(.2, s.Transmission);
+            Assert.Equal(.7, s.Reflection);
+            Assert.Equal(.1, s.PowerBalance);
             Assert.Equal(.2, s.OriginalSample().Transmission);
         });
+        // Keep the high-order S4 regression independent of FDTD.
+        var rcwa = NanoRcwa.CutoffBasis(new NanoUnitCell(scene), 9).Sample(450);
+        Assert.InRange(Math.Abs(rcwa.Transmission - .5445762735493316), 0, 1e-6);
         Assert.Throws<InvalidDataException>(() => new NanoRcwa(new NanoUnitCell(scene), 9));
         Assert.False(NanoRcwa.CanRefineCutoff(new NanoUnitCell(scene with { AzimuthDegrees = 37 })));
     }
@@ -195,7 +197,7 @@ public sealed class NanoResonanceTests
     }
 
     [Fact]
-    public void VectorCutoffVerifiesOrderPowersAndKeepsTheIndependentPulse()
+    public void VectorCutoffKeepsRawPowerWithoutInventingOrders()
     {
         var data = Review(Posts);
         Assert.Null(data[477 - 450].Cutoff);
@@ -203,25 +205,25 @@ public sealed class NanoResonanceTests
         foreach (var sample in data[28..33])
         {
             var check = Assert.IsType<NanoCutoffReview>(sample.Cutoff);
-            Assert.True(sample.Resolved);
-            Assert.True(check.Verified);
-            Assert.Null(check.VerifiedStepNm);
-            Assert.Equal(5, check.VerifiedFourierOrder);
-            Assert.False(sample.OriginalSample().Resolved);
-            Assert.Equal(.2, check.Pulse.Transmission);
+            Assert.False(sample.Resolved);
+            Assert.False(check.Pulse.Resolved);
+            Assert.Same(check.Pulse, sample.OriginalSample());
+            Assert.Equal(.2, sample.Transmission);
+            Assert.Equal(.7, sample.Reflection);
             Assert.Null(check.Pulse.Cutoff);
-            Assert.Equal(sample.Wavelength < 480 ? 2 : 1, sample.Orders.Count);
-            Assert.Equal(1, sample.Transmission + sample.Reflection, 8);
+            Assert.Empty(sample.Orders);
         }
-        var below = data[29];
-        var cone = below.WithDetectors(Posts with { TransmittedDetector = new(30, 90, 1) });
-        Assert.Equal(below.Orders.Single(o => o.N == 0).Transmission, cone.DetectedTransmission, 11);
-        Assert.True(cone.DetectedTransmission < cone.Transmission);
-        Assert.Equal(5, cone.Cutoff!.VerifiedFourierOrder);
+        var cone = data[29].WithDetectors(Posts with { TransmittedDetector = new(30, 90, 1) });
+        Assert.False(cone.Resolved);
+        Assert.NotNull(cone.Cutoff);
+        Assert.Empty(cone.Orders);
         Assert.Equal(.2, cone.OriginalSample().Transmission);
-        // Preserve the historical full-basis comparison and verify both
-        // polarizations against S4 in nm (micro-s4-rcwa/orders.lua).
-        Assert.Equal(.7753322665603155, data[30].Transmission, 8);
+    }
+
+    [Fact]
+    public void IndependentRcwaCutoffMatchesS4Polarizations()
+    {
+        Assert.Equal(.7753322665603155, new NanoRcwa(new NanoUnitCell(Posts), 5).Sample(480).Transmission, 8);
         var power = new NanoRcwa(new NanoUnitCell(Posts), 5).Sample(480).Polarized!;
         Assert.Equal(.93408636217512786, power.PT, tolerance: 1e-10);
         Assert.Equal(.065913637824871529, power.PR, tolerance: 1e-10);
@@ -250,18 +252,18 @@ public sealed class NanoResonanceTests
     }
 
     [Fact]
-    public void NormalIncidenceTracksBothRayleighPairsAndRejectsExcessiveWork()
+    public void NormalIncidenceFlagsCutoffsWithoutFillingMissingOrders()
     {
         var motif = Posts.Structures[0] with { PitchX = 480, PitchY = 480, Height = 40, Z = 20, Material = NanoMaterial.Silica };
         var scene = Posts with { Structures = [motif], IncidenceDegrees = 0 };
         var data = Review(scene);
         Assert.NotNull(data[30].Cutoff);
-        Assert.True(data[30].Resolved);
-        Assert.Single(data[30].Orders);
-        Assert.Equal(5, data[29].Orders.Count);
+        Assert.False(data[30].Resolved);
+        Assert.Empty(data[30].Orders);
+        Assert.Empty(data[29].Orders);
         var huge = motif with { PitchX = 1350, PitchY = 1350 };
         var skipped = Review(scene with { Structures = [huge], TimeWindowFs = 100, MeshStep = 30 });
         Assert.Contains(skipped, s => s.Cutoff != null);
-        Assert.All(skipped.Where(s => s.Cutoff != null), s => Assert.False(s.Cutoff!.Verified));
+        Assert.All(skipped.Where(s => s.Cutoff != null), s => Assert.False(s.Resolved));
     }
 }

@@ -1,0 +1,125 @@
+test,outcome,duration,scope
+LaboratoryRibbonTests.MicroOpticsCutoffKeepsRawPowerOutOfThePlotAndAngularResults,Passed,00:00:12.5510089,application
+LaboratoryRibbonTests.MicroOpticsFieldMonitorOnlyPublishesTheSelectedRunAndClearsStaleMaps,Passed,00:00:05.1703667,application
+LaboratoryRibbonTests.MicroOpticsMeshReviewRunsFromTheInspectorAndClearsOnSolverChange,Passed,00:04:32.3055044,application
+LaboratoryRibbonTests.MicroOpticsOnlyRunsOnRequestAndLocksAllMutationPathsUntilExit,Passed,00:00:03.9274011,application
+LaboratoryRibbonTests.MicroOpticsPmlCanBePreviewedClearedAndUndoneWithoutStartingTheSolver,Passed,00:00:05.9162609,application
+LaboratoryRibbonTests.MicroOpticsPrecisionRoundTripsFractionalWavelengthThroughPlotAndTable,Passed,00:00:22.5824197,application
+LocalUiCatalogTests.BundledCatalogHasCompleteLanguagesAndPreservesSlotsNumbersUnitsLinksAndFormulas,Passed,00:00:00.2823261,application
+NanoBlochTests.AShortResonanceRecordContinuesOnlyUntilEachPolarizationSettlesOrHitsItsLimit,Passed,00:02:44.8742901,application
+NanoBlochTests.BandRoundTripsAndRejectsInvalidOrCancelledRuns,Passed,00:00:00.3556510,application
+NanoBlochTests.ContactSamplingKeepsThePhysicalBaseForRaisedAndEmbeddedSolids,Passed,00:00:00.0060055,application
+NanoBlochTests.FixedAnglePerWavelengthMatchesBothAiryPolarizations,Passed,00:00:30.8720436,application
+NanoBlochTests.HalvingTheTimeStepDoesNotShortenThePhysicalDecayWindow,Passed,00:00:00.0014554,application
+NanoBlochTests.MirroredHalfEdgesAndVerticesRecoverBothDiffractedOrders(forceComplex: False),Passed,00:00:05.4481425,application
+NanoBlochTests.MirroredHalfEdgesAndVerticesRecoverBothDiffractedOrders(forceComplex: True),Passed,00:00:08.4457910,application
+NanoBlochTests.MixedTensorAtACircularWallIsStableAndRotationCovariant,Passed,00:00:04.5261612,application
+NanoBlochTests.PeriodicImagesKeepTheCorrectWallAndVertexCoupling,Passed,00:00:00.0004309,application
+"NanoBlochTests.PillarContactMatchesNativeYeeEdges(n: 15, radius: 90, ix: 4.5, iy: 0, iz: 0, axis: 0, expected: 0.17070884520194798)",Passed,00:00:00.0000223,application
+"NanoBlochTests.PillarContactMatchesNativeYeeEdges(n: 24, radius: 90, ix: 7, iy: 0.5, iz: 0, axis: 1, expected: 0.46984243019358535)",Passed,00:00:00.0006784,application
+"NanoBlochTests.PillarContactMatchesNativeYeeEdges(n: 24, radius: 90, ix: 7, iy: 1, iz: 0.5, axis: 2, expected: 0.24798018824179183)",Passed,00:00:00.0324276,application
+"NanoBlochTests.PillarContactMatchesNativeYeeEdges(n: 24, radius: 90, ix: 7.5, iy: 0, iz: 0, axis: 0, expected: 0.46984243019358535)",Passed,00:00:00.0000476,application
+"NanoBlochTests.PillarContactMatchesNativeYeeEdges(n: 30, radius: 90, ix: 0, iy: 8.5, iz: 59, axis: 1, expected: 0.17070884520194898)",Passed,00:00:00.0000239,application
+"NanoBlochTests.PillarContactMatchesNativeYeeEdges(n: 30, radius: 95, ix: 0, iy: 9, iz: 0.5, axis: 2, expected: 0.17026233888755707)",Passed,00:00:00.0000185,application
+"NanoBlochTests.PillarContactMatchesNativeYeeEdges(n: 30, radius: 95, ix: 9, iy: 0, iz: 0.5, axis: 2, expected: 0.17390305278668491)",Passed,00:00:00.0000263,application
+"NanoBlochTests.PillarContactMatchesNativeYeeEdges(n: 30, radius: 95, ix: 9, iy: 3, iz: 0.5, axis: 2, expected: 0.28741932984149565)",Passed,00:00:00.0000190,application
+"NanoBlochTests.PillarContactMatchesNativeYeeEdges(n: 30, radius: 95, ix: 9.5, iy: 0, iz: 0, axis: 0, expected: 1)",Passed,00:00:00.0000172,application
+"NanoBlochTests.PillarContactMatchesNativeYeeEdges(n: 30, radius: 95, ix: 9.5, iy: 3, iz: 30, axis: 0, expected: 0.94837717955540113)",Passed,00:00:00.0020498,application
+NanoBlochTests.RefinementBudgetCountsMirrorRowsAndRetainsAnIndependentCoarseCell,Passed,00:00:00.0404102,application
+NanoBlochTests.SingleWavelengthKeepsDiffractedPowerAndSeparatesCutoffReview(nm: 550),Passed,00:00:02.6571687,application
+NanoBlochTests.SingleWavelengthKeepsDiffractedPowerAndSeparatesCutoffReview(nm: 600),Passed,00:00:02.7415058,application
+NanoBlochTests.TwoGridReviewBoundsEachPolarizationBeforeAveraging,Passed,00:00:01.4191807,application
+NanoBlochTests.UndefinedSideNormalAtTheCylinderAxisUsesTheCentreMaterial,Passed,00:00:00.0002821,application
+NanoFdtdCsvTests.CancelledOrMissingResultsDoNotReplaceAnExistingFile,Passed,00:00:00.0065463,application
+"NanoFdtdCsvTests.FieldKeepsPhysicalCoordinatesComplexValuesAndTheMagneticHalfStep(plane: XY, x: -5, y: 10, z: 7)",Passed,00:00:00.0077777,application
+"NanoFdtdCsvTests.FieldKeepsPhysicalCoordinatesComplexValuesAndTheMagneticHalfStep(plane: XZ, x: -5, y: 7, z: 10)",Passed,00:00:00.0308715,application
+"NanoFdtdCsvTests.FieldKeepsPhysicalCoordinatesComplexValuesAndTheMagneticHalfStep(plane: YZ, x: 7, y: -5, z: 10)",Passed,00:00:00.0069063,application
+NanoFdtdCsvTests.RejectedWavelengthKeepsItsPlaceAndOnlyDiagnosticsContainTheRawNumbers,Passed,00:00:00.0296883,application
+"NanoFieldMonitorTests.ComplexFieldMatchesOriginalPointDftAndDoesNotChangeThePower(c: Ex, isS: False, real: -0.39501708519344769, imaginary: 0.27833414806028545)",Passed,00:00:01.5974351,application
+"NanoFieldMonitorTests.ComplexFieldMatchesOriginalPointDftAndDoesNotChangeThePower(c: Hy, isS: True, real: -0.16263905017163607, imaginary: 0.36904167506293956)",Passed,00:00:01.6265220,application
+NanoFieldMonitorTests.ExplicitRealSProbeDoesNotSubstituteTheEquivalentPFieldOrChangeSpectrum,Passed,00:00:02.0472545,application
+NanoFieldMonitorTests.FieldSettingsRoundTripWithoutPersistingTheLiveFrame,Passed,00:00:00.0672278,application
+NanoFieldMonitorTests.FineGridOnlyAndUnresolvedFieldRemainsRaw,Passed,00:00:01.4305532,application
+NanoFieldMonitorTests.FrequencyGridReconstructsTheReflectedHalfOfTheUnitCell,Passed,00:00:00.9018139,application
+"NanoFieldMonitorTests.IndexUsesTheActualYeeMaterialAndMeepEpsilonQuery(mat: Silica, fixedFrequency: False, average: False, n: 1.3378437484035499, k: 0, right: 1.0472825075462227)",Passed,00:00:00.3274281,application
+"NanoFieldMonitorTests.IndexUsesTheActualYeeMaterialAndMeepEpsilonQuery(mat: Silicon, fixedFrequency: False, average: False, n: 2.1301344589572335, k: 0.0025823764860816029, right: 1.0884510721276948)",Passed,00:00:00.3976717,application
+"NanoFieldMonitorTests.IndexUsesTheActualYeeMaterialAndMeepEpsilonQuery(mat: Silicon, fixedFrequency: True, average: False, n: 2.130113468127135, k: 0, right: 2.130113468127135)",Passed,00:00:00.9624833,application
+"NanoFieldMonitorTests.IndexUsesTheActualYeeMaterialAndMeepEpsilonQuery(mat: Silicon, fixedFrequency: True, average: True, n: 1.9681190635991597, k: 0, right: 1.9681190635991594)",Passed,00:00:01.0682577,application
+NanoFieldMonitorTests.MonitorCannotSilentlySnapToAnotherWavelengthOrWrapToAnotherUnitCell,Passed,00:00:00.0003384,application
+NanoFieldMonitorTests.NormalPlateMarksTheSharedPowerPassAndStillRecordsTheActualSField,Passed,00:00:00.2422252,application
+"NanoFieldMonitorTests.PointRecordAndDecayWindowsMatchMeepWithoutChangingTheMonitor(s: False, re: -0.0028569466542348455, im: -0.20513372055228904, ratio: 0.59391777173421334)",Passed,00:00:01.6492984,application
+"NanoFieldMonitorTests.PointRecordAndDecayWindowsMatchMeepWithoutChangingTheMonitor(s: True, re: -0.057838383751889627, im: -0.20145499278524817, ratio: 0.39582589832681808)",Passed,00:00:01.6680398,application
+NanoFieldMonitorTests.ProbeBoundsAndDecayWindowAreCheckedDuringPlanning,Passed,00:00:00.0003557,application
+NanoFieldMonitorTests.RealBroadbandUsesCustomPmlAndRetainsTheActualSPolarizedField,Passed,00:00:00.3184327,application
+NanoFieldMonitorTests.RealZeroTraceDoesNotReportAFalseDecayAndShortRecordsKeepTheirSamples,Passed,00:00:00.1558080,application
+"NanoMeepTimeTests.AlignedFixedAngleCellsUseTheOriginalSourceAndBothFluxPlanes(step: 10, sourceZ: 1075, frontZ: 847.5, nz: 209, source: 28, front: 50, back: 177, steps: 16662)",Passed,00:00:00.0003653,application
+"NanoMeepTimeTests.AlignedFixedAngleCellsUseTheOriginalSourceAndBothFluxPlanes(step: 20, sourceZ: 1070, frontZ: 855, nz: 128, source: 25, front: 35, back: 101, steps: 9860)",Passed,00:00:00.0158580,application
+"NanoMeepTimeTests.BothNormalSourcePathsMatchRunSourcesPlus(bloch: False, width: 2, steps: 7885, re: 0.015820221739080001, im: 0.057009203858800914)",Passed,00:00:00.3835504,application
+"NanoMeepTimeTests.BothNormalSourcePathsMatchRunSourcesPlus(bloch: True, width: 3, steps: 10193, re: 0.017824896030006712, im: 0.099449816165148322)",Passed,00:00:02.0695866,application
+NanoMeepTimeTests.CancellingAFixedAngleSweepAfterWorkStartsReturnsNoPartialSpectrum,Passed,00:00:00.0529650,application
+NanoMeepTimeTests.CustomWidthIsVersionedIndependentlyOfTheMonitor,Passed,00:00:00.0120740,application
+NanoMeepTimeTests.FixedAngleDispersionMatchesBothPolarizationsOfTheArchivedPlate,Passed,00:00:00.4143599,application
+NanoMeepTimeTests.GaussianUsesTheHalfStepDerivativeAndDeltaSheetWeight,Passed,00:00:00.0027727,application
+NanoMeepTimeTests.PmlUsesDistinctHalfCellCoordinatesAtBothBoundaries,Passed,00:00:00.0002973,application
+NanoMeepTimeTests.SourceWidthIncludesTheWholeGaussianAndTheRequestedTimeAfterwards,Passed,00:00:01.4265460,application
+NanoMeepTimeTests.UnaveragedNormalPulseUsesTheArchivedSchemeContactCoordinates,Passed,00:00:00.0038172,application
+NanoMeepTimeTests.ZOnlyPmlUpdatesTangentialFluxAndLongitudinalWOnBothComplexLanes,Passed,00:00:00.0037220,application
+NanoMeshConvergenceTests.AreaIsConservedOnEveryStaggeredGridAcrossBothPeriodicSeams(shape: Box),Passed,00:00:00.0005767,historical identity
+NanoMeshConvergenceTests.AreaIsConservedOnEveryStaggeredGridAcrossBothPeriodicSeams(shape: Cylinder),Passed,00:00:00.0180769,historical identity
+NanoMeshConvergenceTests.OppositeChangesCannotCancelBetweenOrdersOrPolarizations,Passed,00:00:00.0070589,application
+NanoMeshConvergenceTests.ThinFilmMatchesAiryAtItsPhysicalThicknessAndPreservesTheOriginalPulse,Passed,00:00:28.1793834,application
+NanoMeshConvergenceTests.TwoGridProgressIsMonotonicAndUnverifiedPulsesStayAccessible,Passed,00:03:28.9517036,application
+"NanoObliqueFdtdTests.BroadbandPulseKeepsTheSpecifiedAngleAtEveryWavelength(theta: -30, phi: -60)",Passed,00:00:28.9452190,application
+"NanoObliqueFdtdTests.BroadbandPulseKeepsTheSpecifiedAngleAtEveryWavelength(theta: 45, phi: 37)",Passed,00:00:30.6601898,application
+"NanoObliqueFdtdTests.BroadbandPulseKeepsTheSpecifiedAngleAtEveryWavelength(theta: 80, phi: 145)",Failed,00:00:55.9156108,application
+NanoObliqueFdtdTests.CutoffFollowsPitchAndSignedAngleAndIsNeverAppliedAsAPlanarFitToPillars,Passed,00:00:00.0098299,application
+NanoObliqueFdtdTests.UnsmoothedBlochRidgeHasTheSamePowerInMirrorOrders,Passed,00:01:11.5916114,application
+NanoPmlTests.CustomPmlRoundTripsAndCannotBeMislabelledAsALegacyProject,Passed,00:00:00.0124454,application
+NanoPmlTests.InvalidOrUnsampledProfilesDoNotSilentlyDisablePml,Passed,00:00:00.0006320,application
+NanoPmlTests.NonintegralThicknessRoundsPenetrationButPreservesTheQuadraticProfileScale,Passed,00:00:00.0002827,application
+NanoPmlTests.PhysicalThicknessIsIndependentOfGridAndOldProjectsKeepTheOriginalMesh,Passed,00:00:00.0039623,application
+NanoPmlTests.ReproducingOriginalMeepAtGrazingIncidenceDoesNotCertifyConvergence,Passed,00:00:03.0903619,application
+NanoPmlTests.StretchedTangentialAndLongitudinalUpdatesAgreeAcrossAllLaneWidths,Passed,00:00:00.0047622,application
+NanoPrecisionTests.AutomaticPrecisionSpacingUsesTheShortestInMaterialWavelengthOfTheBand,Passed,00:00:00.0013338,application
+NanoPrecisionTests.BlochUsesARealFractionalWavelengthAndTwoDistinctSpatialGrids,Passed,00:00:04.0675124,application
+NanoPrecisionTests.CancellationCannotPublishAPartialBand(solver: Fdtd),Passed,00:00:00.4079594,application
+NanoPrecisionTests.CancellationCannotPublishAPartialBand(solver: Rcwa),Passed,00:00:00.0007621,application
+NanoPrecisionTests.CutoffAtFractionalWavelengthCannotBeCertifiedByADifferentSolver,Passed,00:00:00.0015371,application
+NanoPrecisionTests.DirectCylinderRotatesWithIncidenceAndNormalBasisMatchesBothS4Orientations,Passed,00:00:00.9239185,application
+NanoPrecisionTests.EveryFractionalPointUsesItsOwnPhaseAndOpticalConstants,Passed,00:00:00.0016120,application
+NanoPrecisionTests.HighOrdersRequireOneSymmetricWavelengthWithRoomForTheFullS4Matrices,Passed,00:00:00.0022303,application
+"NanoPrecisionTests.NativeS4NormalBasisRetainsRawPowersAndRejectsGain(nm: 568, radius: 95, pt: 0.011730989377773955, pr: 0.99422999663782308, st: 0.98863008280016296, sr: 0.01273015201490962)",Passed,00:00:00.9873171,application
+"NanoPrecisionTests.NativeS4NormalBasisRetainsRawPowersAndRejectsGain(nm: 573, radius: 90, pt: 0.92750975429120475, pr: 0.071563346164656691, st: 1.0374139321974394, sr: 0.033613389969930581)",Passed,00:00:00.9869355,application
+"NanoPrecisionTests.NativeS4NormalBasisRetainsRawPowersAndRejectsGain(nm: 574, radius: 90, pt: 0.92860828499381043, pr: 0.070545752153336583, st: 0.94532532918037326, sr: 0.06546013235094976)",Passed,00:00:00.9848048,application
+NanoPrecisionTests.NinthOrderS4SpectrumKeepsTheMeasuredDifferenceWhenPowerChecksFail,Passed,00:02:05.9054384,application
+NanoPrecisionTests.OrderBoundCannotCancelPowerMovedBetweenOrders,Passed,00:00:00.0016367,application
+NanoPrecisionTests.OutOfRangeInvalidBandsAndExcessiveBasesAreRejected,Passed,00:00:00.0008708,application
+NanoPrecisionTests.ProjectPreservesThePhysicalGridAndRefusesDowngrades,Passed,00:00:00.0143741,application
+NanoPrecisionTests.SameTruncationAsS4IsNotProofOfConvergence,Passed,00:00:11.3284703,application
+NanoPrecisionTests.SiliconLossAndPhaseMatchTheFilmReferenceAtFixedSpacing,Passed,00:00:04.7620059,application
+NanoPrecisionTests.SingularAirOrderLeavesOnlyTheUnverifiedPointBlank(period: 500),Passed,00:00:00.8800511,application
+NanoPrecisionTests.SingularAirOrderLeavesOnlyTheUnverifiedPointBlank(period: 550),Passed,00:00:00.9241962,application
+NanoPrecisionTests.SmallDifferencesCannotOverrideNonPassivePowerOnAnOffResonanceCylinder,Passed,00:01:24.1920139,application
+NanoPrecisionTests.StableCylinderOrdersCannotHideDisagreementBetweenFactorizations,Passed,00:00:00.0004007,application
+NanoPrecisionTests.SubGridCylinderUsesS4ZeroFlowDirection,Passed,00:00:00.0894284,application
+NanoResonanceTests.VariableStencilConservesTheDiscreteCurlPairAtThePeriodicSeam,Passed,00:00:00.0070858,historical identity
+NanoSpectrumTests.BareSilicaMatchesLosslessFabryPerotIncludingBackSurface,Passed,00:00:00.0121463,application
+NanoSpectrumTests.BothPolarizationsOfSmallSilicaBoxAgreeWithRcwa,Passed,00:00:55.3386475,application
+NanoSpectrumTests.BoxMatchesIndependentPolarizedDiffractionPowersIncludingFirstOrders,Passed,00:00:00.2113240,application
+NanoSpectrumTests.GeometryMaterialAndRelativePositionMatterWhilePreviewCountsDoNot,Passed,00:00:03.3676442,application
+NanoSpectrumTests.InvalidSolverInputsNeverFallBack,Passed,00:00:00.0008792,application
+"NanoSpectrumTests.PillarMatchesFourierModalReferenceAtEachTruncation(order: 1, t: 0.91179876855944431)",Passed,00:00:00.0076999,application
+"NanoSpectrumTests.PillarMatchesFourierModalReferenceAtEachTruncation(order: 2, t: 0.88240984795212896)",Passed,00:00:00.0524810,application
+"NanoSpectrumTests.PillarMatchesFourierModalReferenceAtEachTruncation(order: 3, t: 0.87954508158394173)",Passed,00:00:00.2236271,application
+"NanoSpectrumTests.PillarMatchesFourierModalReferenceAtEachTruncation(order: 4, t: 0.87533608132185081)",Passed,00:00:00.8026579,application
+"NanoSpectrumTests.PillarMatchesFourierModalReferenceAtEachTruncation(order: 5, t: 0.87256089719646368)",Passed,00:00:02.3540736,application
+"NanoSpectrumTests.PlanningUsesMaterialGeometryAndResourceLimits(id: ""disks"", dz: 10, limited: True)",Passed,00:00:00.0001198,application
+"NanoSpectrumTests.PlanningUsesMaterialGeometryAndResourceLimits(id: ""nitride-grating"", dz: 10, limited: False)",Passed,00:00:00.0102249,application
+"NanoSpectrumTests.PlanningUsesMaterialGeometryAndResourceLimits(id: ""pillars"", dz: 10, limited: False)",Passed,00:00:00.0000454,application
+"NanoSpectrumTests.PlanningUsesMaterialGeometryAndResourceLimits(id: ""plate"", dz: 20, limited: False)",Passed,00:00:00.0003356,application
+"NanoSpectrumTests.PlanningUsesMaterialGeometryAndResourceLimits(id: ""rectangles"", dz: 20, limited: True)",Passed,00:00:00.0004825,application
+NanoSpectrumTests.RefinementHonorsInputAndRejectsInfeasibleGrids,Passed,00:00:00.0007806,application
+NanoSpectrumTests.RejectsPeriodicOverlapDifferentPeriodsAndCancellation(solver: Fdtd),Passed,00:00:00.0007961,application
+NanoSpectrumTests.RejectsPeriodicOverlapDifferentPeriodsAndCancellation(solver: Rcwa),Passed,00:00:00.0002314,application
+NanoSpectrumTests.ShortTimeWindowFlagsUnsettledPillarResonances,Passed,00:02:12.1478585,application
+NanoSpectrumTests.TimeDomainPlateApproachesAiryAndLossySiliconDissipatesPower,Passed,00:00:04.1660952,application

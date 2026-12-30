@@ -118,7 +118,7 @@ internal sealed class NanoSpectrum : NanoDrawing
             {
                 var sample = Data[i];
                 bool isolated = (i == 0 || !Data[i - 1].Resolved) && (i + 1 == Data.Count || !Data[i + 1].Resolved);
-                if (sample.Resolved && (isolated || sample.Cutoff?.Verified == true))
+                if (sample.Resolved && isolated)
                 {
                     double y = Y(pair.Item2 ? sample.Transmission : sample.Reflection);
                     dc.DrawEllipse(Background, marker, new Point(X(sample.Wavelength), y), 2.2, 2.2);
@@ -139,12 +139,10 @@ internal sealed class NanoSpectrum : NanoDrawing
         if (_readout && _cursor is double nmReadout)
         {
             var p = Data.First(s => s.Wavelength == nmReadout);
-            bool checkedPoint = p.Cutoff?.Verified == true;
-            var box = new Rect(plot.X + 6, plot.Y + 4, checkedPoint ? 292 : 234, 23);
+            var box = new Rect(plot.X + 6, plot.Y + 4, 234, 23);
             dc.DrawRectangle(Background, grid, box);
             var label = p.Resolved ? $"T {p.Transmission:P1}    R {p.Reflection:P1}" :
                 UnresolvedLabel(p);
-            if (checkedPoint) label = (p.Cutoff!.VerifiedFourierOrder != null ? "RCWA   " : "FDFD   ") + label;
             Write(dc, $"{_cursor} nm    {label}", box.X + 7, box.Center.Y);
         }
     }

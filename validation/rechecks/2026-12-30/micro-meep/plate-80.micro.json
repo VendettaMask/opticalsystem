@@ -1,0 +1,38 @@
+{
+  "Format": "micro-optics-scene-v10",
+  "Scene": {
+    "Structures": [],
+    "BaseX": 2400,
+    "BaseY": 2400,
+    "Thickness": 300,
+    "BaseMaterial": "Silica",
+    "SourceZ": 1080,
+    "MonitorZ": 850,
+    "Margin": 120,
+    "MeshStep": 10,
+    "Wavelength": 600,
+    "Name": "SiO2 300 nm - 80 deg - FDTD",
+    "Solver": "Fdtd",
+    "FourierOrder": 3,
+    "AutoMesh": false,
+    "Pml": {
+      "ThicknessNm": 1000,
+      "AsymptoticReflection": 1E-60,
+      "MeanStretch": 1
+    },
+    "TimeWindowFs": 100,
+    "GaussianWidthFs": 100,
+    "IncidenceDegrees": 80,
+    "AzimuthDegrees": 145,
+    "TransmittedDetector": {
+      "TiltDegrees": 0,
+      "AzimuthDegrees": 0,
+      "HalfAngleDegrees": 90
+    },
+    "ReflectedDetector": {
+      "TiltDegrees": 0,
+      "AzimuthDegrees": 0,
+      "HalfAngleDegrees": 90
+    }
+  }
+}
