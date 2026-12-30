@@ -122,7 +122,9 @@ public sealed record NanoPrecisionBand(double FirstNm, double LastNm, double Ste
 public sealed record NanoOrderReview(int LowOrder, int MiddleOrder, int HighOrder,
     NanoSpectrumSample Low, NanoSpectrumSample Middle, NanoSpectrumSample High, double PPowerChange, double SPowerChange)
 {
+    [System.Text.Json.Serialization.JsonInclude]
     public NanoSpectrumSample? Direct { get; internal init; }
+    [System.Text.Json.Serialization.JsonInclude]
     public double? DirectPowerChange { get; internal init; }
     public double MaximumPowerChange => Math.Max(PPowerChange, SPowerChange);
     public bool OrdersStable => MaximumPowerChange <= .01;

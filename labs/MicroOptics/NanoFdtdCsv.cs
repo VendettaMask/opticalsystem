@@ -3,7 +3,7 @@ using OpticalSystemDesign.Application.Services;
 
 namespace OpticalSystemDesign.MicroOptics;
 
-public enum NanoFdtdTable { Spectrum, Orders, Diagnostics, Field, Trace }
+public enum NanoFdtdTable { Spectrum, Orders, Diagnostics, Field, Trace, Resonances }
 
 // Export the published snapshot. In particular, never re-solve or use a
 // rejected pulse as the source of a spectrum or a diffraction order.
@@ -13,7 +13,8 @@ public static class NanoFdtdCsv
     {
         NanoFdtdTable.Spectrum or NanoFdtdTable.Orders or NanoFdtdTable.Diagnostics => samples.Count != 0,
         NanoFdtdTable.Field => samples.Any(x => x.Field is { IsFrequencyDomain: true }),
-        NanoFdtdTable.Trace => samples.Any(x => x.Field is { IsFrequencyDomain: true, Trace: not null }),
+        NanoFdtdTable.Resonances => samples.Any(x => x.Field?.AllFields().Any(f => f.Trace?.Resonances != null) == true),
+        NanoFdtdTable.Trace => samples.Any(x => x.Field?.AllFields().Any(f => f.IsFrequencyDomain && f.Trace != null) == true),
         _ => false
     };
 
@@ -26,7 +27,9 @@ public static class NanoFdtdCsv
 
     public static bool Available(NanoFdtdTable table, NanoFieldSlice field) =>
         field is { DipoleAxis: not null, IsFrequencyDomain: true } &&
-        (table == NanoFdtdTable.Field || table == NanoFdtdTable.Trace && field.Trace != null);
+        (table == NanoFdtdTable.Field || table == NanoFdtdTable.Trace && field.AllFields().Any(f => f.Trace != null)
+            || table == NanoFdtdTable.Diagnostics && field.Radiation != null
+            || table == NanoFdtdTable.Resonances && field.AllFields().Any(f => f.Trace?.Resonances != null));
 
     public static Task ExportAsync(string path, NanoFdtdTable table, NanoFieldSlice field, CancellationToken token = default)
     {
@@ -56,6 +59,44 @@ public static class NanoFdtdCsv
     private static void Write(TextWriter output, NanoFdtdTable table, NanoSpectrumSample[] samples, NanoFieldSlice? finite, CancellationToken token)
     {
         const string common = "wavelength_nm,power_check,mesh_checked";
+        if (table == NanoFdtdTable.Resonances)
+        {
+            output.WriteLine("monitor_id,component,start_fs,min_nm,max_nm,frequency_inv_um,imag_frequency_inv_um,wavelength_nm,Q,amplitude_real,amplitude_imag,error");
+            var maps = finite?.AllFields() ?? samples.SelectMany(s => s.Field?.AllFields() ?? []);
+            foreach (var map in maps)
+            {
+                token.ThrowIfCancellationRequested();
+                if (map.Trace?.Probe.Resonance is not { } band || map.Trace.Resonances is not { } modes) continue;
+                foreach (var m in modes)
+                    output.WriteLine(FormattableString.Invariant($"{map.MonitorIndex+1},{map.Monitor.Component},{band.FromFs:R},{band.MinNm:R},{band.MaxNm:R},{m.Frequency:R},{m.ImaginaryFrequency:R},{1000/m.Frequency:R},{m.Q:R},{m.Amplitude.Real:R},{m.Amplitude.Imaginary:R},{m.Error:R}"));
+            }
+            return;
+        }
+        if (table == NanoFdtdTable.Diagnostics && finite?.Radiation is { } r)
+        {
+            var p = r.Monitor;
+            output.WriteLine("wavelength_nm,plane,x_nm,y_nm,z_nm,width_nm,height_nm,target_x_nm,target_y_nm,target_z_nm," +
+                "flux,Fx,Fy,Fz,LDOS,Ex_re,Ex_im,Ey_re,Ey_im,Ez_re,Ez_im,Hx_re,Hx_im,Hy_re,Hy_im,Hz_re,Hz_im,F_re,F_im,J_re,J_im" +
+                (r.Modes == null ? "" : ",Ex_plus_re,Ex_plus_im,Ex_minus_re,Ex_minus_im,Ex_vg,Ey_plus_re,Ey_plus_im,Ey_minus_re,Ey_minus_im,Ey_vg") +
+                (r.Energy == null ? "" : ",energy_x_nm,energy_y_nm,energy_z_nm,size_x_nm,size_y_nm,size_z_nm,Ue,Um,U") +
+                (p.CenteredFlux ? ",flux_grid" : ""));
+            output.Write(FormattableString.Invariant($"{p.Wavelength:R},{p.Plane},{p.X:R},{p.Y:R},{p.Z:R},{p.Width:R},{p.Height:R},{p.TargetX:R},{p.TargetY:R},{p.TargetZ:R}"));
+            output.Write(FormattableString.Invariant($",{r.Flux:R},{r.ForceX:R},{r.ForceY:R},{r.ForceZ:R},{r.Ldos:R}"));
+            foreach (var v in r.FarField) output.Write(FormattableString.Invariant($",{v.Real:R},{v.Imaginary:R}"));
+            output.Write(r.Ldos == null ? ",,,," : FormattableString.Invariant($",{r.F.Real:R},{r.F.Imaginary:R},{r.J.Real:R},{r.J.Imaginary:R}"));
+            if (r.Modes != null)
+                foreach (var mode in r.Modes)
+                    output.Write(FormattableString.Invariant($",{mode.Forward.Real:R},{mode.Forward.Imaginary:R},{mode.Backward.Real:R},{mode.Backward.Imaginary:R},{mode.GroupVelocity:R}"));
+            if (r.Energy is { } energy && p.EnergyVolume is { } region)
+            {
+                var x = region.CenterNm;
+                var d = region.SizeNm;
+                output.Write(FormattableString.Invariant($",{x.X:R},{x.Y:R},{x.Z:R},{d.X:R},{d.Y:R},{d.Z:R},{energy.Electric:R},{energy.Magnetic:R},{energy.Total:R}"));
+            }
+            if (p.CenteredFlux) output.Write(",centered");
+            output.WriteLine();
+            return;
+        }
         string columns = table switch
         {
             NanoFdtdTable.Spectrum => "T,R,one_minus_T_R,p_T,p_R,s_T,s_R,detected_T,detected_R,shared_by_symmetry",
@@ -70,10 +111,28 @@ public static class NanoFdtdCsv
         };
         if (finite != null)
         {
+            if (finite.ContinuousWave != null)
+                columns = columns.Replace("step,time_fs,raw_dft_real,raw_dft_imag", "iterations,relative_residual,cw_real,cw_imag");
+            if (finite.ContinuousWave?.Eigen != null && table == NanoFdtdTable.Field)
+                columns += ",eigen_real_per_um,eigen_imag_per_um,eigen_steps,eigen_change_per_um,eigen_converged";
+            if (finite.AdditionalFields.Count > 0) columns = "monitor_id," + columns;
+            if (finite.Excitations != null) columns += ",sources";
+            else if (finite.Source != null)
+                columns += ",size_x_nm,size_y_nm,size_z_nm,amplitude,waveform,end_fs,ramp_fs";
+            if (finite.FieldMesh != null && table == NanoFdtdTable.Field)
+                columns += ",coarse_nm,fine_nm,coarse_real,coarse_imag,max_absolute_difference,relative_difference,field_mesh_passed";
             output.WriteLine("wavelength_nm," + columns.Replace("polarization", "dipole_axis"));
-            WriteMonitor(output, table, finite, FormattableString.Invariant($"{finite.Monitor.WavelengthNm:R}"), token);
+            foreach (var map in finite.AllFields())
+            {
+                string key = FormattableString.Invariant($"{map.Monitor.WavelengthNm:R}");
+                if (finite.AdditionalFields.Count > 0) key += $",{map.MonitorIndex + 1}";
+                WriteMonitor(output, table, map, key, token);
+            }
             return;
         }
+        bool multi = table is NanoFdtdTable.Field or NanoFdtdTable.Trace &&
+            samples.Any(p => p.Field is { AdditionalFields.Count: > 0 } or { MonitorIndex: > 0 });
+        if (multi) columns = "monitor_id," + columns;
         output.WriteLine(common + "," + columns);
         string blank = new(',', columns.Count(c => c == ',') + 1);
         foreach (var p in samples)
@@ -110,7 +169,8 @@ public static class NanoFdtdCsv
                     }
                     break;
                 case NanoFdtdTable.Field or NanoFdtdTable.Trace when p.Field is { IsFrequencyDomain: true } field:
-                    WriteMonitor(output, table, field, prefix, token);
+                    foreach (var map in field.AllFields())
+                        WriteMonitor(output, table, map, multi ? $"{prefix},{map.MonitorIndex + 1}" : prefix, token);
                     break;
             }
 
@@ -127,11 +187,31 @@ public static class NanoFdtdCsv
 
     private static void WriteMonitor(TextWriter output, NanoFdtdTable table, NanoFieldSlice f, string prefix, CancellationToken token)
     {
-        string source = f.DipoleAxis?.ToString() ?? (f.Monitor.IsS ? "s" : "p");
-        void Row(FormattableString data)
+        string source = f.Source?.Beam != null ? "beam" : f.DipoleAxis?.ToString() ?? (f.Monitor.IsS ? "s" : "p");
+        string profile = f.Source is { } src
+            ? FormattableString.Invariant($",{src.SizeXNm:R},{src.SizeYNm:R},{src.SizeZNm:R},{src.Amplitude:R},{(src.Current != null ? "custom" : src.EndFs == null ? "gaussian" : "continuous")},{src.EndFs:R},{src.RampFs:R}") : "";
+        if (f.Excitations is { } sources)
+        {
+            source = "multi";
+            profile = "," + string.Join('|', sources.Select(s =>
+            {
+                var p = s.Profile ?? new();
+                return FormattableString.Invariant($"{s.Dipole.Axis}:{s.Dipole.XNm:R}:{s.Dipole.YNm:R}:{s.Dipole.ZNm:R}:{p.SizeXNm:R}:{p.SizeYNm:R}:{p.SizeZNm:R}:{p.Amplitude:R}:{s.WavelengthNm:R}:{s.GaussianWidthFs:R}:{p.EndFs:R}:{p.RampFs:R}");
+            }));
+        }
+        if (f.ContinuousWave?.Eigen is { } eigen && table == NanoFdtdTable.Field)
+            profile = FormattableString.Invariant($",{eigen.Frequency.Real:R},{eigen.Frequency.Imaginary:R},{eigen.Steps},{eigen.LastChange:R},{eigen.Converged}") + profile;
+        void Row(FormattableString data, int pixel = -1)
         {
             output.Write(prefix);
-            output.WriteLine(FormattableString.Invariant(data));
+            output.Write(FormattableString.Invariant(data));
+            output.Write(profile);
+            if (pixel >= 0 && f.FieldMesh is { } mesh)
+            {
+                var c = mesh.CoarseValues[pixel];
+                output.Write(FormattableString.Invariant($",{mesh.CoarseNm:R},{mesh.FineNm:R},{c.Real:R},{c.Imaginary:R},{mesh.Difference:R},{mesh.RelativeDifference:R},{mesh.Passed}"));
+            }
+            output.WriteLine();
         }
         switch (table)
         {
@@ -142,13 +222,12 @@ public static class NanoFdtdCsv
                 {
                     if ((i & 1023) == 0) token.ThrowIfCancellationRequested();
                     double u = f.LeftNm + i % f.Width * f.DuNm, v = f.BottomNm + i / f.Width * f.DvNm;
-                    double x = m.Plane == NanoFieldPlane.YZ ? m.OffsetNm : u;
-                    double y = m.Plane == NanoFieldPlane.XZ ? m.OffsetNm : m.Plane == NanoFieldPlane.YZ ? u : v;
-                    double z = m.Plane == NanoFieldPlane.XY ? m.OffsetNm : v;
+                    var (x, y, z) = m.Point(u, v);
                     var a = f.Values[i];
                     var n = f.Dielectric?.IndexAt(i);
                     double? k = f.Dielectric?.UsesLorentzPoles == true ? n?.Imaginary : null;
-                    Row($",{x:R},{y:R},{z:R},{f.Step},{f.TimeFs:R},{a.Real:R},{a.Imaginary:R},{n?.Real:R},{k:R}");
+                    double timeOrResidual = f.ContinuousWave?.RelativeResidual ?? f.TimeFs;
+                    Row($",{x:R},{y:R},{z:R},{f.Step},{timeOrResidual:R},{a.Real:R},{a.Imaginary:R},{n?.Real:R},{k:R}", i);
                 }
                 break;
             case NanoFdtdTable.Trace when f.Trace is { } t:

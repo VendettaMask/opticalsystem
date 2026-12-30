@@ -1,6 +1,6 @@
 # 微纳光学工作区 · FDTD 运行与核验
 
-2026-12-30 · 周期单元、运行控制与场监视器　[用户操作](USER_GUIDE.md#微纳光学设计) · [运行控制](../src/OpticalSystemDesign.App/Laboratories/MicroOpticsWindow.Spectrum.cs) · [界面测试](../tests/OpticalSystemDesign.Tests/LaboratoryRibbonTests.cs)
+2026-12-30 · 周期单元、有限器件、运行控制与场监视器　[用户操作](USER_GUIDE.md#微纳光学设计) · [运行控制](../src/OpticalSystemDesign.App/Laboratories/MicroOpticsWindow.Spectrum.cs) · [界面测试](../tests/OpticalSystemDesign.Tests/LaboratoryRibbonTests.cs)
 
 ## 运行约定
 
@@ -8,7 +8,117 @@
 - 新建、打开、载入参考模型、撤销、重做、应用或按回车均不启动仿真。更改计算条件后清空光谱、角度和结果表。已有结果时只改接收锥或读数波长，可复用已有级次。
 - 点击“运行”先检查输入和 FDTD 网格。后台任务运行时可浏览模型、查看进度和调整视角。属性、结构操作、文件载入、撤销重做、求解器切换和重复启动均锁定。切换页面后仍可从状态栏停止。
 - 停止请求发出后继续锁定，直至计算任务退出。取消不发布不完整光谱。正常结束、停止或报错均恢复编辑。旧进度和迟到的打开文件回调不能覆盖新任务。
-- 工程保存模型和设置，包括场监视器和自定义吸收层。光谱、参数扫描与场数据尚未接入工程保存。有限阵列、新几何和布尔运算仍待开发。
+- 周期单元使用平面波。有限器件可同时使用电流源和磁流源，输出总场和时域探针。两个模式都支持多截面采集。
+
+## 保存和恢复结果
+
+在微纳结构工作区点击“文件 → 保存”，工程包含上次已完成的光谱、级次、未通过点的原始诊断、场图和时域探针。若使用过一维二元光栅工具，返回微纳结构工作区后保存也会记录它的设计、级次和参数扫描表。光栅工具本身的“保存”仍写入独立光栅设计。先应用属性再保存。重新打开微纳工程无需启动求解器，点击“运行”仍会独立复算。
+
+“文件 → 仅保存模型”不带结果。圆台、扇形柱、有限器件亚网格、非线性、积分面、模式源、稳态求解或共振分析使用 v15。多源、多监视器或体素模型最低为 v14。较早功能沿用所需的最低模型版本。带结果的文件使用 `micro-optics-project-v1`，包含模型版本及模型指纹。使用自定义介质、采样源、分面边界、能量积分、居中通量或本征迭代时使用 v16。旧版模型上限 256 KiB，v16 模型和含结果文件上限 256 MiB。模型与记录不匹配时拒绝打开。运行中的瞬时预览不写入文件。
+
+可直接查看[双源双截面的已计算工程](../validation/rechecks/2026-12-30/meep-functions/mixed-results.micro.json)，或者打开[仅模型版本](../validation/rechecks/2026-12-30/meep-functions/mixed.micro.json)自行复算。
+
+## 有限器件与偶极子
+
+1. 选择“仿真 → 参考模型 → 有限石英阵列 · 3 × 3”，或打开[电偶极子工程](../validation/rechecks/2026-12-30/meep-sources/finite-Ey.micro.json)、[磁偶极子工程](../validation/rechecks/2026-12-30/meep-sources/finite-Hy.micro.json)。
+2. 在“光源 → 源分布”中选择方向。Ex、Ey、Ez 激励电偶极子，Hx、Hy、Hz 激励磁偶极子。修改坐标、中心波长和高斯脉冲宽度后点“应用”。源分量与监视器分量独立。
+3. 在“仿真区域”检查盒子大小和六面 PML。尺寸包含两端吸收层，计算时沿各轴向上取整到偶数格。原点为盒中心，基底上表面 Z = 0。结构及可选的有限基底不得伸进 PML。点源与 PML 内缘须相隔至少一格。手动网格上限为 80 万格，更新总数上限为 120 亿次。
+4. 启用场监视器，选定截面、分量和采样波长，按需添加一个时域探针。点击“运行”。[示例读数](../validation/rechecks/2026-12-30/meep-sources/finite-Hy.png)在 600 nm 查看 Hy，探针位于 (40, 40, 20) nm。有限阵列不做周期复制，不进行空场平面波归一化。CSV 仅导出总场与探针，`dipole_axis` 保存源分量。该模式没有 T、R 或衍射级次，复场双网格判定单独显示。
+
+基本点源的电偶极子沿用 v11，磁偶极子写为 v12。读入时核对版本和源类型，避免旧工程把磁源误读为电源。更改源分量会清除上一次的场和导出状态。
+
+## 有限器件的模式、远场和稳态
+
+从“仿真 → 参考模型”载入下列工程。选择“运行”开始计算。打开带结果的工程可以直接查阅已有数据。
+
+| 参考模型 | 操作及输出 |
+| --- | --- |
+| [石英圆台 · 近远场与光学力](../validation/rechecks/2026-12-30/meep-advanced/radiation.micro.json) | 在“场监视器”中勾选“记录积分面”，输入 XY、XZ 或 YZ 面的位置、尺寸、波长和远场目标。运行结束后在状态栏查看通量、三轴力和 LDOS，用“近远场、通量与光学力”导出全部复场。 |
+| [真空模式源 · 前后向分解](../validation/rechecks/2026-12-30/meep-advanced/modes.micro.json) | 在“光源”选 Ex 或 Ey，指定 XY 面源并勾选“真空零级模式源 (+Z)”。在 XY 积分面开启“真空零级模式分解”，关闭 LDOS。导出表包含两种偏振的前后向复振幅和群速度。 |
+| [介质块 · 连续波稳态](../validation/rechecks/2026-12-30/meep-advanced/cw.micro.json) | 在“网格”开启“连续波稳态求解”，为全部实体明确指定同一个无色散相对介电常数，设置残差上限、最大迭代数和 L。查看六个场分量。场表记录迭代数、残差及直接求得的稳态复场。 |
+
+**积分面的物理意义。** 所有坐标和尺寸以 nm 输入，通量和场量采用 Meep 单位。法线分别为 +Z、+Y、+X。积分面及插值采样点须在真空中。远场与力为该面贡献，不能将单个开口面的结果当作封闭曲面的总辐射或总力。积分面若恰与磁场采样层重合，非居中通量的 E、H 序列长度不兼容，需要调整法向位置。LDOS 要求各源使用相同时间波形。
+
+**共振。** 在“场监视器”开启时域探针，再勾选“共振频率与 Q 值”。分析起点按物理时间输入，磁场计入半步偏移。设置波长上下界，在脉冲结束后至少保留 6 个样本。Harminv 按原版默认条件筛选，最多返回 10 个模式。CSV 输出频率实部及虚部（1/µm）、波长、Q、复振幅及估计误差。无符合条件的模式时仅输出表头。
+
+**稳态与时域。** 稳态要求各连续源和截面波长相同。关闭时域探针、积分面、非线性和亚网格。在这种模式下，模型材料名称不参与介电常数计算。求解器拒绝零电流、超出工作区上限和迭代未收敛的结果。关闭稳态选项后，定时关断的连续源仍按时域推进。
+
+**单机线程。** 在有限器件的“网格 → 计算线程数”指定上限。默认 1，实际不超过可用处理器和 Z 层数。小网格和系统繁忙时增加线程可能更慢。设置大于 1 时使用 v15 保存。
+
+## 有限器件的材料、边界和本征频率
+
+- 在“仿真 → 参考模型”打开“旋磁介质 · 聚焦高斯光束”。在材料和光源页编辑对应参数，可从[已核验的模型文件](../validation/rechecks/2026-12-30/meep-materials/README.md)查看张量、色散、材料网格、多能级、复振幅和自定义电流输入。半步采样的时间间隔须与网格匹配。
+- 在仿真区域按六个面设置 PML、PEC 或周期边界。同轴周期边界须成对，有限器件只支持 k = 0。自定义边界不与噪声极点或连续波稳态组合。非 PML 面仍需保留边缘空隙。
+- 在场监视器的积分面设置中可选居中通量和能量积分体。导出表中的 Ue、Um、U 分别为电场能量、磁场能量和总能量。
+- 在“网格 → 连续波稳态求解”下勾选“求本征频率”，设置相对容差和迭代上限，关闭双网格。频率单位为 µm⁻¹。达到上限仍未收敛时保留最后一次估计，界面和 CSV 单独标记本征频率是否收敛。线性方程残差达到要求不能证明频率已经收敛。
+
+## 自定义有限器件
+
+### 圆台、扇形柱与非线性
+
+在“有限器件 → 建模”添加沿 +Z 的圆台或扇形柱。圆台可将其中一个半径设为 0。扇形柱起始方向为 +X，绕 +Z 旋转，负扇角表示反向扫过。有限器件的亚网格选项仅对瞬时介电张量生效。现有洛伦兹材料瞬时介电常数均为 1，各色散极点仍在交错网格点取样。
+
+在“材料”中为一种材料设置电、磁二阶和三阶非线性系数，使用 Meep 单位。[四项同时开启的工程](../validation/rechecks/2026-12-30/meep-advanced/nonlinear.micro.json)使用 XZ 积分面。改动任一项后重新运行。
+
+在“仿真 → 参考模型”选择“石英棱柱 · 斜截面与双网格”，也可以打开[同一工程](../validation/rechecks/2026-12-30/meep-extended/device.micro.json)。模型包含凹多边形棱柱、圆柱孔和椭球。盒子边长 240 nm，六面 PML 各 40 nm。点击“运行”后可在运行日志查看双网格结论。
+
+### 分层三维体素
+
+选择“建模 → 三维体素”。每一层为等大的 XY 二进制矩阵，按 Z 从低到高输入，层间空一行。每行从左向右对应 X 增大，第一行在 Y 正侧。1 表示填入所选材料的长方体，0 表示此位置不添加材料。尺寸和位置针对整个包围盒。可做并集、差集和交集，每个阵列的全部实体视为一个操作数。实体格计入 4096 个预览实体上限。
+
+在“仿真 → 参考模型”选择“体素石英 · 双源与双截面”。示例宽 81 nm、长和高各 54 nm，包含六个边长 27 nm 的石英块。
+
+```text
+110
+010
+
+010
+011
+```
+
+### 自由轮廓和布尔运算
+
+在有限器件的“建模”页添加长方体、圆柱、多边形棱柱或椭球。棱柱的局部顶点用 nm 表示，每个顶点写成 `X,Y`，点之间用空格或换行分隔。例中的轮廓如下。
+
+```text
+-53,-37
+51,-37
+51,43
+11,5
+-53,43
+```
+
+按顺序输入 3 至 256 个顶点，末点自动连回首点。轮廓相对于对象 X、Y 平移，沿 Z 轴从中心高度减半高处挤出。椭球的宽、长、高为三条完整轴长。三个方向的尺寸和位置均使用 nm。可编辑周期和数量，把一个结构复制成有限阵列。
+
+点击“布尔运算”或在属性页选择运算。按结构树从上到下，先处理可选的有限基底，同一阵列的全部副本算一个操作数。用“上移”“下移”修改顺序，也可删除操作数，支持撤销和重做。
+
+| 操作 | 对已有材料的影响 |
+| --- | --- |
+| 并集 | 加入当前结构。重叠区域采用后加入的材料 |
+| 差集 | 当前结构覆盖的区域变为空气 |
+| 交集 | 只保留当前结构内的已有材料 |
+
+建模视图同时显示可编辑的操作数，差集和交集以半透明形状区分。查看实际求解材料时，运行后在场分布中选择“网格折射率”。棱柱、椭球与差集、交集用于有限器件。切换周期单元前请先移除这些对象或运算。
+
+### 线源、面源、体源和连续波
+
+在“光源 → 源分布”选择激励分量和波形。X、Y、Z 表示源中心。三个尺寸都为零时使用点源，一个非零为线源，两个为面源，三个为体源。尺寸须非负，整个源与 PML 至少相隔一个网格。振幅为统一的实数。Meep 对零宽方向按分辨率缩放，改变源维度后不应假设总激励保持不变。
+
+“复制并添加”使用当前设置复制一个源，在列表中可单独调整各源或删除选中项。有限器件可设置 1 到 16 个源，支持不同波形、波长、方向、位置、尺寸和正负实振幅。电、磁源分别在对应的更新时间注入，关源后时窗从最后一个源结束时开始。复制后若未更改，两个重合的源将同时激励。
+
+高斯脉冲使用“脉冲宽度”。连续波从 0 fs 启动，在指定的结束时间关断。过渡宽度控制开关平滑程度，设为 0 可直接开关。“采样时长”仍是关源后的时间。可打开[连续波线源](../validation/rechecks/2026-12-30/meep-extended/continuous-line.micro.json)和[脉冲体源](../validation/rechecks/2026-12-30/meep-extended/volume.micro.json)复算。
+
+### 斜截面
+
+周期单元和有限器件都可在“场监视器 → 截面”选择“斜截面”。输入中心 X、中心 Y，把“截面位置”设为中心 Z。U、V 分别为图像的横向和纵向坐标。初始 UV 平面与 XY 重合，先绕 Y 轴按法线倾角旋转，再绕 Z 轴按方位角旋转。法线倾角范围为 −180° 至 180°，方位角范围为 −360° 至 360°。截面四角都须位于可采样区域内。每个像素在原始三维 Yee 场中取值，CSV 写入对应的世界坐标 X、Y、Z。
+
+### 复场双网格
+
+在有限器件的“网格”勾选“双网格收敛核验”。输入的间距用于第一档，第二档将三个方向的间距减半。计算前检查两档的内存和步数上限。取整后的盒子、PML 物理厚度、光源、监视器位置和采样坐标保持一致。探针与最终场图来自细网格。取消任一档都不发布最终结果。
+
+核验对象为所选频点、分量和截面的复场。按 Meep 测试工具的 `assertClose`，两图逐点差的最大模不超过两图最大模的 1% 即通过。两图全零时绝对差为零，相对差显示为“—”。[示例的 20 → 10 nm 结果](../validation/rechecks/2026-12-30/meep-extended/device-field.csv)相对差 16.73%，未通过。将同一器件细化为 10 → 5 nm 后，[穿过器件的斜截面](../validation/rechecks/2026-12-30/meep-extended/prism-inside.micro.json)相对差为 2.39%，[下方斜截面](../validation/rechecks/2026-12-30/meep-extended/prism-below.micro.json)为 2.99%，仍未通过。该检查不评价其他频点、时域衰减或透反射功率。
+
+斜截面、棱柱、椭球、布尔运算、分布源、连续波或有限器件双网格设置使用最低模型版本 v13。未使用新功能的工程沿用原版本。场 CSV 在启用扩展源时附加尺寸、振幅、波形和时间参数，在启用双网格时附加粗场实虚部、两档间距、最大绝对差、相对差和判定。
 
 ## 场监视器
 
@@ -19,9 +129,11 @@
 3. 点击“运行”。上方场分布页显示瞬时场。“暂停显示”让当前帧保持不动，后台仿真与场采集继续。任务结束后直接显示所选波长的复数场。可切换场幅值、相位、实部、虚部，或勾选“等比例”按物理尺寸显示。悬停查看采样点的坐标和数值。切换视图不重新运行。
 4. 在数据表检查同一波长的时间和网格判定。未通过时场图标记“原始场”，主功率曲线仍留空。通过的是功率和端口检查，未单独判定每个像素的收敛性。
 
-每次可记录一个截面、一个场分量、一个入射偏振和一个采样波长。XZ、YZ、XY 截面的位置分别是 Y、X、Z，单位 nm。横向原点是周期单元中心，基底上表面为 Z = 0。纵向有效区从 −基底厚度 − 边距到光源高度 + 边距。截面横向覆盖单元，采样间距来自细网格。位置超界、波长不在原扫描的取样点中或截面超出资源上限时给出提示。
+周期和有限模式最多启用 16 个场监视器。第一次启用后点击“应用”，再用“复制并添加”创建其他监视器。每项独立指定一个截面、分量、波长和可选探针，周期模式还可指定入射偏振。合计采样上限 80 万个像素。同一场推进中的所有监视器同时记录，运行时只预览第一个。结束后在“场分布”上方的列表切换，探针和网格判定跟随所选截面。有限器件双网格按粗网格的采样坐标进行两档比较。
 
-瞬时图为样品运行时各个采样时刻的场值。宽带实场的瞬时图包含整个脉冲，所选频率只用于频域积分。逐波长计算只在指定波长和偏振的样品推进时更新。每一步都参与积分，界面只排队等待最新一帧，抽帧不会改变频域结果。双网格只保留细网格截面。正入射 p、s 分别激励 Ex、Ey，若结构对称使功率只需计算 p，选择记录 s 仍会独立推进 s 的场。频域数值为 Meep 单位的总场，按源幅值保留，未扣空场或转换成功率，零幅处的相位未定义。相位图把幅值小于或等于本帧峰值百万分之一的点显示为灰色，读数为“—”。这条显示规则不改写复数数据，也不参与收敛判定。切换到 RCWA、取消、失败或修改仿真条件会清除旧场图。
+XZ、YZ、XY 截面的位置分别是 Y、X、Z，单位 nm。横向原点是周期单元中心，基底上表面为 Z = 0。纵向有效区从 −基底厚度 − 边距到光源高度 + 边距。截面横向覆盖单元，采样间距来自细网格。位置超界、波长不在原扫描的取样点中或截面超出资源上限时给出提示。
+
+瞬时图为样品运行时各个采样时刻的场值。宽带实场的瞬时图包含整个脉冲，所选频率只用于频域积分。逐波长计算只在指定波长和偏振的样品推进时更新。每一步都参与积分，界面只排队等待最新一帧，抽帧不会改变频域结果。周期单元的双网格只保留细网格截面。正入射 p、s 分别激励 Ex、Ey，若结构对称使功率只需计算 p，选择记录 s 仍会独立推进 s 的场。频域数值为 Meep 单位的总场，按源幅值保留，未扣空场或转换成功率，零幅处的相位未定义。相位图把幅值小于或等于本帧峰值百万分之一的点显示为灰色，读数为“—”。这条显示规则不改写复数数据，也不参与收敛判定。切换到 RCWA、取消、失败或修改仿真条件会清除旧场图。
 
 [31 个原版 Scheme 输入和结果](../validation/rechecks/2026-12-30/micro-meep/native/README.md)对照了平板五处 180 个瞬时复数读数，差的模最大 1.40×10⁻¹⁴。另核对斜入射石英板及正入射栅条的 8 个频域复数值，最大差分别为 1.01×10⁻¹⁴、1.25×10⁻¹⁵。这里核对了指定位置，尚未逐像素核对所有截面。
 
@@ -51,13 +163,17 @@
 
 ## 导出 FDTD CSV
 
-仿真结束后进入“文件 → 导出 FDTD CSV”。修改模型后需重新运行。未记录截面或探针时，对应菜单项不可用。导出只读取已完成的结果，采用 UTF-8、英文列名和小数点。长度单位为 nm，时间为 fs，角度为度。所有功率按比例输出，1 表示 100%。
+仿真结束后进入“文件 → 导出 FDTD CSV”。修改模型后需重新运行。未记录截面或探针时，对应菜单项不可用。导出只读取已完成的结果，采用 UTF-8、英文列名和小数点。长度单位为 nm，时间为 fs，角度为度。周期单元的功率按比例输出，1 表示 100%。有限器件的积分面通量保留 Meep 单位。
+
+多监视器工程的场图和探针 CSV 包含从 1 开始的 `monitor_id`，一次导出全部已记录监视器。多源工程用 `multi` 标明总场，`sources` 按列表顺序用竖线分隔各源。每个源使用冒号分隔分量、X、Y、Z、三个尺寸、振幅、波长、高斯宽度、连续波结束时间和过渡宽度。未指定的时间留空，时间单位为 fs。
 
 | 表 | 读取方法 |
 | --- | --- |
 | 光谱与探测功率 | 每波长一行。包含 T、R、1 − T − R、p 和 s 的功率及当前接收锥读数。正入射宽带利用 XY 对称性共用一次功率计算时，shared_by_symmetry 为 True。局部矢量场始终从选定偏振的实测场读取 |
 | 衍射级次与角度 | 逐传播级给出 m、n、方向角、功率及是否落在接收锥中。正轴方向的方位角未定义，留空 |
 | 原始功率与诊断 | 每档网格独立列出原始值、时域检查和网格功率变化。逐波长模式中可查看两个偏振的失败原因、复场变化、空场偏差和时间步数 |
+| 近远场、通量与光学力 | 有限器件启用积分面后可用。位置和尺寸之后按顺序列出通量、三个力分量、LDOS、远场六分量及 LDOS 源重叠和电流。开启模式分解后追加 Ex 和 Ey 的前后向复振幅及群速度 |
+| 共振频率与 Q 值 | 每个合格模式一行。包含探针编号、分量、分析起点、波长范围、复频率、共振波长、Q、复振幅和估计误差 |
 | 原始复数场与折射率 | 每个采样位置给出 X、Y、Z、频域场实部与虚部及网格折射率。用电导处理损耗时 k 留空 |
 | 时域探针与衰减 | 每步一个原始复数。完整窗口的末行另给出窗口结束时刻、峰值、历史峰值和衰减比。磁场的采样时间与窗口时钟相差半步 |
 
@@ -112,33 +228,54 @@ power_check 标记功率检查结果。passed 表示通过已启用的检查，m
 
 ## 上游源码和部署边界
 
-核对上游 Meep v1.25.0 和 libctl v4.5.1。[版本指纹、许可和逐函数迁移清单](../third_party/meep/README.md)记录吸收层、周期边界、高斯源、材料与监视器的实现范围。归档验证环境为 Debian 12 的 Meep 1.25.0-2 与 libctl 4.5.1-2，[版本和输入说明](../validation/rechecks/2026-12-27/micro-refinement/README.md)。本次在 Windows Release 重跑 C#，外部基准取原版存档。未安装 WSL，也没有将原版二进制、Python 或基准表引入桌面运行路径。
+核对上游 Meep v1.25.0 和 libctl v4.5.1。[版本指纹、许可和逐函数迁移清单](../third_party/meep/README.md)记录吸收层、周期边界、高斯源、材料与监视器的实现范围。早期核验使用[原版存档](../validation/rechecks/2026-12-27/micro-refinement/README.md)。[点源与初步复核](../validation/rechecks/2026-12-30/meep-sources/README.md)与[扩展复核](../validation/rechecks/2026-12-30/meep-extended/README.md)在临时 WSL 内单独运行 Debian 12 的 Meep 1.25.0-2 和 libctl 4.5.1，再用 Windows Release 重跑产品代码。桌面程序运行时不加载原版二进制、Python 或基准表。
 
 | 核对项 | 上游函数 | C# 对应位置与边界 |
 | --- | --- | --- |
+| 三轴电、磁点源与六面 PML | `grid_volume::iyee_shift`、`add_volume_source`、`fields::step`、`step_source` | [FiniteYee](../labs/MicroOptics/NanoFdtd.Finite.cs) 的 VolumeSource、Inject、Advance 和 UpdateFields。原版同坐标复场、时刻和界面检查见[核验记录](../validation/rechecks/2026-12-30/meep-sources/README.md) |
+| 多边形棱柱、椭球、布尔运算 | libctl 的 `point_in_fixed_pobjectp`、`point_in_or_on_prism`，Meep 的 `material-function` | [NanoPrism](../labs/MicroOptics/NanoPrism.cs) 与 [MaterialAt](../labs/MicroOptics/NanoYeeGeometry.cs) 逐点处理有限器件和整组阵列 |
+| 分层体素、多源与多截面 | libctl 的 `BLOCK_SELF` 与 `COMPOUND_GEOMETRIC_OBJECT`，Meep 的 `step_source`、`last_source_time` 和 `update_dfts` | [体素转长方体组](../labs/MicroOptics/NanoScene.cs)、[同时注入电流和磁流](../labs/MicroOptics/NanoFdtd.Finite.cs)、[各截面独立积分](../labs/MicroOptics/NanoFdtd.Fields.cs)。[原版双源与双截面对照](../validation/rechecks/2026-12-30/meep-functions/README.md) |
+| 分布源与连续波 | `compute_boundary_weights`、`src_vol_chunkloop`、`continuous_src_time::dipole` | [NanoSourceProfile](../labs/MicroOptics/NanoFiniteExtensions.cs) 和 [NanoMeepGaussian](../labs/MicroOptics/NanoMeepTime.cs) 处理尺寸、实振幅与启停 |
+| 斜截面和复场双网格 | `Vector3.rotate`、`get_field`、`ApproxComparisonTestCase.assertClose` | [NanoSection](../labs/MicroOptics/NanoFdtd.Fields.cs) 生成采样坐标，[NanoFieldMeshReview](../labs/MicroOptics/NanoFiniteExtensions.cs) 检查同坐标的复场 |
 | 推进与边界顺序 | [fields::step](https://github.com/NanoComp/meep/blob/v1.25.0/src/step.cpp#L35)、[fields_chunk::step_db](https://github.com/NanoComp/meep/blob/v1.25.0/src/step_db.cpp#L44)、[fields_chunk::update_eh](https://github.com/NanoComp/meep/blob/v1.25.0/src/update_eh.cpp#L66) | [BlochYee.Run](../labs/MicroOptics/NanoFdtd.Bloch.cs) 组织 H、D、E 推进。正入射实场与斜入射复场共享洛伦兹极点和 PML 递推 |
 | 旋度和本构 | [step_curl、step_update_EDHB](https://github.com/NanoComp/meep/blob/v1.25.0/src/step_generic.cpp#L66) | [Curl、AdvanceD、Electric](../labs/MicroOptics/NanoFdtd.BlochYee.cs)，只覆盖现有材料和边界组合 |
 | 介质界面 | [structure::set_chi1inv](https://github.com/NanoComp/meep/blob/v1.25.0/src/structure.cpp#L389)、[get_front_object、eff_chi1inv_matrix](https://github.com/NanoComp/meep/blob/v1.25.0/src/meepgeom.cpp#L918) | [TryGetInterface、Average](../labs/MicroOptics/NanoYeeGeometry.cs)，限竖直圆柱、轴对齐长方体和基底 |
 | 法向与体积分数 | [normal_to_object、box_overlap_with_object](https://github.com/NanoComp/libctl/blob/v4.5.1/utils/geom.c#L399)、[rule75genzmalik_evalError、ruleadapt_integrate](https://github.com/NanoComp/libctl/blob/v4.5.1/src/integrator.c#L333) | [Average、CylinderArea](../labs/MicroOptics/NanoYeeGeometry.cs) 与上述原版张量核对 |
 | 时域探针 | [run-until、stop-when-fields-decayed](https://github.com/NanoComp/meep/blob/v1.25.0/scheme/meep.scm.in#L1268-L1329) | [PointRecorder](../labs/MicroOptics/NanoFdtd.TimeProbe.cs) 每步采集，分窗报告峰值和衰减比 |
 | 折射率 | [get_eps、get_chi1inv_at_pt](https://github.com/NanoComp/meep/blob/v1.25.0/src/monitor.cpp#L202) | [DielectricMonitor](../labs/MicroOptics/NanoFdtd.Dielectric.cs) 读取洛伦兹极点或实际介电张量 |
-| 实时场与频域截面 | [get_field](https://github.com/NanoComp/meep/blob/v1.25.0/src/monitor.cpp#L127)、[interpolate](https://github.com/NanoComp/meep/blob/v1.25.0/src/vec.cpp#L558) | [ProbeStencil 与 FieldRecorder](../labs/MicroOptics/NanoFdtd.Fields.cs)，选择一个截面、分量、偏振和采样波长 |
+| 实时场与频域截面 | [get_field](https://github.com/NanoComp/meep/blob/v1.25.0/src/monitor.cpp#L127)、[interpolate](https://github.com/NanoComp/meep/blob/v1.25.0/src/vec.cpp#L558) | [ProbeStencil 与 FieldRecorder](../labs/MicroOptics/NanoFdtd.Fields.cs)，按监视器指定截面、分量、偏振和采样波长 |
 | 频域监视与通量 | [fields::update_dfts、dft_chunk::update_dft、dft_flux::flux](https://github.com/NanoComp/meep/blob/v1.25.0/src/dft.cpp#L244) | [Accumulate、Solve](../labs/MicroOptics/NanoFdtd.Bloch.cs) 与[宽带参考及功率读取](../labs/MicroOptics/NanoFdtd.Spectrum.cs)。仍需逐项核对相位和归一化 |
 
 许可应逐文件区分。Meep 的 [dft.cpp](https://github.com/NanoComp/meep/blob/v1.25.0/src/dft.cpp#L1-L17) 与 libctl 的 [integrator.c](https://github.com/NanoComp/libctl/blob/v4.5.1/src/integrator.c#L1-L26) 声明 GPL-2.0-or-later。libctl 的 [geom.c](https://github.com/NanoComp/libctl/blob/v4.5.1/utils/geom.c#L1-L19) 声明 LGPL-2.0-or-later。该对应表仅记录源码核查范围。完整迁移一致性及发布许可仍待核查。
 
 ## 回归状态
 
-[本轮定向回归](../validation/rechecks/2026-12-30/micro-meep/tests.csv)去重后 124 项，123 项通过、1 项失败。默认输出被占用，回归使用独立的 Release 测试目录。其中 3 项是保留的历史公式单测，只在测试程序集执行。薄膜和居中光栅的独立数值检查另计。没有执行完整的三维长窗测试套件。
+[材料、光源、边界与本征频率](../validation/rechecks/2026-12-30/meep-materials/README.md)共 15 组原版对照，14 组逐项通过，饱和旋磁强阻尼算例有 27 个标量超限。3 步本征频率对照只检查迭代值。另有 163 项 Release 定向测试通过。
 
-## 仍需迁移和验证
+[有限器件高级功能的原版对照](../validation/rechecks/2026-12-30/meep-advanced/README.md)记录了 5 组输入和 119 个标量的逐项结果。覆盖圆台、扇形柱、两种积分面、非线性、稳态复场、真空零级模式与双共振。共享内存分片可由 `NanoFiniteSolver.Calculate` 的 `threadCount` 指定。MPI 分布式计算、通用 MPB 波导本征模、任意介质张量平均和周期近远场复制仍未完成。上述算例没有改变周期结构的功率、时域或网格收敛判定。
 
-- 80°、方位 145°、时窗 100 fs 的 10 nm 石英平板，301 个波长均未通过复数场和功率检查。45° 和 −30° 两组通过。历史归档仅覆盖到 60°。[80° 同坐标复算](../validation/rechecks/2026-12-30/micro-meep/native/grazing-comparison.csv)在 850 nm 前监视面、450、600、750 nm 两个偏振上与原版 T、R 的最大差为 1.47×10⁻¹⁴、2.20×10⁻¹⁴。六组均未通过时域检查。[空场延时及吸收层厚度对照](../validation/rechecks/2026-12-30/micro-meep/glancing.csv)仍有未通过点。[四种脉冲宽度](../validation/rechecks/2026-12-30/micro-meep/bandwidth.csv)都未让三个抽查波长的两个偏振同时通过。其余波长的原版逐场核验仍待进行。
-- [另一组 80° 吸收层和脉冲设置](../validation/rechecks/2026-12-30/micro-meep/README.md#80-不同吸收系数下的网格和功率检查)在 450、600、750 nm 通过时域与双网格检查。工程使用 100 fs 高斯宽度、源结束后 100 fs、每端 1000 nm PML、渐近反射系数 1e-60、平均拉伸 1。打开[80° 石英平板工程](../validation/rechecks/2026-12-30/micro-meep/plate-80.micro.json)，保持默认的全波段选择，点击运行。此工程的 [10 nm 单网格全谱](../validation/rechecks/2026-12-30/micro-meep/glancing-spectrum.csv) 301 点全部通过时域检查。与解析值相比，透射率最大绝对差为 0.0024122，能量平衡误差最大为 0.00003242。原版 Meep 在这组设置下只复核了 600 nm。该组参数用于此石英平板的复核，原始配置未改变。
-- 亚网格统一走逐波长介电张量和电导率。移除之前的宽带亚网格混合，保留原有材料拟合。纳米柱正入射未平均脉冲目前核验七个功率频点，尚未对照柱内逐时刻场和复相位。
-- 已完成的 568 nm 复算针对竖直纳米柱、周期 XY 和两端空气 PML。其他方向吸收层、有限器件、自由几何、其他光源和任意方向的截面仍未接入。
+加入模式和线程设置后，[146 项 Release 定向测试](../validation/rechecks/2026-12-30/meep-advanced/tests.csv)全部通过。较早的[153 项测试](../validation/rechecks/2026-12-30/meep-advanced/tests-before-modes.csv)还覆盖了多语言工作区与网格复核。
+
+[此前 147 项 Release 定向测试](../validation/rechecks/2026-12-30/meep-functions/tests.csv)全部通过，未跳过。覆盖双源双截面、宽带与 Bloch 多监视器、结果与扫描表恢复、双网格诊断保存、模型版本拒绝、CSV、三种界面语言和产品依赖。另有[原版复算、16 源和 16 个监视器的容量检查、12 份工程的读写检查](../validation/rechecks/2026-12-30/meep-functions/README.md)。各轮测试有重叠，不累计计数。
+
+[此前 111 项 Release 定向测试](../validation/rechecks/2026-12-30/meep-extended/tests.csv)全部通过。覆盖周期单元与有限器件的斜截面、源权重、布尔材料、工程版本、双网格进度和取消、CSV、离屏编辑及依赖检查。全谱原版对照使用独立脚本，未计入这 111 项。
+
+此前在默认 Release 目录完成 [68 项定向测试](../validation/rechecks/2026-12-30/meep-sources/tests.csv)，全部通过。覆盖电磁偶极子六个方向、长脉冲工程三个波长的 p 与 s 偏振、时域探针、PML、工程版本、取消、CSV 与离屏交互。没有把下方历史失败的 80° 功率回归计入此批。
+
+[前一轮定向回归](../validation/rechecks/2026-12-30/micro-meep/tests.csv)去重后 124 项，123 项通过、1 项失败。默认输出被占用，回归使用独立的 Release 测试目录。其中 3 项是保留的历史公式单测，只在测试程序集执行。薄膜和居中光栅的独立数值检查另计。没有执行完整的三维长窗测试套件。
+
+## 验证范围与收敛限制
+
+- 80°、方位 145°、时窗 100 fs、网格 10 nm 的石英平板仍未通过时域检查。45° 和 −30° 两组通过。[原版与产品逐波长对照](../validation/rechecks/2026-12-30/meep-sources/grazing-errors.csv)已覆盖 450–750 nm、步长 1 nm 的两个偏振。透射率和反射率最大绝对差分别为 3.04×10⁻¹⁴ 和 6.31×10⁻¹⁴。两个位置在末步的 7,224 个复场值最大绝对差为 1.39×10⁻¹³。602 组均有场漂移，仍须按未收敛处理。[空场延时与吸收层厚度](../validation/rechecks/2026-12-30/micro-meep/glancing.csv)和[四种脉冲宽度](../validation/rechecks/2026-12-30/micro-meep/bandwidth.csv)的单项调整均有未通过点。
+- [另一组 80° 吸收层和脉冲设置](../validation/rechecks/2026-12-30/micro-meep/README.md#80-不同吸收系数下的网格和功率检查)在 450、600、750 nm 通过时域与双网格检查。工程使用 100 fs 高斯宽度、源结束后 100 fs、每端 1000 nm PML、渐近反射系数 1e-60、平均拉伸 1。打开[80° 石英平板工程](../validation/rechecks/2026-12-30/micro-meep/plate-80.micro.json)，保持默认的全波段选择，点击运行。此工程的 [10 nm 单网格全谱](../validation/rechecks/2026-12-30/micro-meep/glancing-spectrum.csv) 301 点全部通过时域检查。与解析值相比，透射率最大绝对差为 0.0024122，能量平衡误差最大为 0.00003242。[原版 Meep 全谱复核](../validation/rechecks/2026-12-30/meep-extended/long-comparison.csv)覆盖这 301 个波长的 p、s 两个偏振。602 组中，透射率与反射率的最大绝对差分别为 2.51×10⁻¹⁴、4.43×10⁻¹⁴。全谱结论限于 10 nm 单网格，双网格仍限上述三个波长。该组参数用于此石英平板的复核，原始配置未改变。
+- 亚网格统一走逐波长介电张量和电导率。纳米柱正入射未平均脉冲已对照[柱内一个位置的 Ex、Hy 逐步采样及七频点复相位](../validation/rechecks/2026-12-30/meep-sources/pillar-comparison.csv)。[扩展复核](../validation/rechecks/2026-12-30/meep-extended/probes-comparison.csv)在柱内 4 个位置对照 Ex、Ey、Ez、Hx、Hy、Hz 全部 6 个分量。976,728 个时域值和 168 个复场值的最大绝对差分别为 1.25×10⁻¹⁴ 和 1.08×10⁻¹⁴。
+- 有限器件的[自定义轮廓、布尔运算、均匀分布源、连续波、斜截面和双网格核验](#自定义有限器件)已接入。除沿 Z 等截面挤出外还可用分层体素定义三维形状。[混合源与多监视器对照](../validation/rechecks/2026-12-30/meep-functions/README.md)使用两个独立激励和两个斜截面。[四组原版对照](../validation/rechecks/2026-12-30/meep-extended/device-comparison.csv)中 2,400 个瞬时值和 100 个复场值的最大绝对差分别为 3.73×10⁻¹⁴ 和 2.36×10⁻¹⁴。[进一步细化](../validation/rechecks/2026-12-30/meep-extended/dense-comparison.csv)在 10、5 nm 网格上对照 252 个复场值，最大绝对差为 2.12×10⁻¹⁶，两处截面均未通过网格收敛检查。原有周期 XY 的 568 nm 竖直柱仍使用两端 Z 向 PML，原验收条件不变。
 
 ## 复核命令
+
+高级功能使用 `./validation/rechecks/2026-12-30/meep-advanced/replay.ps1`，随后运行 `python validation/rechecks/2026-12-30/meep-advanced/check.py`。
+
+[扩展复核的完整命令](../validation/rechecks/2026-12-30/meep-extended/README.md#复现)包括原版 Meep 环境、全波段、柱内六分量、斜截面和两次网格细化。
 
 在仓库根目录以 PowerShell 7 执行。张量命令校验压缩包中的原版输出。薄膜和纳米柱命令通过独立临时项目调用本地求解器。
 
@@ -158,6 +295,13 @@ power_check 标记功率检查结果。passed 表示通过已启用的检查，m
 ./validation/rechecks/2026-12-30/micro-meep/replay.ps1 -Combined
 ./validation/rechecks/2026-12-30/micro-meep/replay.ps1 -Attenuation
 ./validation/rechecks/2026-12-30/micro-meep/replay.ps1 -LongPulse
+./validation/rechecks/2026-12-30/micro-meep/replay.ps1 -LongBand
+./validation/rechecks/2026-12-30/meep-finite/replay.ps1
+./validation/rechecks/2026-12-30/meep-finite/replay.ps1 -Magnetic
+./validation/rechecks/2026-12-30/meep-finite/replay.ps1 -Pillar
+./validation/rechecks/2026-12-30/meep-functions/replay.ps1
+python validation/rechecks/2026-12-30/meep-functions/check.py
+./validation/rechecks/2026-12-30/meep-functions/replay.ps1 -Compatibility
 ./validation/rechecks/2026-12-30/micro-meep/replay.ps1 -GlancingMesh
 ./validation/rechecks/2026-12-30/micro-meep/replay.ps1 -GlancingSpectrum
 ./validation/rechecks/2026-12-30/micro-meep/replay.ps1 -FieldDemo

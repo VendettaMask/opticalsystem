@@ -30,12 +30,17 @@ public sealed class NanoFiniteTests
     }
 
     [Theory]
-    [InlineData("air", 0)]
-    [InlineData("array", 4)]
-    [InlineData("grid", 9)]
-    public void ReproducesNativeMeepOnFacesEdgesAndCorners(string name, int count)
+    [InlineData("air", 0, NanoFieldComponent.Ex)]
+    [InlineData("array", 4, NanoFieldComponent.Ez)]
+    [InlineData("grid", 9, NanoFieldComponent.Ey)]
+    [InlineData("air", 0, NanoFieldComponent.Hx)]
+    [InlineData("array", 4, NanoFieldComponent.Hz)]
+    [InlineData("grid", 9, NanoFieldComponent.Hy)]
+    public void ReproducesNativeMeepOnFacesEdgesAndCorners(string name, int count, NanoFieldComponent axis)
     {
         var m = Scene(name);
+        var domain = m.Finite!;
+        m = m with { Finite = domain with { Dipole = domain.Dipole with { Axis = axis } } };
         var plan = NanoFiniteSolver.Plan(m);
         Assert.Equal((20, 18, 22), (plan.Nx, plan.Ny, plan.Nz));
         Assert.Equal(7920, plan.Cells);
@@ -43,7 +48,7 @@ public sealed class NanoFiniteTests
         Assert.Equal(.4, plan.Courant, 12);
         Assert.Equal(plan.Mesh, NanoSpectrumSolver.PlanMesh(m));
         var folder = Path.Combine(ProductDependencyArchitectureTests.RepositoryRoot(),
-            "validation", "rechecks", "2026-12-30", "meep-finite");
+            "validation", "rechecks", "2026-12-30", axis >= NanoFieldComponent.Hx ? "meep-sources" : "meep-finite");
         IEnumerable<string[]> Rows(string file) => File.ReadLines(Path.Combine(folder, file)).Skip(1)
             .Select(line => line.Split(',')).Where(row => row[0] == name);
         double Number(string value) => double.Parse(value, CultureInfo.InvariantCulture);
@@ -107,13 +112,15 @@ public sealed class NanoFiniteTests
         foreach (var invalid in new[]
         {
             s with { Solver = NanoSolver.Rcwa }, s with { AutoMesh = true }, s with { CheckMesh = true },
-            s with { IncidenceDegrees = 10 }, s with { SubpixelInterfaces = true },
+            s with { IncidenceDegrees = 10 }, s with { Finite = d with { Radiation =
+                new(NanoFieldPlane.Oblique, 0, 0, 0, 20, 20, 600, 0, 0, 1000) } },
             s with { FieldMonitor = null }, s with { FieldMonitor = m with { IsS = true } },
             s with { FieldMonitor = m with { OffsetNm = 141 } },
             s with { FieldMonitor = m with { Probe = new(0, -101, 0) } },
             s with { Finite = d with { SizeXNm = 1e9, SizeYNm = 1e9 } },
             s with { Finite = d with { Dipole = d.Dipole with { XNm = 101 } } },
-            s with { Finite = d with { Dipole = d.Dipole with { Axis = NanoFieldComponent.Hx } } },
+            s with { Finite = d with { Dipole = d.Dipole with { Axis = (NanoFieldComponent)6 } } },
+            s with { Finite = d with { Dipole = d.Dipole with { Axis = NanoFieldComponent.Hx, ZNm = 121 } } },
             s with { Pml = new(19) }, s with { BaseX = 241 },
             s with { Structures = [s.Structures[0] with { CountY = 7 }] }
         }) Assert.Throws<InvalidDataException>(() => NanoFiniteSolver.Plan(invalid));
@@ -137,14 +144,27 @@ public sealed class NanoFiniteTests
             Assert.Equal(m, loaded with { Structures = m.Structures });
             await File.WriteAllTextAsync(path, text.Replace("scene-v11", "scene-v10"));
             await Assert.ThrowsAsync<InvalidDataException>(() => NanoSceneFile.LoadAsync(path));
+            var d = m.Finite!;
+            var magnetic = m with { Finite = d with { Dipole = d.Dipole with { Axis = NanoFieldComponent.Hx } } };
+            await NanoSceneFile.SaveAsync(path, magnetic);
+            text = await File.ReadAllTextAsync(path);
+            Assert.Contains("micro-optics-scene-v12", text);
+            Assert.DoesNotContain("IsMagnetic", text);
+            Assert.Equal(magnetic.Finite, (await NanoSceneFile.LoadAsync(path)).Finite);
+            await File.WriteAllTextAsync(path, text.Replace("scene-v12", "scene-v11"));
+            await Assert.ThrowsAsync<InvalidDataException>(() => NanoSceneFile.LoadAsync(path));
         }
         finally { File.Delete(path); }
     }
 
-    [Fact]
-    public async Task ExportsOnlyRecordedTotalFieldAndTraceWithDipoleAxis()
+    [Theory]
+    [InlineData(NanoFieldComponent.Ex)]
+    [InlineData(NanoFieldComponent.Hz)]
+    public async Task ExportsOnlyRecordedTotalFieldAndTraceWithDipoleAxis(NanoFieldComponent axis)
     {
         var m = Scene("air");
+        var d = m.Finite!;
+        m = m with { Finite = d with { Dipole = d.Dipole with { Axis = axis } } };
         var monitor = m.FieldMonitor! with { Plane = NanoFieldPlane.YZ, OffsetNm = 40, Component = NanoFieldComponent.Ex };
         var field = NanoFiniteSolver.Calculate(m with { FieldMonitor = monitor });
         Assert.Equal((11, 15), (field.Width, field.Height));
@@ -165,10 +185,10 @@ public sealed class NanoFiniteTests
                 Assert.DoesNotContain("power_check", lines[0]);
                 Assert.All(lines.Skip(1), l =>
                 {
-                    Assert.StartsWith("600,Ex,Ex,", l);
+                    Assert.StartsWith($"600,Ex,{axis},", l);
                     Assert.Equal(lines[0].Split(',').Length, l.Split(',').Length);
                 });
-                if (table == NanoFdtdTable.Field) Assert.StartsWith("600,Ex,Ex,YZ,40,-100,-140,", lines[1]);
+                if (table == NanoFdtdTable.Field) Assert.StartsWith($"600,Ex,{axis},YZ,40,-100,-140,", lines[1]);
             }
         }
         finally { File.Delete(path); }

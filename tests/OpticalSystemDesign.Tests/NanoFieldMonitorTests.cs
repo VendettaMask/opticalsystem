@@ -18,12 +18,20 @@ public sealed class NanoFieldMonitorTests
     }
 
     [Theory]
-    [InlineData(NanoFieldComponent.Ex, false, -.3950170851934477, .27833414806028545)]
-    [InlineData(NanoFieldComponent.Hy, true, -.16263905017163607, .36904167506293956)]
+    [InlineData(NanoFieldComponent.Ex, false, -.3950170851934477, .27833414806028545, false)]
+    [InlineData(NanoFieldComponent.Hy, true, -.16263905017163607, .36904167506293956, false)]
+    [InlineData(NanoFieldComponent.Ex, false, -.3950170851934477, .27833414806028545, true)]
+    [InlineData(NanoFieldComponent.Hy, true, -.16263905017163607, .36904167506293956, true)]
     public void ComplexFieldMatchesOriginalPointDftAndDoesNotChangeThePower(NanoFieldComponent c,
-        bool isS, double real, double imaginary)
+        bool isS, double real, double imaginary, bool tilted)
     {
-        var model = Plate with { FieldMonitor = Plate.FieldMonitor! with { Component = c, IsS = isS } };
+        var monitor = Plate.FieldMonitor! with { Component = c, IsS = isS };
+        if (tilted)
+            monitor = monitor with
+            {
+                Plane = NanoFieldPlane.Oblique, OffsetNm = 320, Section = new(0, 0, 60, 80, 30, 40)
+            };
+        var model = Plate with { FieldMonitor = monitor };
         var cell = new NanoUnitCell(model);
         var grid = NanoFdtd.Plan(cell);
         var live = new List<NanoFieldSlice>();
@@ -32,7 +40,8 @@ public sealed class NanoFieldMonitorTests
         Assert.True(slice.IsFrequencyDomain);
         Assert.Equal(16662, slice.Step);
         Assert.Equal((slice.Step - (isS ? .5 : 0)) * grid.Dt / 299.792458, slice.TimeFs, 10);
-        int i = (int)((320 - slice.BottomNm) / slice.DvNm) * slice.Width + slice.Width / 2;
+        int i = tilted ? slice.Values.Count / 2 :
+            (int)((320 - slice.BottomNm) / slice.DvNm) * slice.Width + slice.Width / 2;
         Assert.InRange((slice.Values[i] - new Complex(real, imaginary)).Magnitude, 0, 1e-12);
         Assert.NotEmpty(live);
         Assert.All(live, v =>

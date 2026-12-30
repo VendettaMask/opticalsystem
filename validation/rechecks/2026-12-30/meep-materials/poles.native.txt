@@ -1,0 +1,33 @@
+-----------
+Initializing structure...
+Working in 3D dimensions.
+Computational cell is 0.32 x 0.32 x 0.32 with resolution 50
+     cone, center = (-0.032,0.005,0.009)
+          radius 0.026, height 0.057, axis (0, 0, 1)
+          radius2 0.011
+          dielectric constant epsilon diagonal = (1.5,1.5,1.5)
+     wedge, center = (0.018,0.011,0.006)
+          radius 0.033, height 0.049, axis (0, 0, 1)
+          wedge-theta -3.92699
+          dielectric constant epsilon diagonal = (1.5,1.5,1.5)
+time for choose_chunkdivision = 0.000119925 s
+time for set_epsilon = 0.00174689 s
+time for set_conductivity = 0.000149965 s
+time for set_conductivity = 0.000149012 s
+time for set_conductivity = 0.000148058 s
+time for set_conductivity = 0.000149012 s
+time for set_conductivity = 0.000149965 s
+time for set_conductivity = 0.000148058 s
+lorentzian susceptibility: frequency=2.3, gamma=0.5
+drude susceptibility: frequency=1.8, gamma=0.22
+lorentzian susceptibility: frequency=3.2, gamma=0.46
+-----------
+ldos0:, 1.6666666666666667, 4.752399295303497
+run 0 finished at t = 31.784 (3973 timesteps)
+
+Elapsed run time = 2.92284 s
+surface,0.0031788700314473524,7.536578314756212e-5,-2.5002102505261955e-4,-0.0030157896601137085
+density,4.752399295303497,977891.8088479787,17943982.802262466,-0.07429651202579246,0.0035993594526640563
+radiation,0.006429880087576846,0.0010013257335946973,7.24175494701464e-5,2.21254768258433e-5,-0.0012262280923666564,-3.139040348581991e-4,3.630986783136108e-5,1.3615919181810403e-5,0.006529810647755748,0.0010278538637097322,5.772672947178644e-4,1.3055016528135731e-4
+eps,1.0512189632884517,0.032483306044804906,1.0321690477754046,0.24288104358908907,1.033450310084795,0.2669646177944478
+steps,3973

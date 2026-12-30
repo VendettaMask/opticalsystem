@@ -13,7 +13,9 @@ public sealed record NanoMeshReview(double CoarseStepNm, double FineStepNm, Nano
 {
     // Keep the individual order bounds. An unpolarized average can hide
     // opposite changes in p and s, especially at a narrow resonance.
+    [System.Text.Json.Serialization.JsonInclude]
     public double? PPowerChange { get; internal init; }
+    [System.Text.Json.Serialization.JsonInclude]
     public double? SPowerChange { get; internal init; }
     public bool TimeStable => Coarse.Resolved && Fine.Resolved;
     public bool Consistent => !NearCutoff && TimeStable && MaximumPowerChange <= .01;
@@ -23,6 +25,7 @@ public sealed record NanoPolarizedFlux(double PT, double PR, double ST, double S
 {
     // At normal incidence the existing XY symmetry reduction can use
     // a single power pass. Local vector fields still require their own run.
+    [System.Text.Json.Serialization.JsonInclude]
     public bool SharedBySymmetry { get; internal init; }
 }
 
@@ -39,9 +42,13 @@ public sealed record NanoBlochWindow(int Steps, double DurationFs, double Initia
     double FieldChange, double PowerChange, bool Stable)
 {
     // Full finite-time plane flux before projecting onto propagating orders.
+    [System.Text.Json.Serialization.JsonInclude]
     public double MonitorT { get; internal init; }
+    [System.Text.Json.Serialization.JsonInclude]
     public double MonitorR { get; internal init; }
+    [System.Text.Json.Serialization.JsonInclude]
     public double IncidentMismatch { get; internal init; }
+    [System.Text.Json.Serialization.JsonInclude]
     public NanoTimeIssue Issues { get; internal init; }
 }
 public sealed record NanoBlochReview(int RequestedSteps, NanoBlochWindow P, NanoBlochWindow S);
@@ -49,14 +56,23 @@ public sealed record NanoBlochReview(int RequestedSteps, NanoBlochWindow P, Nano
 public sealed record NanoSpectrumSample(double Wavelength, double Transmission, double Reflection, double PowerBalance,
     bool Resolved = true)
 {
+    [System.Text.Json.Serialization.JsonInclude]
     public IReadOnlyList<NanoDiffractionOrder> Orders { get; private init; } = [];
+    [System.Text.Json.Serialization.JsonInclude]
     public NanoCutoffReview? Cutoff { get; internal init; }
+    [System.Text.Json.Serialization.JsonInclude]
     public NanoMeshReview? MeshReview { get; internal init; }
+    [System.Text.Json.Serialization.JsonInclude]
     public NanoOrderReview? OrderReview { get; internal init; }
+    [System.Text.Json.Serialization.JsonInclude]
     public bool RcwaCutoffUnresolved { get; internal init; }
+    [System.Text.Json.Serialization.JsonInclude]
     public bool RcwaPowerInvalid { get; internal init; }
+    [System.Text.Json.Serialization.JsonInclude]
     public NanoPolarizedFlux? Polarized { get; internal init; }
+    [System.Text.Json.Serialization.JsonInclude]
     public NanoFieldSlice? Field { get; internal init; }
+    [System.Text.Json.Serialization.JsonInclude]
     public NanoBlochReview? BlochReview { get; internal init; }
     // Return the time-domain reading before cutoff and mesh rejection.
     public NanoSpectrumSample OriginalSample() => Cutoff?.Pulse ?? MeshReview?.Fine ?? this;

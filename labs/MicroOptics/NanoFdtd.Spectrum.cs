@@ -174,8 +174,11 @@ internal sealed partial class NanoFdtd
     {
         var direction = cell.Scene.Incident;
         int passes = Polarizations(cell);
-        var grid = new NanoFdtd(cell, plan, false, token, monitor?.IsS == false ? monitor : null);
-        int total = grid._steps * (monitor?.IsS == true ? 2 : passes);
+        var monitors = monitor == null ? [] : cell.Scene.Monitors.Select((m, index) => (m, index)).ToArray();
+        var pm = monitors.FirstOrDefault(x => !x.m.IsS).m;
+        var sm = monitors.FirstOrDefault(x => x.m.IsS).m;
+        var grid = new NanoFdtd(cell, plan, false, token, pm);
+        int total = grid._steps * (sm != null ? 2 : passes);
         // At normal incidence a 90-degree rotation of the empty field is
         // exact. Both tangential sources see the same vacuum impedance.
         var reference = new NanoFdtd(cell, plan, true, token);
@@ -187,15 +190,26 @@ internal sealed partial class NanoFdtd
         var r = new double[Count];
         var stable = Enumerable.Repeat(true, Count).ToArray();
         var orders = Enumerable.Range(0, Count).Select(_ => new List<NanoDiffractionOrder>()).ToArray();
-        FieldRecorder? recorder = null;
+        var fields = new List<NanoFieldSlice>();
+        void Observe(NanoFdtd simulation, int pass)
+        {
+            bool isS = pass == 1;
+            var recorders = monitors.Where(x => x.m.IsS == isS)
+                .Select(x => (x.index, recorder: simulation.RealRecorder(cell, plan, x.m, x.index == 0 ? live : null, token)))
+                .ToArray();
+            void Record(int step)
+            {
+                foreach (var (_, recorder) in recorders) recorder.Record(step);
+            }
+            simulation.Propagate(isS, step => progress?.Report(new(pass * simulation._steps + step, total)), token,
+                recorders.Length == 0 ? null : Record);
+            foreach (var (index, recorder) in recorders) fields.Add(recorder.Slice() with { MonitorIndex = index });
+        }
         for (int pass = 0; pass < passes; pass++)
         {
             token.ThrowIfCancellationRequested();
-            if (pass != 0) grid = new NanoFdtd(cell, plan, false, token, monitor?.IsS == true ? monitor : null);
-            bool capture = monitor != null && monitor.IsS == (pass == 1);
-            if (capture) recorder = grid.RealRecorder(cell, plan, monitor!, live, token);
-            grid.Propagate(pass == 1, step => progress?.Report(new(pass * grid._steps + step, total)), token,
-                capture ? recorder!.Record : null);
+            if (pass != 0) grid = new NanoFdtd(cell, plan, false, token, sm);
+            Observe(grid, pass);
             var fullOrders = new Dictionary<(int, int), (double T, double R)[]>();
             // Compare the full transform with an earlier end time per polarization.
             // A long-lived mode can spoil a few wavelengths without affecting the rest.
@@ -277,19 +291,10 @@ internal sealed partial class NanoFdtd
                 Polarized = new(p.T[i], p.R[i], s.T[i], s.R[i]) { SharedBySymmetry = passes == 1 }
             }.WithOrders(cell.Scene, orders[i]);
         }
-        if (monitor != null)
-        {
-            // Power symmetry does not determine the local vector field.
-            // Observe s explicitly even when the power calculation needs only p.
-            if (recorder == null)
-            {
-                var second = new NanoFdtd(cell, plan, false, token, monitor);
-                recorder = second.RealRecorder(cell, plan, monitor, live, token);
-                second.Propagate(true, step => progress?.Report(new(grid._steps + step, total)), token, recorder.Record);
-            }
-            int i = (int)monitor.WavelengthNm - FirstNm;
-            samples[i] = samples[i] with { Field = recorder.Slice() };
-        }
+        // Power symmetry cannot determine a local s-polarized field.
+        if (passes == 1 && sm != null) Observe(new NanoFdtd(cell, plan, false, token, sm), 1);
+        foreach (var group in fields.GroupBy(f => (int)f.Monitor.WavelengthNm - FirstNm))
+            samples[group.Key] = samples[group.Key] with { Field = NanoFieldSlice.Group(group) };
         return samples;
     }
 }

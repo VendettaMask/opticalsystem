@@ -14,7 +14,7 @@ internal sealed partial class NanoFdtd
 
         private readonly record struct BlochPorts(DftPlane Front, DftPlane Back);
 
-        private FieldRecorder? _recorder;
+        private (int Index, FieldRecorder Recorder)[]? _recorders;
 
         private sealed class FluxMonitor(int plane, double fraction, int size)
         {
@@ -95,7 +95,8 @@ internal sealed partial class NanoFdtd
                     if ((uint)(k - front.Plane) <= 1) Accumulate(k, front, e, h);
                     if ((uint)(k - back.Plane) <= 1) Accumulate(k, back, e, h);
                 }
-                _recorder?.Record(step + 1);
+                if (_recorders != null)
+                    foreach (var (_, recorder) in _recorders) recorder.Record(step + 1);
                 if (step + 1 == checkpoints[check])
                 {
                     check++;
@@ -229,9 +230,11 @@ internal sealed partial class NanoFdtd
             using var air = new BlochYee(cell, grid, nm, true, s, token)
                 .Run(ray, s, azimuth, [new(0, 0, ray)], airSteps, null, token).GetEnumerator();
             var specimen = new BlochYee(cell, grid, nm, false, s, token, monitor: store != null);
-            if (store != null && cell.Scene.FieldMonitor is { } monitor)
-                specimen._recorder = new(cell, grid, monitor, nm, specimen._parity, specimen.Index,
-                    specimen.Reader(monitor.Component), live, specimen._dielectric!, token);
+            if (store != null)
+                specimen._recorders = cell.Scene.Monitors.Select((m, index) => (m, index))
+                    .Where(x => x.m.IsS == s && Math.Abs(x.m.WavelengthNm - nm) <= 1e-9)
+                    .Select(x => (x.index, new FieldRecorder(cell, grid, x.m, nm, specimen._parity, specimen.Index,
+                        specimen.Reader(x.m.Component), x.index == 0 ? live : null, specimen._dielectric!, token))).ToArray();
             using var data = specimen.Run(ray, s, azimuth, orders.ToArray(), checkpoints, progress, token).GetEnumerator();
             double area = grid.Nx * (grid.Mesh.Dx / 1000) * grid.Ny * (grid.Mesh.Dy / 1000);
             var output = new DiffractionPower[orders.Count];
@@ -299,7 +302,8 @@ internal sealed partial class NanoFdtd
                 };
                 if (stable) break;
             }
-            if (specimen._recorder != null) store!(specimen._recorder.Slice());
+            if (specimen._recorders != null)
+                foreach (var (index, recorder) in specimen._recorders) store!(recorder.Slice() with { MonitorIndex = index });
             return output;
         }
     }
@@ -322,9 +326,9 @@ internal sealed partial class NanoFdtd
     internal static NanoSpectrumSample[] ScanBloch(NanoUnitCell cell, Grid fine, Grid? coarse, double[] wavelengths,
         IProgress<NanoProgress>? progress, CancellationToken token, IProgress<NanoFieldSlice>? live = null)
     {
-        var monitor = cell.Scene.FieldMonitor;
-        int fieldIndex = monitor == null ? -1 : Array.FindIndex(wavelengths, nm => Math.Abs(nm - monitor.WavelengthNm) <= 1e-9);
-        if (monitor != null && fieldIndex == -1) throw new InvalidDataException("场监视器波长须与仿真波段中的采样点一致。");
+        var captures = cell.Scene.Monitors.Select(m => (Index: Array.FindIndex(wavelengths,
+            nm => Math.Abs(nm - m.WavelengthNm) <= 1e-9), m.IsS)).ToHashSet();
+        if (captures.Any(c => c.Index < 0)) throw new InvalidDataException("场监视器波长须与仿真波段中的采样点一致。");
         var band = cell.Scene.BlochBand;
         var precision = cell.Scene.Precision;
         int count = wavelengths.Length;
@@ -361,7 +365,7 @@ internal sealed partial class NanoFdtd
                 double part = total * Work(grid) / (2 * count * length);
                 var powers = new DiffractionPower[2][];
                 var windows = new NanoBlochWindow[2];
-                NanoFieldSlice? field = null;
+                var fields = new List<NanoFieldSlice>();
                 var checkpoints = BlochCheckpoints(grid.Mesh.Steps, precision != null || band?.AutoExtend == true);
                 for (int pol = 0; pol < 2; pol++)
                 {
@@ -369,14 +373,13 @@ internal sealed partial class NanoFdtd
                     powers[pol] = BlochYee.Solve(cell, grid, nm, pol != 0, checkpoints,
                         progress == null ? null : step => Report(cursor + part * step / checkpoints[^1],
                             pol, step * grid.Dt / 299.792458), token, out windows[pol],
-                        j == fieldIndex && ReferenceEquals(grid, fine) && monitor!.IsS == (pol == 1)
-                            ? slice => field = slice : null, live);
+                        ReferenceEquals(grid, fine) && captures.Contains((j, pol == 1)) ? fields.Add : null, live);
                     cursor += part;
                     Report(cursor, pol, windows[pol].DurationFs);
                 }
                 var sample = Combine(cell.Scene, nm, powers, windows.All(w => w.Stable)) with
                 {
-                    Field = field,
+                    Field = fields.Count == 0 ? null : NanoFieldSlice.Group(fields),
                     BlochReview = new(grid.Mesh.Steps, windows[0], windows[1])
                 };
                 return (sample, powers);

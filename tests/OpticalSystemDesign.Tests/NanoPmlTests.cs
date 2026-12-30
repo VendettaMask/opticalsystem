@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Runtime.Intrinsics;
 using OpticalSystemDesign.MicroOptics;
 
@@ -95,6 +96,32 @@ public sealed class NanoPmlTests
             Assert.Null((await NanoSceneFile.LoadAsync(file)).Pml);
         }
         finally { File.Delete(file); }
+    }
+
+    [Theory]
+    [InlineData(450)]
+    [InlineData(600)]
+    [InlineData(750)]
+    public async Task LongPulsePlateProjectMatchesNativeMeepForBothPolarizations(int nm)
+    {
+        var root = Path.Combine(ProductDependencyArchitectureTests.RepositoryRoot(), "validation", "rechecks", "2026-12-30");
+        var scene = await NanoSceneFile.LoadAsync(Path.Combine(root, "micro-meep", "plate-80.micro.json"));
+        var cell = new NanoUnitCell(scene);
+        var grid = NanoFdtd.Plan(cell);
+        var sample = Assert.Single(NanoFdtd.ScanBloch(cell, grid, null, [nm], null, default));
+        Assert.True(sample.Resolved);
+        var review = sample.OriginalSample().BlochReview!;
+        var rows = File.ReadLines(Path.Combine(root, "meep-sources", "long.csv")).Skip(1)
+            .Select(line => line.Split(',')).Where(r => int.Parse(r[0], CultureInfo.InvariantCulture) == nm).ToArray();
+        foreach (var (pol, window) in new[] { ("p", review.P), ("s", review.S) })
+        {
+            var row = Assert.Single(rows, r => r[1] == pol);
+            Assert.True(window.Stable);
+            Assert.Equal(int.Parse(row[2], CultureInfo.InvariantCulture), grid.AirSteps);
+            Assert.Equal(int.Parse(row[3], CultureInfo.InvariantCulture), window.Steps);
+            Assert.Equal(double.Parse(row[6], CultureInfo.InvariantCulture), window.MonitorT, 11);
+            Assert.Equal(double.Parse(row[7], CultureInfo.InvariantCulture), window.MonitorR, 11);
+        }
     }
 
     [Fact]

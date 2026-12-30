@@ -1,0 +1,80 @@
+{
+  "Format": "micro-optics-scene-v11",
+  "Scene": {
+    "Structures": [
+      {
+        "Name": "\u7EB3\u7C73\u67F1\u9635\u5217",
+        "Shape": "Cylinder",
+        "Material": "Silica",
+        "Radius": 21,
+        "Width": 190,
+        "Length": 190,
+        "Height": 46,
+        "PitchX": 54,
+        "PitchY": 53,
+        "CountX": 3,
+        "CountY": 3,
+        "X": 0,
+        "Y": 0,
+        "Z": 23
+      }
+    ],
+    "BaseX": 174,
+    "BaseY": 158,
+    "Thickness": 70,
+    "BaseMaterial": "Silica",
+    "SourceZ": 1080,
+    "MonitorZ": 850,
+    "Margin": 120,
+    "MeshStep": 20,
+    "Wavelength": 600,
+    "Name": "\u6709\u9650\u77F3\u82F1\u9635\u5217 \u00B7 3 \u00D7 3",
+    "Solver": "Fdtd",
+    "FourierOrder": 3,
+    "AutoMesh": false,
+    "Pml": {
+      "ThicknessNm": 80,
+      "AsymptoticReflection": 1E-10,
+      "MeanStretch": 1.6
+    },
+    "Finite": {
+      "SizeXNm": 400,
+      "SizeYNm": 360,
+      "SizeZNm": 440,
+      "IncludeSubstrate": true,
+      "Dipole": {
+        "Axis": "Ey",
+        "XNm": 7,
+        "YNm": -14,
+        "ZNm": 73
+      }
+    },
+    "FieldMonitor": {
+      "Plane": "XY",
+      "OffsetNm": 20,
+      "Component": "Hy",
+      "WavelengthNm": 600,
+      "IsS": false,
+      "Probe": {
+        "XNm": 40,
+        "YNm": 40,
+        "ZNm": 20,
+        "WindowFs": 5
+      }
+    },
+    "TimeWindowFs": 100,
+    "GaussianWidthFs": 0.5,
+    "IncidenceDegrees": 0,
+    "AzimuthDegrees": 0,
+    "TransmittedDetector": {
+      "TiltDegrees": 0,
+      "AzimuthDegrees": 0,
+      "HalfAngleDegrees": 90
+    },
+    "ReflectedDetector": {
+      "TiltDegrees": 0,
+      "AzimuthDegrees": 0,
+      "HalfAngleDegrees": 90
+    }
+  }
+}

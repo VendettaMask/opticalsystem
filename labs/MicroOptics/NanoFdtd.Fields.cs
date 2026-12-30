@@ -8,17 +8,50 @@ namespace OpticalSystemDesign.MicroOptics;
 
 public enum NanoFieldComponent { Ex, Ey, Ez, Hx, Hy, Hz }
 
-public enum NanoFieldPlane { XZ, YZ, XY }
+public enum NanoFieldPlane { XZ, YZ, XY, Oblique }
+
+// The monitor offset is the z coordinate of the centre. Rotate the XY
+// basis about Y and then Z (Meep python/geom.py::Vector3.rotate).
+public sealed record NanoSection(double XNm, double YNm, double WidthNm, double HeightNm,
+    double TiltDegrees, double AzimuthDegrees)
+{
+    internal void Validate()
+    {
+        if (!NanoScene.Positive(WidthNm, HeightNm) || !double.IsFinite(XNm) || !double.IsFinite(YNm) ||
+            !(Math.Abs(TiltDegrees) <= 180) || !(Math.Abs(AzimuthDegrees) <= 360))
+            throw new InvalidDataException("请检查斜截面的中心、尺寸和角度。");
+    }
+
+    public (double X, double Y, double Z) Point(double u, double v, double z)
+    {
+        var (st, ct) = Math.SinCos(TiltDegrees * Math.PI / 180);
+        var (sa, ca) = Math.SinCos(AzimuthDegrees * Math.PI / 180);
+        return (XNm + u * ct * ca - v * sa, YNm + u * ct * sa + v * ca, z - u * st);
+    }
+}
 
 public sealed record NanoFieldMonitor(NanoFieldPlane Plane, double OffsetNm, NanoFieldComponent Component,
     double WavelengthNm, bool IsS = false)
 {
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public NanoTimeProbe? Probe { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public NanoSection? Section { get; init; }
+
+    public (double X, double Y, double Z) Point(double u, double v) => Plane switch
+    {
+        NanoFieldPlane.XZ => (u, OffsetNm, v),
+        NanoFieldPlane.YZ => (OffsetNm, u, v),
+        NanoFieldPlane.XY => (u, v, OffsetNm),
+        _ => Section!.Point(u, v, OffsetNm)
+    };
 
     internal void Validate()
     {
         Probe?.Validate();
+        Section?.Validate();
+        if ((Plane == NanoFieldPlane.Oblique) != (Section != null))
+            throw new InvalidDataException("请检查斜截面的中心、尺寸和角度。");
         if (!Enum.IsDefined(Plane) || !Enum.IsDefined(Component) || !double.IsFinite(OffsetNm)
             || !double.IsFinite(WavelengthNm) || WavelengthNm is < NanoSpectrumSolver.FirstNm or > NanoSpectrumSolver.LastNm)
             throw new InvalidDataException("请检查场监视器的截面、分量、位置和波长。");
@@ -31,8 +64,30 @@ public sealed record NanoFieldSlice(NanoFieldMonitor Monitor, int Width, int Hei
     double LeftNm, double BottomNm, double DuNm, double DvNm, int Step, double TimeFs,
     bool IsFrequencyDomain, IReadOnlyList<Complex> Values)
 {
+    [System.Text.Json.Serialization.JsonInclude]
     public NanoFieldComponent? DipoleAxis { get; internal init; }
+    public int MonitorIndex { get; init; }
+    public IReadOnlyList<NanoFieldSlice> AdditionalFields { get; init; } = [];
+    public IReadOnlyList<NanoExcitation>? Excitations { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public NanoRadiationResult? Radiation { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public NanoCwConvergence? ContinuousWave { get; init; }
+    public IEnumerable<NanoFieldSlice> AllFields() => AdditionalFields.Prepend(this);
+
+    internal static NanoFieldSlice Group(IEnumerable<NanoFieldSlice> fields)
+    {
+        var ordered = fields.OrderBy(f => f.MonitorIndex).ToArray();
+        return ordered.Length == 1 ? ordered[0] : ordered[0] with { AdditionalFields = ordered[1..] };
+    }
+
+    [System.Text.Json.Serialization.JsonInclude]
+    public NanoFieldMeshReview? FieldMesh { get; internal init; }
+    [System.Text.Json.Serialization.JsonInclude]
+    public NanoSourceProfile? Source { get; internal init; }
+    [System.Text.Json.Serialization.JsonInclude]
     public NanoTimeTrace? Trace { get; internal init; }
+    [System.Text.Json.Serialization.JsonInclude]
     public NanoDielectricSlice? Dielectric { get; internal init; }
 }
 
@@ -119,6 +174,24 @@ internal sealed partial class NanoFdtd
 
     private readonly record struct FieldGrid(int Width, int Height, double Left, double Bottom, double Du, double Dv)
     {
+        internal static FieldGrid Oblique(NanoFieldMonitor monitor, double step, double halfX, double halfY,
+            double zmin, double zmax)
+        {
+            var s = monitor.Section!;
+            double a = s.WidthNm / 2, b = s.HeightNm / 2;
+            foreach (var (u, v) in new[] { (-a, -b), (a, -b), (a, b), (-a, b) })
+            {
+                var (x, y, z) = monitor.Point(u, v);
+                if (Math.Abs(x) > halfX || Math.Abs(y) > halfY || z < zmin || z > zmax)
+                    throw new InvalidDataException("斜截面超出有效仿真区域。");
+            }
+            double nx = Math.Max(1, Math.Ceiling(GridCount(a, step)));
+            double ny = Math.Max(1, Math.Ceiling(GridCount(b, step)));
+            if ((2 * nx + 1) * (2 * ny + 1) > 800000 || Math.Max(nx, ny) >= 5000)
+                throw new InvalidDataException("场监视器采样过多，请调整网格间距或截面。");
+            return new(2 * (int)nx + 1, 2 * (int)ny + 1, -a, -b, a / nx, b / ny);
+        }
+
         internal static FieldGrid Plan(NanoUnitCell cell, Grid grid, NanoFieldMonitor monitor)
         {
             bool yz = monitor.Plane == NanoFieldPlane.YZ;
@@ -129,6 +202,8 @@ internal sealed partial class NanoFdtd
             if (monitor.Probe is { } p && (Math.Abs(p.XNm) > .5 * cell.X || Math.Abs(p.YNm) > .5 * cell.Y
                 || p.ZNm < zmin || p.ZNm > zmax))
                 throw new InvalidDataException("时域探针超出单元或有效 Z 区间。");
+            if (monitor.Section != null)
+                return Oblique(monitor, grid.Mesh.Step, cell.X / 2, cell.Y / 2, zmin, zmax);
             if (xy ? offset < zmin || offset > zmax : Math.Abs(offset) > .5 * (yz ? cell.X : cell.Y))
                 throw new InvalidDataException("场监视器截面超出单元或有效 Z 区间。");
             double du = yz ? grid.Mesh.Dy : grid.Mesh.Dx;
@@ -145,14 +220,23 @@ internal sealed partial class NanoFdtd
 
     internal static void CheckMonitor(NanoUnitCell cell, Grid grid)
     {
-        if (cell.Scene.FieldMonitor is not { } monitor) return;
-        var band = cell.Scene.BlochBand;
-        double nm = monitor.WavelengthNm;
-        bool sampled = cell.Scene.Precision is { } precision
-            ? Enumerable.Range(0, precision.Count).Any(i => Math.Abs(precision.At(i) - nm) <= 1e-9)
-            : double.IsInteger(nm) && (band == null || (nm >= band.FirstNm && nm <= band.LastNm));
-        if (!sampled) throw new InvalidDataException("场监视器波长须与仿真波段中的采样点一致。");
-        FieldGrid.Plan(cell, grid, monitor);
+        long size = 0;
+        foreach (var monitor in cell.Scene.Monitors)
+        {
+            var plane = Check(monitor);
+            size += (long)plane.Width * plane.Height;
+        }
+        if (size > 800000) throw new InvalidDataException("场监视器采样过多，请调整网格间距或截面。");
+        FieldGrid Check(NanoFieldMonitor monitor)
+        {
+            var band = cell.Scene.BlochBand;
+            double nm = monitor.WavelengthNm;
+            bool sampled = cell.Scene.Precision is { } precision
+                ? Enumerable.Range(0, precision.Count).Any(i => Math.Abs(precision.At(i) - nm) <= 1e-9)
+                : double.IsInteger(nm) && (band == null || (nm >= band.FirstNm && nm <= band.LastNm));
+            if (!sampled) throw new InvalidDataException("场监视器波长须与仿真波段中的采样点一致。");
+            return FieldGrid.Plan(cell, grid, monitor);
+        }
     }
 
     // dft.cpp::update_dft on the native Yee sites, followed by the same
@@ -161,6 +245,7 @@ internal sealed partial class NanoFdtd
     {
         private readonly NanoFieldMonitor _monitor;
         private readonly NanoFieldComponent? _dipole;
+        private readonly NanoSourceProfile? _profile;
         private readonly Grid _grid;
         private readonly int _width, _height, _interval;
         private readonly double _du, _dv, _left, _bottom, _scale, _phase, _shift;
@@ -182,9 +267,10 @@ internal sealed partial class NanoFdtd
         internal FieldRecorder(Grid grid, NanoFieldMonitor monitor, double wavelength, int parity,
             Func<int, int, int, int> index, Func<int, Complex> read, IProgress<NanoFieldSlice>? live,
             DielectricMonitor dielectric, CancellationToken token, FieldGrid plane, NanoDirection incident,
-            NanoFieldComponent? dipole)
+            NanoFieldComponent? dipole, NanoSourceProfile? profile = null)
         {
             _dipole = dipole;
+            _profile = profile;
             _grid = grid;
             _monitor = monitor;
             _read = read;
@@ -196,13 +282,12 @@ internal sealed partial class NanoFdtd
             {
                 var taps = ProbeStencil(grid, monitor.Component, p.XNm, p.YNm, p.ZNm,
                     incident, wavelength, parity, index);
-                _point = new PointRecorder(p, grid, _shift, taps, read);
+                _point = new PointRecorder(p, grid, _shift, taps, read, token);
                 _point.Record(0);
             }
             (_width, _height, _left, _bottom, _du, _dv) = plane;
-            bool xy = monitor.Plane == NanoFieldPlane.XY, yz = monitor.Plane == NanoFieldPlane.YZ;
-            double offset = monitor.OffsetNm;
             _pixels = new FieldTap[_width * _height][];
+            dielectric = dielectric.AtWavelength(monitor.WavelengthNm);
             var permittivity = new Complex[_pixels.Length];
             _dielectric = new(Array.AsReadOnly(permittivity), dielectric.UsesLorentzPoles);
             var locations = new Dictionary<int, int>();
@@ -210,7 +295,7 @@ internal sealed partial class NanoFdtd
             {
                 double u = _left + (j % _width) * _du, v = _bottom + (j / _width) * _dv;
                 if ((j & 1023) == 0) token.ThrowIfCancellationRequested();
-                double x = yz ? offset : u, y = xy ? v : yz ? u : offset, z = xy ? offset : v;
+                var (x, y, z) = monitor.Point(u, v);
                 permittivity[j] = dielectric.At(grid, x, y, z, parity, index);
                 var taps = ProbeStencil(grid, monitor.Component, x, y, z, incident, wavelength, parity, index);
                 for (int a = 0; a < taps.Length; a++)
@@ -250,7 +335,7 @@ internal sealed partial class NanoFdtd
                 (_step - _shift) * _grid.Dt / 299.792458, dft, Array.AsReadOnly(values))
             {
                 DipoleAxis = _dipole,
-                Dielectric = _dielectric,
+                Dielectric = _dielectric, Source = _profile,
                 Trace = dft ? _point?.Finish() : null
             };
         }

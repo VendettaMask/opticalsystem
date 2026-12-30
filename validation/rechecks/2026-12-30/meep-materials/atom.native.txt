@@ -1,0 +1,26 @@
+-----------
+Initializing structure...
+Working in 3D dimensions.
+Computational cell is 0.32 x 0.32 x 0.32 with resolution 50
+     cone, center = (-0.032,0.005,0.009)
+          radius 0.026, height 0.057, axis (0, 0, 1)
+          radius2 0.011
+          dielectric constant epsilon diagonal = (1,1,1)
+     wedge, center = (0.018,0.011,0.006)
+          radius 0.033, height 0.049, axis (0, 0, 1)
+          wedge-theta -3.92699
+          dielectric constant epsilon diagonal = (1,1,1)
+time for choose_chunkdivision = 0.00029707 s
+time for set_epsilon = 0.00376201 s
+-----------
+Meep progress: 31.208000000000002/31.778000492077638 = 98.2% done in 4.0s, 0.1s to go
+on time step 3901 (time=31.208), 0.00102557 s/step
+ldos0:, 1.6666666666666667, 2.7085951978459653
+run 0 finished at t = 31.784 (3973 timesteps)
+
+Elapsed run time = 4.3131 s
+surface,0.003438742100589048,5.915278924093677e-5,-1.250699825017797e-4,-0.003182353144019756
+density,2.7085951978459653,931596.7511705556,17952250.06351765,-0.07429651202579246,0.0035993594526640563
+radiation,0.006669987963548261,6.628175097846801e-4,7.240397859536378e-5,1.650990945091104e-5,-0.0012765429465512105,-2.532596362297312e-4,4.17324527698559e-5,1.3559974857636398e-5,0.006774090136073153,6.859114578061689e-4,6.045600938153935e-4,9.833863540501214e-5
+eps,1.0,0.0,1.0,0.0,1.0,0.0
+steps,3973

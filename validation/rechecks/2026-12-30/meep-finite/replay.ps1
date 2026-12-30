@@ -1,5 +1,8 @@
 #requires -Version 7.0
+param([switch]$Magnetic, [switch]$Pillar, [switch]$GrazingBand)
 $ErrorActionPreference = 'Stop'
+if (@($Magnetic, $Pillar, $GrazingBand).Where({ $_ }).Count -gt 1) {throw 'Choose one comparison per run.'}
+$inputDir = if ($Magnetic -or $Pillar -or $GrazingBand) {Join-Path $PSScriptRoot '../meep-sources'} else {$PSScriptRoot}
 $root = (Resolve-Path (Join-Path $PSScriptRoot '../../../..')).Path
 $work = Join-Path $root "artifacts/meep-check-$([guid]::NewGuid().ToString('N'))"
 [void][IO.Directory]::CreateDirectory($work)
@@ -22,12 +25,23 @@ $work = Join-Path $root "artifacts/meep-check-$([guid]::NewGuid().ToString('N'))
   </ItemGroup>
 </Project>
 '@ | Set-Content -LiteralPath (Join-Path $work 'Probe.csproj')
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Compare.cs') -Destination $work
-foreach ($line in Get-Content -LiteralPath (Join-Path $PSScriptRoot 'inputs.sha256')) {
+$program = if ($Pillar) {Join-Path $inputDir 'Pillar.cs'}
+elseif ($GrazingBand) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot '../micro-meep/Oblique.cs') -Destination $work
+    Join-Path $inputDir 'Grazing.cs'
+}
+else {Join-Path $PSScriptRoot 'Compare.cs'}
+Copy-Item -LiteralPath $program -Destination $work
+foreach ($line in Get-Content -LiteralPath (Join-Path $inputDir 'inputs.sha256')) {
     $hash, $file = $line -split '  '
-    $normalized = [IO.File]::ReadAllText((Join-Path $PSScriptRoot $file)).Replace("`r`n", "`n")
-    $digest = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($normalized)))
+    $path = Join-Path $inputDir $file
+    if ($file.EndsWith('.gz')) { $digest = (Get-FileHash -LiteralPath $path).Hash }
+    else {
+        $normalized = [IO.File]::ReadAllText($path).Replace("`r`n", "`n")
+        $digest = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($normalized)))
+    }
     if ($digest -ne $hash) { throw "Meep reference mismatch: $file" }
 }
-dotnet run --project (Join-Path $work 'Probe.csproj') -c Release -- $PSScriptRoot
-if ($LASTEXITCODE) { throw 'Finite FDTD comparison failed' }
+$source = if ($Magnetic) {'magnetic'} else {'electric'}
+dotnet run --project (Join-Path $work 'Probe.csproj') -c Release -- $inputDir $source
+if ($LASTEXITCODE) { throw 'Meep comparison failed' }

@@ -60,7 +60,9 @@ internal sealed partial class MicroOpticsWindow
         }
     }
     private string ModeLabel => _scene.Finite is { } d
-        ? $"FDTD · {Text("有限器件")} · {d.Dipole.Axis} · {_scene.Wavelength:G6} nm · Δ {_scene.MeshStep:G6} nm"
+        ? $"FDTD · {Text("有限器件")} · " +
+            (d.AdditionalSources is { } extra ? $"{Text("光源")} × {extra.Length + 1} · " : $"{d.Dipole.Axis} · {_scene.Wavelength:G6} nm · ") +
+            (d.VerifyMesh ? $"Δ {_scene.MeshStep:G6} → {_scene.MeshStep / 2:G6} nm" : $"Δ {_scene.MeshStep:G6} nm")
         : _scene.Precision is { } local
         ? $"{SolverLabel} · {Text("局部精度核验")} · θ {_scene.IncidenceDegrees:G6}°  φ {_scene.AzimuthDegrees:G6}° · {local.FirstNm}–{local.LastNm} nm · Δλ {local.StepNm} nm"
         : _scene.Solver == NanoSolver.Fdtd && _scene.BlochBand is { } band
@@ -216,13 +218,7 @@ internal sealed partial class MicroOpticsWindow
                 cancellation.Token.ThrowIfCancellationRequested();
                 if (Current())
                 {
-                    _finiteField = field;
-                    _spectrumStatus = "场记录完成。未核验网格收敛。";
-                    _fieldPlot.Show(field, Text("频域场"));
-                    PublishTrace(field);
-                    SelectOutput(field.Trace == null ? 2 : 4);
-                    Report(_spectrumStatus, ModeLabel);
-                    BuildTree();
+                    PublishFinite(field);
                 }
                 return;
             }
@@ -323,14 +319,42 @@ internal sealed partial class MicroOpticsWindow
             string.Format(Text("光谱计算完成，共 {0} 个波长点。"), samples.Length);
     }
 
+    private static string MeshStatus(NanoFieldSlice field) => field.FieldMesh is { } mesh
+        ? $"{Text(mesh.Passed ? "复场双网格通过" : "复场双网格未通过")} · {mesh.CoarseNm:G5} → {mesh.FineNm:G5} nm · Δ∞ {mesh.RelativeDifference?.ToString("P3") ?? "—"}"
+        : Text("场记录完成。未核验网格收敛。");
+
+    private void PublishFinite(NanoFieldSlice field)
+    {
+        _finiteField = field;
+        _spectrumStatus = MeshStatus(field);
+        if (field.ContinuousWave?.Eigen is { } eigen)
+            _spectrumStatus = $"{Text(eigen.Converged ? "本征频率已收敛" : "本征频率未收敛")} · {eigen.Steps}   f {eigen.Frequency:G7} µm⁻¹   |Δf| {eigen.LastChange:G4} µm⁻¹   " + _spectrumStatus;
+        if (field.ContinuousWave is { } cw)
+            _spectrumStatus += $"   BiCGSTAB(L) · {cw.Iterations}   εᵣ {Scene.Finite!.SolveCw!.Permittivity:G6}   ‖r‖/‖b‖ {cw.RelativeResidual:G4}";
+        if (field.Radiation is { } r)
+        {
+            _spectrumStatus += $"   Φ {r.Flux:G7}   F ({r.ForceX:G5}, {r.ForceY:G5}, {r.ForceZ:G5})";
+            if (r.Ldos is double density) _spectrumStatus += $"   LDOS {density:G6}";
+            if (r.Energy is { } energy)
+                _spectrumStatus += $"   Ue {energy.Electric:G6}   Um {energy.Magnetic:G6}   U {energy.Total:G6}";
+            _spectrumStatus += $"   |Ex| {r.FarField[0].Magnitude:G6}";
+            if (r.Modes != null)
+                foreach (var mode in r.Modes)
+                    _spectrumStatus += $"   {mode.Polarization} |α±| {mode.Forward.Magnitude:G5} / {mode.Backward.Magnitude:G5}";
+        }
+        SetMaps(field.AllFields().Select(f => (f, Text("频域场"))), _spectrumStatus);
+        SelectOutput(field.Trace == null ? 2 : 4);
+        Report(_spectrumStatus, ModeLabel);
+        UpdateFdtdExport();
+        BuildTree();
+    }
+
     private void PublishSpectrum(NanoSpectrumSample[] samples, string status, bool keepWavelength = false)
     {
         _spectrumStatus = status;
         _finiteField = null;
-        var measured = samples.FirstOrDefault(s => s.Field != null);
-        _fieldPlot.Show(measured?.Field, measured == null ? Text(status) :
-            measured.Resolved ? Text("频域场") : Text("原始场") + " · " + NanoSpectrum.UnresolvedLabel(measured));
-        PublishTrace(measured?.Field);
+        SetMaps(samples.Where(s => s.Field != null).SelectMany(s => s.Field!.AllFields().Select(f =>
+            (f, s.Resolved ? Text("频域场") : Text("原始场") + " · " + NanoSpectrum.UnresolvedLabel(s)))), status);
         SelectView(_activeView);
         BuildTree();
         _spectrum.ShowSpectrum(samples, _scene.Wavelength, status);

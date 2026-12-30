@@ -1,0 +1,25 @@
+-----------
+Initializing structure...
+Working in 3D dimensions.
+Computational cell is 0.32 x 0.32 x 0.32 with resolution 50
+     cone, center = (-0.032,0.005,0.009)
+          radius 0.026, height 0.057, axis (0, 0, 1)
+          radius2 0.011
+          dielectric constant epsilon diagonal = (1,1,1)
+     wedge, center = (0.018,0.011,0.006)
+          radius 0.033, height 0.049, axis (0, 0, 1)
+          wedge-theta -3.92699
+          dielectric constant epsilon diagonal = (1,1,1)
+time for choose_chunkdivision = 0.000133991 s
+time for set_epsilon = 0.00184798 s
+gyrotropic Landau-Lifshitz-Gilbert-type susceptibility: bias=(-0.15,0.07,0.2), frequency=1.7, gamma=0.001, alpha=0.001
+-----------
+ldos0:, 1.6666666666666667, 2.9551340419185688
+run 0 finished at t = 31.784 (3973 timesteps)
+
+Elapsed run time = 2.17828 s
+surface,0.0033574777193133656,5.479523621307351e-5,-2.326542231863127e-4,-0.0031115578359277424
+density,2.9551340419185688,936532.1956253789,17937856.213883374,-0.07429651202579246,0.0035993594526640563
+radiation,0.006568997443708584,9.915083790839254e-4,-1.6749687937055898e-4,-1.55239982545478e-4,-0.0012742668899007581,-3.2996624588076665e-4,2.7445093456475103e-4,1.8746067732753602e-4,0.006674719102489981,0.0010219867555999762,5.448659553660193e-4,8.885327521209167e-5
+eps,1.0,0.0,1.0,0.0,1.0,0.0
+steps,3973

@@ -105,9 +105,9 @@ internal sealed partial class MicroOpticsWindow : Window
         return (int)value;
     }
 
-    internal void LoadDesign(GratingDesign d)
+    internal void LoadDesign(GratingDesign d, GratingSimulation? saved = null)
     {
-        var result = d.Simulate();
+        var result = saved ?? d.Simulate();
         _updating = true;
         _mode.SelectedIndex = d.Reflective ? 1 : 0;
         _axis.SelectedIndex = (int)d.Scan;
@@ -118,10 +118,10 @@ internal sealed partial class MicroOpticsWindow : Window
         Set("order", d.Order); Set("limit", d.OrderLimit); Set("target", result.Target.AngleDeg ?? 30);
         Set("start", d.Start); Set("end", d.End); Set("count", d.Samples);
         _updating = false;
-        Recalculate();
+        Recalculate(saved: saved);
     }
 
-    private void Recalculate(string? changed = null, bool inverse = false)
+    private void Recalculate(string? changed = null, bool inverse = false, GratingSimulation? saved = null)
     {
         if (_updating || _closed) return;
         _updating = true;
@@ -149,7 +149,7 @@ internal sealed partial class MicroOpticsWindow : Window
                 Set("period", design.PeriodUm);
                 Set("density", 1000 / design.PeriodUm);
             }
-            Result = design.Simulate();
+            Result = saved?.Design == design ? saved : design.Simulate();
             Present(Result);
         }
         catch (InvalidDataException e)

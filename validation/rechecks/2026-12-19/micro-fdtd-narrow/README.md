@@ -52,7 +52,7 @@
 
 [整数波长表](fdtd.csv)含两组 450–750 nm 的原始 T、R 和判定，`prior` 对应上轮，`dd6ae0c2` 对应预览版，`after` 对应本次。截止复核标记和显示状态取自本次。半径 90 nm 的 452 nm 及半径 95 nm 的 451、452 nm 截止未核验，未用于误差统计。
 
-[加密表](dense.csv)覆盖两个半径的 560–580 nm，每 0.25 nm 记录 p、s 的 T、R 及独立的短时窗值。这一段空气中只有零级传播。对相同监视器信号的模态变换分别使用 0、0.25、0.5、0.75 nm 的波长偏移，直接计算功率。整数点与常规时域结果之差小于 10⁻¹⁰。软件显示仍为 1 nm 间隔。用 PowerShell 7 和 .NET 10 在此目录运行 `./replay.ps1` 即可在仓库的 artifacts 目录复算当前源码的加密表。[脚本](replay.ps1)只在单独的验证目录调整求谱频率。
+[加密表](dense.csv)覆盖两个半径的 560–580 nm，每 0.25 nm 记录 p、s 的 T、R 及独立的短时窗值。这一段空气中只有零级传播。对相同监视器信号的模态变换分别使用 0、0.25、0.5、0.75 nm 的波长偏移，直接计算功率。整数点与常规时域结果之差小于 10⁻¹⁰。软件显示仍为 1 nm 间隔。这份历史验证对应提交 `7491eb801`。在该版本的源码副本中使用本目录更新过的 `replay.ps1`，用 PowerShell 7 和 .NET 10 复算。原提交的脚本漏引了 `RcwaMatrix.Modes.cs`，已用该版本源码验证补齐引用后可编译，未重新生成历史数据。自提交 `17bb05f45` 起，产品已移除该模态变换。当前求解器的验证见 [FDTD 复算案例](../../../../docs/MICRO_OPTICS_FDTD.md#复算案例)。[脚本](replay.ps1)只在单独的验证目录调整求谱频率。
 
 1. [S4 加密及十五阶计算](https://github.com/VendettaMask/opticalsystem/actions/runs/50495157143)与[输入](https://github.com/VendettaMask/opticalsystem/tree/8f279d4fb8e352cdf52536d92e40ee570ad2bfce)。
 2. [Meep 时间窗和 S4 十一、十三阶](https://github.com/VendettaMask/opticalsystem/actions/runs/50496911133)与[输入](https://github.com/VendettaMask/opticalsystem/tree/2996c31700ace809e99a8b57ca4531e53e46640e)。

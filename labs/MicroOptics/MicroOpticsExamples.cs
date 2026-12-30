@@ -21,6 +21,141 @@ public static class MicroOpticsExamples
         FieldMonitor = new(NanoFieldPlane.XY, 20, NanoFieldComponent.Hy, 600) { Probe = new(40, 40, 20, 5) }
     });
 
+    public static Model FiniteBoolean()
+    {
+        var prism = NanoStructure.Pillars with
+        {
+            Name = "多边形棱柱", CountX = 1, CountY = 1, Material = NanoMaterial.Silica,
+            X = 0, Y = 0, Z = 0, Height = 62, Shape = NanoShape.Prism,
+            Vertices = [new(-53, -37), new(51, -37), new(51, 43), new(11, 5), new(-53, 43)]
+        };
+        var hole = prism with
+        {
+            Name = "圆孔", Shape = NanoShape.Cylinder, Vertices = null, Height = 90,
+            X = -19, Y = -11, Radius = 13, Operation = NanoOperation.Difference
+        };
+        var mask = prism with
+        {
+            Name = "椭球", Shape = NanoShape.Ellipsoid, Vertices = null, Width = 113, Length = 93,
+            Height = 87, Operation = NanoOperation.Intersection
+        };
+        return new("finite-boolean", NanoScene.Example with
+        {
+            Name = "石英棱柱 · 斜截面与双网格", Solver = NanoSolver.Fdtd, Structures = [prism, hole, mask],
+            MeshStep = 20, AutoMesh = false, GaussianWidthFs = .5, TimeWindowFs = 100, Pml = new(40),
+            Finite = new(240, 240, 240, false, new(NanoFieldComponent.Ex, 7, -8, 43))
+            {
+                Source = new(67, 25, 0, 1.25), VerifyMesh = true
+            },
+            FieldMonitor = new(NanoFieldPlane.Oblique, 9, NanoFieldComponent.Hy, 600)
+            {
+                Section = new(3, 5, 60, 80, 30, 40), Probe = new(3, 5, 9)
+            }
+        });
+    }
+
+    public static Model FiniteMedia()
+    {
+        var s = FiniteRadiation().Scene;
+        return new("finite-media", s with
+        {
+            Name = "旋磁介质 · 聚焦高斯光束", SubpixelInterfaces = false,
+            Finite = s.Finite! with
+            {
+                Media = [new(NanoMaterial.Silica, new(2,2.2,2.4,.1,.04,.07), NanoTensor.Isotropic(1),
+                    [new(NanoPoleKind.GyroLorentz,2.3,.05,NanoTensor.Isotropic(.31),new(.12,-.05,.17))],[])],
+                Source = new(140,150) { Beam = new(new(0,0,52),new(0,0,1),80,new(1,0,0)) },
+                Radiation = s.Finite.Radiation! with { Ldos = false, CenteredFlux = true,
+                    EnergyVolume = new(new(2,-4,12),new(104,71,53)) }
+            }
+        });
+    }
+
+    public static Model FiniteModes()
+    {
+        var s = FiniteRadiation().Scene;
+        return new("finite-modes", s with
+        {
+            Name = "真空模式源 · 前后向分解",
+            Finite = s.Finite! with
+            {
+                Dipole = new(NanoFieldComponent.Ex, 7, -8, -63),
+                Source = new(85, 80, 0, 1.25) { VacuumMode = true },
+                Radiation = s.Finite.Radiation! with { Ldos = false, Decompose = true }
+            }
+        });
+    }
+
+    public static Model FiniteCw()
+    {
+        var block = NanoStructure.Pillars with
+        {
+            Name = "介质块", Shape = NanoShape.Box, CountX = 1, CountY = 1,
+            Width = 42, Length = 36, Height = 30, Z = 13
+        };
+        NanoFieldMonitor Monitor(NanoFieldComponent component) => new(NanoFieldPlane.XY, 20, component, 600);
+        return new("finite-cw", NanoScene.Example with
+        {
+            Name = "介质块 · 连续波稳态", Solver = NanoSolver.Fdtd, Structures = [block],
+            MeshStep = 20, AutoMesh = false, SubpixelInterfaces = false, Wavelength = 600,
+            Pml = new(40), Finite = new(200, 200, 200, false, new(NanoFieldComponent.Ex, 7, -8, -23))
+            {
+                Source = new(Amplitude: 1.25, EndFs: 100),
+                SolveCw = new(2.25, 1e-10, 1000, 4)
+            },
+            FieldMonitor = Monitor(NanoFieldComponent.Ex),
+            AdditionalMonitors = Enum.GetValues<NanoFieldComponent>().Skip(1).Select(Monitor).ToArray()
+        });
+    }
+
+    public static Model FiniteRadiation()
+    {
+        var cone = NanoStructure.Pillars with
+        {
+            Name = "圆台", Shape = NanoShape.Cone, Material = NanoMaterial.Silica, CountX = 1, CountY = 1,
+            Radius = 26, TopRadius = 11, Height = 57, X = -32, Y = 5, Z = 9
+        };
+        var wedge = cone with
+        {
+            Name = "扇形柱", Shape = NanoShape.Wedge, Radius = 33, TopRadius = null, WedgeDegrees = -225,
+            Height = 49, X = 18, Y = 11, Z = 6
+        };
+        return new("finite-radiation", NanoScene.Example with
+        {
+            Name = "石英圆台 · 近远场与光学力", Solver = NanoSolver.Fdtd, Structures = [cone, wedge],
+            MeshStep = 20, AutoMesh = false, SubpixelInterfaces = true, GaussianWidthFs = .5, TimeWindowFs = 100,
+            Pml = new(40), Finite = new(320, 320, 320, false, new(NanoFieldComponent.Ex, 7, -8, -43))
+            {
+                Source = new(0, 0, 0, 1.25),
+                Radiation = new(NanoFieldPlane.XY, 3, -4, 67, 95, 90, 600, 250, -123, 1350)
+            },
+            FieldMonitor = new(NanoFieldPlane.XY, 67, NanoFieldComponent.Ex, 600) { Probe = new(3, -4, 67) }
+        });
+    }
+
+    public static Model FiniteMixed()
+    {
+        var sample = FiniteBoolean().Scene;
+        var glass = sample.Structures[0] with
+        {
+            Name = "三维体素", Shape = NanoShape.Voxels, Vertices = null, VoxelMask = "110\n010\n\n010\n011",
+            Width = 81, Length = 54, Height = 54, X = 1, Y = 2, Z = 3
+        };
+        return new("finite-mixed", sample with
+        {
+            Name = "体素石英 · 双源与双截面", Structures = [glass],
+            Finite = sample.Finite! with
+            {
+                VerifyMesh = false,
+                AdditionalSources = [new(new(NanoFieldComponent.Hy, -7, 8, -43), new(33, 0, 0, -.75, 8, .2), 550, null)]
+            },
+            AdditionalMonitors = [sample.FieldMonitor! with
+            {
+                Component = NanoFieldComponent.Ex, WavelengthNm = 550, OffsetNm = -11, Probe = new(3, 5, -11)
+            }]
+        });
+    }
+
     public static Model[] Structures()
     {
         var pillar = NanoStructure.Pillars;

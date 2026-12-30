@@ -97,7 +97,7 @@ internal sealed partial class NanoFdtd
             }
         }
         token.ThrowIfCancellationRequested();
-        int total = coarse == null ? fine.Mesh.Steps * (monitor?.IsS == true ? 2 : Polarizations(cell)) : 1000000;
+        int total = coarse == null ? fine.Mesh.Steps * (cell.Scene.Monitors.Any(m => m.IsS) ? 2 : Polarizations(cell)) : 1000000;
         progress?.Report(new(total, total));
         return samples;
     }

@@ -10,6 +10,8 @@ foreach (var group in Rows("probes.csv").GroupBy(x => x[0]))
 {
     var name = group.Key;
     var axis = name == "air" ? NanoFieldComponent.Ex : name == "array" ? NanoFieldComponent.Ez : NanoFieldComponent.Ey;
+    if (args.Length > 1 && args[1] == "magnetic")
+        axis = name == "air" ? NanoFieldComponent.Hx : name == "array" ? NanoFieldComponent.Hz : NanoFieldComponent.Hy;
     int n = name == "grid" ? 3 : 2;
     var scene = NanoScene.Example with
     {
@@ -41,6 +43,7 @@ foreach (var group in Rows("probes.csv").GroupBy(x => x[0]))
             {
                 double a = double.Parse(row[(int)c + 5]), b = read(c, X(2), X(3), X(4));
                 Console.WriteLine($"{name},{step},{row[2]},{row[3]},{row[4]},{c},{a:R},{b:R},{Math.Abs(a-b):R}");
+                if (!(Math.Abs(a-b) <= 2e-12)) throw new InvalidDataException($"Probe mismatch {name} {c} {step}");
             }
         }
     });
@@ -50,4 +53,5 @@ foreach (var group in Rows("probes.csv").GroupBy(x => x[0]))
     var reference = new Complex(double.Parse(r[2]), double.Parse(r[3]));
     Console.WriteLine($"{name},{result.Step},0.04,0.04,0.02,Hy_Re,{reference.Real:R},{f.Real:R},{Math.Abs(reference.Real-f.Real):R}");
     Console.WriteLine($"{name},{result.Step},0.04,0.04,0.02,Hy_Im,{reference.Imaginary:R},{f.Imaginary:R},{Math.Abs(reference.Imaginary-f.Imaginary):R}");
+    if (!(Complex.Abs(reference - f) <= 1e-13)) throw new InvalidDataException($"Phasor mismatch {name}");
 }

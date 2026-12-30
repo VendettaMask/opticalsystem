@@ -2,16 +2,20 @@
 # Replay the zero order of the two documented scenes without changing product files.
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '../../../..')).Path
-$work = Join-Path $root "artifacts/narrow-diagnostic-$([guid]::NewGuid().ToString('N'))"
-[void][IO.Directory]::CreateDirectory($work)
 
 # Evaluate the same fitted modal series on four interleaved wavelength grids.
 # The copied transform keeps the zero offset as the default for existing calls.
-$source = Get-Content -LiteralPath (Join-Path $root 'labs/MicroOptics/NanoFdtd.ModalTransform.cs') -Raw
+$transform = Join-Path $root 'labs/MicroOptics/NanoFdtd.ModalTransform.cs'
+if (!(Test-Path -LiteralPath $transform)) {
+    throw 'This historical replay requires commit 7491eb801. The current Meep solver no longer uses the modal transform. See README.md.'
+}
+$source = Get-Content -LiteralPath $transform -Raw
 $signature = 'ModalTransform(Trace trace, CancellationToken token, bool shorter)'
 if (!$source.Contains($signature) -or [regex]::Matches($source, 'FirstNm \+ i\)').Count -ne 2) {
     throw 'The modal transform changed. Review the frequency and half-step factors before replay.'
 }
+$work = Join-Path $root "artifacts/narrow-diagnostic-$([guid]::NewGuid().ToString('N'))"
+[void][IO.Directory]::CreateDirectory($work)
 $source.Replace($signature, $signature.TrimEnd(')') + ', double offset = 0)').Replace(
     'FirstNm + i)', 'FirstNm + i + offset)') | Set-Content (Join-Path $work 'NanoFdtd.ModalTransform.cs')
 
@@ -26,7 +30,7 @@ $source.Replace($signature, $signature.TrimEnd(')') + ', double offset = 0)').Re
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../labs/MicroOptics/Nano*.cs" Exclude="../../labs/MicroOptics/NanoFdtd.ModalTransform.cs" />
-    <Compile Include="../../labs/MicroOptics/RcwaMatrix.cs" />
+    <Compile Include="../../labs/MicroOptics/RcwaMatrix*.cs" />
     <Compile Include="../../src/OpticalSystemDesign.Application/Services/BoundedApplicationFile.cs" />
     <Compile Include="../../src/OpticalSystemDesign.Core/FileIO/BoundedFile.cs" />
   </ItemGroup>

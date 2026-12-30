@@ -5,7 +5,7 @@ param(
     [switch]$Phasor, [switch]$Ridge, [switch]$Grazing, [switch]$Trace,
     [switch]$Material, [switch]$Pulse, [switch]$Width, [switch]$Bandwidth,
     [switch]$Combined, [switch]$Attenuation, [switch]$GlancingMesh, [switch]$LongPulse,
-    [switch]$GlancingSpectrum, [switch]$FieldDemo
+    [switch]$GlancingSpectrum, [switch]$FieldDemo, [switch]$LongBand
 )
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '../../../..')).Path
@@ -40,7 +40,7 @@ if (@(
     $AirOnly, $Normal, $NormalFlux, [bool]$Oblique, $Grating, $Glancing,
     $Native, $Fields, $Phasor, $Ridge, $Grazing, $Trace,
     $Material, $Pulse, $Width, $Bandwidth, $Combined, $Attenuation,
-    $GlancingMesh, $LongPulse, $GlancingSpectrum, $FieldDemo
+    $GlancingMesh, $LongPulse, $GlancingSpectrum, $FieldDemo, $LongBand
 ).Where({ $_ }).Count -gt 1) {
     throw 'Choose one comparison at a time.'
 }
@@ -81,6 +81,11 @@ if ($Pulse) {
     $reference = Join-Path $PSScriptRoot 'native/pulse.csv'
     $expected = 'c21595836ef18378adbb6cb9c90012b873efd3fcaece864b6f67efd2cd60a7bc'
     $mode = 'pulse'
+}
+if ($LongBand) {
+    $reference = Join-Path $PSScriptRoot '../meep-sources/long.csv'
+    $expected = '5b0d4a4f93f56dde1b9ee9d780f9a413c4ec3d9bffd56a65bb4b5f02a01575c3'
+    $mode = 'long'
 }
 if ($LongPulse) {
     $reference = Join-Path $PSScriptRoot 'native/long.csv'

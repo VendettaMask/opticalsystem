@@ -36,6 +36,20 @@ internal sealed partial class MicroOpticsWindow
 
     private Thickness PropertyMargin => _compactStudio ? new(1, 0) : new(4, 1);
     private readonly Dictionary<string, TextBox> _fields = [];
+    private ComboBox? _operationChoice;
+
+    private static NanoVertex[] ParseVertices(string? text)
+    {
+        var pairs = (text ?? "").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+        return pairs.Select(pair =>
+        {
+            var xy = pair.Split(',');
+            if (xy.Length != 2 || !double.TryParse(xy[0], NumberStyles.Float, CultureInfo.InvariantCulture, out var x) ||
+                !double.TryParse(xy[1], NumberStyles.Float, CultureInfo.InvariantCulture, out var y))
+                throw new InvalidDataException("顶点请用 X,Y 表示，点与点之间用空格或换行分隔。");
+            return new NanoVertex(x,y);
+        }).ToArray();
+    }
     private readonly HashSet<string> _collapsed = ["materials", "sweeps"];
     private readonly Dictionary<string, Border> _docks = [];
     private readonly Dictionary<string, GridLength> _hidden = [];
@@ -185,13 +199,22 @@ internal sealed partial class MicroOpticsWindow
                 for (int i = 0; i < _scene.Structures.Length; i++)
                 {
                     var obj = _scene.Structures[i];
-                    Leaf("object", obj.Name, obj.Shape == NanoShape.Box ? "box" : "cylinder", i);
+                    Leaf("object", obj.Name, obj.Shape is NanoShape.Box or NanoShape.Prism or NanoShape.Voxels ? "box" : "cylinder", i);
                 }
             }
             if (Group("materials", "材料", "materials", 1))
                 foreach (var material in _scene.Structures.Select(o => o.Material).Append(_scene.BaseMaterial).Distinct())
                     Item("mat-" + (int)material, Materials[(int)material], "materials", 2, () => SelectNode("materials", _object));
-            if (Group("sources", "光源", "source", 1)) Leaf("source", _scene.Finite == null ? "平面波" : "电偶极子", "source");
+            if (Group("sources", "光源", "source", 1))
+                Leaf("source", _scene.Finite == null ? "平面波" :
+                    _scene.Finite.AdditionalSources is { } extraSources ? $"{Text("光源")} × {extraSources.Length + 1}" :
+                    _scene.Finite.Source?.Beam != null ? "高斯光束" :
+                    _scene.Finite.Source?.VacuumMode == true ? "真空零级模式源 (+Z)" :
+                    _scene.Finite.Source?.Dimensions switch
+                {
+                    1 => "线源", 2 => "面源", 3 => "体源",
+                    _ => _scene.Finite.Dipole.IsMagnetic ? "磁偶极子" : "电偶极子"
+                }, "source");
             if (Group("domain", "仿真区域", "region", 1))
             {
                 Leaf("region", "求解设置", "box");
@@ -204,7 +227,8 @@ internal sealed partial class MicroOpticsWindow
                     Leaf("transmission", "透射率", "transmission");
                     Leaf("reflection", "反射率", "reflection");
                 }
-                Leaf("field", "场监视器", "field");
+                Leaf("field", _scene.AdditionalMonitors is { } extraMonitors ?
+                    $"{Text("场监视器")} × {extraMonitors.Length + 1}" : "场监视器", "field");
             }
             if (_scene.Finite == null && Group("sweeps", "参数扫描", "scan", 1))
                 Item("grating-sweep", "一维二元光栅", "source", 2, () => { ShowGrating(true); _gratingTabs.SelectedIndex = 1; });
@@ -214,15 +238,17 @@ internal sealed partial class MicroOpticsWindow
             Item("spectrum", "光谱分析", "chart", 1, () => SelectOutput(0), results: true);
             Item("angles", "角度探测", "monitor", 1, () => SelectOutput(3), results: true);
         }
-        else if (_finiteField?.Trace != null)
+        else if (_timePlot.Trace != null)
             Item("trace", "时域探针", "chart", 1, () => SelectOutput(4), results: true);
         Item("near", "近场分布", "field-map", 1, () => SelectView(1), results: true,
             reason: CanShowField ? null : "请在监视器中启用场监视器，选择 FDTD 后运行。");
     }
 
-    private static string FiniteSummary(NanoFinitePlan plan) =>
+    private static string FiniteSummary(NanoFinitePlan plan, bool steady) =>
         $"{plan.Nx} × {plan.Ny} × {plan.Nz} · {plan.Cells:N0} {Text("网格单元")}" + Environment.NewLine +
-        $"{plan.ObjectCount} {Text("阵列实体")} · {plan.Mesh.Steps:N0} {Text("时间步")}";
+        $"{plan.ObjectCount} {Text("阵列实体")} · {plan.Mesh.Steps:N0} {Text(steady ? "迭代上限" : "时间步")}" +
+        (plan.Refinement is { } fine ? Environment.NewLine +
+            $"{plan.Mesh.Step:G5} → {fine.Mesh.Step:G5} nm · {fine.Cells:N0} {Text("网格单元")} · {fine.Mesh.Steps:N0} {Text(steady ? "迭代上限" : "时间步")}" : "");
 
     private static string FiniteError(string message) =>
         string.Join(Environment.NewLine, message.Split('\n').Select(s => Text(s)));
@@ -232,6 +258,8 @@ internal sealed partial class MicroOpticsWindow
         try { change(); }
         catch (InvalidDataException e) { Report(e.Message); }
     }
+
+    private int _sourceIndex, _monitorIndex;
 
     private void BuildInspector()
     {
@@ -251,7 +279,7 @@ internal sealed partial class MicroOpticsWindow
                 "位置" => "axis-3d",
                 "基底" => "layers",
                 "材料库" => "materials-library",
-                "平面波" or "电偶极子" => "source-analysis",
+                "平面波" or "光源" or "源分布" => "source-analysis",
                 "局部网格" or "网格" => "grid-2x2",
                 "监视器" => "detector-view",
                 _ => "square-dashed"
@@ -270,6 +298,76 @@ internal sealed partial class MicroOpticsWindow
             _propertyRows.Add(row);
             row.Margin = PropertyMargin;
             target.Children.Add(row);
+        }
+        (CheckBox Enabled, TextBox Editor) Parameters<T>(string id, string title, T? input, T example) where T : class
+        {
+            var toggle = new CheckBox { Name = "nano-" + id, Content = Text(title), IsChecked = input != null,
+                Margin = PropertyMargin };
+            var editor = new TextBox
+            {
+                Name = "nano-" + id + "-json", Text = NanoSceneFile.FormatParameters(input ?? example),
+                AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, FontSize = 13, Height = 220,
+                HorizontalAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Top,
+                Margin = PropertyMargin, IsVisible = input != null
+            };
+            AutomationProperties.SetName(editor, Text(title) + " JSON");
+            toggle.IsCheckedChanged += (_, _) => editor.IsVisible = toggle.IsChecked == true;
+            target.Children.Add(toggle);
+            target.Children.Add(editor);
+            return (toggle,editor);
+        }
+        void Entries(bool sources, string[] labels, int selected)
+        {
+            string id = sources ? "source" : "monitor";
+            string node = sources ? "source" : "field";
+            var list = new ComboBox
+            {
+                Name = $"nano-{id}-list", ItemsSource = labels, SelectedIndex = selected,
+                HorizontalAlignment = HorizontalAlignment.Stretch, Padding = new Thickness(5, 1)
+            };
+            Field(sources ? "光源" : "监视器", list);
+            var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Margin = PropertyMargin };
+            void Change(int delta, int index)
+            {
+                if (_closed || IsRunning || !ReferenceEquals(_scene, m) || _selection != node) return;
+                TryChange(() =>
+                {
+                    var next = delta < 0 ? m : _readInspector!.Invoke();
+                    if (sources)
+                    {
+                        var items = next.Finite!.Sources(next).ToList();
+                        if (delta < 0) items.RemoveAt(selected);
+                        if (delta > 0) items.Add(items[selected]);
+                        next = next.WithSources(items);
+                        _sourceIndex = Math.Min(index, items.Count - 1);
+                    }
+                    else
+                    {
+                        var items = next.Monitors.ToList();
+                        if (delta < 0) items.RemoveAt(selected);
+                        if (delta > 0 && items.Count > 0) items.Add(items[selected]);
+                        next = next.WithMonitors(items);
+                        _monitorIndex = Math.Max(0, Math.Min(index, items.Count - 1));
+                    }
+                    if (!ReferenceEquals(next, m)) Commit(next, _object);
+                    SelectNode(node, _object);
+                });
+                if (ReferenceEquals(_scene, m) && list.SelectedIndex != selected && TopLevel.GetTopLevel(list) != null)
+                    list.SelectedIndex = selected;
+            }
+            list.SelectionChanged += (_, _) =>
+            {
+                if (list.SelectedIndex >= 0 && list.SelectedIndex != selected) Change(0, list.SelectedIndex);
+            };
+            void ButtonFor(string suffix, string title, bool on, int delta)
+            {
+                var button = new Button { Name = $"nano-{id}-{suffix}", Content = Text(title), IsEnabled = on };
+                button.Click += (_, _) => Change(delta, delta > 0 ? labels.Length : selected);
+                actions.Children.Add(button);
+            }
+            ButtonFor("add", "复制并添加", labels.Length < 16, 1);
+            ButtonFor("remove", "删除", labels.Length > 1, -1);
+            target.Children.Add(actions);
         }
         void Box(string id, string label, object value, bool unit = true, string suffix = "nm")
         {
@@ -326,27 +424,110 @@ internal sealed partial class MicroOpticsWindow
             VerticalContentAlignment = VerticalAlignment.Center,
             SelectedIndex = (int)(obj?.Material ?? m.BaseMaterial)
         };
+        _operationChoice = null;
         _readInspector = null;
         if (_selection == "object" && obj != null)
         {
             Box("name", "名称", Text(obj.Name), false);
             Field("材料", choice);
+            if (m.Finite != null)
+            {
+                _operationChoice = new ComboBox
+                {
+                    Name = "nano-operation", ItemsSource = new[] { Text("并集"), Text("差集"), Text("交集") },
+                    SelectedIndex = (int)obj.Operation, Padding = new Thickness(6, 1)
+                };
+                Field("布尔运算", _operationChoice);
+                // Keep reordering and removal in the same undo history as geometry edits.
+                var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Margin = PropertyMargin };
+                void Arrange(string id, string label, int delta)
+                {
+                    int index = _object, destination = index + delta;
+                    var button = new Button
+                    {
+                        Name = "nano-" + id, Content = Text(label),
+                        IsEnabled = destination >= 0 && destination < m.Structures.Length
+                    };
+                    button.Click += (_, _) => TryChange(() =>
+                    {
+                        if (IsRunning || _scene != m) return;
+                        var current = delta == 0 ? m : _readInspector!.Invoke();
+                        var items = current.Structures.ToList();
+                        var selected = items[index];
+                        items.RemoveAt(index);
+                        if (delta != 0) items.Insert(destination, selected);
+                        Commit(current.WithStructures(items.ToArray()), Math.Min(destination, items.Count - 1));
+                    });
+                    buttons.Children.Add(button);
+                }
+                Arrange("move-up", "上移", -1);
+                Arrange("move-down", "下移", 1);
+                Arrange("remove-shape", "删除", 0);
+                target.Children.Add(buttons);
+                var order = Label("按结构树从上到下运算。差集扣除当前结构，交集保留已有材料。");
+                order.Margin = PropertyMargin;
+                target.Children.Add(order);
+            }
             Section("几何参数");
-            if (obj.Shape == NanoShape.Cylinder) Box("radius", "半径", obj.Radius);
+            if (obj.Radial)
+            {
+                Box("radius", obj.TopRadius != null ? "底面半径" : "半径", obj.Radius);
+                if (obj.TopRadius is double top) Box("radius2", "顶面半径", top);
+                if (obj.WedgeDegrees is double angle)
+                {
+                    Box("wedge-start", "起始角", obj.WedgeStartDegrees, suffix: "°");
+                    Box("wedge-angle", "扇形角", angle, suffix: "°");
+                }
+            }
+            else if (obj.Vertices is { } vertices)
+            {
+                var edit = new TextBox
+                {
+                    Name = "nano-vertices", AcceptsReturn = true, Height = 116, Margin = PropertyMargin,
+                    Text = string.Join(Environment.NewLine, vertices.Select(v => FormattableString.Invariant($"{v.X:R},{v.Y:R}")))
+                };
+                AutomationProperties.SetName(edit, Text("局部顶点 X,Y (nm)"));
+                target.Children.Add(Label("局部顶点 X,Y (nm)"));
+                target.Children.Add(edit);
+                _fields["vertices"] = edit;
+            }
             else { Box("width", "X 宽度", obj.Width); Box("length", "Y 长度", obj.Length); }
+            if (obj.VoxelMask is { } mask)
+            {
+                var edit = new TextBox
+                {
+                    Name = "nano-voxel-mask", Text = mask, AcceptsReturn = true, Height = 140, Margin = PropertyMargin
+                };
+                AutomationProperties.SetName(edit, Text("三维体素"));
+                target.Children.Add(Label("从下向上输入各层，层间空一行。1 为实体，0 为空位。"));
+                target.Children.Add(edit);
+                _fields["voxel-mask"] = edit;
+            }
             Box("height", "高度", obj.Height);
             Box("px", "X 周期", obj.PitchX); Box("py", "Y 周期", obj.PitchY);
             Section("阵列设置");
             Box("nx", "X 数量", obj.CountX, false); Box("ny", "Y 数量", obj.CountY, false);
             Section("位置");
             Box("x", "X", obj.X); Box("y", "Y", obj.Y); Box("z", "Z", obj.Z);
+            NanoVertex[]? ReadVertices()
+            {
+                if (obj.Vertices == null) return null;
+                var parsed = ParseVertices(_fields["vertices"].Text);
+                return parsed.SequenceEqual(obj.Vertices) ? obj.Vertices : parsed;
+            }
             _readInspector = () => m.Replace(_object, obj with
             {
                 Name = _fields["name"].Text == Text(obj.Name) ? obj.Name : _fields["name"].Text?.Trim() ?? "",
                 Material = (NanoMaterial)choice.SelectedIndex,
-                Radius = obj.Shape == NanoShape.Cylinder ? Read("radius") : obj.Radius,
-                Width = obj.Shape == NanoShape.Box ? Read("width") : obj.Width,
-                Length = obj.Shape == NanoShape.Box ? Read("length") : obj.Length,
+                Radius = obj.Radial ? Read("radius") : obj.Radius,
+                TopRadius = obj.TopRadius == null ? null : Read("radius2"),
+                WedgeStartDegrees = obj.WedgeDegrees == null ? 0 : Read("wedge-start"),
+                WedgeDegrees = obj.WedgeDegrees == null ? null : Read("wedge-angle"),
+                Operation = _operationChoice == null ? obj.Operation : (NanoOperation)_operationChoice.SelectedIndex,
+                Vertices = ReadVertices(),
+                VoxelMask = obj.VoxelMask == null ? null : _fields["voxel-mask"].Text?.ReplaceLineEndings("\n"),
+                Width = obj.Shape is NanoShape.Box or NanoShape.Ellipsoid or NanoShape.Voxels ? Read("width") : obj.Width,
+                Length = obj.Shape is NanoShape.Box or NanoShape.Ellipsoid or NanoShape.Voxels ? Read("length") : obj.Length,
                 Height = Read("height"),
                 PitchX = Read("px"),
                 PitchY = Read("py"),
@@ -375,9 +556,43 @@ internal sealed partial class MicroOpticsWindow
         {
             Section("材料库");
             foreach (string mat in Materials) Field(mat, Caption((_scene.Structures.Count(s => Materials[(int)s.Material] == mat)
-                + (Materials[(int)m.BaseMaterial] == mat ? 1 : 0)).ToString(), 15));
+                + (m.Finite?.IncludeSubstrate != false && Materials[(int)m.BaseMaterial] == mat ? 1 : 0)).ToString(), 15));
             var info = Label("右侧数字为引用该材料的结构数。选择结构可更改材料。");
             info.Margin = new(15); target.Children.Add(info);
+            if (m.Finite is { } finite)
+            {
+                Section("电磁介质");
+                var material = m.Structures.FirstOrDefault()?.Material ?? m.BaseMaterial;
+                var template = new NanoMeepMedium(material, NanoTensor.Isotropic(2.25), NanoTensor.Isotropic(1),
+                    [new(NanoPoleKind.Lorentz,2.3,.2,NanoTensor.Isotropic(.2))],[]);
+                var media = Parameters<NanoMeepMedium[]>("media","自定义介质参数",finite.Media,[template]);
+                var hint = Label("按材料名称覆盖。频率与阻尼单位为 1/μm，张量分量按 XYZ 坐标填写。");
+                hint.Margin = PropertyMargin;
+                target.Children.Add(hint);
+                Box("random-seed","噪声种子",finite.RandomSeed?.ToString(CultureInfo.InvariantCulture) ?? "",false);
+                Section("非线性材料");
+                var chi = finite.Nonlinearity ?? new NanoNonlinearity(m.BaseMaterial, 0, 0, 0, 0);
+                choice.SelectedIndex = (int)chi.Material;
+                Field("材料", choice);
+                Box("echi2", "E χ²", chi.EChi2, false);
+                Box("echi3", "E χ³", chi.EChi3, false);
+                Box("hchi2", "H χ²", chi.HChi2, false);
+                Box("hchi3", "H χ³", chi.HChi3, false);
+                _readInspector = () =>
+                {
+                    var n = new NanoNonlinearity((NanoMaterial)choice.SelectedIndex, Read("echi2"), Read("echi3"),
+                        Read("hchi2"), Read("hchi3"));
+                    bool custom = media.Enabled.IsChecked == true;
+                    uint? seed = null;
+                    if (custom && !string.IsNullOrWhiteSpace(_fields["random-seed"].Text))
+                        seed = uint.TryParse(_fields["random-seed"].Text, out uint x) ? x :
+                            throw new InvalidDataException("噪声种子须为 0 到 4294967295 的整数。");
+                    return m with { Finite = finite with {
+                        Media = custom ? NanoSceneFile.ReadParameters<NanoMeepMedium[]>(media.Editor.Text) : null,
+                        RandomSeed = seed, Nonlinearity =
+                        n is { EChi2: 0, EChi3: 0, HChi2: 0, HChi3: 0 } ? null : n } };
+                };
+            }
         }
         else
         {
@@ -395,32 +610,85 @@ internal sealed partial class MicroOpticsWindow
             {
                 case "source" when m.Finite is { } finiteSource:
                 {
-                    var d = finiteSource.Dipole;
-                    Section("电偶极子");
+                    var sources = finiteSource.Sources(m).ToArray();
+                    int selected = _sourceIndex = Math.Clamp(_sourceIndex, 0, sources.Length - 1);
+                    var source = sources[selected];
+                    var d = source.Dipole;
+                    var profile = source.Profile ?? new NanoSourceProfile();
+                    Section("光源");
+                    Entries(true, sources.Select((s, i) => $"{i+1} · {s.Dipole.Axis} · {s.WavelengthNm:G6} nm").ToArray(), selected);
                     var axis = new ComboBox
                     {
-                        Name = "nano-dipole-axis", ItemsSource = new[] { "Ex", "Ey", "Ez" },
+                        Name = "nano-dipole-axis", ItemsSource = Enum.GetNames<NanoFieldComponent>(),
                         SelectedIndex = (int)d.Axis, Padding = new Thickness(6, 1)
                     };
                     AutomationProperties.SetName(axis, Text("偶极方向"));
                     Field("偶极方向", axis);
-                    Box("wavelength", "中心波长", m.Wavelength);
-                    Box("pulse-width", "脉冲宽度", m.GaussianWidthFs ?? 500 / 299.792458, true, "fs");
+                    var waveform = new ComboBox
+                    {
+                        Name = "nano-waveform", ItemsSource = new[] { Text("高斯脉冲"), Text("连续波"), Text("自定义电流") },
+                        SelectedIndex = profile.Current != null ? 2 : profile.EndFs == null ? 0 : 1, Padding = new Thickness(6, 1)
+                    };
+                    Field("波形", waveform);
+                    Box("wavelength", "中心波长", source.WavelengthNm);
+                    Box("pulse-width", "脉冲宽度", source.GaussianWidthFs ?? 500 / 299.792458, true, "fs");
+                    var gaussianRow = _propertyRows[^1];
                     Section("位置");
                     Box("dipole-x", "X", d.XNm);
                     Box("dipole-y", "Y", d.YNm);
                     Box("dipole-z", "Z", d.ZNm);
-                    _readInspector = () => m with
+                    Section("源分布");
+                    var eigenmode = new CheckBox { Name = "nano-mode-source", Content = Text("真空零级模式源 (+Z)"),
+                        Margin = PropertyMargin, IsChecked = profile.VacuumMode };
+                    target.Children.Add(eigenmode);
+                    Box("extent-x", "X 宽度", profile.SizeXNm);
+                    Box("extent-y", "Y 长度", profile.SizeYNm);
+                    Box("extent-z", "高度", profile.SizeZNm);
+                    Box("amplitude", "振幅", profile.Amplitude, false);
+                    Box("cw-end", "结束时间", profile.EndFs ?? 8, true, "fs");
+                    Box("cw-ramp", "过渡宽度", profile.RampFs, true, "fs");
+                    var cwRows = _propertyRows.TakeLast(2).ToArray();
+                    var current = Parameters("current","自定义电流",profile.Current,
+                        new NanoCurrentSamples(Math.Min(.4*m.MeshStep,8)/(2*299.792458),[0,1,.8,-.5,0]));
+                    current.Enabled.IsVisible = false;
+                    Section("空间分布");
+                    var beam = Parameters("beam","高斯光束",profile.Beam,
+                        new NanoGaussianBeam(new(0,0,50),new(0,0,1),80,new(1,0,0)));
+                    var amplitudes = Parameters("amplitudes","复振幅数组",profile.Amplitudes,
+                        new NanoSourceArray(2,2,1,[1,new(.5,.25),new(.5,-.25),1]));
+                    void ShowWaveform()
                     {
-                        Wavelength = Read("wavelength"),
-                        GaussianWidthFs = Read("pulse-width"),
-                        Finite = finiteSource with
+                        gaussianRow.IsVisible = waveform.SelectedIndex == 0;
+                        current.Editor.IsVisible = waveform.SelectedIndex == 2;
+                        foreach (var row in cwRows) row.IsVisible = waveform.SelectedIndex == 1;
+                    }
+                    waveform.SelectionChanged += (_, _) => ShowWaveform();
+                    ShowWaveform();
+                    NanoSourceProfile? ReadProfile()
+                    {
+                        bool cw = waveform.SelectedIndex == 1;
+                        var value = new NanoSourceProfile(Read("extent-x"), Read("extent-y"), Read("extent-z"),
+                            Read("amplitude"), cw ? Read("cw-end") : null, cw ? Read("cw-ramp") : 0)
                         {
-                            Dipole = new((NanoFieldComponent)axis.SelectedIndex,
-                                Read("dipole-x"), Read("dipole-y"), Read("dipole-z"))
-                        }
+                            VacuumMode = eigenmode.IsChecked == true,
+                            Current = waveform.SelectedIndex == 2 ?
+                                NanoSceneFile.ReadParameters<NanoCurrentSamples>(current.Editor.Text) : null,
+                            Beam = beam.Enabled.IsChecked == true ?
+                                NanoSceneFile.ReadParameters<NanoGaussianBeam>(beam.Editor.Text) : null,
+                            Amplitudes = amplitudes.Enabled.IsChecked == true ?
+                                NanoSceneFile.ReadParameters<NanoSourceArray>(amplitudes.Editor.Text) : null
+                        };
+                        return value == new NanoSourceProfile() ? null : value;
+                    }
+                    _readInspector = () =>
+                    {
+                        var items = sources.ToArray();
+                        items[selected] = new(new((NanoFieldComponent)axis.SelectedIndex,
+                            Read("dipole-x"), Read("dipole-y"), Read("dipole-z")), ReadProfile(),
+                            Read("wavelength"), waveform.SelectedIndex == 0 ? Read("pulse-width") : source.GaussianWidthFs);
+                        return m.WithSources(items);
                     };
-                    help = "高斯脉冲点电流，单位幅度。原点为仿真盒中心，位于基底上表面。";
+                    help = "尺寸全为零时使用点源。沿一个、两个或三个方向设置尺寸可生成线源、面源或体源。";
                     break;
                 }
                 case "region" when m.Finite is { } finite:
@@ -436,7 +704,26 @@ internal sealed partial class MicroOpticsWindow
                     };
                     target.Children.Add(substrate);
                     Box("time-fs", "光源结束后 (fs)", m.TimeWindowFs, false);
-                    Section("六面吸收层");
+                    Section("六面边界");
+                    var walls = finite.Boundaries ?? new NanoFiniteBoundaries();
+                    var selections = new[] { walls.XLow, walls.XHigh, walls.YLow, walls.YHigh, walls.ZLow, walls.ZHigh };
+                    var faces = new ComboBox[6];
+                    for (int i = 0; i < faces.Length; i++)
+                    {
+                        var boundary = selections[i];
+                        faces[i] = new ComboBox
+                        {
+                            Name = "nano-wall-" + i, ItemsSource = new[] { "PML","PEC",Text("周期 (k=0)") },
+                            SelectedIndex = (int)boundary, Padding = new Thickness(6,1)
+                        };
+                        Field(new[] { "X−","X+","Y−","Y+","Z−","Z+" }[i],faces[i]);
+                    }
+                    NanoFiniteBoundaries? ReadWalls()
+                    {
+                        NanoWall Pick(int i) => (NanoWall)faces[i].SelectedIndex;
+                        var selected = new NanoFiniteBoundaries(Pick(0),Pick(1),Pick(2),Pick(3),Pick(4),Pick(5));
+                        return selected == new NanoFiniteBoundaries() ? null : selected;
+                    }
                     var options = m.Pml ?? new NanoPmlOptions(16 * m.MeshStep);
                     Box("pml-thickness", "PML 厚度", options.ThicknessNm);
                     Box("pml-reflection", "渐近反射系数", options.AsymptoticReflection, false);
@@ -446,7 +733,7 @@ internal sealed partial class MicroOpticsWindow
                         Finite = finite with
                         {
                             SizeXNm = Read("size-x"), SizeYNm = Read("size-y"), SizeZNm = Read("size-z"),
-                            IncludeSubstrate = substrate.IsChecked == true
+                            IncludeSubstrate = substrate.IsChecked == true, Boundaries = ReadWalls()
                         },
                         TimeWindowFs = Read("time-fs"),
                         Pml = new(Read("pml-thickness"), Read("pml-reflection"), Read("pml-stretch"))
@@ -458,13 +745,14 @@ internal sealed partial class MicroOpticsWindow
                     void PreviewDomain()
                     {
                         if (_selection != "region" || _scene != m) return;
-                        try { estimate.Text = FiniteSummary(NanoFiniteSolver.Plan(_readInspector())); }
+                        try { estimate.Text = FiniteSummary(NanoFiniteSolver.Plan(_readInspector()), finite.SolveCw != null); }
                         catch (InvalidDataException e) { estimate.Text = FiniteError(e.Message); }
                     }
                     foreach (var edit in _fields.Values) edit.TextChanged += (_, _) => PreviewDomain();
                     substrate.IsCheckedChanged += (_, _) => PreviewDomain();
+                    foreach (var face in faces) face.SelectionChanged += (_, _) => PreviewDomain();
                     PreviewDomain();
-                    help = "区域含六面 PML，各轴向上取偶数格。按实际阵列数量和坐标计算，重叠处后列结构优先。";
+                    help = "六面可设吸收层或理想电导体，周期边界须成对选择。各面均预留相同宽度的边缘区域。";
                     break;
                 }
                 case "source":
@@ -518,15 +806,19 @@ internal sealed partial class MicroOpticsWindow
                     break;
                 case "field":
                     Section("监视器");
+                    var monitors = m.Monitors.ToArray();
+                    int active = _monitorIndex = Math.Clamp(_monitorIndex, 0, Math.Max(0, monitors.Length - 1));
+                    if (monitors.Length > 0)
+                        Entries(false, monitors.Select((f, i) => $"{i+1} · {f.Component} · {f.WavelengthNm:G6} nm").ToArray(), active);
                     var enabled = new CheckBox
                     {
                         Name = "nano-record-field", Content = Text("记录电磁场"),
-                        IsChecked = m.FieldMonitor != null, IsEnabled = m.Finite == null, Margin = PropertyMargin
+                        IsChecked = m.FieldMonitor != null, IsEnabled = m.Finite == null && monitors.Length <= 1, Margin = PropertyMargin
                     };
                     target.Children.Add(enabled);
                     double initialNm = m.Precision?.FirstNm ?? m.BlochBand?.FirstNm ??
                         Math.Round(Math.Clamp(m.Wavelength, NanoSpectrumSolver.FirstNm, NanoSpectrumSolver.LastNm));
-                    var setup = m.FieldMonitor ?? new NanoFieldMonitor(NanoFieldPlane.XZ, 0, NanoFieldComponent.Ex, initialNm);
+                    var setup = monitors.ElementAtOrDefault(active) ?? new NanoFieldMonitor(NanoFieldPlane.XZ, 0, NanoFieldComponent.Ex, initialNm);
                     ComboBox SelectField(string id, string title, string[] choices, int current)
                     {
                         var combo = new ComboBox
@@ -538,8 +830,16 @@ internal sealed partial class MicroOpticsWindow
                         Field(title, combo);
                         return combo;
                     }
-                    var plane = SelectField("plane", "截面", ["XZ", "YZ", "XY"], (int)setup.Plane);
+                    var plane = SelectField("plane", "截面", ["XZ", "YZ", "XY", Text("斜截面")], (int)setup.Plane);
                     Box("field-offset", "截面位置", setup.OffsetNm);
+                    var cut = setup.Section ?? new NanoSection(0, 0, 60, 80, 30, 0);
+                    Box("cut-x", "中心 X", cut.XNm);
+                    Box("cut-y", "中心 Y", cut.YNm);
+                    Box("cut-width", "U 宽度", cut.WidthNm);
+                    Box("cut-height", "V 高度", cut.HeightNm);
+                    Box("cut-tilt", "法线倾角", cut.TiltDegrees, true, "°");
+                    Box("cut-azimuth", "方位角", cut.AzimuthDegrees, true, "°");
+                    var cutRows = _propertyRows.TakeLast(6).ToArray();
                     var component = SelectField("component", "场分量", Enum.GetNames<NanoFieldComponent>(), (int)setup.Component);
                     var polarization = SelectField("polarization", "入射偏振", ["p", "s"], setup.IsS ? 1 : 0);
                     if (m.Finite != null) _propertyRows[^1].IsVisible = false;
@@ -557,27 +857,103 @@ internal sealed partial class MicroOpticsWindow
                     Box("probe-z", "探针 Z", position.ZNm);
                     Box("probe-window", "衰减窗口", position.WindowFs, true, "fs");
                     var pointRows = _propertyRows.TakeLast(4).ToArray();
+                    var harmonic = new CheckBox { Name = "nano-harminv", Content = Text("共振频率与 Q 值"),
+                        Margin = PropertyMargin, IsChecked = position.Resonance != null };
+                    target.Children.Add(harmonic);
+                    var band = position.Resonance ?? new NanoResonanceBand(0, 450, 750);
+                    Box("res-start", "分析起点", band.FromFs, true, "fs");
+                    Box("res-min", "最短波长", band.MinNm);
+                    Box("res-max", "最长波长", band.MaxNm);
+                    var resonanceRows = _propertyRows.TakeLast(3).ToArray();
                     void EnableFields()
                     {
                         bool on = enabled.IsChecked == true;
                         plane.IsEnabled = component.IsEnabled = polarization.IsEnabled = on;
                         _fields["field-offset"].IsEnabled = _fields["field-wavelength"].IsEnabled = on;
                         probe.IsEnabled = on;
+                        foreach (var row in cutRows) row.IsVisible = on && plane.SelectedIndex == (int)NanoFieldPlane.Oblique;
                         foreach (var row in pointRows) row.IsVisible = on && probe.IsChecked == true;
+                        harmonic.IsVisible = on && probe.IsChecked == true;
+                        foreach (var row in resonanceRows) row.IsVisible = harmonic.IsVisible && harmonic.IsChecked == true;
                     }
+                    plane.SelectionChanged += (_, _) => EnableFields();
                     enabled.IsCheckedChanged += (_, _) => EnableFields();
                     probe.IsCheckedChanged += (_, _) => EnableFields();
+                    harmonic.IsCheckedChanged += (_, _) => EnableFields();
                     EnableFields();
-                    help = m.Finite != null ? "记录电偶极子激发的总场。采样波长和光源中心波长可分别设置。" : "XZ、YZ、XY 截面位置分别为 Y、X、Z 坐标。波长须选仿真采样点。运行时查看瞬时场，结束后查看该波长的复数场。";
-                    _readInspector = () => m with
+                    Func<NanoRadiationMonitor?>? readRadiation = null;
+                    if (m.Finite is { } volume)
                     {
-                        FieldMonitor = enabled.IsChecked != true ? null :
-                            new((NanoFieldPlane)plane.SelectedIndex, Read("field-offset"),
-                                (NanoFieldComponent)component.SelectedIndex, Read("field-wavelength"), polarization.SelectedIndex == 1)
-                            {
-                                Probe = probe.IsChecked == true
-                                    ? new(Read("probe-x"), Read("probe-y"), Read("probe-z"), Read("probe-window")) : null
-                            }
+                        Section("近远场与光学力");
+                        var enable = new CheckBox { Name = "nano-radiation", Content = Text("记录积分面"),
+                            Margin = PropertyMargin, IsChecked = volume.Radiation != null };
+                        target.Children.Add(enable);
+                        var input = volume.Radiation ?? new NanoRadiationMonitor(NanoFieldPlane.XY, 0, 0,
+                            m.MeshStep * 1.25, m.MeshStep * 3, m.MeshStep * 3, setup.WavelengthNm, 0, 0, 1000, false);
+                        var orientation = SelectField("integration", "积分面", ["XZ", "YZ", "XY"], (int)input.Plane);
+                        Box("surface-x", "中心 X", input.X);
+                        Box("surface-y", "中心 Y", input.Y);
+                        Box("surface-z", "中心 Z", input.Z);
+                        Box("surface-width", "U 宽度", input.Width);
+                        Box("surface-height", "V 高度", input.Height);
+                        Box("surface-lambda", "波长", input.Wavelength);
+                        Box("far-x", "远场 X", input.TargetX);
+                        Box("far-y", "远场 Y", input.TargetY);
+                        Box("far-z", "远场 Z", input.TargetZ);
+                        var ldos = new CheckBox { Name = "nano-ldos", Content = Text("局域光学态密度 LDOS"),
+                            Margin = PropertyMargin, IsChecked = input.Ldos };
+                        target.Children.Add(ldos);
+                        var decompose = new CheckBox { Name = "nano-decompose", Content = Text("真空零级模式分解"),
+                            Margin = PropertyMargin, IsChecked = input.Decompose };
+                        target.Children.Add(decompose);
+                        var centered = new CheckBox { Name = "nano-centered-flux", Content = Text("通量取样于网格中心"),
+                            Margin = PropertyMargin, IsChecked = input.CenteredFlux };
+                        target.Children.Add(centered);
+                        var rows = _propertyRows.TakeLast(10).ToArray();
+                        var energy = Parameters("energy","能量积分体",input.EnergyVolume,
+                            new NanoEnergyVolume(default,new(80,80,80)));
+                        void EnableSurface()
+                        {
+                            foreach (var row in rows) row.IsVisible = enable.IsChecked == true;
+                            ldos.IsVisible = enable.IsChecked == true;
+                            decompose.IsVisible = enable.IsChecked == true;
+                            centered.IsVisible = enable.IsChecked == true;
+                            energy.Enabled.IsVisible = enable.IsChecked == true;
+                            energy.Editor.IsVisible = energy.Enabled.IsVisible && energy.Enabled.IsChecked == true;
+                        }
+                        enable.IsCheckedChanged += (_, _) => EnableSurface();
+                        EnableSurface();
+                        readRadiation = () => enable.IsChecked != true ? null : new((NanoFieldPlane)orientation.SelectedIndex,
+                            Read("surface-x"), Read("surface-y"), Read("surface-z"), Read("surface-width"),
+                            Read("surface-height"), Read("surface-lambda"), Read("far-x"), Read("far-y"), Read("far-z"),
+                            ldos.IsChecked == true)
+                        {
+                            Decompose = decompose.IsChecked == true, CenteredFlux = centered.IsChecked == true,
+                            EnergyVolume = energy.Enabled.IsChecked == true ?
+                                NanoSceneFile.ReadParameters<NanoEnergyVolume>(energy.Editor.Text) : null
+                        };
+                    }
+                    help = "XZ、YZ、XY 的截面位置分别是 Y、X、Z。斜截面输入中心 Z，法线从 +Z 向 +X 倾斜，再绕 Z 轴旋转。";
+                    _readInspector = () =>
+                    {
+                        if (enabled.IsChecked != true) return m.WithMonitors([]);
+                        var items = monitors.Length == 0 ? new[] { setup } : monitors.ToArray();
+                        items[active] = new((NanoFieldPlane)plane.SelectedIndex, Read("field-offset"),
+                            (NanoFieldComponent)component.SelectedIndex, Read("field-wavelength"), polarization.SelectedIndex == 1)
+                        {
+                            Section = plane.SelectedIndex == (int)NanoFieldPlane.Oblique
+                                ? new(Read("cut-x"), Read("cut-y"), Read("cut-width"), Read("cut-height"),
+                                    Read("cut-tilt"), Read("cut-azimuth")) : null,
+                            Probe = probe.IsChecked == true
+                                ? new(Read("probe-x"), Read("probe-y"), Read("probe-z"), Read("probe-window"))
+                                {
+                                    Resonance = harmonic.IsChecked == true
+                                        ? new(Read("res-start"), Read("res-min"), Read("res-max")) : null
+                                } : null
+                        };
+                        var updated = m.WithMonitors(items);
+                        return readRadiation == null ? updated : updated with
+                        { Finite = updated.Finite! with { Radiation = readRadiation() } };
                     };
                     break;
                 case "mesh":
@@ -603,7 +979,7 @@ internal sealed partial class MicroOpticsWindow
                         Name = "nano-check-mesh",
                         Content = Text("双网格收敛核验"),
                         Margin = PropertyMargin,
-                        IsChecked = m.CheckMesh || m.Precision != null,
+                        IsChecked = m.Finite?.VerifyMesh == true || m.CheckMesh || m.Precision != null,
                         IsEnabled = m.Precision == null
                     };
                     ToolTip.SetTip(subpixel, Text("按网格内材料占比计算色散响应。关闭后使用原始点采样。"));
@@ -612,20 +988,79 @@ internal sealed partial class MicroOpticsWindow
                     target.Children.Add(checkMesh);
                     if (m.Finite != null)
                     {
-                        autoMesh.IsVisible = subpixel.IsVisible = checkMesh.IsVisible = false;
+                        autoMesh.IsVisible = false;
+                        ToolTip.SetTip(subpixel, Text("仅平均瞬时介电常数。色散极点仍在交错网格点取样。"));
+                        ToolTip.SetTip(checkMesh, Text("间距减半并比较同一截面的复场，允许相对差为 1%。"));
                         help = "有限器件使用各向等距网格，基底和阵列按实际尺寸采样。";
                     }
                     var step = _fields["step"];
                     var preview = Label("");
+                    Func<NanoContinuousWave?>? readCw = null;
+                    if (m.Finite is { } cwDomain)
+                    {
+                        Box("threads", "计算线程数", cwDomain.Threads ?? 1, false);
+                        var steady = new CheckBox { Name = "nano-cw", Content = Text("连续波稳态求解"),
+                            Margin = PropertyMargin, IsChecked = cwDomain.SolveCw != null };
+                        target.Children.Add(steady);
+                        var cw = cwDomain.SolveCw ?? new NanoContinuousWave(2.25);
+                        Box("cw-epsilon", "实体 εᵣ", cw.Permittivity, false);
+                        ToolTip.SetTip(_fields["cw-epsilon"], Text("全部实体相对介电常数"));
+                        Box("cw-tolerance", "相对残差上限", cw.Tolerance, false);
+                        Box("cw-max", "迭代上限", cw.MaximumIterations, false);
+                        Box("cw-l", "L", cw.L, false);
+                        ToolTip.SetTip(_fields["cw-l"], "BiCGSTAB(L)");
+                        var cwRows = _propertyRows.TakeLast(4).ToArray();
+                        var eigen = new CheckBox { Name = "nano-eigen", Content = Text("求本征频率"),
+                            Margin = PropertyMargin, IsChecked = cw.EigenSearch != null };
+                        target.Children.Add(eigen);
+                        var search = cw.EigenSearch ?? new NanoEigenSearch();
+                        Box("eigen-tol", "本征频率相对容差", search.Tolerance, false);
+                        Box("eigen-max", "本征迭代上限", search.MaximumSteps, false);
+                        var eigenRows = _propertyRows.TakeLast(2).ToArray();
+                        void ShowCw()
+                        {
+                            eigen.IsVisible = steady.IsChecked == true;
+                            foreach (var row in cwRows) row.IsVisible = eigen.IsVisible;
+                            foreach (var row in eigenRows) row.IsVisible = eigen.IsVisible && eigen.IsChecked == true;
+                        }
+                        int Parameter(string key)
+                        {
+                            double value = Read(key);
+                            if (value != Math.Truncate(value) || value < 1 || value > int.MaxValue)
+                                throw new InvalidDataException("请检查连续波介电常数、相对残差、迭代上限和 L。");
+                            return (int)value;
+                        }
+                        readCw = () => steady.IsChecked != true ? null : new(Read("cw-epsilon"),
+                            Read("cw-tolerance"), Parameter("cw-max"), Parameter("cw-l"))
+                        {
+                            EigenSearch = eigen.IsChecked == true ? new(Read("eigen-tol"), Parameter("eigen-max")) : null
+                        };
+                        eigen.IsCheckedChanged += (_, _) => { ShowCw(); UpdatePreview(); };
+                        steady.IsCheckedChanged += (_, _) => { ShowCw(); UpdatePreview(); };
+                        foreach (string key in new[] { "cw-epsilon", "cw-tolerance", "cw-max", "cw-l", "eigen-tol", "eigen-max" })
+                            _fields[key].TextChanged += (_, _) => UpdatePreview();
+                        ShowCw();
+                    }
                     preview.Name = "nano-mesh-preview";
                     preview.Margin = new(15, 5);
                     target.Children.Add(preview);
+                    int? ReadThreads()
+                    {
+                        double value = Read("threads");
+                        if (value != Math.Truncate(value) || value < 1 || value > 256)
+                            throw new InvalidDataException("计算线程数须为 1 到 256。");
+                        return value == 1 ? null : (int)value;
+                    }
                     NanoScene ReadMesh() => m with
                     {
                         MeshStep = Read("step"),
                         AutoMesh = autoMesh.IsChecked == true,
                         SubpixelInterfaces = subpixel.IsChecked == true,
-                        CheckMesh = m.Precision != null ? m.CheckMesh : checkMesh.IsChecked == true
+                        Finite = m.Finite == null ? null : m.Finite with
+                        {
+                            VerifyMesh = checkMesh.IsChecked == true, SolveCw = readCw?.Invoke(), Threads = ReadThreads()
+                        },
+                        CheckMesh = m.Finite == null && (m.Precision != null ? m.CheckMesh : checkMesh.IsChecked == true)
                     };
                     void UpdatePreview()
                     {
@@ -637,7 +1072,19 @@ internal sealed partial class MicroOpticsWindow
                             preview.Text = string.Join(Environment.NewLine, Text("实际间距") + " (nm)", spacing,
                                 $"{Text("PML 厚度")} {mesh.PmlThicknessNm:G5} nm",
                                 $"{Text("脉冲宽度")} {mesh.GaussianWidthFs:G6} fs");
-                            if (m.Finite != null) preview.Text += Environment.NewLine + FiniteSummary(NanoFiniteSolver.Plan(ReadMesh()));
+                            if (m.Finite != null)
+                            {
+                                if (m.Finite.Source?.EndFs is double end)
+                                    preview.Text = string.Join(Environment.NewLine, Text("实际间距") + " (nm)", spacing,
+                                        $"{Text("PML 厚度")} {mesh.PmlThicknessNm:G5} nm",
+                                        $"{Text("连续波")} · {Text("结束时间")} {end:G6} fs");
+                                var candidate = ReadMesh();
+                                if (candidate.Finite!.SolveCw is { } solve)
+                                    preview.Text = string.Join(Environment.NewLine, Text("实际间距") + " (nm)", spacing,
+                                        $"{Text("PML 厚度")} {mesh.PmlThicknessNm:G5} nm",
+                                        $"CW · BiCGSTAB({solve.L}) · εᵣ {solve.Permittivity:G6}");
+                                preview.Text += Environment.NewLine + FiniteSummary(NanoFiniteSolver.Plan(candidate), candidate.Finite.SolveCw != null);
+                            }
                             if (mesh.CoarseStep is double coarse)
                                 preview.Text += Environment.NewLine + string.Format(Text("双网格 Z {0} → {1} nm"),
                                     coarse.ToString("G5"), mesh.Step.ToString("G5"));
@@ -652,7 +1099,8 @@ internal sealed partial class MicroOpticsWindow
                     subpixel.IsCheckedChanged += (_, _) => UpdatePreview();
                     checkMesh.IsCheckedChanged += (_, _) => UpdatePreview();
                     UpdatePreview();
-                    help = "自动模式将输入值作为间距上限，按材料和结构尺寸细化。关闭后按指定的 Z 间距计算，X、Y 方向适配周期。";
+                    if (m.Finite == null)
+                        help = "自动模式将输入值作为间距上限，按材料和结构尺寸细化。关闭后按指定的 Z 间距计算，X、Y 方向适配周期。";
                     _readInspector = ReadMesh;
                     break;
                 case "region":

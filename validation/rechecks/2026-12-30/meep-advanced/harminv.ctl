@@ -1,0 +1,15 @@
+;; Meep 1.25.0 scheme/meep.scm.in::analyze-harminv
+(define dt 0.008)
+(define signal
+ (map (lambda (i)
+    (let ((t (* i dt)))
+      (+ (* 0.7 (exp (* (make-rectangular -0.031 (- (* 2 pi 1.63))) t)))
+         (* (make-rectangular 0.24 -0.03) (exp (* (make-rectangular -0.062 (- (* 2 pi 1.78))) t))))))
+  (iota 4000)))
+(define bands (analyze-harminv signal 1.7 0.4 10 dt))
+(for-each (lambda (b)
+ (display "mode")
+ (for-each (lambda (x) (display ",") (display x))
+   (list (harminv-freq-re b) (harminv-freq-im b) (harminv-Q b)
+         (real-part (harminv-amp b)) (imag-part (harminv-amp b)) (harminv-err b)))
+ (newline)) bands)

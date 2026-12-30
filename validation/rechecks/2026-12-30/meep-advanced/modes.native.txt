@@ -1,0 +1,30 @@
+-----------
+Initializing structure...
+Working in 3D dimensions.
+Computational cell is 0.32 x 0.32 x 0.32 with resolution 50
+     cone, center = (-0.032,0.005,0.009)
+          radius 0.026, height 0.057, axis (0, 0, 1)
+          radius2 0.011
+          dielectric constant epsilon diagonal = (1,1,1)
+     wedge, center = (0.018,0.011,0.006)
+          radius 0.033, height 0.049, axis (0, 0, 1)
+          wedge-theta -3.92699
+          dielectric constant epsilon diagonal = (1,1,1)
+time for choose_chunkdivision = 0.000482798 s
+time for set_epsilon = 0.04299 s
+lorentzian susceptibility: frequency=10.5665, gamma=0
+-----------
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(0,0,1.66667) = 1.66667 after 5 iters
+run 0 finished at t = 31.784 (3973 timesteps)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(0,0,1.66667) = 1.66667 after 5 iters
+Dominant planewave for band 1: (0.000000,0.000000,1.666667)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(0,0,1.66667) = 1.66667 after 5 iters
+Dominant planewave for band 1: (0.000000,0.000000,1.666667)
+surface,2.966696236776455e-4,1.0873871185294281e-5,-4.5618834953150305e-6,-2.5816991314945507e-4
+radiation,-0.0018281889477007125,-4.4488265224414277e-4,-1.1514825864549579e-5,-3.7649952528340103e-6,3.4154014039305193e-4,1.143482423821063e-4,-1.8932138282638372e-5,-9.010669194359243e-6,-0.00185267712089074,-4.556994102005477e-4,-1.6461004610600303e-4,-5.341940524819908e-5
+steps,3973
+coefficient,-0.01398586192470015,-0.008835023951744212,2.719161241494006e-4,6.112116831652534e-4,1.0000000000000002
+coefficient,-2.4898384730563073e-5,-3.892904434675524e-5,-8.446211805877269e-6,-1.5490601895056398e-5,1.0

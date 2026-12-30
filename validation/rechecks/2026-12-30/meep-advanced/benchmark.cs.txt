@@ -1,0 +1,13 @@
+
+var bench = scene with { Finite = scene.Finite! with {SizeXNm = 800, SizeYNm = 800, SizeZNm = 760, Radiation = null} };
+NanoFieldSlice? original = null;
+foreach (int threads in new[] {1, 3, 3, 1})
+{
+    var clock = System.Diagnostics.Stopwatch.StartNew();
+    var sample = NanoFiniteSolver.Calculate(bench, threadCount: threads);
+    clock.Stop();
+    original ??= sample;
+    if (!original.Values.SequenceEqual(sample.Values) || !original.Trace!.Samples.SequenceEqual(sample.Trace!.Samples))
+        throw new InvalidDataException("Parallel replay mismatch");
+    Console.WriteLine($"bench,{threads},{clock.Elapsed.TotalSeconds:F5},{sample.Values.Count},{sample.Trace!.Samples.Count}");
+}

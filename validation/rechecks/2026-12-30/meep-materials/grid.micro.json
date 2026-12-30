@@ -1,0 +1,189 @@
+{
+  "Format": "micro-optics-scene-v16",
+  "Scene": {
+    "Structures": [
+      {
+        "Name": "\u7EB3\u7C73\u67F1\u9635\u5217",
+        "Shape": "Box",
+        "Material": "Silica",
+        "Radius": 95,
+        "Width": 92,
+        "Length": 83,
+        "Height": 55,
+        "PitchX": 300,
+        "PitchY": 300,
+        "CountX": 1,
+        "CountY": 1,
+        "X": 4,
+        "Y": 2,
+        "Z": 9
+      }
+    ],
+    "BaseX": 2400,
+    "BaseY": 2400,
+    "Thickness": 300,
+    "BaseMaterial": "Silica",
+    "SourceZ": 1080,
+    "MonitorZ": 850,
+    "Margin": 120,
+    "MeshStep": 20,
+    "Wavelength": 600,
+    "Name": "\u77F3\u82F1\u5706\u53F0 \u00B7 \u8FD1\u8FDC\u573A\u4E0E\u5149\u5B66\u529B",
+    "Solver": "Fdtd",
+    "FourierOrder": 3,
+    "AutoMesh": false,
+    "Pml": {
+      "ThicknessNm": 40,
+      "AsymptoticReflection": 1E-15,
+      "MeanStretch": 1
+    },
+    "Finite": {
+      "SizeXNm": 320,
+      "SizeYNm": 320,
+      "SizeZNm": 320,
+      "IncludeSubstrate": false,
+      "Dipole": {
+        "Axis": "Ex",
+        "XNm": 7,
+        "YNm": -8,
+        "ZNm": -43
+      },
+      "Source": {
+        "SizeXNm": 0,
+        "SizeYNm": 0,
+        "SizeZNm": 0,
+        "Amplitude": 1.25,
+        "EndFs": null,
+        "RampFs": 0
+      },
+      "Radiation": {
+        "Plane": "XY",
+        "X": 3,
+        "Y": -4,
+        "Z": 67,
+        "Width": 95,
+        "Height": 90,
+        "Wavelength": 600,
+        "TargetX": 250,
+        "TargetY": -123,
+        "TargetZ": 1350,
+        "Ldos": true,
+        "CenteredFlux": true,
+        "EnergyVolume": {
+          "CenterNm": {
+            "X": 2,
+            "Y": -4,
+            "Z": 12
+          },
+          "SizeNm": {
+            "X": 104,
+            "Y": 71,
+            "Z": 53
+          }
+        }
+      },
+      "Media": [
+        {
+          "Material": "Silica",
+          "Epsilon": {
+            "XX": 1.5,
+            "YY": 1.5,
+            "ZZ": 1.5,
+            "XY": 0,
+            "XZ": 0,
+            "YZ": 0
+          },
+          "Mu": {
+            "XX": 1,
+            "YY": 1,
+            "ZZ": 1,
+            "XY": 0,
+            "XZ": 0,
+            "YZ": 0
+          },
+          "Electric": [],
+          "Magnetic": [],
+          "DConductivity": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "BConductivity": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "Grid": {
+            "Nx": 2,
+            "Ny": 2,
+            "Nz": 2,
+            "Weights": [
+              0,
+              0.5,
+              0.2,
+              1,
+              0.3,
+              0.1,
+              0.7,
+              0.9
+            ],
+            "Epsilon": {
+              "XX": 2.3,
+              "YY": 2.3,
+              "ZZ": 2.3,
+              "XY": 0,
+              "XZ": 0,
+              "YZ": 0
+            },
+            "Electric": [],
+            "DConductivity": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            },
+            "Beta": 2,
+            "Eta": 0.4,
+            "Damping": 0.12
+          }
+        }
+      ],
+      "RandomSeed": 1337
+    },
+    "FieldMonitor": {
+      "Plane": "XY",
+      "OffsetNm": 67,
+      "Component": "Ex",
+      "WavelengthNm": 600,
+      "IsS": false,
+      "Probe": {
+        "XNm": 3,
+        "YNm": -4,
+        "ZNm": 67,
+        "WindowFs": 10
+      }
+    },
+    "AdditionalMonitors": [
+      {
+        "Plane": "XY",
+        "OffsetNm": 5,
+        "Component": "Ex",
+        "WavelengthNm": 600,
+        "IsS": false
+      }
+    ],
+    "TimeWindowFs": 100,
+    "GaussianWidthFs": 0.5,
+    "IncidenceDegrees": 0,
+    "AzimuthDegrees": 0,
+    "TransmittedDetector": {
+      "TiltDegrees": 0,
+      "AzimuthDegrees": 0,
+      "HalfAngleDegrees": 90
+    },
+    "ReflectedDetector": {
+      "TiltDegrees": 0,
+      "AzimuthDegrees": 0,
+      "HalfAngleDegrees": 90
+    }
+  }
+}

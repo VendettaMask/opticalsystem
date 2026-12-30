@@ -21,6 +21,7 @@ $work = Join-Path $root "artifacts/bloch-grid-$([guid]::NewGuid().ToString('N'))
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../labs/MicroOptics/Nano*.cs" />
+    <Compile Include="../../labs/MicroOptics/GratingDesign.cs" />
     <Compile Include="../../labs/MicroOptics/Rcwa*.cs" />
     <Compile Include="../../src/OpticalSystemDesign.Application/Services/BoundedApplicationFile.cs" />
     <Compile Include="../../src/OpticalSystemDesign.Core/FileIO/BoundedFile.cs" />

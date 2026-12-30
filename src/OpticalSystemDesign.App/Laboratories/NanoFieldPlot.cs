@@ -145,7 +145,17 @@ internal sealed class NanoFieldPlot : NanoDrawing, IDisposable
             NanoFieldPlane.XZ => (p.XNm, p.ZNm, p.YNm),
             _ => (p.YNm, p.ZNm, p.XNm)
         };
-        if (normal != m.OffsetNm) return null;
+        if (m.Section is { } cut)
+        {
+            var (st, ct) = Math.SinCos(cut.TiltDegrees * Math.PI / 180);
+            var (sa, ca) = Math.SinCos(cut.AzimuthDegrees * Math.PI / 180);
+            double dx = p.XNm - cut.XNm, dy = p.YNm - cut.YNm, dz = p.ZNm - m.OffsetNm;
+            double radial = dx * ca + dy * sa;
+            if (Math.Abs(radial * st + dz * ct) > 1e-9) return null;
+            u = radial * ct - dz * st;
+            v = dy * ca - dx * sa;
+        }
+        else if (normal != m.OffsetNm) return null;
         double x = ((u - f.LeftNm) / f.DuNm + .5) / f.Width;
         double y = 1 - ((v - f.BottomNm) / f.DvNm + .5) / f.Height;
         return x is >= 0 and <= 1 && y is >= 0 and <= 1 ? new Point(x, y) : null;
@@ -176,12 +186,18 @@ internal sealed class NanoFieldPlot : NanoDrawing, IDisposable
             return;
         }
         var m = f.Monitor;
-        string plane = m.Plane.ToString();
-        string pol = f.DipoleAxis is { } source ? $"{Text("电偶极子")} {source}" : m.IsS ? "s" : "p";
+        string plane = m.Section == null ? m.Plane.ToString() : "UV";
+        string pol = f.DipoleAxis is { } source
+            ? $"{Text(source >= NanoFieldComponent.Hx ? "磁偶极子" : "电偶极子")} {source}" : m.IsS ? "s" : "p";
         string axis = m.Plane switch { NanoFieldPlane.XZ => "Y", NanoFieldPlane.YZ => "X", _ => "Z" };
+        if (f.Source is { Dimensions: > 0 } profile)
+            pol = $"{Text(profile.Dimensions == 1 ? "线源" : profile.Dimensions == 2 ? "面源" : "体源")} {f.DipoleAxis}";
+        if (f.Source?.VacuumMode == true) pol = $"{Text("真空零级模式源 (+Z)")} {f.DipoleAxis}";
+        if (f.Excitations is { } sources) pol = $"{Text("光源")} × {sources.Count}";
         string subject = _mode == 4 ? "n" : $"{m.Component} ({pol})";
         string legend = $"{plane}  ·  {axis} = {m.OffsetNm:G5} nm  ·  {subject}  ·  {m.WavelengthNm:G7} nm";
-        string title = _mode != 4 ? $"{_status}  ·  {f.TimeFs:G5} fs" :
+        string title = _mode != 4 ? f.ContinuousWave is { } cw ? $"CW  ·  BiCGSTAB(L) × {cw.Iterations}" :
+            $"{_status}  ·  {f.TimeFs:G5} fs" :
             Text("网格折射率") + (f.Dielectric!.UsesLorentzPoles ? "" : "  ·  " + Text("未计入电导损耗"));
         bool wide = w >= 640;
         Write(dc, title, 10, 14, 13, bold: true);

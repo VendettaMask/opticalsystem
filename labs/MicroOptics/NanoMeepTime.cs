@@ -17,7 +17,7 @@ internal readonly record struct NanoMeepPml(double Sigma, double SigmaW, double 
     internal bool Active => Sigma != 0 || SigmaW != 0 || Kappa > 1 || KappaW > 1;
 
     internal static NanoMeepPml[] Layers(int nz, int depth, double dz, double dt, bool magnetic,
-        NanoPmlOptions? options = null)
+        NanoPmlOptions? options = null, bool lower = true, bool upper = true)
     {
         const double integral = 1.0 / 3, integralU = 1.0 / 4;
         double thickness = options?.ThicknessNm ?? depth * dz;
@@ -26,7 +26,7 @@ internal readonly record struct NanoMeepPml(double Sigma, double SigmaW, double 
         int halfCells = (int)(thickness * (2 / dz) + .5);
         (double Sigma, double Kappa) At(int halfIndex)
         {
-            int distance = Math.Min(halfIndex, 2 * (nz - 1) - halfIndex);
+            int distance = Math.Min(lower ? halfIndex : int.MaxValue, upper ? 2 * (nz - 1) - halfIndex : int.MaxValue);
             double x = .5 * dz * (halfCells - distance);
             if (x <= 0) return (0, 1);
             double u = x / thickness;
@@ -93,7 +93,19 @@ internal readonly record struct NanoMeepPml(double Sigma, double SigmaW, double 
 // Use micrometres here, including for the upstream float cutoff comparison.
 internal readonly struct NanoMeepGaussian
 {
-    private readonly double _omega, _width, _peak, _cutoff;
+    private readonly double _omega, _width, _peak, _cutoff, _end, _ramp;
+    private readonly NanoCurrentSamples? _samples;
+    // Scheme continuous-src: start-time = 0, cutoff = 3, finite end-time.
+    internal NanoMeepGaussian(double omegaPerNm, double widthNm, NanoSourceProfile? profile)
+        : this(omegaPerNm, widthNm)
+    {
+        _samples = profile?.Current;
+        if (profile?.EndFs is double end)
+        {
+            _end = (float)(end * .299792458);
+            _ramp = profile.RampFs * .299792458;
+        }
+    }
     internal NanoMeepGaussian(double omegaPerNm, double widthNm, double cutoff = 6)
     {
         _omega = 1000 * omegaPerNm;
@@ -107,7 +119,9 @@ internal readonly struct NanoMeepGaussian
     // meep.hpp gaussian_src_time::last_time and Scheme run-sources+.
     // The comparison uses fields::round_time on the simulation clock,
     // but the requested duration after the source is a double.
-    internal double LastTime => (float)(_peak + _cutoff);
+    internal double LastTime => _samples?.End ?? (_end > 0 ? _end : (float)(_peak + _cutoff));
+    internal Complex Current(double time, double dt) =>
+        _samples?.Current(time, dt) ?? (Dipole(time+dt)-Dipole(time))/dt;
 
     internal static int StepsUntil(double dtNm, double endTime)
     {
@@ -120,6 +134,14 @@ internal readonly struct NanoMeepGaussian
 
     internal Complex Dipole(double time)
     {
+        // Meep src/sources.cpp::continuous_src_time::dipole.
+        if (_end > 0)
+        {
+            if ((float)time < 0 || (float)time > _end) return Complex.Zero;
+            var cw = Complex.FromPolarCoordinates(1, -_omega * time) * (Complex.One / new Complex(0, -_omega));
+            if (_ramp == 0) return cw;
+            return cw * (1 + Math.Tanh(time / _ramp - 3)) * (1 + Math.Tanh((_end - time) / _ramp - 3)) * .25;
+        }
         double t = time - _peak;
         if ((float)Math.Abs(t) > _cutoff) return Complex.Zero;
         var amplitude = Complex.One / new Complex(0, -_omega);
@@ -127,13 +149,14 @@ internal readonly struct NanoMeepGaussian
     }
 
     // sources.cpp::add_volume_source: one factor of resolution for
-    // each zero-size direction. step_source subtracts J(t+dt/2)*dt.
-    internal double PointIncrement(int step, double dtNm, double spacingNm)
+    // each zero-size direction. step.cpp samples at t for B and t+dt/2 for D.
+    internal double PointIncrement(int step, double dtNm, double spacingNm, bool magnetic = false, int emptyAxes = 3)
     {
-        double dt = dtNm / 1000, t = step * dt + .5 * dt;
-        double current = (Dipole(t + dt) - Dipole(t)).Real / dt;
+        double dt = dtNm / 1000, t = step * dt + (magnetic ? 0 : .5 * dt);
+        double current = Current(t, dt).Real;
         double a = 1000 / spacingNm;
-        return -(a * a * a) * current * dt;
+        double scale = emptyAxes switch { 0 => 1, 1 => a, 2 => a * a, _ => a * a * a };
+        return -scale * current * dt;
     }
 
     internal Complex SheetIncrement(int step, double dtNm, double dzNm)

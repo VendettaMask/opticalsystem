@@ -25,11 +25,13 @@ internal sealed partial class MicroOpticsWindow
     {
         "new" => "file-new",
         "open" => "file-open",
-        "save" => "file-save",
+        "save" or "save-model" => "file-save",
         "undo" => "action-undo",
         "redo" => "action-redo",
         "array" => "grid-3x3",
         "boolean" => "blend",
+        "prism" or "voxels" => "box",
+        "ellipsoid" or "cone" or "wedge" => "cylinder",
         "materials" => "materials-library",
         "base" => "layers",
         "source" or "dipole" => "source-analysis",
@@ -112,7 +114,7 @@ internal sealed partial class MicroOpticsWindow
                 if (lockDuringRun) _modelCommands.Add(button);
                 button.Click += (_, _) => { if (button.IsEnabled) action(); };
             }
-            if (icon == "dipole") _finiteCommands.Add(button);
+            if (icon is "dipole" or "boolean" or "prism" or "ellipsoid" or "voxels" or "cone" or "wedge") _finiteCommands.Add(button);
             if (label is "平面波" or "光谱分析" or "透射率" or "反射率" or "角度探测" or "数据表" or "参数扫描")
                 _periodicCommands.Add(button);
             commands.Add(button);
@@ -123,6 +125,11 @@ internal sealed partial class MicroOpticsWindow
             Add("new", "新建", () => { ShowGrating(false); Commit(_scene.WithStructures([]) with { Name = "自定义结构", AutoMesh = _scene.Finite == null }, -1); }, lockDuringRun: true);
             Add("open", "打开", async () => { if (_inGrating) await PickFileAsync("open"); else await SceneFileAsync(true); }, lockDuringRun: true);
             Add("save", "保存", async () => { if (_inGrating) await PickFileAsync("save"); else await SceneFileAsync(false); });
+            if (title == "文件") Add("save-model", "仅保存模型", async () =>
+            {
+                if (_inGrating) await PickFileAsync("save");
+                else await SceneFileAsync(false, true);
+            });
         }
         void Node(string which)
         {
@@ -138,7 +145,10 @@ internal sealed partial class MicroOpticsWindow
             button.Name = "nano-tool-examples";
             _modelCommands.Add(button);
             var menu = new MenuFlyout();
-            foreach (var model in MicroOpticsExamples.Structures().Append(MicroOpticsExamples.FiniteDipole()))
+            foreach (var model in MicroOpticsExamples.Structures().Append(MicroOpticsExamples.FiniteDipole())
+                .Append(MicroOpticsExamples.FiniteBoolean()).Append(MicroOpticsExamples.FiniteMixed())
+                .Append(MicroOpticsExamples.FiniteRadiation()).Append(MicroOpticsExamples.FiniteCw())
+                .Append(MicroOpticsExamples.FiniteModes()).Append(MicroOpticsExamples.FiniteMedia()))
             {
                 if (model.Id is "pillars" or "plate" or "finite-dipole") menu.Items.Add(new Separator());
                 var item = new MenuItem
@@ -152,6 +162,7 @@ internal sealed partial class MicroOpticsWindow
                 {
                     if (IsRunning) return;
                     if (_inGrating) ShowGrating(false);
+                    _sourceIndex = _monitorIndex = 0;
                     var scene = model.Scene;
                     foreach (var view in _views) view.Fit();
                     _collapsed.Remove("root");
@@ -171,7 +182,7 @@ internal sealed partial class MicroOpticsWindow
         void Source()
         {
             Add("source", "平面波", () => Node("source"));
-            Add("dipole", "电偶极子", () => Node("source"));
+            Add("dipole", "源分布", () => Node("source"));
         }
         void Simulation()
         {
@@ -214,7 +225,19 @@ internal sealed partial class MicroOpticsWindow
                         _fields["nx"].Focus(); _fields["nx"].SelectAll();
                     }
                 }, lockDuringRun: true);
-                Add("boolean", "布尔运算", null); Separator();
+                Add("prism", "多边形棱柱", () => AddObject(NanoShape.Prism), lockDuringRun: true);
+                Add("ellipsoid", "椭球", () => AddObject(NanoShape.Ellipsoid), lockDuringRun: true);
+                Add("voxels", "三维体素", () => AddObject(NanoShape.Voxels), lockDuringRun: true);
+                Add("cone", "圆台", () => AddObject(NanoShape.Cone), lockDuringRun: true);
+                Add("wedge", "扇形柱", () => AddObject(NanoShape.Wedge), lockDuringRun: true);
+                Add("boolean", "布尔运算", () =>
+                {
+                    if (_scene.Structures.Length == 0) { Report("请先添加结构。", ModeLabel); return; }
+                    _object = Math.Clamp(_object, 0, _scene.Structures.Length - 1);
+                    Node("object");
+                    if (_operationChoice != null) _operationChoice.IsDropDownOpen = true;
+                }, lockDuringRun: true);
+                Separator();
                 Add("materials", "材料库", () => Node("materials"));
                 Source();
                 Add("region", "仿真区域", () => Node("region"));
@@ -293,12 +316,20 @@ internal sealed partial class MicroOpticsWindow
                     Solver = NanoSolver.Fdtd, Precision = null, BlochBand = null, CheckMesh = false,
                     AutoMesh = false, SubpixelInterfaces = false, IncidenceDegrees = 0, AzimuthDegrees = 0,
                     Wavelength = nm, FieldMonitor = monitor with { IsS = false }, Pml = pml,
+                    AdditionalMonitors = m.AdditionalMonitors?.Select(f => f with { IsS = false }).ToArray(),
                     Finite = new(Size(x), Size(y), Size(Math.Max(z, m.SourceZ)), true,
                         new(NanoFieldComponent.Ex, 0, 0, m.SourceZ))
                 };
             }
             else
+            {
+                if (m.Structures.Any(o => o.Shape is not (NanoShape.Box or NanoShape.Cylinder) || o.Operation != NanoOperation.Union))
+                {
+                    Report("棱柱、椭球和布尔运算仅适用于有限器件。", ModeLabel);
+                    return;
+                }
                 m = m with { Finite = null };
+            }
             Commit(m, _object);
         }
         SelectView(0);
@@ -321,14 +352,27 @@ internal sealed partial class MicroOpticsWindow
 
     private void AddObject(NanoShape shape, bool array = false)
     {
+        bool finite = _scene.Finite != null;
+        string name = array ? "纳米柱阵列" : shape switch
+        {
+            NanoShape.Box => "长方体", NanoShape.Prism => "多边形棱柱",
+            NanoShape.Cone => "圆台", NanoShape.Wedge => "扇形柱",
+            NanoShape.Ellipsoid => "椭球", NanoShape.Voxels => "三维体素", _ => "圆柱"
+        };
         var obj = NanoStructure.Pillars with
         {
             Shape = shape,
-            Name = Text(array ? "纳米柱阵列" : shape == NanoShape.Box ? "长方体" : "圆柱") + $" {_scene.Structures.Length + 1}",
+            TopRadius = shape == NanoShape.Cone ? 10 : null,
+            WedgeDegrees = shape == NanoShape.Wedge ? 90 : null,
+            Name = Text(name) + $" {_scene.Structures.Length + 1}",
+            Vertices = shape == NanoShape.Prism ? [new(-30,-24), new(30,-24), new(30,24), new(0,8), new(-30,24)] : null,
+            VoxelMask = shape == NanoShape.Voxels ? "110\n010\n\n010\n011" : null,
             CountX = array ? 7 : 1,
             CountY = array ? 7 : 1,
             X = _scene.Structures.Length == 0 ? 0 : _scene.BaseX * .46
         };
+        if (finite)
+            obj = obj with { X = 0, Z = 20, Radius = 20, Width = 50, Length = 40, Height = 40 };
         TryChange(() => Commit(_scene.WithStructures([.. _scene.Structures, obj]), _scene.Structures.Length));
     }
 
@@ -363,7 +407,25 @@ internal sealed partial class MicroOpticsWindow
         }
     }
 
-    private async Task SceneFileAsync(bool open)
+    private bool _hasSweep;
+
+    internal NanoProject CaptureProject() =>
+        new(_scene, _spectrum.Data.ToArray(), _finiteField, _hasSweep ? Result : null);
+
+    internal void RestoreProject(NanoProject project)
+    {
+        if (IsRunning || _closed) return;
+        _sourceIndex = _monitorIndex = 0;
+        Commit(project.Scene, project.Scene.Structures.Length - 1);
+        _hasSweep = project.Grating != null;
+        if (project.Grating is { } saved) LoadDesign(saved.Design, saved);
+        if (project.FiniteField is { } field) PublishFinite(field);
+        else if (project.Spectrum.Length > 0)
+            PublishSpectrum(project.Spectrum, SpectrumStatus(project.Spectrum));
+        if (_recordedMaps.Length != 0) SelectView(1);
+    }
+
+    private async Task SceneFileAsync(bool open, bool modelOnly = false)
     {
         var type = new FilePickerFileType("Micro optics JSON") { Patterns = ["*.json"] };
         try
@@ -375,16 +437,18 @@ internal sealed partial class MicroOpticsWindow
                 var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
                 { Title = Text("打开设计"), AllowMultiple = false, FileTypeFilter = [type] });
                 if (files.Count == 0 || _closed) return;
-                var data = await NanoSceneFile.LoadAsync(files[0].Path.LocalPath);
+                var data = await NanoSceneFile.LoadProjectAsync(files[0].Path.LocalPath);
                 if (!_closed && generation == _runGeneration && ReferenceEquals(_scene, before))
-                    Commit(data, data.Structures.Length - 1);
+                    RestoreProject(data);
             }
             else
             {
+                var snapshot = CaptureProject();
                 var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
                 { Title = Text("保存设计"), DefaultExtension = "json", FileTypeChoices = [type], SuggestedFileName = "array.micro.json" });
                 if (file == null || _closed) return;
-                await NanoSceneFile.SaveAsync(file.Path.LocalPath, before);
+                if (modelOnly) await NanoSceneFile.SaveAsync(file.Path.LocalPath, before);
+                else await NanoSceneFile.SaveProjectAsync(file.Path.LocalPath, snapshot);
                 if (!_closed) Report(Text("已保存") + "  " + file.Name);
             }
         }

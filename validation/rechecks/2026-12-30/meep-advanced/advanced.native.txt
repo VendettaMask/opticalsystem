@@ -1,0 +1,24 @@
+-----------
+Initializing structure...
+Working in 3D dimensions.
+Computational cell is 0.32 x 0.32 x 0.32 with resolution 50
+     cone, center = (-0.032,0.005,0.009)
+          radius 0.026, height 0.057, axis (0, 0, 1)
+          radius2 0.011
+          dielectric constant epsilon diagonal = (1,1,1)
+     wedge, center = (0.018,0.011,0.006)
+          radius 0.033, height 0.049, axis (0, 0, 1)
+          wedge-theta -3.92699
+          dielectric constant epsilon diagonal = (1,1,1)
+time for choose_chunkdivision = 0.000417948 s
+time for set_epsilon = 0.038274 s
+lorentzian susceptibility: frequency=10.5665, gamma=0
+-----------
+ldos0:, 1.6666666666666667, 2.6149495353950876
+run 0 finished at t = 31.784 (3973 timesteps)
+
+Elapsed run time = 2.31758 s
+surface,0.003383653521470399,7.19499999312555e-5,-1.58360076736114e-4,-0.003074406242227062
+density,2.6149495353950876,922107.9437400489,17800549.85372013,-0.07429651202579246,0.0035993594526640563
+radiation,0.006602754106621908,9.82515458372074e-4,3.438615563006089e-5,-6.499872701396085e-5,-0.0012657392429048628,-3.232398720723444e-4,7.76856312157836e-5,9.9051783224512e-5,0.0067061830014203605,0.0010108915360102341,5.901269475484465e-4,1.1149275148303663e-4
+steps,3973

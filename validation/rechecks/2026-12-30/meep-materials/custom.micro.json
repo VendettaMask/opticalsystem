@@ -1,0 +1,145 @@
+{
+  "Format": "micro-optics-scene-v16",
+  "Scene": {
+    "Structures": [],
+    "BaseX": 2400,
+    "BaseY": 2400,
+    "Thickness": 300,
+    "BaseMaterial": "Silica",
+    "SourceZ": 1080,
+    "MonitorZ": 850,
+    "Margin": 120,
+    "MeshStep": 20,
+    "Wavelength": 600,
+    "Name": "\u77F3\u82F1\u5706\u53F0 \u00B7 \u8FD1\u8FDC\u573A\u4E0E\u5149\u5B66\u529B",
+    "Solver": "Fdtd",
+    "FourierOrder": 3,
+    "AutoMesh": false,
+    "Pml": {
+      "ThicknessNm": 40,
+      "AsymptoticReflection": 1E-15,
+      "MeanStretch": 1
+    },
+    "Finite": {
+      "SizeXNm": 320,
+      "SizeYNm": 320,
+      "SizeZNm": 320,
+      "IncludeSubstrate": false,
+      "Dipole": {
+        "Axis": "Ey",
+        "XNm": 7,
+        "YNm": -8,
+        "ZNm": -43
+      },
+      "Source": {
+        "SizeXNm": 140,
+        "SizeYNm": 150,
+        "SizeZNm": 0,
+        "Amplitude": 1,
+        "EndFs": null,
+        "RampFs": 0,
+        "Amplitudes": {
+          "Nx": 1,
+          "Ny": 1,
+          "Nz": 1,
+          "Values": [
+            [
+              0.6,
+              -0.2
+            ]
+          ]
+        },
+        "Current": {
+          "HalfStepFs": 0.013342563807926082,
+          "Values": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0.5
+            ],
+            [
+              0.8,
+              0
+            ],
+            [
+              0.2,
+              -0.1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -0.7,
+              0.1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -0.5,
+              -0.4
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "Radiation": {
+        "Plane": "XY",
+        "X": 3,
+        "Y": -4,
+        "Z": 67,
+        "Width": 95,
+        "Height": 90,
+        "Wavelength": 600,
+        "TargetX": 250,
+        "TargetY": -123,
+        "TargetZ": 1350,
+        "Ldos": true
+      }
+    },
+    "FieldMonitor": {
+      "Plane": "XY",
+      "OffsetNm": 67,
+      "Component": "Ex",
+      "WavelengthNm": 600,
+      "IsS": false,
+      "Probe": {
+        "XNm": 3,
+        "YNm": -4,
+        "ZNm": 67,
+        "WindowFs": 10
+      }
+    },
+    "AdditionalMonitors": [
+      {
+        "Plane": "XY",
+        "OffsetNm": 5,
+        "Component": "Ex",
+        "WavelengthNm": 600,
+        "IsS": false
+      }
+    ],
+    "TimeWindowFs": 100,
+    "GaussianWidthFs": 0.5,
+    "IncidenceDegrees": 0,
+    "AzimuthDegrees": 0,
+    "TransmittedDetector": {
+      "TiltDegrees": 0,
+      "AzimuthDegrees": 0,
+      "HalfAngleDegrees": 90
+    },
+    "ReflectedDetector": {
+      "TiltDegrees": 0,
+      "AzimuthDegrees": 0,
+      "HalfAngleDegrees": 90
+    }
+  }
+}

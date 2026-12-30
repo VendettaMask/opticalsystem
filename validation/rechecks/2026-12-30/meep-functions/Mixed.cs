@@ -1,0 +1,15 @@
+using System.Globalization;
+using OpticalSystemDesign.MicroOptics;
+CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+var scene = MicroOpticsExamples.FiniteMixed().Scene;
+string dir = Path.Combine(args[0], "../../../../artifacts/meep-mixed");
+Directory.CreateDirectory(dir);
+await NanoSceneFile.SaveAsync(Path.Combine(dir, "mixed.micro.json"), scene);
+var input = await NanoSceneFile.LoadAsync(Path.Combine(dir, "mixed.micro.json"));
+var result = NanoFiniteSolver.Calculate(input);
+var saved = Path.Combine(dir, "mixed-results.micro.json");
+await NanoSceneFile.SaveProjectAsync(saved, new NanoProject(input, [], result));
+var field = (await NanoSceneFile.LoadProjectAsync(saved)).FiniteField!;
+await NanoFdtdCsv.ExportAsync(Path.Combine(dir, "field.csv"), NanoFdtdTable.Field, field);
+await NanoFdtdCsv.ExportAsync(Path.Combine(dir, "trace.csv"), NanoFdtdTable.Trace, field);
+Console.WriteLine($"{field.Step} steps, {field.AllFields().Count()} monitors");

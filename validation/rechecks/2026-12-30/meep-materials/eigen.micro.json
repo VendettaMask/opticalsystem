@@ -1,0 +1,128 @@
+{
+  "Format": "micro-optics-scene-v16",
+  "Scene": {
+    "Structures": [
+      {
+        "Name": "\u4ECB\u8D28\u5757",
+        "Shape": "Box",
+        "Material": "Titania",
+        "Radius": 95,
+        "Width": 42,
+        "Length": 36,
+        "Height": 30,
+        "PitchX": 300,
+        "PitchY": 300,
+        "CountX": 1,
+        "CountY": 1,
+        "X": 0,
+        "Y": 0,
+        "Z": 13
+      }
+    ],
+    "BaseX": 2400,
+    "BaseY": 2400,
+    "Thickness": 300,
+    "BaseMaterial": "Silica",
+    "SourceZ": 1080,
+    "MonitorZ": 850,
+    "Margin": 120,
+    "MeshStep": 20,
+    "Wavelength": 600,
+    "Name": "\u4ECB\u8D28\u5757 \u00B7 \u8FDE\u7EED\u6CE2\u7A33\u6001",
+    "Solver": "Fdtd",
+    "FourierOrder": 3,
+    "AutoMesh": false,
+    "Pml": {
+      "ThicknessNm": 40,
+      "AsymptoticReflection": 1E-15,
+      "MeanStretch": 1
+    },
+    "Finite": {
+      "SizeXNm": 200,
+      "SizeYNm": 200,
+      "SizeZNm": 200,
+      "IncludeSubstrate": false,
+      "Dipole": {
+        "Axis": "Ex",
+        "XNm": 7,
+        "YNm": -8,
+        "ZNm": -23
+      },
+      "Source": {
+        "SizeXNm": 0,
+        "SizeYNm": 0,
+        "SizeZNm": 0,
+        "Amplitude": 1.25,
+        "EndFs": 100,
+        "RampFs": 0
+      },
+      "SolveCw": {
+        "Permittivity": 2.25,
+        "Tolerance": 1E-10,
+        "MaximumIterations": 1000,
+        "L": 4,
+        "EigenSearch": {
+          "Tolerance": 1E-07,
+          "MaximumSteps": 3
+        }
+      }
+    },
+    "FieldMonitor": {
+      "Plane": "XY",
+      "OffsetNm": 20,
+      "Component": "Ex",
+      "WavelengthNm": 600,
+      "IsS": false
+    },
+    "AdditionalMonitors": [
+      {
+        "Plane": "XY",
+        "OffsetNm": 20,
+        "Component": "Ey",
+        "WavelengthNm": 600,
+        "IsS": false
+      },
+      {
+        "Plane": "XY",
+        "OffsetNm": 20,
+        "Component": "Ez",
+        "WavelengthNm": 600,
+        "IsS": false
+      },
+      {
+        "Plane": "XY",
+        "OffsetNm": 20,
+        "Component": "Hx",
+        "WavelengthNm": 600,
+        "IsS": false
+      },
+      {
+        "Plane": "XY",
+        "OffsetNm": 20,
+        "Component": "Hy",
+        "WavelengthNm": 600,
+        "IsS": false
+      },
+      {
+        "Plane": "XY",
+        "OffsetNm": 20,
+        "Component": "Hz",
+        "WavelengthNm": 600,
+        "IsS": false
+      }
+    ],
+    "TimeWindowFs": 600,
+    "IncidenceDegrees": 0,
+    "AzimuthDegrees": 0,
+    "TransmittedDetector": {
+      "TiltDegrees": 0,
+      "AzimuthDegrees": 0,
+      "HalfAngleDegrees": 90
+    },
+    "ReflectedDetector": {
+      "TiltDegrees": 0,
+      "AzimuthDegrees": 0,
+      "HalfAngleDegrees": 90
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "Format": "micro-optics-scene-v16",
+  "Scene": {
+    "Structures": [
+      {
+        "Name": "\u7EB3\u7C73\u67F1\u9635\u5217",
+        "Shape": "Box",
+        "Material": "Silica",
+        "Radius": 95,
+        "Width": 48,
+        "Length": 43,
+        "Height": 57,
+        "PitchX": 300,
+        "PitchY": 300,
+        "CountX": 1,
+        "CountY": 1,
+        "X": -47,
+        "Y": 5,
+        "Z": 9
+      },
+      {
+        "Name": "\u7EB3\u7C73\u67F1\u9635\u5217",
+        "Shape": "Cylinder",
+        "Material": "Silica",
+        "Radius": 33,
+        "Width": 48,
+        "Length": 43,
+        "Height": 49,
+        "PitchX": 300,
+        "PitchY": 300,
+        "CountX": 1,
+        "CountY": 1,
+        "X": 30,
+        "Y": 11,
+        "Z": 6
+      }
+    ],
+    "BaseX": 2400,
+    "BaseY": 2400,
+    "Thickness": 300,
+    "BaseMaterial": "Silica",
+    "SourceZ": 1080,
+    "MonitorZ": 850,
+    "Margin": 120,
+    "MeshStep": 20,
+    "Wavelength": 600,
+    "Name": "\u77F3\u82F1\u5706\u53F0 \u00B7 \u8FD1\u8FDC\u573A\u4E0E\u5149\u5B66\u529B",
+    "Solver": "Fdtd",
+    "FourierOrder": 3,
+    "AutoMesh": false,
+    "SubpixelInterfaces": true,
+    "Pml": {
+      "ThicknessNm": 40,
+      "AsymptoticReflection": 1E-15,
+      "MeanStretch": 1
+    },
+    "Finite": {
+      "SizeXNm": 320,
+      "SizeYNm": 320,
+      "SizeZNm": 320,
+      "IncludeSubstrate": false,
+      "Dipole": {
+        "Axis": "Ex",
+        "XNm": 7,
+        "YNm": -8,
+        "ZNm": -43
+      },
+      "Source": {
+        "SizeXNm": 0,
+        "SizeYNm": 0,
+        "SizeZNm": 0,
+        "Amplitude": 1.25,
+        "EndFs": null,
+        "RampFs": 0
+      },
+      "Radiation": {
+        "Plane": "XY",
+        "X": 3,
+        "Y": -4,
+        "Z": 67,
+        "Width": 95,
+        "Height": 90,
+        "Wavelength": 600,
+        "TargetX": 250,
+        "TargetY": -123,
+        "TargetZ": 1350,
+        "Ldos": true
+      },
+      "Media": [
+        {
+          "Material": "Silica",
+          "Epsilon": {
+            "XX": 2,
+            "YY": 2.2,
+            "ZZ": 2.4,
+            "XY": 0.1,
+            "XZ": 0.04,
+            "YZ": 0.07
+          },
+          "Mu": {
+            "XX": 1.1,
+            "YY": 1.05,
+            "ZZ": 1.2,
+            "XY": 0.02,
+            "XZ": -0.03,
+            "YZ": 0.05
+          },
+          "Electric": [],
+          "Magnetic": [],
+          "DConductivity": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "BConductivity": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        }
+      ],
+      "RandomSeed": 1337
+    },
+    "FieldMonitor": {
+      "Plane": "XY",
+      "OffsetNm": 67,
+      "Component": "Ex",
+      "WavelengthNm": 600,
+      "IsS": false,
+      "Probe": {
+        "XNm": 3,
+        "YNm": -4,
+        "ZNm": 67,
+        "WindowFs": 10
+      }
+    },
+    "AdditionalMonitors": [
+      {
+        "Plane": "XY",
+        "OffsetNm": 5,
+        "Component": "Ex",
+        "WavelengthNm": 600,
+        "IsS": false
+      }
+    ],
+    "TimeWindowFs": 100,
+    "GaussianWidthFs": 0.5,
+    "IncidenceDegrees": 0,
+    "AzimuthDegrees": 0,
+    "TransmittedDetector": {
+      "TiltDegrees": 0,
+      "AzimuthDegrees": 0,
+      "HalfAngleDegrees": 90
+    },
+    "ReflectedDetector": {
+      "TiltDegrees": 0,
+      "AzimuthDegrees": 0,
+      "HalfAngleDegrees": 90
+    }
+  }
+}

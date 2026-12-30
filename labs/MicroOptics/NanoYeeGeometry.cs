@@ -26,6 +26,7 @@ internal sealed class NanoYeeGeometry
         double HalfX, double HalfY, double HalfZ);
     private readonly record struct Hit(int Id, double ShiftX, double ShiftY);
     private readonly Solid[] _objects;
+    private readonly (NanoStructure Item, int First, int End, NanoPrism? Prism)[]? _operands;
     private readonly double _pitchX, _pitchY, _dx, _dy, _dz, _origin, _nx, _ny;
 
     internal NanoYeeGeometry(NanoUnitCell cell, NanoMeshPlan mesh)
@@ -80,17 +81,95 @@ internal sealed class NanoYeeGeometry
         if (scene.Finite!.IncludeSubstrate)
             objects.Add(new(scene.BaseMaterial, false, 0, 0, -scene.Thickness / 2000,
                 scene.BaseX / 2000, scene.BaseY / 2000, scene.Thickness / 2000));
+        var operands = new List<(NanoStructure, int, int, NanoPrism?)>();
         foreach (var item in scene.Structures)
-            for (int j = 0; j < item.CountY; j++)
-                for (int i = 0; i < item.CountX; i++)
-                    objects.Add(new(item.Material, item.Shape == NanoShape.Cylinder,
-                        item.CenterX(i) / 1000, item.CenterY(j) / 1000, item.Z / 1000,
-                        item.SizeX / 2000, item.SizeY / 2000, item.Height / 2000));
+        {
+            int first = objects.Count;
+            var prism = item.Vertices is { } vertices ? new NanoPrism(vertices) : null;
+            // geom.c::point_in_fixed_pobjectp, COMPOUND_GEOMETRIC_OBJECT.
+            // All translated children belong to the same Boolean operand.
+            foreach (var part in item.Parts())
+            {
+                double hx = part.SizeX / 2000, hy = part.SizeY / 2000;
+                for (int j = 0; j < part.CountY; j++)
+                    for (int i = 0; i < part.CountX; i++)
+                        objects.Add(new(part.Material, part.Shape == NanoShape.Cylinder,
+                            part.CenterX(i) / 1000, part.CenterY(j) / 1000, part.Z / 1000,
+                            hx, hy, part.Height / 2000));
+            }
+            operands.Add((item, first, objects.Count, prism));
+        }
+        if (scene.Structures.Any(o => o.FiniteOnly)) _operands = operands.ToArray();
         _objects = objects.ToArray();
+    }
+
+    // Scheme material-function over point-in-object? predicates. One operand
+    // per array, with all its copies considered before applying and / not.
+    private Hit MaterialAt(double x, double y, double z)
+    {
+        int current = 0;
+        if (_operands![0].First == 2 && Contains(_objects[1], null, null)) current = 1;
+        foreach (var (item, first, end, prism) in _operands)
+        {
+            int found = 0;
+            for (int i = end - 1; i >= first; i--)
+                if (Contains(_objects[i], item, prism)) { found = i; break; }
+            current = item.Operation switch
+            {
+                NanoOperation.Intersection => found != 0 ? current : 0,
+                NanoOperation.Difference => found == 0 ? current : 0,
+                _ => found != 0 ? found : current
+            };
+        }
+        return new(current, 0, 0);
+
+        // libctl geom.c::point_in_fixed_pobjectp, identity lattice metric.
+        bool Contains(in Solid o, NanoStructure? item, NanoPrism? prism)
+        {
+            double u = x - o.X, v = y - o.Y, w = z - o.Z;
+            if (item?.Shape == NanoShape.Ellipsoid)
+            {
+                double a = u * (1 / o.HalfX), b = v * (1 / o.HalfY), c = w * (1 / o.HalfZ);
+                return a * a + b * b + c * c <= 1;
+            }
+            if (prism != null)
+            {
+                double h = z - (o.Z - o.HalfZ);
+                return h >= 0 && h <= 2 * o.HalfZ && prism.Contains(u, v);
+            }
+            if (Math.Abs(w) > o.HalfZ) return false;
+            // libctl 4.5.1 utils/geom.c:267-300, cylinder axis +Z.
+            if (item?.Shape is NanoShape.Cone or NanoShape.Wedge)
+            {
+                double radius = item.Radius / 1000;
+                if (item.TopRadius is double top)
+                    radius += (w / (2 * o.HalfZ) + .5) * (top / 1000 - radius);
+                else if (item.WedgeDegrees is double sweep)
+                {
+                    var (s, c) = Math.SinCos(item.WedgeStartDegrees * Math.PI / 180);
+                    double theta = Math.Atan2(v * c - u * s, u * c + v * s);
+                    double angle = sweep * Math.PI / 180;
+                    if (angle > 0)
+                    {
+                        if (theta < 0) theta += 2 * Math.PI;
+                        if (theta > angle) return false;
+                    }
+                    else
+                    {
+                        if (theta > 0) theta -= 2 * Math.PI;
+                        if (theta < angle) return false;
+                    }
+                }
+                return radius != 0 && RadialSquared(u, v, w) <= radius * radius;
+            }
+            return o.Cylinder ? RadialSquared(u, v, w) <= o.HalfX * o.HalfX :
+                Math.Abs(u) <= o.HalfX && Math.Abs(v) <= o.HalfY;
+        }
     }
 
     private Hit At(double x, double y, double z)
     {
+        if (_operands != null) return MaterialAt(x, y, z);
         for (int i = _objects.Length - 1; i > 0; --i)
         {
             ref readonly var o = ref _objects[i];
@@ -142,16 +221,35 @@ internal sealed class NanoYeeGeometry
 
     // structure_chunk::add_susceptibility and set_conductivity query the
     // staggered point directly, without going through a volume average.
+    // libctl 4.5.1 geom.c::to_geom_box_coords, to_geom_object_coords
+    // for Cartesian BLOCK instances. Resolve array copy and precedence first.
+    internal NanoVector BlockCoordinates(double ix, double iy, double iz)
+    {
+        double x = ix*_dx, y = iy*_dy, z = iz*_dz;
+        var hit = At(x,y,z);
+        var o = _objects[hit.Id];
+        return new(.5+(x-hit.ShiftX-o.X)/(2*o.HalfX), .5+(y-hit.ShiftY-o.Y)/(2*o.HalfY),
+            .5+(z-o.Z)/(2*o.HalfZ));
+    }
+
     internal NanoMaterial? Point(double ix, double iy, double iz) =>
         _objects[At(PeriodicIndex(ix, _nx) * _dx, PeriodicIndex(iy, _ny) * _dy, (iz - _origin) * _dz).Id].Material;
 
     internal double Average(double ix, double iy, double iz, int axis, Span<double> fill,
-        out double xy, out NanoMaterial? material, bool average = true)
+        out double xy, out NanoMaterial? material, bool average = true) =>
+        Average(ix,iy,iz,axis,fill,out xy,out material,average,out _,out _,out _,out _);
+
+    private double Average(double ix, double iy, double iz, int axis, Span<double> fill,
+        out double xy, out NanoMaterial? material, bool average, out NanoVector normal,
+        out NanoMaterial? face, out NanoMaterial? other, out NanoMaterial? middle)
     {
+        normal = default;
+        face = other = null;
         var x = Extent.At(PeriodicIndex(ix, _nx), _dx);
         var y = Extent.At(PeriodicIndex(iy, _ny), _dy);
         var z = Extent.At(iz - _origin, _dz);
         var centre = At(x.Centre, y.Centre, z.Centre);
+        middle = _objects[centre.Id].Material;
         material = axis < 0 ? null : x.Point == x.Centre && y.Point == y.Centre && z.Point == z.Centre
             ? _objects[centre.Id].Material : _objects[At(x.Point, y.Point, z.Point).Id].Material;
         xy = 0;
@@ -196,17 +294,35 @@ internal sealed class NanoYeeGeometry
         }
         if (o.Material is { } foreground) fill[(int)foreground] = f;
         if (behind is { } back) fill[(int)back] = 1 - f;
+        face = o.Material;
+        other = behind;
         if (!o.Cylinder)
         {
             double a = Math.Abs(Math.Abs(u) - o.HalfX), b = Math.Abs(Math.Abs(v) - o.HalfY);
             int nearest = a < b && a < Math.Abs(end) ? 0 : b < Math.Abs(end) ? 1 : 2;
+            normal = nearest == 0 ? new(1,0,0) : nearest == 1 ? new(0,1,0) : new(0,0,1);
             return axis == nearest ? 1 : 0;
         }
         double radial = Math.Sqrt(Math.Abs(RadialSquared(u, v, w)));
         double rr = u * u + v * v;
-        if (end > 0 || Math.Abs(end) < Math.Abs(radial - o.HalfX) || rr == 0) return axis == 2 ? 1 : 0;
+        if (end > 0 || Math.Abs(end) < Math.Abs(radial - o.HalfX) || rr == 0)
+        {
+            normal = new(0,0,1);
+            return axis == 2 ? 1 : 0;
+        }
+        normal = new NanoVector(u,v,0)/Math.Sqrt(rr);
         xy = u * v / rr;
         return axis == 0 ? u * u / rr : axis == 1 ? v * v / rr : 0;
+    }
+
+    internal NanoTensor EffectiveInverse(double x, double y, double z, NanoTensor[] media)
+    {
+        Span<double> fill = stackalloc double[4];
+        Average(x,y,z,-1,fill,out _,out _,true,out var normal,out var face,out var behind,out var centre);
+        NanoTensor Tensor(NanoMaterial? m) => m is { } key ? media[(int)key] : NanoTensor.Isotropic(1);
+        if (normal == default || face == null || Tensor(face).Metal || Tensor(behind).Metal)
+            return Tensor(centre).Invert();
+        return NanoTensor.EffectiveInverse(Tensor(face),Tensor(behind),fill[(int)face.Value],normal);
     }
 
     private readonly record struct Interval(double Mid, double Half, double Value, double Error);

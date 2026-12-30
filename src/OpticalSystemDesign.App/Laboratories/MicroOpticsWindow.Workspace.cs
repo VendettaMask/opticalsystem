@@ -22,6 +22,8 @@ internal sealed partial class MicroOpticsWindow
     private readonly NanoSpectrum _expandedSpectrum = new() { Name = "nano-expanded-spectrum" };
     private readonly NanoFieldPlot _fieldPlot = new() { Name = "nano-field-plot" };
     private Control _fieldPage = null!, _tracePage = null!;
+    private readonly ComboBox _mapPicker = new() { Name = "nano-map-picker", IsVisible = false, Margin = new(0, 0, 8, 0) };
+    private (NanoFieldSlice Field, string Title)[] _recordedMaps = [];
     private readonly NanoTimePlot _timePlot = new() { Name = "nano-time-plot" };
     private readonly TextBlock _probeInfo = Caption("");
     private readonly DataGrid _decayTable = new()
@@ -174,9 +176,20 @@ internal sealed partial class MicroOpticsWindow
         fieldMode.SelectionChanged += (_, _) => _fieldPlot.SetMode(fieldMode.SelectedIndex);
         var aspect = new CheckBox { Name = "nano-field-aspect", Content = Text("等比例"), Margin = new(10, 0) };
         aspect.IsCheckedChanged += (_, _) => _fieldPlot.SetAspect(aspect.IsChecked == true);
+        AutomationProperties.SetName(_mapPicker, Text("场监视器"));
+        _mapPicker.SelectionChanged += (_, _) =>
+        {
+            int i = _mapPicker.SelectedIndex;
+            if (i < 0 || i >= _recordedMaps.Length) return;
+            var (field, title) = _recordedMaps[i];
+            _fieldPlot.Show(field, title);
+            PublishTrace(field);
+            BuildTree();
+            if (field.FieldMesh != null) Report(MeshStatus(field), ModeLabel);
+        };
         var fieldTools = new StackPanel
         {
-            Orientation = Orientation.Horizontal, Margin = new(8, 2), Children = { fieldMode, aspect, _pauseFields }
+            Orientation = Orientation.Horizontal, Margin = new(8, 2), Children = { _mapPicker, fieldMode, aspect, _pauseFields }
         };
         _fieldPage = Rows("Auto,*", ScrollTools(fieldTools), _fieldPlot);
         _tracePage = BuildTracePage();
@@ -284,6 +297,25 @@ internal sealed partial class MicroOpticsWindow
         return Rows("Auto,*", ScrollTools(tools), new Grid { Children = { _timePlot, _decayTable } });
     }
 
+    private void SetMaps(IEnumerable<(NanoFieldSlice Field, string Title)> maps, string status)
+    {
+        _mapPicker.SelectedIndex = -1;
+        _recordedMaps = maps.OrderBy(m => m.Field.MonitorIndex).ToArray();
+        _mapPicker.ItemsSource = _recordedMaps.Select(x =>
+        {
+            var m = x.Field.Monitor;
+            var pol = x.Field.DipoleAxis == null ? m.IsS ? "s · " : "p · " : "";
+            return $"{x.Field.MonitorIndex + 1} · {pol}{m.Component} · {m.WavelengthNm:G6} nm";
+        }).ToArray();
+        _mapPicker.IsVisible = _recordedMaps.Length > 1;
+        if (_recordedMaps.Length > 0) _mapPicker.SelectedIndex = 0;
+        else
+        {
+            _fieldPlot.Show(null, Text(status));
+            PublishTrace(null);
+        }
+    }
+
     private void PublishTrace(NanoFieldSlice? field)
     {
         var trace = field?.Trace;
@@ -297,10 +329,21 @@ internal sealed partial class MicroOpticsWindow
         }
         var p = trace.Probe;
         var m = field!.Monitor;
-        string pol = field.DipoleAxis is { } axis ? $"{Text("电偶极子")} {axis}" : m.IsS ? "s" : "p";
+        string pol = field.DipoleAxis is { } axis
+            ? $"{Text(axis >= NanoFieldComponent.Hx ? "磁偶极子" : "电偶极子")} {axis}" : m.IsS ? "s" : "p";
+        if (field.Source is { Dimensions: > 0 } profile)
+            pol = $"{Text(profile.Dimensions == 1 ? "线源" : profile.Dimensions == 2 ? "面源" : "体源")} {field.DipoleAxis}";
+        if (field.Source?.VacuumMode == true) pol = $"{Text("真空零级模式源 (+Z)")} {field.DipoleAxis}";
+        if (field.Excitations is { } sources) pol = $"{Text("光源")} × {sources.Count}";
         string summary = trace.Windows.Count == 0 ? Text("无完整窗口") :
             Text("末窗衰减比") + "  " + (trace.Windows[^1].Ratio?.ToString("G4") ?? "—");
+        if (trace.Resonances is { } modes)
+        {
+            summary = modes.Length == 0 ? Text("未检出符合条件的共振") :
+                string.Join("   ", modes.Select(x => $"{1000 / x.Frequency:G7} nm   Q {x.Q:G6}"));
+        }
         _probeInfo.Text = $"{m.Component} ({pol})  ·  ({p.XNm:G5}, {p.YNm:G5}, {p.ZNm:G5}) nm  ·  Δt {trace.DtFs:G5} fs  ·  {summary}";
+        ToolTip.SetTip(_probeInfo, summary);
         SelectOutput(_resultPage);
     }
 
@@ -362,6 +405,7 @@ internal sealed partial class MicroOpticsWindow
     {
         if (show && IsRunning) return;
         _inGrating = show;
+        if (show) _hasSweep = true;
         UpdateFdtdExport();
         _content.Content = show ? _gratingPage : _workspace;
         UpdateStudioTitle();

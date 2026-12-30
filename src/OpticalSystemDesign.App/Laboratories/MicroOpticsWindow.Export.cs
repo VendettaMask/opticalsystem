@@ -38,6 +38,7 @@ internal sealed partial class MicroOpticsWindow
         Entry(NanoFdtdTable.Diagnostics, "原始功率与诊断", "table");
         Entry(NanoFdtdTable.Field, "原始复数场与折射率", "wavefront-map");
         Entry(NanoFdtdTable.Trace, "时域探针与衰减", "activity");
+        Entry(NanoFdtdTable.Resonances, "共振频率与 Q 值", "coating-spectrum");
         button.Flyout = menu;
         return _fdtdExport = button;
     }
@@ -49,6 +50,8 @@ internal sealed partial class MicroOpticsWindow
     {
         if (_fdtdExport == null) return;
         _fdtdExport.IsEnabled = CanExportFdtd;
+        _fdtdTables[NanoFdtdTable.Diagnostics].Header = Text(_scene.Finite == null ?
+            "原始功率与诊断" : "近远场、通量与光学力");
         foreach (var (table, item) in _fdtdTables)
             item.IsEnabled = _fdtdExport.IsEnabled && (_finiteField != null
                 ? NanoFdtdCsv.Available(table, _finiteField) : NanoFdtdCsv.Available(table, _spectrum.Data));
