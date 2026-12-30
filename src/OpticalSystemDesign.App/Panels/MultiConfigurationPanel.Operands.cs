@@ -471,7 +471,7 @@ public sealed partial class MultiConfigurationPanel
         _loadingOperand = false;
     }
 
-    private static string OperandCode(MultiConfigurationOperandRowDto row) => row.Kind switch
+    internal static string OperandCode(MultiConfigurationOperandRowDto row) => row.Kind switch
     {
         MultiConfigurationParameterKind.Thickness => "THIC",
         MultiConfigurationParameterKind.Curvature => "CRVT",

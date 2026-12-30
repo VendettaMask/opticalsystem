@@ -37,6 +37,31 @@ public static class CoatingLayerMetrics
         }
     }
 
+    public static IOptimizationVariable ToleranceVariable(Optic optic, OpticalSurface surface, int layer,
+        CoatingLayerParameter kind, double minimum, double maximum)
+    {
+        if (surface.Number < 1 || !double.IsFinite(minimum) || !double.IsFinite(maximum) || minimum > maximum)
+            throw new ArgumentException("膜层公差需要有效的表面和偏差范围。");
+        var variable = CreateVariable(optic, surface, layer, kind);
+        var nominal = variable.Value;
+        var coating = RequireCoating(surface);
+        var adjustment = Layer(surface, layer).Adjustment;
+        foreach (var delta in new[] { minimum, maximum })
+        {
+            var value = nominal + delta;
+            var changed = coating.WithLayerParameters(layer, adjustment.WithValue(kind, value));
+            ValidateAtSystemWavelengths(optic, changed);
+        }
+        // Optimization bounds are an editor convention. Manufacturing offsets use their
+        // own validated range, including a one-sided range that may exclude nominal.
+        // Sensitivity restores replace surface objects. Bind to the number for every read and write.
+        var number = surface.Number;
+        OpticalSurface Target() => optic.SurfaceGroup.Items.Single(item => item.Number == number);
+        return new DelegateVariable(variable.Name, () => Layer(Target(), layer).Adjustment.Value(kind),
+            value => Write(optic, Target(), layer, kind, value),
+            nominal + Math.Min(minimum, 0), nominal + Math.Max(maximum, 0), variable.StepHint);
+    }
+
     public static IOptimizationVariable CreateVariable(Optic optic, OpticalSurface surface, int layer, CoatingLayerParameter kind)
     {
         var film = Layer(surface, layer);

@@ -106,7 +106,7 @@ public partial class WorkbenchRuntime
             Math.Max(1e-12, ToleranceStep(operand)));
     }
 
-    private static IReadOnlyList<double> Coefficients(OpticalSurface surface) => surface.Geometry switch
+    internal static IReadOnlyList<double> Coefficients(OpticalSurface surface) => surface.Geometry switch
     {
         EvenAsphereGeometry even => even.Coefficients,
         OddAsphereGeometry odd => odd.Coefficients,
@@ -151,6 +151,11 @@ public partial class WorkbenchRuntime
             ToleranceOperandKind.ElementTiltX => "TETX",
             ToleranceOperandKind.ElementTiltY => "TETY",
             ToleranceOperandKind.AsphereCoefficient => "TPAR",
+            ToleranceOperandKind.CoatingMultiplier => "TCMU",
+            ToleranceOperandKind.CoatingIndexOffset => "TCIO",
+            ToleranceOperandKind.CoatingExtinctionOffset => "TCEO",
+            ToleranceOperandKind.InverseParameter => "TPAI",
+            ToleranceOperandKind.ParameterCompensator => "CPAR",
             ToleranceOperandKind.RefractiveIndex => "TIND",
             ToleranceOperandKind.AbbeNumber => "TABB",
             ToleranceOperandKind.Compensator => "COMP",
@@ -166,7 +171,10 @@ public partial class WorkbenchRuntime
         };
         var location = operand.Kind.IsElementRange()
             ? $"面 {operand.SurfaceNumber}-{operand.EndSurfaceNumber}"
-            : operand.Kind == ToleranceOperandKind.AsphereCoefficient
+            : operand.Kind == ToleranceOperandKind.Compensator && operand.ParameterIndex != 0
+                ? $"面 {operand.SurfaceNumber} {(operand.ParameterIndex == 1 ? "曲率" : "二次曲面常数")}"
+            : operand.Kind.CoatingParameter().HasValue ? $"面 {operand.SurfaceNumber} 膜层 {operand.ParameterIndex}"
+            : operand.Kind.UsesParameter()
                 ? $"面 {operand.SurfaceNumber} 参数 {operand.ParameterIndex}"
                 : $"面 {operand.SurfaceNumber}";
         if (operand.Kind == ToleranceOperandKind.Thickness && operand.EndSurfaceNumber >= 0

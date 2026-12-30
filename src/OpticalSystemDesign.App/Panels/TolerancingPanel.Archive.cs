@@ -31,6 +31,8 @@ public sealed partial class TolerancingPanel
             _compensationIterations.Value = document.CompensationIterations; _yieldLimit.Value = ToDecimal(document.YieldLimit);
             _analysisMode = document.Mode; _inverseValue = document.InverseValue; _distributionOverride = document.DistributionOverride;
             _polynomialTerms = document.PolynomialTerms;
+            _evaluation = document.Evaluation;
+            _cacheMode = document.Cache;
             _maxDegreeOfParallelism = Math.Clamp(document.MaxDegreeOfParallelism, 1, Math.Max(1, Environment.ProcessorCount));
             _worstSensitivityCount = document.WorstSensitivityCount; _showMonteCarloTrials = document.ShowMonteCarloTrials;
             _mtfSettings = document.MtfSettings ?? new(); _compensationAlgorithm = document.CompensationAlgorithm;

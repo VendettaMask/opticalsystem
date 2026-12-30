@@ -4,7 +4,7 @@ namespace OpticalSystemDesign.Core.Tolerancing;
 
 internal static class ToleranceSurfaceReferences
 {
-    internal static bool IsControl(string code) => code is "TWAV" or "STAT" or "SEED" or "MPVT";
+    internal static bool IsControl(string code) => code is "TWAV" or "STAT" or "SEED" or "MPVT" or "TMCO" or "CMCO";
     internal static bool IsRoll(string code) => code is "TARX" or "TARY" or "TARR" or "TRLX" or "TRLY" or "TRLR";
     internal static bool HasSecondSurface(string code) => IsRoll(code) ||
         code is "TTHI" or "TEDX" or "TEDY" or "TEDR" or "TETX" or "TETY" or "TETZ";

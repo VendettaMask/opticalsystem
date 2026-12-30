@@ -265,6 +265,43 @@ public sealed class CoatingLayerConstraintTests
         Assert.True(app.Documents.Undo()); Assert.True(app.Prescription.GetCoatingLayers(image)[0].ExtinctionVariable);
     }
 
+    [Theory]
+    [InlineData("TCMU", CoatingLayerParameter.Multiplier)]
+    [InlineData("TCIO", CoatingLayerParameter.IndexOffset)]
+    [InlineData("TCEO", CoatingLayerParameter.ExtinctionOffset)]
+    public async Task LayerToleranceRecomputesCodaAndPreservesTheNominalStack(string code, CoatingLayerParameter parameter)
+    {
+        using var temp = new CameraSensorFileTests.TemporaryFiles();
+        var path = temp.Path("coating.staropt");
+        var table = temp.Path("coating.tol");
+        var optic = CreateOptic();
+        await StarOptProjectStore.SaveAsync(new([optic], 0), path);
+        await File.WriteAllTextAsync(table, $"VERS 260127\nTOL {code} 1 1 -0.01 0.01 0 0 0 0 0\n");
+        using var app = WorkbenchApplication.Create();
+        await app.Documents.OpenAsync(path);
+        var before = app.Prescription.GetCoatingLayers(1);
+        var item = Assert.Single(await app.Tolerancing.ReadToleranceTableAsync(table));
+        Assert.Equal(parameter, item.Kind.CoatingParameter());
+        Assert.Equal(1, item.ParameterIndex);
+        var report = await app.Tolerancing.RunAsync(new(1, 0, 0, 4, 27, 0, [item],
+            ToleranceCriterion.SystemMerit, MeritTable: new("transmission", [MeritOperandSnapshot.FromDefinition(Coda(-2))])));
+        var row = Assert.Single(report.SensitivityRows);
+        var surface = optic.SurfaceGroup.Items[1];
+        var nominal = CoatingLayerMetrics.Layer(surface, 1).Adjustment.Value(parameter);
+        foreach (var (delta, measured) in new[] { (-.01, row.NegativeMerit), (.01, row.PositiveMerit) })
+        {
+            CoatingLayerMetrics.Write(optic, surface, 1, parameter, nominal + delta);
+            var expected = Value(optic, Coda(-2));
+            var observed = double.Parse(measured, System.Globalization.CultureInfo.InvariantCulture);
+            Assert.True(Math.Abs(expected - observed) < 2e-11,
+                $"{code} {delta} expected={expected:R}, observed={observed:R}, nominal={report.SensitivityStatistics!.Nominal}");
+        }
+        Assert.NotEqual(row.PositiveMerit, row.NegativeMerit);
+        Assert.Equal(4, report.TrialRows.Select(t => t.CriterionValue).Distinct().Count());
+        Assert.Equal(before.ToArray(), app.Prescription.GetCoatingLayers(1).ToArray());
+        Assert.False(app.Tolerancing.ValidateOperands([item with { ParameterIndex = 3 }]).IsValid);
+    }
+
     internal static Optic CreateOptic()
     {
         var optic = new Optic("coating layer constraints");

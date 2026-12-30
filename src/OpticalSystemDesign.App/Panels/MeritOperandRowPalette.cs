@@ -61,7 +61,7 @@ internal static class MeritOperandRowPalette
             or ToleranceOperandKind.IsoPower or ToleranceOperandKind.IsoIrregularityPv
             or ToleranceOperandKind.IsoRotationalIrregularityPv or ToleranceOperandKind.IsoIrregularityRms
             => C("tolerance-shape", "公差 / 曲率与面形", "#AB70A8"),
-        ToleranceOperandKind.Radius or ToleranceOperandKind.Conic or ToleranceOperandKind.AsphereCoefficient
+        ToleranceOperandKind.Radius or ToleranceOperandKind.Conic or ToleranceOperandKind.AsphereCoefficient or ToleranceOperandKind.InverseParameter
             or ToleranceOperandKind.Curvature or ToleranceOperandKind.ClearSemiDiameter
             => C("tolerance-shape", "公差 / 曲率与面形", "#A17BC5"),
         ToleranceOperandKind.Thickness => CategoryFor("THIC"),
@@ -78,8 +78,9 @@ internal static class MeritOperandRowPalette
         ToleranceOperandKind.BreakTiltX or ToleranceOperandKind.BreakTiltY or ToleranceOperandKind.BreakTiltZ
             or ToleranceOperandKind.MechanicalPivot => C("tolerance-tilt", "公差 / 支点与坐标断点倾斜", "#458EAC"),
         _ when kind.IsRoll() => C("tolerance-tilt", "公差 / 滚转", "#549E9B"),
+        _ when kind.CoatingParameter().HasValue => C("tolerance-coating", "公差 / 膜层", "#C08D51"),
         ToleranceOperandKind.RefractiveIndex or ToleranceOperandKind.AbbeNumber => CategoryFor("INDX"),
-        ToleranceOperandKind.Compensator => C("tolerance-compensator", "公差 / 补偿", "#879CA8"),
+        ToleranceOperandKind.Compensator or ToleranceOperandKind.ParameterCompensator => C("tolerance-compensator", "公差 / 补偿", "#879CA8"),
         ToleranceOperandKind.TestWavelength => C("tolerance-wavelength", "TWAV", "#609991"),
         ToleranceOperandKind.Statistics => C("tolerance-statistics", "STAT", "#578B95"),
         ToleranceOperandKind.RandomSeed => C("tolerance-statistics", "SEED", "#578B95"),
@@ -90,7 +91,12 @@ internal static class MeritOperandRowPalette
     internal static MeritOperandRowVisual ResolveToleranceVisual(ToleranceOperandKind kind, ThemeDefinition theme,
         bool hovered = false, bool selected = false, bool enabled = true) =>
         ResolveVisual(ToleranceOperandEditorRow.CodeFor(kind), ToleranceCategoryFor(kind), theme,
-            shadeCount: 32, shadeStep: 0.007, hasError: false, hovered, selected, enabled, fixedShade: (uint)kind);
+            shadeCount: 32, shadeStep: 0.007, hasError: false, hovered, selected, enabled, fixedShade: kind switch
+            {
+                ToleranceOperandKind.ParameterCompensator => 30,
+                ToleranceOperandKind.InverseParameter => 31,
+                _ => (uint)kind
+            });
 
     internal static Color Resolve(string? operandType, bool hasError = false) =>
         ResolveVisual(operandType, ThemeRegistry.FromSettings("Light"), hasError).Background;

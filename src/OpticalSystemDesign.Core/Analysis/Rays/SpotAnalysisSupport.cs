@@ -172,10 +172,11 @@ internal static class SpotAnalysisEngine
                     optic,
                     surfaceNumber,
                     directionCosines);
-                var selectedSamples = gaussianPupilIntegral
-                    ? optic.SequentialRayTracer.TraceGaussianPupil(bundle, cancellationToken)
-                        .Select(history => history.LastOrDefault(sample => sample.SurfaceNumber == surfaceIndex)).ToArray()
-                    : SelectSamples(optic, bundle, surfaceNumber);
+                RayTraceSample?[] Gaussian() => optic.SequentialRayTracer.TraceGaussianPupil(bundle, cancellationToken)
+                    .Select(history => history.LastOrDefault(sample => sample.SurfaceNumber == surfaceIndex)).ToArray();
+                var selectedSamples = !gaussianPupilIntegral ? SelectSamples(optic, bundle, surfaceNumber)
+                    : surfaceIndex == optic.SurfaceGroup.Items.Count - 1 && PlanarFocusTrace.Active(optic)
+                        ? PlanarFocusTrace.Trace(optic, bundle, true, Gaussian) : Gaussian();
                 var valid = selectedSamples
                     .Select((sample, index) => (Sample: sample, IncidentIntensity: bundle.Rays[index].Intensity))
                     .Where(item => item.Sample is { Vignetted: false, Intensity: > 0 } && targetSurface is not null)

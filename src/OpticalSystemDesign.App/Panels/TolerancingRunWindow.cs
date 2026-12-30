@@ -28,7 +28,8 @@ public sealed record TolerancingRunOptions(
     ToleranceConfigurationSettingsDto? ConfigurationSettings = null,
     IReadOnlyList<ToleranceStageObjectiveDto>? StageObjectives = null,
     ToleranceMeritTableDto? MeritTable = null,
-    int PolynomialTerms = 0);
+    int PolynomialTerms = 0, ToleranceEvaluationSettingsDto? Evaluation = null,
+        ToleranceCacheMode Cache = ToleranceCacheMode.RecomputeAll);
 
 public sealed partial class TolerancingRunWindow : Window
 {
@@ -38,9 +39,10 @@ public sealed partial class TolerancingRunWindow : Window
         "反向极限",
         "反向增量",
         "跳过灵敏度（仅 Monte Carlo）");
+    private readonly ComboBox _cache = Picker(0, "全部重新计算", "仅重算已改项", "使用缓存多项式");
     private readonly ComboBox _polynomial = Picker(0, "关闭", "三项（二次，4 点）", "五项（四次，6 点）");
-    private readonly ComboBox _criterion = Picker(0, "RMS 点列半径", "RMS 波前误差", "指定频率 MTF", "系统评价函数");
-    private readonly ComboBox _compensation = Picker(1, "无", "优化全部（DLS）", "优化全部（坐标模式搜索）");
+    private readonly ComboBox _criterion = Picker(0, Enum.GetValues<ToleranceCriterion>().Select(item => item.DisplayName()).ToArray());
+    private readonly ComboBox _compensation = Picker(1, "无", "优化全部（DLS）", "优化全部（坐标模式搜索）", "优化全部（OD）", "近轴对焦");
     private readonly NumericUpDown _cycles = Number(3, 0, 500, 1);
     private readonly NumericUpDown _runs = Number(20, 0, 10_000, 20);
     private readonly NumericUpDown _seed = Number(1234, 0, 2_000_000_000, 1);
@@ -148,6 +150,8 @@ public sealed partial class TolerancingRunWindow : Window
         Section("分析方式",
             Row("模式", _mode),
             Row("灵敏度多项式拟合", _polynomial),
+                Row("灵敏度缓存", _cache),
+                Note("仅用于当前配置的灵敏度分析。缓存未命中或超出拟合范围时重新计算。"),
             Row("反求极限 / 增量", _inverseValue),
             Row("并行 CPU 数", _cpuCount)),
         JointSection(),
@@ -155,7 +159,7 @@ public sealed partial class TolerancingRunWindow : Window
 
     private Control CriterionTab() => Page(
         Section("评价标准", Row("标准", _criterion), Row(_acceptanceLabel, _yieldLimit)),
-        FinalMeritSection(), MtfSection(), FieldLimitsSection(),
+        EvaluationSection(), FinalMeritSection(), MtfSection(), FieldLimitsSection(),
         Note("RMS 和系统评价函数按上限验收，MTF 按下限验收。逐视场模式要求同一次补偿后的所有定义视场同时合格，包含权重为 0 的视场。"));
 
     private Control MonteCarloTab() => Page(
@@ -182,7 +186,7 @@ public sealed partial class TolerancingRunWindow : Window
         (ToleranceCriterion)_criterion.SelectedIndex,
         IntValue(_runs, 20),
         IntValue(_seed, 1234),
-        _compensation.SelectedIndex == 0 ? 0 : IntValue(_cycles, 3),
+        _compensation.SelectedIndex switch { 0 => 0, 4 => 1, _ => Math.Max(1, IntValue(_cycles, 3)) },
         IntValue(_cpuCount, Math.Max(1, Environment.ProcessorCount)),
         DoubleValue(_yieldLimit, 0),
         _distribution.SelectedIndex switch
@@ -195,13 +199,14 @@ public sealed partial class TolerancingRunWindow : Window
         IntValue(_worstCount, 0),
         _showMonteCarlo.IsChecked == true,
         DoubleValue(_inverseValue, 0.05), BuildMtfSettings(),
-        _compensation.SelectedIndex == 2 ? ToleranceCompensationAlgorithm.CoordinatePatternSearch : ToleranceCompensationAlgorithm.DampedLeastSquares,
+        (ToleranceCompensationAlgorithm)Math.Max(0, _compensation.SelectedIndex - 1),
         BuildAdditionalCompensators(), BuildConfigurationSettings(), BuildStageObjectives(),
         _criterion.SelectedIndex == (int)ToleranceCriterion.SystemMerit ? ReadMeritBinding(_finalMeritBinding) : null,
-        _mode.SelectedIndex == 3 ? 0 : _polynomial.SelectedIndex switch { 1 => 3, 2 => 5, _ => 0 });
+        _mode.SelectedIndex == 3 ? 0 : _polynomial.SelectedIndex switch { 1 => 3, 2 => 5, _ => 0 }, BuildEvaluation(), (ToleranceCacheMode)_cache.SelectedIndex);
 
     private void Apply(TolerancingRunOptions options)
     {
+        _cache.SelectedIndex = (int)options.Cache;
         _polynomial.SelectedIndex = options.PolynomialTerms switch { 3 => 1, 5 => 2, _ => 0 };
         _mode.SelectedIndex = options.Mode switch
         {
@@ -211,7 +216,7 @@ public sealed partial class TolerancingRunWindow : Window
             _ => 0
         };
         _criterion.SelectedIndex = (int)options.Criterion;
-        _compensation.SelectedIndex = options.CompensationIterations <= 0 ? 0 : options.CompensationAlgorithm == ToleranceCompensationAlgorithm.CoordinatePatternSearch ? 2 : 1;
+        _compensation.SelectedIndex = options.CompensationIterations <= 0 ? 0 : 1 + (int)options.CompensationAlgorithm;
         _cycles.Value = options.CompensationIterations;
         UpdateCompensationControls();
         _runs.Value = options.MonteCarloRuns;
@@ -228,6 +233,7 @@ public sealed partial class TolerancingRunWindow : Window
         _worstCount.Value = options.WorstSensitivityCount;
         _showMonteCarlo.IsChecked = options.ShowMonteCarloTrials;
         _inverseValue.Value = ToDecimal(options.InverseValue);
+        ApplyEvaluation(options.Evaluation);
         ApplyMtfSettings(options.MtfSettings, options.AdditionalCompensators);
         ApplyConfigurationSettings(options.ConfigurationSettings);
         ApplyStageObjectives(options.StageObjectives);
@@ -239,13 +245,15 @@ public sealed partial class TolerancingRunWindow : Window
 
     private void UpdateModeControls()
     {
+        UpdateEvaluationControls();
+        ControlAvailability.Set(_cache, _mode.SelectedIndex == 0 && !IsJointScope, "仅用于当前配置的灵敏度分析。");
         ControlAvailability.Set(_polynomial, _mode.SelectedIndex != 3, "仅运行 Monte Carlo 时不拟合灵敏度。");
         ControlAvailability.Set(_inverseValue, _mode.SelectedIndex is 1 or 2,
             "此值仅用于反向极限或反向增量模式。");
     }
 
     private void UpdateCompensationControls() =>
-        ControlAvailability.Set(_cycles, _compensation.SelectedIndex > 0,
+        ControlAvailability.Set(_cycles, _compensation.SelectedIndex is > 0 and < 4,
             "选择优化补偿后可设置补偿循环。");
 
     private static Control Page(params Control[] children)

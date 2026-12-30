@@ -99,6 +99,13 @@ internal static partial class ZemaxZmxReader
 
     // Apply the same dependencies to live trial surfaces without rebuilding the
     // prescription: a rebuild would discard alignment, glass and form errors.
+    internal static double ParaxialImageGap(Optic optic)
+    {
+        var wavelength = (optic.Wavelengths.FirstOrDefault(w => w.IsPrimary) ?? optic.Wavelengths.First()).Micrometers;
+        return SolveMarginalHeight(optic, optic.SurfaceGroup.Items.Count - 2,
+            new ZemaxMarginalRayHeightSolve(0, 0), wavelength);
+    }
+
     internal static void ApplyToleranceSolves(Optic optic, IReadOnlySet<int>? compensatedGaps,
         IReadOnlySet<int>? frozenRadii, IReadOnlySet<int>? frozenGaps)
     {

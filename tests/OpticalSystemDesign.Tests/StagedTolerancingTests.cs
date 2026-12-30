@@ -88,7 +88,9 @@ public sealed class StagedTolerancingTests
             app.MultiConfiguration.SetThickness(second, 2, surfaces[2].Thickness + .15);
         }
         var revision = app.Events.Revision;
-        var threshold = joint ? .08 : .30;
+        // Keep the acceptance boundary between the measured 18 and 30 cycles/mm
+        // responses of the limiting field (roughly 0.189 and 0.124 for two configurations).
+        var threshold = joint ? .15 : .30;
         var finalMtf = new ToleranceMtfSettingsDto(30, Method: ToleranceMtfMethod.Geometric,
             FieldLimits: [new(2, threshold)]);
         var stageMtf = finalMtf with { Frequency = 18, FieldLimits = null };

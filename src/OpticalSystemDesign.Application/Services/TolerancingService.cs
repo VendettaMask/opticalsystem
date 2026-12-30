@@ -201,7 +201,7 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
             var enabled = operands.Where(item => item.Enabled).ToArray();
             messages.AddRange(ToleranceGlass.AbbeErrors(Runtime.CurrentOptic, enabled));
             var elementRanges = new HashSet<(int First, int Last)>();
-            if (!joint && !enabled.Any(item => item.Kind != ToleranceOperandKind.Compensator))
+            if (!joint && !enabled.Any(item => !item.Kind.IsCompensator()))
             {
                 messages.Add("至少需要一个启用的公差操作数。");
             }
@@ -245,7 +245,7 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
                 {
                     messages.Add($"第 {operand.Index} 行的最小值/最大值无效。");
                 }
-                else if (!joint && operand.Kind != ToleranceOperandKind.Compensator
+                else if (!joint && !operand.Kind.IsCompensator()
                          && !operand.Kind.SurfaceFormModeFor().HasValue
                          && Math.Abs(operand.Minimum) <= 1e-15
                          && Math.Abs(operand.Maximum) <= 1e-15)
@@ -277,7 +277,7 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
                             ?? SurfaceFringePerturbation.DefaultTestWavelengthMicrometers;
                         if (operand.SurfaceNumber == 0 || operand.SurfaceNumber == surfaceCount - 1
                             || !SurfaceFormPerturbation.Supports(surface))
-                            messages.Add($"第 {operand.Index} 行的面形公差需要具有居中圆形净口径的实体表面。");
+                            messages.Add($"第 {operand.Index} 行的面形公差需要具有有效归一化半径的实体表面。");
                         if (operand.Minimum != -operand.Maximum || operand.Maximum < 0)
                             messages.Add($"第 {operand.Index} 行的面形公差必须使用对称范围。");
                         if (!SurfaceFormPerturbation.HasValidTerms(formMode, operand.MinimumZernikeTerm, operand.MaximumZernikeTerm))
@@ -293,11 +293,13 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
                             messages.Add($"第 {operand.Index} 行的 ISOA 使用截断正态分布。");
                     }
 
-                    if (operand.Kind == ToleranceOperandKind.Compensator)
+                    if (operand.Kind.IsCompensator())
                     {
+                        if (operand.Kind == ToleranceOperandKind.Compensator && operand.ParameterIndex is < 0 or > 2)
+                            messages.Add($"第 {operand.Index} 行 COMP 类型须为 0（厚度）、1（曲率）或 2（二次曲面常数）。");
                         if (operand.SurfaceNumber >= surfaceCount - 1 || !double.IsFinite(surface.Thickness))
                             messages.Add($"第 {operand.Index} 行的补偿器必须作用于像面之前的间隔，且间隔须有限。");
-                        else if (surface.Thickness + operand.Minimum < 0)
+                        else if (operand.IsGapCompensator() && surface.Thickness + operand.Minimum < 0)
                             messages.Add($"第 {operand.Index} 行会产生负的厚度/间隔。");
                         if (operand.Minimum > 0 || operand.Maximum < 0)
                             messages.Add($"第 {operand.Index} 行的补偿范围须包含名义值 0。");
@@ -309,11 +311,33 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
                         messages.Add($"第 {operand.Index} 行会产生无效的玻璃折射率。");
                     }
 
-                    if (operand.Kind == ToleranceOperandKind.AsphereCoefficient
+                    if (operand.Kind.CoatingParameter() is { } coating)
+                    {
+                        if (!joint)
+                        {
+                            try
+                            {
+                                _ = CoatingLayerMetrics.ToleranceVariable(Runtime.CurrentOptic, surface,
+                                    operand.ParameterIndex, coating, operand.Minimum, operand.Maximum);
+                            }
+                            catch (Exception error) when (error is ArgumentException or InvalidOperationException or NotSupportedException)
+                            {
+                                messages.Add($"第 {operand.Index} 行的膜层公差无效。{error.Message}");
+                            }
+                        }
+                    }
+                    else if (operand.Kind.UsesParameter()
                         && (operand.ParameterIndex <= 0
                             || operand.ParameterIndex > AsphereCoefficientCount(surface)))
                     {
                         messages.Add($"第 {operand.Index} 行的非球面参数不存在。");
+                    }
+                    else if (operand.Kind == ToleranceOperandKind.InverseParameter)
+                    {
+                        var value = WorkbenchRuntime.Coefficients(surface)[operand.ParameterIndex - 1];
+                        if (value == 0 || !double.IsFinite(1 / value) ||
+                            (1 / value + operand.Minimum <= 0 && 1 / value + operand.Maximum >= 0))
+                            messages.Add($"第 {operand.Index} 行的逆参数未定义或跨过零点。");
                     }
                 }
             }
@@ -491,7 +515,7 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
             throw new ArgumentException("灵敏度多项式拟合仅支持关闭、三项或五项。");
         if (!joint && request.PolynomialTerms != 0 && request.Operands is not { Count: > 0 })
             throw new ArgumentException("灵敏度多项式拟合需要显式公差范围。");
-        if (!Enum.IsDefined(request.Criterion) || !Enum.IsDefined(request.Mode))
+        if (!Enum.IsDefined(request.Criterion) || !Enum.IsDefined(request.Mode) || !Enum.IsDefined(request.Cache))
         {
             throw new ArgumentOutOfRangeException(nameof(request), "公差评价标准或运行模式无效。");
         }
@@ -511,7 +535,7 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
         {
             var phases = (request.AdditionalCompensators ?? []).Select(row => row.Stage);
             if (request.Operands?.Any(row => row.Enabled) != true
-                || request.Operands.Any(row => row.Enabled && row.Kind == ToleranceOperandKind.Compensator))
+                || request.Operands.Any(row => row.Enabled && row.Kind.IsCompensator()))
                 phases = phases.Append(WorkbenchRuntime.ImageCompensationStage(request.AdditionalCompensators));
             ValidateStageObjectives(request, phases);
             ValidateMeritSources(request, Runtime.CurrentOptic);
@@ -535,12 +559,13 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
             return await Task.Run(() =>
             {
                 using var computation = ComputationCancellation.Push(cancellation.Token);
-                return WorkbenchRuntime.RunJointTolerancing(snapshot, request, revision, cancellation.Token);
+                return EvaluateWithSamplingCheck(request, run =>
+                    WorkbenchRuntime.RunJointTolerancing(snapshot, run, revision, cancellation.Token));
             }, cancellation.Token).ConfigureAwait(false);
         }
     }
 
-    private static async Task<TolerancingResultDto> RunTolerancingWorkerAsync(
+    private async Task<TolerancingResultDto> RunTolerancingWorkerAsync(
         Optic snapshot,
         long sourceRevision,
         TolerancingRequestDto request,
@@ -552,76 +577,90 @@ internal sealed partial class TolerancingService : WorkbenchServiceBase, ITolera
             {
                 linked.Token.ThrowIfCancellationRequested();
                 using var cancellationScope = ComputationCancellation.Push(linked.Token);
-                var nominalSnapshot = request.Trials > 0 ? snapshot.ToSnapshot() : null;
-                var warnings = SolveWarnings(snapshot, request.Operands ?? [], request.CompensationIterations);
-                var worker = new WorkbenchRuntime(snapshot);
-                var view = worker.RunTolerancing(
-                    worker.Surfaces.FirstOrDefault(surface => surface.Number == request.SurfaceNumber),
-                    request.RadiusSigma,
-                    request.ThicknessSigma,
-                    request.Trials,
-                    request.Seed,
-                    request.CompensationIterations,
-                    request.Operands,
-                    request.Criterion,
-                    request.YieldLimit,
-                    linked.Token,
-                    request.MaxDegreeOfParallelism,
-                    request.Mode,
-                    request.InverseValue, request.MtfSettings, request.CompensationAlgorithm, request.AdditionalCompensators, request.StageObjectives, request.MeritTable, request.PolynomialTerms);
-                linked.Token.ThrowIfCancellationRequested();
-                var trials = view.TrialRows.Select(row => new TolerancingTrialRowDto(
-                    row.Trial, row.Merit, row.CompensatedMerit, row.Degradation, row.Fields, row.UncompensatedFields,
-                    row.Compensators, row.Passed, row.AcceptanceMargin, row.CriterionValue, row.Stages, Error: row.Error)).ToArray();
-                return new TolerancingResultDto(
-                    view.Summary,
-                    view.SensitivityRows.Select(row => new TolerancingSensitivityRowDto(
-                        row.Perturbation,
-                        row.DeltaMerit,
-                        row.NegativeMerit,
-                        row.PositiveMerit,
-                        row.WorstMerit, row.NegativeFields, row.PositiveFields, row.NegativeCompensators, row.PositiveCompensators,
-                        NegativeStages: row.NegativeStages, PositiveStages: row.PositiveStages, Polynomial: row.Polynomial)).ToArray(),
-                    trials,
-                    string.Join(Environment.NewLine, warnings.Prepend(view.Details)),
-                    view.Statistics is null
-                        ? null
-                        : new TolerancingStatisticsDto(
-                            view.Statistics.Nominal,
-                            view.Statistics.Mean,
-                            view.Statistics.StandardDeviation,
-                            view.Statistics.Minimum,
-                            view.Statistics.Maximum,
-                            view.Statistics.Percentile50,
-                            view.Statistics.Percentile90,
-                            view.Statistics.Percentile95,
-                            view.Statistics.Yield, view.Statistics.Percentile05),
-                    view.SensitivityStatistics is null
-                        ? null
-                        : new TolerancingSensitivityStatisticsDto(
-                            view.SensitivityStatistics.Nominal,
-                            view.SensitivityStatistics.RssEstimatedChange,
-                            view.SensitivityStatistics.EstimatedCriterion),
-                    sourceRevision,
-                    view.InverseRows?.Select(row => new TolerancingInverseRowDto(
-                        row.Perturbation,
-                        new TolerancingInverseEndpointDto(
-                            row.Minimum.OriginalTolerance,
-                            row.Minimum.AdjustedTolerance,
-                            row.Minimum.Criterion,
-                            row.Minimum.Status,
-                            row.Minimum.Iterations),
-                        new TolerancingInverseEndpointDto(
-                            row.Maximum.OriginalTolerance,
-                            row.Maximum.AdjustedTolerance,
-                            row.Maximum.Criterion,
-                            row.Maximum.Status,
-                            row.Maximum.Iterations))).ToArray(),
-                    view.AdjustedOperands,
-                    view.InverseTarget, view.MtfSettings, view.NominalFields, view.FieldStatistics, view.NominalCompensators,
-                    view.NominalStages, CaptureWorstSample(nominalSnapshot, request, view, trials));
+                return EvaluateWithSamplingCheck(request, run =>
+                    EvaluateSnapshot(request.Evaluation is { CheckSampling: > 0 } ? snapshot.Clone() : snapshot,
+                        sourceRevision, run, linked.Token));
             }, linked.Token).ConfigureAwait(false);
         }
+    }
+
+    private TolerancingResultDto EvaluateSnapshot(Optic snapshot, long sourceRevision,
+        TolerancingRequestDto request, CancellationToken token)
+    {
+        var nominalSnapshot = request.Trials > 0 ? snapshot.ToSnapshot() : null;
+        var warnings = SolveWarnings(snapshot, request.Operands ?? [], request.CompensationIterations);
+        PrepareEvaluationFields(snapshot, request);
+        var cache = _sensitivityCache.Begin(sourceRevision, request);
+        var worker = new WorkbenchRuntime(snapshot)
+        {
+            ToleranceSettings = request.Evaluation ?? new(),
+            SensitivityCache = cache
+        };
+        var view = worker.RunTolerancing(
+            worker.Surfaces.FirstOrDefault(surface => surface.Number == request.SurfaceNumber),
+            request.RadiusSigma,
+            request.ThicknessSigma,
+            request.Trials,
+            request.Seed,
+            request.CompensationIterations,
+            request.Operands,
+            request.Criterion,
+            request.YieldLimit,
+            token,
+            request.MaxDegreeOfParallelism,
+            request.Mode,
+            request.InverseValue, request.MtfSettings, request.CompensationAlgorithm, request.AdditionalCompensators, request.StageObjectives, request.MeritTable, request.PolynomialTerms);
+        token.ThrowIfCancellationRequested();
+        var trials = view.TrialRows.Select(row => new TolerancingTrialRowDto(
+            row.Trial, row.Merit, row.CompensatedMerit, row.Degradation, row.Fields, row.UncompensatedFields,
+            row.Compensators, row.Passed, row.AcceptanceMargin, row.CriterionValue, row.Stages, Error: row.Error)).ToArray();
+        return new TolerancingResultDto(
+            view.Summary,
+            view.SensitivityRows.Select(row => new TolerancingSensitivityRowDto(
+                row.Perturbation,
+                row.DeltaMerit,
+                row.NegativeMerit,
+                row.PositiveMerit,
+                row.WorstMerit, row.NegativeFields, row.PositiveFields, row.NegativeCompensators, row.PositiveCompensators,
+                NegativeStages: row.NegativeStages, PositiveStages: row.PositiveStages, Polynomial: row.Polynomial, EvaluationOrder: row.EvaluationOrder)).ToArray(),
+            trials,
+            string.Join(Environment.NewLine, warnings.Prepend(view.Details)),
+            view.Statistics is null
+                ? null
+                : new TolerancingStatisticsDto(
+                    view.Statistics.Nominal,
+                    view.Statistics.Mean,
+                    view.Statistics.StandardDeviation,
+                    view.Statistics.Minimum,
+                    view.Statistics.Maximum,
+                    view.Statistics.Percentile50,
+                    view.Statistics.Percentile90,
+                    view.Statistics.Percentile95,
+                    view.Statistics.Yield, view.Statistics.Percentile05),
+            view.SensitivityStatistics is null
+                ? null
+                : new TolerancingSensitivityStatisticsDto(
+                    view.SensitivityStatistics.Nominal,
+                    view.SensitivityStatistics.RssEstimatedChange,
+                    view.SensitivityStatistics.EstimatedCriterion),
+            sourceRevision,
+            view.InverseRows?.Select(row => new TolerancingInverseRowDto(
+                row.Perturbation,
+                new TolerancingInverseEndpointDto(
+                    row.Minimum.OriginalTolerance,
+                    row.Minimum.AdjustedTolerance,
+                    row.Minimum.Criterion,
+                    row.Minimum.Status,
+                    row.Minimum.Iterations),
+                new TolerancingInverseEndpointDto(
+                    row.Maximum.OriginalTolerance,
+                    row.Maximum.AdjustedTolerance,
+                    row.Maximum.Criterion,
+                    row.Maximum.Status,
+                    row.Maximum.Iterations))).ToArray(),
+            view.AdjustedOperands,
+            view.InverseTarget, view.MtfSettings, view.NominalFields, view.FieldStatistics, view.NominalCompensators,
+            view.NominalStages, CaptureWorstSample(nominalSnapshot, request, view, trials), CacheStatistics: cache?.Complete());
     }
 
     private static void AddSymmetric(

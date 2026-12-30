@@ -116,7 +116,7 @@ public sealed class MtfOperandTests
         {
             var row = Row(code); row.ZemaxDataParameters[1] = frequency; Invalid(optic, row);
         }
-        var invalidGrid = Row(code); invalidGrid.ZemaxDataParameters[code.StartsWith("GMT", StringComparison.Ordinal) ? 3 : 2] = 0;
+        var invalidGrid = Row(code); invalidGrid.ZemaxDataParameters[code.StartsWith("GMT", StringComparison.Ordinal) ? 3 : 2] = 2;
         Assert.Contains("Grid=1", Invalid(optic, invalidGrid));
         using var cancellation = new CancellationTokenSource(); cancellation.Cancel();
         using var scope = ComputationCancellation.Push(cancellation.Token);
@@ -339,6 +339,27 @@ public sealed class MtfOperandTests
         optic.Wavelengths.Clear(); optic.Wavelengths.Add(new Wavelength { Nanometers = 550, IsPrimary = true });
         return optic;
     }
+    [Theory]
+    [InlineData("GMTA")]
+    [InlineData("GMTT")]
+    [InlineData("MTFA")]
+    [InlineData("MTFS")]
+    public void SparseOperandsUseSingleFrequencySampling(string code)
+    {
+        var optic = Optic.CreateCookeTriplet();
+        var row = Row(code);
+        var geometric = code.StartsWith("GMT", StringComparison.Ordinal);
+        row.ZemaxDataParameters[geometric ? 3 : 2] = 0;
+        var result = geometric ? MtfMetrics.EvaluateSparseGeometric(optic, 1, 1, 1, 20, false)
+            : MtfMetrics.EvaluateSparseDiffraction(optic, 1, 1, 1, 20, code == "MTFA");
+        Value(optic, row, code[^1] switch
+        {
+            'T' => result.Tangential,
+            'S' => result.Sagittal,
+            _ => (result.Tangential + result.Sagittal) / 2
+        });
+    }
+
     private static MeritOperandDefinition Row(string code, double frequency = 20) => new()
     {
         Type = code,

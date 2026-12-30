@@ -83,13 +83,14 @@ public sealed class MeritOperandRowPaletteTests
         var kinds = Enum.GetValues<ToleranceOperandKind>();
         var manufacturing = kinds.Where(k => k is not (ToleranceOperandKind.TestWavelength or ToleranceOperandKind.Statistics
             or ToleranceOperandKind.RandomSeed or ToleranceOperandKind.MechanicalPivot or ToleranceOperandKind.Unmapped));
-        Assert.Equal(6, manufacturing.Select(k => MeritOperandRowPalette.ToleranceCategoryFor(k).Id).Distinct().Count());
+        Assert.Equal(7, manufacturing.Select(k => MeritOperandRowPalette.ToleranceCategoryFor(k).Id).Distinct().Count());
         Assert.Equal("tolerance-wavelength", MeritOperandRowPalette.ToleranceCategoryFor(ToleranceOperandKind.TestWavelength).Id);
         Assert.Equal(MeritOperandRowPalette.CategoryFor(null), MeritOperandRowPalette.ToleranceCategoryFor(ToleranceOperandKind.Unmapped));
         Assert.Equal("tolerance-statistics", MeritOperandRowPalette.ToleranceCategoryFor(ToleranceOperandKind.Statistics).Id);
         Assert.Equal("tolerance-statistics", MeritOperandRowPalette.ToleranceCategoryFor(ToleranceOperandKind.RandomSeed).Id);
         Assert.Equal("tolerance-tilt", MeritOperandRowPalette.ToleranceCategoryFor(ToleranceOperandKind.MechanicalPivot).Id);
-        Assert.Equal(9, kinds.Select(k => MeritOperandRowPalette.ToleranceCategoryFor(k).Id).Distinct().Count());
+        Assert.Equal("tolerance-coating", MeritOperandRowPalette.ToleranceCategoryFor(ToleranceOperandKind.CoatingMultiplier).Id);
+        Assert.Equal(10, kinds.Select(k => MeritOperandRowPalette.ToleranceCategoryFor(k).Id).Distinct().Count());
         Assert.Equal(kinds.Length, kinds.Select(k => MeritOperandRowPalette.ResolveToleranceVisual(k, light).Background).Distinct().Count());
         foreach (var theme in ThemeRegistry.ConcreteThemes)
             foreach (var kind in kinds)

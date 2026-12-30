@@ -23,13 +23,19 @@ public sealed partial class TolerancingPanel
             var revision = _events.Revision;
             var options = CurrentRunOptions();
             var rows = _operands.Select(row => row.ToDto()).ToArray();
+            ToleranceMeritTableDto? active = null;
+            try { active = _tolerancing.CaptureMeritTable("当前评价表"); }
+            catch (Exception captureError) when (captureError is ArgumentException or NotSupportedException or InvalidOperationException)
+            {
+                // LOADMERIT can still bind a valid external table when the editor is empty.
+            }
             var window = new ToleranceScriptImportWindow(Path.GetFileName(path), script, _prescription.GetSurfaces().Count,
-                _multiConfiguration?.GetOperandRows() ?? [], options.ConfigurationSettings, ValidatePreview);
+                _multiConfiguration?.GetOperandRows() ?? [], options.ConfigurationSettings, ValidatePreview, active);
             var imported = await window.ShowDialog<ToleranceScriptPreview?>(owner);
             if (imported is null) return;
             if (_disposed || revision != _events.Revision || !rows.SequenceEqual(_operands.Select(row => row.ToDto())))
                 throw new InvalidOperationException("脚本预览期间研究输入已修改，请重新打开导入。");
-            if (ValidatePreview(imported) is { } error) throw new InvalidOperationException(error);
+            if (ValidatePreview(imported) is { } previewError) throw new InvalidOperationException(previewError);
 
             var applied = ApplyScriptOptions(options, imported);
             _criterion.SelectedIndex = (int)applied.Criterion;
@@ -47,7 +53,7 @@ public sealed partial class TolerancingPanel
 
             string? ValidatePreview(ToleranceScriptPreview candidate)
             {
-                if (rows.Any(row => row.Enabled && row.Kind == ToleranceOperandKind.Compensator))
+                if (rows.Any(row => row.Enabled && row.Kind.IsCompensator()))
                     return "脚本自带可调量。请先停用公差表已有的 COMP 行。";
                 var validation = _tolerancing.ValidateStudy(CreateRequest(ApplyScriptOptions(options, candidate), rows));
                 return validation.IsValid ? null : string.Join("；", validation.Messages);

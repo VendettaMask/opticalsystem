@@ -195,7 +195,7 @@ internal static class ToleranceChartBuilder
             ToleranceCriterion.Mtf => "MTF（无量纲）",
             ToleranceCriterion.RmsWavefront => "RMS 波前误差 (waves)",
             ToleranceCriterion.SystemMerit => "系统评价函数值",
-            _ => "RMS 点列半径 (mm)"
+            _ => $"{criterion.DisplayName()} ({criterion.Unit()})"
         };
 
     private static AnalysisAxisQuantity CriterionQuantity(ToleranceCriterion criterion) => criterion switch
@@ -203,12 +203,16 @@ internal static class ToleranceChartBuilder
         ToleranceCriterion.Mtf => AnalysisAxisQuantity.Modulation,
         ToleranceCriterion.RmsWavefront => AnalysisAxisQuantity.WavefrontError,
         ToleranceCriterion.SystemMerit => AnalysisAxisQuantity.MeritValue,
+        ToleranceCriterion.Boresight => AnalysisAxisQuantity.Angle,
+        _ when criterion.IsAngular() => AnalysisAxisQuantity.Angle,
         _ => AnalysisAxisQuantity.Radius
     };
     private static AnalysisAxisUnit CriterionUnit(ToleranceCriterion criterion) => criterion switch
     {
         ToleranceCriterion.Mtf or ToleranceCriterion.SystemMerit => AnalysisAxisUnit.Dimensionless,
         ToleranceCriterion.RmsWavefront => AnalysisAxisUnit.Wave,
+        ToleranceCriterion.Boresight => AnalysisAxisUnit.Radian,
+        _ when criterion.IsAngular() => AnalysisAxisUnit.Dimensionless,
         _ => AnalysisAxisUnit.Millimeter
     };
 

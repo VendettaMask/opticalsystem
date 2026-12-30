@@ -26,11 +26,14 @@ public sealed partial class TolerancingRunWindow
     {
         var settings = definition.MtfSettings ?? new();
         var stage = Number(definition.Stage, 1, 9, 1);
-        var criterion = Picker((int)definition.Criterion, "RMS 点列半径", "RMS 波前误差", "指定频率 MTF", "系统评价函数");
-        var method = Picker((int)settings.Method, "FFT 衍射 MTF", "几何 MTF（含衍射缩放）");
+        var criterion = Picker((int)definition.Criterion, Enum.GetValues<ToleranceCriterion>().Select(item => item.DisplayName()).ToArray());
+        var algorithm = Picker(definition.Algorithm is { } selected ? 1 + (int)selected : 0,
+            "沿用全局算法", "DLS", "坐标搜索", "正交下降");
+        var cycles = Number(definition.Cycles ?? -1, -1, 500, 1);
+        var method = Picker((int)settings.Method, "衍射 MTF（单频）", "几何 MTF（含衍射缩放）");
         var direction = Picker((int)settings.Direction, "T/S 平均", "切向 T", "弧矢 S", "T/S 较小值（两方向均达标）");
         var frequency = Number(ToDecimal(settings.Frequency), .000001m, 1_000_000, 5);
-        var sampling = Picker(settings.Sampling - 1, "32 × 32", "64 × 64", "128 × 128", "256 × 256", "512 × 512");
+        var sampling = Picker(settings.Sampling - 1, "1", "2", "3", "4", "5");
         var wave = Number(settings.Wave, 0, _mtfWave.Maximum, 1);
         var includeZeroWeight = Check("阶段评价包含零权重视场", settings.SeparateFields);
         var mtf = new StackPanel
@@ -53,8 +56,9 @@ public sealed partial class TolerancingRunWindow
         UpdateCriterion();
         Avalonia.Automation.AutomationProperties.SetName(frequency, "阶段 MTF 空间频率");
         var remove = Button("删除", "action-delete");
-        var card = Section("阶段评价", Row("阶段编号", stage), Row("阶段准则", criterion), mtf, merit.View, remove);
-        var controls = new StageObjectiveControls(stage, criterion, method, direction, frequency, sampling, wave, includeZeroWeight, merit);
+        var card = Section("阶段评价", Row("阶段编号", stage), Row("阶段准则", criterion),
+            Row("阶段算法", algorithm), Row("循环数（-1 沿用，0 自动）", cycles), mtf, merit.View, remove);
+        var controls = new StageObjectiveControls(stage, criterion, method, direction, frequency, sampling, wave, includeZeroWeight, merit, algorithm, cycles, definition.Actions);
         _stageObjectiveControls.Add(controls);
         _stageObjectiveRows.Children.Add(card);
         remove.Click += (_, _) =>
@@ -83,7 +87,9 @@ public sealed partial class TolerancingRunWindow
                     (ToleranceMtfDirection)row.Direction.SelectedIndex, row.IncludeZeroWeight.IsChecked == true)
                 : null;
             return new ToleranceStageObjectiveDto(IntValue(row.Stage, 1), criterion, settings,
-                criterion == ToleranceCriterion.SystemMerit ? ReadMeritBinding(row.Merit) : null);
+                criterion == ToleranceCriterion.SystemMerit ? ReadMeritBinding(row.Merit) : null,
+                IntValue(row.Cycles, -1) < 0 ? null : IntValue(row.Cycles, -1),
+                row.Algorithm.SelectedIndex <= 0 ? null : (ToleranceCompensationAlgorithm)(row.Algorithm.SelectedIndex - 1), row.Actions);
         }).ToArray();
         if (objectives.Select(row => row.Stage).Distinct().Count() != objectives.Length)
             throw new ArgumentException("同一阶段只能设置一个评价准则。");
@@ -91,5 +97,6 @@ public sealed partial class TolerancingRunWindow
     }
 
     private sealed record StageObjectiveControls(NumericUpDown Stage, ComboBox Criterion, ComboBox Method,
-        ComboBox Direction, NumericUpDown Frequency, ComboBox Sampling, NumericUpDown Wave, CheckBox IncludeZeroWeight, MeritBindingControls Merit);
+        ComboBox Direction, NumericUpDown Frequency, ComboBox Sampling, NumericUpDown Wave, CheckBox IncludeZeroWeight, MeritBindingControls Merit,
+        ComboBox Algorithm, NumericUpDown Cycles, IReadOnlyList<ToleranceScriptActionDto>? Actions);
 }

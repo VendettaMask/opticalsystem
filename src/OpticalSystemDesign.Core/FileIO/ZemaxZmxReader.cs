@@ -189,10 +189,49 @@ internal static partial class ZemaxZmxReader
         return (rows, variables.Distinct().ToArray(), links.ToArray(), pickups);
     }
 
-    internal static IReadOnlyList<MeritOperandSnapshot> ReadMeritTable(string text, int surfaceCount)
+    private static ZemaxDocument ParseStandaloneMerit(string text)
     {
-        var document = Parse(text);
-        if (!document.SequentialModeSeen || document.LengthScaleToMillimeters != 1 || document.Surfaces.Count != surfaceCount
+        var source = new StringBuilder();
+        var data = new List<double[]?>();
+        using var reader = new StringReader(text);
+        while (reader.ReadLine() is { } raw)
+        {
+            var line = raw.Trim();
+            if (line.Length == 0 || line.StartsWith("VERS ", StringComparison.OrdinalIgnoreCase)) continue;
+            var columns = line.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+            if (columns[0] is "DMFS" or "BLNK")
+            {
+                source.AppendLine(line);
+                data.Add(null);
+                continue;
+            }
+            if (columns.Length is < 9 or > 12 || columns[0].Length != 4)
+                throw new InvalidDataException($"MF 第 {data.Count + 1} 个操作数列数无效。");
+            // MF has two more data cells than the inline ZMX layout. The final
+            // calculated value is a display cache, never a target or residual.
+            var target = columns.Length >= 11 ? 9 : 7;
+            var values = Enumerable.Range(3, target - 3).Select(i => RequiredDouble(columns, i, columns[0])).ToArray();
+            data.Add(values);
+            source.AppendLine(string.Join(' ', columns.Take(3).Concat(values.Take(4)
+                .Select(value => value.ToString("R", CultureInfo.InvariantCulture))).Concat(columns.Skip(target).Take(2))));
+        }
+        var document = Parse(source.ToString());
+        if (document.Surfaces.Count != 0 || document.MeritOperands.Count != data.Count)
+            throw new InvalidDataException("MF 操作数无法完整解析。");
+        for (var i = 0; i < data.Count; i++)
+            if (data[i] is { } parameters) document.MeritOperands[i].ZemaxDataParameters = parameters;
+        return document;
+    }
+
+    internal static IReadOnlyList<MeritOperandSnapshot> ReadMeritTable(string text, int surfaceCount, bool standalone = false)
+    {
+        var document = standalone ? ParseStandaloneMerit(text) : Parse(text);
+        if (standalone)
+        {
+            if (document.MeritOperands.Any(r => r.Surface >= surfaceCount && r.Surface > 0))
+                throw new InvalidDataException("MF 表面编号超出当前处方。");
+        }
+        else if (!document.SequentialModeSeen || document.LengthScaleToMillimeters != 1 || document.Surfaces.Count != surfaceCount
             || document.Surfaces.Where((surface, index) => surface.Number != index).Any())
             throw new InvalidDataException("评价表来源须使用 mm，且 ZMX 表面编号必须与当前处方逐面一致。");
         if (document.MeritOperands.Count == 0)

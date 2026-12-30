@@ -253,6 +253,69 @@ public sealed class JointConfigurationTolerancingTests
     }
 
     [Fact]
+    public async Task ImportedTableResolvesMceRowThenConfigurationAndUsesLensUnits()
+    {
+        using var files = new CameraSensorFileTests.TemporaryFiles();
+        using var app = WorkbenchApplication.Create("blank");
+        await app.Documents.OpenAsync(ZmxToleranceImportTests.Manufacturing);
+        var second = app.MultiConfiguration.Add();
+        app.MultiConfiguration.ReplaceOperandRows([
+            new(MultiConfigurationParameterKind.Thickness, 5),
+            new(MultiConfigurationParameterKind.Curvature, 1)], app.Events.Revision);
+        app.MultiConfiguration.SetThickness(second, 5, 84.7);
+        var file = files.Path("multi.tol");
+        File.WriteAllText(file, "TOL CMCO 1 2 -0.1 0.1 0\nTOL TMCO 2 1 -0.0001 0.0001 0\nTOL TTHI 3 5 -0.001 0.001 0");
+        var revision = app.Events.Revision;
+        var import = await app.Tolerancing.ReadTableWithConfigurationsAsync(file);
+        var cells = import.ConfigurationSettings!.MceRows!;
+        Assert.Equal(2, cells.Count);
+        Assert.Equal((1, 2, 5, true), (cells[0].Row, cells[0].Configuration, cells[0].SurfaceNumber, cells[0].Compensator));
+        Assert.Equal(-1, cells[0].Minimum);
+        Assert.Equal((2, 1, 1, false), (cells[1].Row, cells[1].Configuration, cells[1].SurfaceNumber, cells[1].Compensator));
+        Assert.Equal(.00001, cells[1].Maximum, 12);
+        Assert.Equal(.01, Assert.Single(import.Operands).Maximum, 12);
+        Assert.Equal(2, (await app.Tolerancing.ReadToleranceTableAsync(file)).Count(row => row.Kind == ToleranceOperandKind.Unmapped));
+        File.WriteAllText(file, "TOL TMCO 10 1 -0.1 0.1 0");
+        var missing = await app.Tolerancing.ReadTableWithConfigurationsAsync(file);
+        Assert.Null(missing.ConfigurationSettings);
+        Assert.Equal(ToleranceOperandKind.Unmapped, Assert.Single(missing.Operands).Kind);
+        Assert.Equal(revision, app.Events.Revision);
+    }
+
+    [Fact]
+    public async Task CurvatureRowsPropagateInInverseLengthAndRejectStaleBindings()
+    {
+        using var app = WorkbenchApplication.Create("cooke");
+        var focus = app.Prescription.GetSurfaces().Count - 2;
+        var curvature = 1 / app.Prescription.GetSurfaces()[1].Radius;
+        var second = app.MultiConfiguration.Add();
+        app.MultiConfiguration.ReplaceOperandRows([new(MultiConfigurationParameterKind.Curvature, 1)], app.Events.Revision);
+        app.MultiConfiguration.SetOperandPickup(1, second, new(1, 0, 2, -curvature), app.Events.Revision);
+        var item = new ToleranceMceAdjustmentDto(1, 1, 1, .00001, .00001, Kind: MultiConfigurationParameterKind.Curvature);
+        var request = new TolerancingRequestDto(focus, 0, 0, 1, 31, 0,
+            Mode: ToleranceAnalysisMode.SkipSensitivity, MaxDegreeOfParallelism: 1,
+            ConfigurationSettings: new(ToleranceConfigurationScope.All, MceRows: [item]));
+        var result = await app.Tolerancing.RunAsync(request);
+        var actual = Assert.Single(result.TrialRows).Configurations!;
+        Assert.Equal(2, actual.Count);
+        for (var i = 0; i < 2; i++)
+        {
+            using var single = WorkbenchApplication.Create("cooke");
+            var delta = item.Minimum * (i + 1);
+            var expected = await single.Tolerancing.RunAsync(request with
+            {
+                ConfigurationSettings = null,
+                Operands = [new(1, true, ToleranceOperandKind.Curvature, 1, delta, delta)]
+            });
+            Assert.Equal(expected.TrialRows[0].CriterionValue!.Value, actual[i].Criterion, 10);
+        }
+        Assert.False(app.Tolerancing.ValidateStudy(request with
+        {
+            ConfigurationSettings = request.ConfigurationSettings! with { MceRows = [item with { Kind = MultiConfigurationParameterKind.Conic }] }
+        }).IsValid);
+    }
+
+    [Fact]
     public async Task ConfigurationThicknessRowsFollowExplicitPickupAndRejectOverlappingWrites()
     {
         using var app = WorkbenchApplication.Create("cooke");

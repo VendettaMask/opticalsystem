@@ -33,20 +33,37 @@ public sealed class MtfToleranceMetric
     public IReadOnlyList<ToleranceFieldValue> EvaluateFields() =>
         Enumerable.Range(1, _optic.Fields.Count).Select(EvaluateField).ToArray();
 
-    public double Evaluate()
+    public double Evaluate() => Combine(EvaluateFields());
+
+    private double Combine(IReadOnlyList<ToleranceFieldValue> fields)
     {
-        var fields = EvaluateFields();
         // A failed field must never disappear through weight renormalization.
         if (fields.Any(field => !double.IsFinite(field.Value))) return double.NegativeInfinity;
         var weight = _optic.Fields.Sum(field => Math.Max(0, field.Weight));
-        return fields.Sum(field => field.Value * Math.Max(0, _optic.Fields[field.FieldNumber - 1].Weight)) / weight;
+        // The tolerance merit targets unity in each field. Convert the weighted
+        // residual back to modulation only after combining the squared errors.
+        return 1 - Math.Sqrt(fields.Sum(field => Math.Pow(1 - field.Value, 2)
+            * Math.Max(0, _optic.Fields[field.FieldNumber - 1].Weight)) / weight);
     }
 
     public void Configure(Tolerancing tolerancing, bool includeZeroWeightFields = false)
     {
         tolerancing.HigherIsBetter = true;
+        tolerancing.MtfOptic = _optic;
+        tolerancing.DiffractionFocus = _method == MtfMetricKind.Fourier;
         tolerancing.SetCriterionEvaluator(Evaluate);
         tolerancing.SetFieldEvaluator(EvaluateFields);
+        tolerancing.SetCombinedMeasurement(() =>
+        {
+            var fields = EvaluateFields();
+            var merit = fields.Sum(row =>
+            {
+                var weight = Math.Max(0, _optic.Fields[row.FieldNumber - 1].Weight);
+                var value = double.IsFinite(row.Value) ? row.Value : 0;
+                return (includeZeroWeightFields && weight == 0 ? 1 : weight) * Math.Pow(1 - value, 2);
+            });
+            return (merit, Combine(fields), fields);
+        });
         for (var field = 1; field <= _optic.Fields.Count; field++)
         {
             var number = field;
@@ -61,7 +78,9 @@ public sealed class MtfToleranceMetric
     {
         try
         {
-            var value = MtfMetrics.EvaluateGrid(_optic, _method, _sampling, _wave, field, _frequency, requireValidData: true);
+            var value = _method == MtfMetricKind.Geometric
+                ? MtfMetrics.EvaluateSparseGeometric(_optic, _sampling, _wave, field, _frequency)
+                : MtfMetrics.EvaluateSparseDiffraction(_optic, _sampling, _wave, field, _frequency, _direction == ToleranceMtfDirection.Average);
             var selected = _direction switch
             {
                 ToleranceMtfDirection.Tangential => value.Tangential,

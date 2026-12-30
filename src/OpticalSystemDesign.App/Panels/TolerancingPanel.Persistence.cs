@@ -6,7 +6,10 @@ namespace OpticalSystemDesign.App.Panels;
 public sealed partial class TolerancingPanel
 {
     internal ToleranceFileDto BuildStudyFile() => new(
-        _operands.Any(row => row.Kind.MechanicalCode() is not null) ? 15
+        _configurationSettings?.MceRows?.Any(row => row.Kind != MultiConfigurationParameterKind.Thickness) == true
+            || _cacheMode != ToleranceCacheMode.RecomputeAll || _additionalCompensators.Any(row => row.Kind >= ToleranceCompensatorKind.Curvature)
+            || _operands.Any(row => row.ToDto().HasExtendedParameter()) || _compensationAlgorithm >= ToleranceCompensationAlgorithm.OrthogonalDescent || RequiresEvaluation(_evaluation, (ToleranceCriterion)_criterion.SelectedIndex, _stageObjectives) ? 16
+            : _operands.Any(row => row.Kind.MechanicalCode() is not null) ? 15
             : _operands.Any(row => row.Distribution == ToleranceDistribution.UserDefined) ? 14
             : _operands.Any(row => RequiresVersion13(row.ToDto())) || _distributionOverride == ToleranceDistribution.Parabolic ? 13
             : _polynomialTerms != 0 ? 12
@@ -25,7 +28,7 @@ public sealed partial class TolerancingPanel
         DoubleValue(_yieldLimit, 0), _analysisMode, _inverseValue, _distributionOverride,
         _maxDegreeOfParallelism, _worstSensitivityCount, _showMonteCarloTrials,
         _mtfSettings, _compensationAlgorithm, _additionalCompensators, _configurationSettings, _stageObjectives, _meritTable,
-        _polynomialTerms);
+        _polynomialTerms, _evaluation, _cacheMode);
 
     private ToleranceOperandDto SnapshotOperand(ToleranceOperandDto row)
     {
@@ -33,6 +36,10 @@ public sealed partial class TolerancingPanel
                 Distribution: ToleranceDistribution.UserDefined, DistributionTable: null }) return row;
         return row with { DistributionTable = UserDefinedDistribution.Load(row.Comment.Trim(), Path.GetDirectoryName(_documents.CurrentPath)) };
     }
+
+    private static bool RequiresEvaluation(ToleranceEvaluationSettingsDto? settings, ToleranceCriterion criterion,
+        IReadOnlyList<ToleranceStageObjectiveDto>? stages) => settings is not null || criterion > ToleranceCriterion.SystemMerit
+            || stages?.Any(stage => stage?.Criterion > ToleranceCriterion.SystemMerit || stage?.Cycles != null || stage?.Algorithm != null || stage?.Actions is { Count: > 0 }) == true;
 
     private static bool RequiresVersion13(ToleranceOperandDto row) => row.Kind == ToleranceOperandKind.Statistics
         || row.FreezeSolve || row.Distribution == ToleranceDistribution.Parabolic || row.NormalSigmaSpan != 2;
@@ -46,8 +53,13 @@ public sealed partial class TolerancingPanel
     internal ToleranceFileDto ParseStudyFile(string json)
     {
         var document = System.Text.Json.JsonSerializer.Deserialize<ToleranceFileDto>(json, ToleranceJsonOptions);
-        if (document is null || document.SchemaVersion is < 1 or > 15 || document.Operands is null)
+        if (document is null || document.SchemaVersion is < 1 or > 16 || document.Operands is null)
             throw new InvalidDataException("不支持的公差文件版本或操作数表缺失。");
+        if (document.SchemaVersion < 16 && (document.ConfigurationSettings?.MceRows?.Any(row => row.Kind != MultiConfigurationParameterKind.Thickness) == true
+            || document.Cache != ToleranceCacheMode.RecomputeAll || document.AdditionalCompensators?.Any(row => row.Kind >= ToleranceCompensatorKind.Curvature) == true
+            || document.Operands.Any(row => row.HasExtendedParameter()) || document.CompensationAlgorithm >= ToleranceCompensationAlgorithm.OrthogonalDescent
+            || RequiresEvaluation(document.Evaluation, document.Criterion, document.StageObjectives)))
+            throw new InvalidDataException("公差文件版本与评价设置不匹配。");
         if (document.SchemaVersion < 15 && document.Operands.Any(r => r.Kind.MechanicalCode() is not null))
             throw new InvalidDataException("机械公差需要版本 15 公差文件。");
         if (document.DistributionOverride == ToleranceDistribution.UserDefined)
@@ -89,7 +101,7 @@ public sealed partial class TolerancingPanel
             document.Trials, document.Seed, document.CompensationIterations, document.Operands,
             document.Criterion, document.YieldLimit, document.MaxDegreeOfParallelism,
             document.Mode, document.InverseValue, document.MtfSettings, document.CompensationAlgorithm, document.AdditionalCompensators, document.ConfigurationSettings, document.StageObjectives, document.MeritTable,
-            document.PolynomialTerms));
+            document.PolynomialTerms, document.Evaluation, document.Cache));
         if (!validation.IsValid) throw new InvalidDataException(string.Join("；", validation.Messages));
         return document;
     }
@@ -119,5 +131,6 @@ public sealed partial class TolerancingPanel
         IReadOnlyList<ToleranceCompensatorDto>? AdditionalCompensators = null,
         ToleranceConfigurationSettingsDto? ConfigurationSettings = null,
         IReadOnlyList<ToleranceStageObjectiveDto>? StageObjectives = null, ToleranceMeritTableDto? MeritTable = null,
-        int PolynomialTerms = 0);
+        int PolynomialTerms = 0, ToleranceEvaluationSettingsDto? Evaluation = null,
+        ToleranceCacheMode Cache = ToleranceCacheMode.RecomputeAll);
 }

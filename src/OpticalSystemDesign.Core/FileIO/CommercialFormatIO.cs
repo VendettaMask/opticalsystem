@@ -241,13 +241,23 @@ public sealed class ZemaxZmxImporter : IOpticalFormatImporter
         return ZemaxZmxReader.ImportConfigurationSet(text);
     }
 
+    public async Task<IReadOnlyList<ImportedToleranceRow>> ReadToleranceTableAsync(string path, Optic optic,
+        CancellationToken cancellationToken = default)
+    {
+        var data = await BoundedFile.ReadAllBytesAsync(path, BoundedFile.MaximumSettingsBytes, "Zemax TOL", cancellationToken)
+            .ConfigureAwait(false);
+        cancellationToken.ThrowIfCancellationRequested();
+        return ZemaxZmxReader.ReadToleranceTable(data, optic, Path.GetDirectoryName(Path.GetFullPath(path)));
+    }
+
     public async Task<IReadOnlyList<MeritOperandSnapshot>> ReadMeritTableAsync(string path, int surfaceCount,
         CancellationToken cancellationToken = default)
     {
         var bytes = await BoundedFile.ReadAllBytesAsync(path, BoundedFile.MaximumSettingsBytes, "ZMX merit table", cancellationToken)
             .ConfigureAwait(false);
         cancellationToken.ThrowIfCancellationRequested();
-        return ZemaxZmxReader.ReadMeritTable(ZemaxZmxReader.Decode(bytes), surfaceCount);
+        return ZemaxZmxReader.ReadMeritTable(ZemaxZmxReader.Decode(bytes), surfaceCount,
+            Path.GetExtension(path).Equals(".mf", StringComparison.OrdinalIgnoreCase));
     }
 
     public async Task<Optic> ImportFileAsync(

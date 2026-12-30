@@ -123,6 +123,7 @@ public partial class WorkbenchRuntime
                     NegativeConfigurations: lower.After, PositiveConfigurations: upper.After,
                     NegativeStages: _request.StageObjectives is { Count: > 0 } ? lower.Stages : null,
                     PositiveStages: _request.StageObjectives is { Count: > 0 } ? upper.Stages : null,
+                    EvaluationOrder: index + 1,
                     Polynomial: SensitivityPolynomial.Fit(_request.PolynomialTerms, range.Minimum, range.Maximum,
                         a, b, (maximum, scale) => Worst(Evaluate(operands, mce, endpoint: index, maximum: maximum,
                             scale: scale).After.Select(config => config.Criterion))));
@@ -149,7 +150,7 @@ public partial class WorkbenchRuntime
             for (var i = 0; i < operands.Length; i++)
             {
                 var operand = operands[i];
-                if (operand.Kind == ToleranceOperandKind.Compensator) continue;
+                if (operand.Kind.IsCompensator()) continue;
                 var min = low[index].Value;
                 var max = high[index++].Value;
                 if (operand.Kind.SurfaceFormModeFor().HasValue)
@@ -209,11 +210,12 @@ public partial class WorkbenchRuntime
             {
                 if (!double.IsFinite(item.Criterion)) return new LimitingValue(item.Configuration, null, double.NegativeInfinity);
                 var limit = ConfigurationLimit(item.Configuration);
-                if (ConfigurationMtf(item.Configuration) is { SeparateFields: true } mtf && item.Fields is { Count: > 0 })
+                var mtf = ConfigurationMtf(item.Configuration);
+                if ((mtf?.SeparateFields == true || _request.Evaluation?.SeparateFields == true) && item.Fields is { Count: > 0 })
                     return item.Fields.Select(field =>
                     {
                         var target = increment
-                            ? nominal[index].Fields!.Single(value => value.FieldNumber == field.FieldNumber).Value - _request.InverseValue
+                            ? nominal[index].Fields!.Single(value => value.FieldNumber == field.FieldNumber).Value + (_mtf ? -_request.InverseValue : _request.InverseValue)
                             : FieldLimit(mtf, field.FieldNumber, limit > 0 ? limit : _request.InverseValue);
                         return new LimitingValue(item.Configuration, field.FieldNumber, FieldMargin(field, target));
                     }).MinBy(item => item.Margin);
@@ -224,7 +226,7 @@ public partial class WorkbenchRuntime
         }
 
         private static (string Name, double Minimum, double Maximum)[] Ranges(ToleranceOperandDto[] operands, JointMceBinding[] mce) =>
-            operands.Where(row => row.Kind != ToleranceOperandKind.Compensator)
+            operands.Where(row => !row.Kind.IsCompensator())
                 .Select(row => (ToleranceOperandName(row), row.Minimum, row.Maximum))
                 .Concat(mce.Where(row => !row.Row.Compensator).Select(row => (row.Name, row.Row.Minimum, row.Row.Maximum))).ToArray();
 

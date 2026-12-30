@@ -1,4 +1,6 @@
 using System.Globalization;
+using OpticalSystemDesign.Core.Domain;
+using OpticalSystemDesign.Core.Geometries;
 using OpticalSystemDesign.Core.Serialization;
 using OpticalSystemDesign.Core.Tolerancing;
 
@@ -6,6 +8,41 @@ namespace OpticalSystemDesign.Core.FileIO;
 
 internal static partial class ZemaxZmxReader
 {
+    internal static IReadOnlyList<ImportedToleranceRow> ReadToleranceTable(byte[] bytes, Optic optic, string? directory)
+    {
+        var text = Decode(bytes);
+        if (text.Contains('\0')) throw new InvalidDataException("请从 Zemax 公差数据编辑器导出 TOL 表。二进制分析设置不能作为操作数载入。");
+        var scale = optic.LensLengthUnit.Millimeters();
+        var document = new ZemaxDocument { LengthScaleToMillimeters = scale };
+        foreach (var surface in optic.SurfaceGroup.Items)
+            document.Surfaces.Add(new ZemaxSurface(document.Surfaces.Count, scale, directory)
+            {
+                Type = surface.Geometry switch
+                {
+                    EvenAsphereGeometry => "EVENASPH",
+                    OddAsphereGeometry => "ODDASPHE",
+                    PlaneGeometry or StandardGeometry => "STANDARD",
+                    _ => "OTHER"
+                }
+            });
+        using var reader = new StringReader(text);
+        var number = 0;
+        while (reader.ReadLine() is { } raw)
+        {
+            number++;
+            var line = raw.Trim();
+            if (line.Length == 0) continue;
+            if (line.StartsWith("VERS ", StringComparison.Ordinal) && document.Tolerances.Count == 0) continue;
+            if (line.StartsWith("TOL ", StringComparison.Ordinal) || line.StartsWith("TOL\t", StringComparison.Ordinal))
+                document.Tolerances.Add(line);
+            else if (line.StartsWith("TCMM", StringComparison.Ordinal) && document.Tolerances.Count > 0)
+                document.ToleranceComments[document.Tolerances.Count - 1] = line[4..].Trim();
+            else throw new InvalidDataException($"TOL 第 {number} 行不是有效的公差表记录。");
+        }
+        if (document.Tolerances.Count == 0) throw new InvalidDataException("TOL 中没有公差操作数。");
+        return ReadTolerances(document, Enumerable.Range(0, document.Surfaces.Count).ToArray());
+    }
+
     private static IReadOnlyList<ImportedToleranceRow> ReadTolerances(ZemaxDocument document, int[] surfaces)
     {
         if (document.Tolerances.Count == 0) return [];
@@ -34,6 +71,7 @@ internal static partial class ZemaxZmxReader
                 ? Array.IndexOf(surfaces, second) : second;
             var supported = code switch
             {
+                "TMCO" or "CMCO" => first > 0 && second > 0 && third == 0,
                 "TWAV" => first == 0 && second == 0 && third == 0,
                 "STAT" => first is >= 0 and <= 3 && third == 0 && min == 0 && max == 0,
                 "TEZI" or "TEXI" => true,
@@ -43,23 +81,29 @@ internal static partial class ZemaxZmxReader
                 "TARX" or "TARY" or "TARR" or "TRLX" or "TRLY" or "TRLR" => third == first || third == second,
                 "ISOA" or "ISOB" or "ISOC" or "ISOD" => second is >= 0 and <= 2 && third is 0 or 1
                     && (code != "ISOA" || third == 0),
-                "TPAR" => second > 0 && third == 0 && document.Surfaces.Any(s =>
+                "TPAR" or "CPAR" or "TPAI" => second > 0 && third == 0 && document.Surfaces.Any(s =>
                     s.Number == first && s.Type is "EVENASPH" or "ODDASPHE"),
                 "TSTX" or "TSTY" or "TSDR" or "TIRX" or "TIRY" => second == 0 && third == 0
                     && document.Surfaces.Any(s => s.Number == first && s.Type == "STANDARD"),
                 "TCUR" or "TSDI"
                     or "TUDX" or "TUDY" or "TUTX" or "TUTY" or "TUTZ" => second == 0 && third == 0,
-                "COMP" or "TRAD" or "TIND" or "TABB" or "TCON" or "TSDX" or "TSDY" or "TFRN" or "TIRR"
+                "TCMU" or "TCIO" or "TCEO" => second > 0 && third == 0,
+                "COMP" => second is >= 0 and <= 2 && third == 0,
+                "TRAD" or "TIND" or "TABB" or "TCON" or "TSDX" or "TSDY" or "TFRN" or "TIRR"
                     => second == 0 && third == 0,
                 _ => false
             };
             var scale = code switch
             {
+                "COMP" when second == 1 => 1 / document.LengthScaleToMillimeters,
+                "COMP" when second == 2 => 1,
                 "COMP" or "TRAD" or "TTHI" or "TEDX" or "TEDY" or "TSDX" or "TSDY" or "TEZI"
                     or "TEDR" or "TSDR" or "TSDI" or "TIRX" or "TIRY" or "TUDX" or "TUDY"
                     or "TRLX" or "TRLY" or "TRLR" => document.LengthScaleToMillimeters,
                 "TCUR" => 1 / document.LengthScaleToMillimeters,
-                "TPAR" when supported => ScaleSurfaceParameter(document,
+                "TPAI" when supported => 1 / ScaleSurfaceParameter(document,
+                    document.Surfaces.First(s => s.Number == first).Type, second - 1, 1),
+                "TPAR" or "CPAR" when supported => ScaleSurfaceParameter(document,
                     document.Surfaces.First(s => s.Number == first).Type, second - 1, 1),
                 _ => 1
             };

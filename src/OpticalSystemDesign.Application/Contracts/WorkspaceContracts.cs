@@ -2114,7 +2114,12 @@ public enum ToleranceOperandKind
     BreakTiltY,
     BreakTiltZ,
     MechanicalPivot,
-    RandomSeed
+    RandomSeed,
+    ParameterCompensator,
+    InverseParameter,
+    CoatingMultiplier,
+    CoatingIndexOffset,
+    CoatingExtinctionOffset
 }
 
 public enum ToleranceDistribution
@@ -2130,16 +2135,97 @@ public enum ToleranceCriterion
     RmsSpotRadius,
     RmsWavefront,
     Mtf,
-    SystemMerit
+    SystemMerit,
+    RmsSpotX,
+    RmsSpotY,
+    RmsAngularRadius,
+    RmsAngularX,
+    RmsAngularY,
+    Boresight
+}
+
+public enum ToleranceFieldMode { UserDefined, YSymmetric, XYSymmetric }
+public sealed record ToleranceEvaluationSettingsDto(
+    int Sampling = 3, ToleranceFieldMode Fields = ToleranceFieldMode.UserDefined,
+    bool SeparateFields = false, int CheckSampling = 0);
+public sealed record ToleranceSamplingCheckDto(
+    int Sampling, int ComparisonSampling, double Nominal, double ComparisonNominal,
+    double MaximumDeltaDifference, string WorstOperand, string WorstSide, int ChangedRanks,
+    IReadOnlyList<ToleranceSamplingEndpointDto> Rows);
+public sealed record ToleranceSamplingEndpointDto(
+    string Operand, double Minus, double Plus, double ComparisonMinus, double ComparisonPlus, int Rank, int ComparisonRank);
+
+public static class ToleranceCriteria
+{
+    public static bool IsCompensator(this ToleranceOperandKind kind) =>
+        kind is ToleranceOperandKind.Compensator or ToleranceOperandKind.ParameterCompensator;
+    public static bool IsGapCompensator(this ToleranceOperandDto row) =>
+        row.Kind == ToleranceOperandKind.Compensator && row.ParameterIndex == 0;
+    public static Core.Coatings.CoatingLayerParameter? CoatingParameter(this ToleranceOperandKind kind) => kind switch
+    {
+        ToleranceOperandKind.CoatingMultiplier => Core.Coatings.CoatingLayerParameter.Multiplier,
+        ToleranceOperandKind.CoatingIndexOffset => Core.Coatings.CoatingLayerParameter.IndexOffset,
+        ToleranceOperandKind.CoatingExtinctionOffset => Core.Coatings.CoatingLayerParameter.ExtinctionOffset,
+        _ => null
+    };
+
+    public static bool UsesParameter(this ToleranceOperandKind kind) => kind.CoatingParameter().HasValue || kind is ToleranceOperandKind.AsphereCoefficient
+        or ToleranceOperandKind.ParameterCompensator or ToleranceOperandKind.InverseParameter;
+    public static bool HasExtendedParameter(this ToleranceOperandDto row) => row.Kind.CoatingParameter().HasValue || row.Kind is
+        ToleranceOperandKind.ParameterCompensator or ToleranceOperandKind.InverseParameter
+            || row.Kind == ToleranceOperandKind.Compensator && row.ParameterIndex != 0;
+
+    public static IReadOnlyList<FieldRowDto> EvaluationFields(ToleranceFieldMode mode, double radius)
+    {
+        var xy = mode == ToleranceFieldMode.XYSymmetric;
+        var points = new List<FieldRowDto>();
+        void Add(double x, double y, double weight = 1) => points.Add(
+            new(points.Count, $"F{points.Count + 1}", x, y, 0, 0, weight));
+        Add(0, 0, xy ? 4 : 2);
+        double[] factors = [0.7, -0.7, 1, -1];
+        foreach (var factor in factors) Add(0, factor * radius);
+        if (xy) foreach (var factor in factors) Add(factor * radius, 0);
+        return points;
+    }
+
+    public static bool IsRms(this ToleranceCriterion value) => value is
+        ToleranceCriterion.RmsSpotRadius or ToleranceCriterion.RmsSpotX or ToleranceCriterion.RmsSpotY
+        or ToleranceCriterion.RmsWavefront or ToleranceCriterion.RmsAngularRadius
+        or ToleranceCriterion.RmsAngularX or ToleranceCriterion.RmsAngularY;
+    public static bool IsAngular(this ToleranceCriterion value) => value is
+        ToleranceCriterion.RmsAngularRadius or ToleranceCriterion.RmsAngularX or ToleranceCriterion.RmsAngularY;
+    public static string DisplayName(this ToleranceCriterion value) => value switch
+    {
+        ToleranceCriterion.RmsSpotRadius => "RMS 点列半径",
+        ToleranceCriterion.RmsSpotX => "RMS 点列 X",
+        ToleranceCriterion.RmsSpotY => "RMS 点列 Y",
+        ToleranceCriterion.RmsWavefront => "RMS 波前",
+        ToleranceCriterion.Mtf => "指定频率 MTF",
+        ToleranceCriterion.SystemMerit => "系统评价函数",
+        ToleranceCriterion.RmsAngularRadius => "RMS 角半径",
+        ToleranceCriterion.RmsAngularX => "RMS 角度 X",
+        ToleranceCriterion.RmsAngularY => "RMS 角度 Y",
+        ToleranceCriterion.Boresight => "视轴误差",
+        _ => throw new ArgumentOutOfRangeException(nameof(value))
+    };
+    public static string Unit(this ToleranceCriterion value) => value switch
+    {
+        ToleranceCriterion.RmsWavefront => "waves",
+        ToleranceCriterion.Mtf or ToleranceCriterion.SystemMerit => "",
+        ToleranceCriterion.Boresight => "rad",
+        _ when value.IsAngular() => "cos",
+        _ => "mm"
+    };
 }
 
 public enum ToleranceMtfMethod { Fourier, Geometric }
 public enum ToleranceMtfDirection { Average, Tangential, Sagittal, Minimum }
-public enum ToleranceCompensationAlgorithm { DampedLeastSquares, CoordinatePatternSearch }
+public enum ToleranceCompensationAlgorithm { DampedLeastSquares, CoordinatePatternSearch, OrthogonalDescent, ParaxialFocus }
 public enum ToleranceCompensatorKind
 {
     Thickness, DecenterX, DecenterY, TiltX, TiltY,
-    ElementDecenterX, ElementDecenterY, ElementTiltX, ElementTiltY
+    ElementDecenterX, ElementDecenterY, ElementTiltX, ElementTiltY,
+    Curvature, Conic, Parameter
 }
 
 public sealed record ToleranceFieldLimitDto(int FieldNumber, double Minimum);
@@ -2152,18 +2238,28 @@ public sealed record ToleranceMtfSettingsDto(
 public sealed record TolerancePivotDto(double X, double Y, double Z);
 public sealed record ToleranceCompensatorDto(int SurfaceNumber,
     ToleranceCompensatorKind Kind, double Minimum, double Maximum, int EndSurfaceNumber = -1,
-    TolerancePivotDto? Pivot = null, int Stage = 1, int Configuration = 0);
+    TolerancePivotDto? Pivot = null, int Stage = 1, int Configuration = 0, int ParameterIndex = 0);
 public sealed record ToleranceFieldValueDto(int FieldNumber, double Value, string Error = "");
 public sealed record ToleranceCompensatorValueDto(string Name, double Nominal, double Value,
     double Minimum, double Maximum, int Stage = 1);
+public enum ToleranceScriptActionKind { Perturb, Report, Header, Save }
+public sealed record ToleranceScriptZernikeDto(int Term, int Field = 0, int Wave = 0, int Sampling = 0, int Terms = 0);
+public sealed record ToleranceScriptActionDto(ToleranceScriptActionKind Kind,
+    bool Before = false, ToleranceOperandDto? Operand = null, double StandardDeviations = 0,
+    string Text = "", int OperandNumber = 0, ToleranceMeritTableDto? Table = null,
+    int Width = 12, int Decimals = 6, bool Exponential = false, bool NoBreak = false,
+    string File = "", bool Binary = false, bool Quiet = false, ToleranceMceAdjustmentDto? Mce = null,
+    ToleranceScriptZernikeDto? Zernike = null);
 public sealed record ToleranceStageObjectiveDto(int Stage, ToleranceCriterion Criterion, ToleranceMtfSettingsDto? MtfSettings = null,
-    ToleranceMeritTableDto? MeritTable = null);
+    ToleranceMeritTableDto? MeritTable = null, int? Cycles = null, ToleranceCompensationAlgorithm? Algorithm = null,
+    IReadOnlyList<ToleranceScriptActionDto>? Actions = null);
 public sealed record ToleranceStageValueDto(int Stage, double Criterion, IReadOnlyList<ToleranceCompensatorValueDto> Compensators,
     IReadOnlyList<ToleranceConfigurationResultDto>? Configurations = null,
     ToleranceStageObjectiveDto? Objective = null, IReadOnlyList<ToleranceFieldValueDto>? Fields = null, string Error = "",
-    string? MeritTableName = null);
+    string? MeritTableName = null, IReadOnlyList<ToleranceScriptOutput>? ScriptOutput = null);
 public sealed record ToleranceFieldStatisticsDto(int FieldNumber, double Nominal,
-    double Mean, double Minimum, double Percentile05, double? Limit, double? Yield);
+    double Mean, double Minimum, double Percentile05, double? Limit, double? Yield,
+    double Maximum = double.NaN, double Percentile95 = double.NaN);
 
 public enum ToleranceAnalysisMode
 {
@@ -2252,6 +2348,9 @@ public sealed record ToleranceValidationResultDto(
     public IReadOnlyList<string> Warnings { get; init; } = [];
 }
 
+public enum ToleranceCacheMode { RecomputeAll, RecomputeChanged, UsePolynomial }
+public sealed record ToleranceCacheStatisticsDto(int Computed, int Reused, int Estimated);
+
 public sealed record TolerancingRequestDto(
     int SurfaceNumber,
     double RadiusSigma,
@@ -2271,7 +2370,9 @@ public sealed record TolerancingRequestDto(
     ToleranceConfigurationSettingsDto? ConfigurationSettings = null,
     IReadOnlyList<ToleranceStageObjectiveDto>? StageObjectives = null,
     ToleranceMeritTableDto? MeritTable = null,
-    int PolynomialTerms = 0);
+    int PolynomialTerms = 0,
+    ToleranceEvaluationSettingsDto? Evaluation = null,
+    ToleranceCacheMode Cache = ToleranceCacheMode.RecomputeAll);
 
 public sealed record TolerancingSensitivityRowDto(
     string Perturbation,
@@ -2287,7 +2388,8 @@ public sealed record TolerancingSensitivityRowDto(
     IReadOnlyList<ToleranceConfigurationResultDto>? PositiveConfigurations = null,
     IReadOnlyList<ToleranceStageValueDto>? NegativeStages = null,
     IReadOnlyList<ToleranceStageValueDto>? PositiveStages = null,
-    SensitivityPolynomial? Polynomial = null);
+    SensitivityPolynomial? Polynomial = null,
+    int EvaluationOrder = 0);
 
 public sealed record TolerancingTrialRowDto(
     int Trial,
@@ -2354,7 +2456,9 @@ public sealed record TolerancingResultDto(
     ToleranceSampleDto? WorstSample = null,
     IReadOnlyList<ToleranceConfigurationResultDto>? NominalConfigurations = null,
     IReadOnlyList<ToleranceConfigurationYieldDto>? ConfigurationYields = null,
-    IReadOnlyList<ToleranceMceAdjustmentDto>? AdjustedMceRows = null);
+    IReadOnlyList<ToleranceMceAdjustmentDto>? AdjustedMceRows = null,
+    ToleranceSamplingCheckDto? SamplingCheck = null,
+    ToleranceCacheStatisticsDto? CacheStatistics = null);
 
 public sealed record MultiConfigurationNavigationDto(int Count, int ActiveIndex);
 public sealed record MultiConfigurationThicknessRowDto(int SurfaceNumber, IReadOnlyList<double> Values);

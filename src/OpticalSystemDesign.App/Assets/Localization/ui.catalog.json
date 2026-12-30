@@ -1,5 +1,557 @@
 [
   {
+    "Source": "已导入 {0} 行多配置公差，请在分析设置中检查。",
+    "Chinese": "已导入 {0} 行多配置公差，请在分析设置中检查。",
+    "English": "Imported {0} multi-configuration rows. Review them in the analysis settings.",
+    "Japanese": "複数構成の公差を {0} 行読み込みました。解析設定で確認してください。"
+  },
+  {
+    "Source": "PERTURB 3 配置或分布无效。",
+    "Chinese": "PERTURB 3 配置或分布无效。",
+    "English": "Invalid PERTURB 3 configuration or distribution.",
+    "Japanese": "PERTURB 3 の構成または分布が無効です。"
+  },
+  {
+    "Source": "PERTURB 3 需要联合配置。",
+    "Chinese": "PERTURB 3 需要联合配置。",
+    "English": "PERTURB 3 requires a joint study.",
+    "Japanese": "PERTURB 3 には複数構成の同時解析が必要です。"
+  },
+  {
+    "Source": "PERTURB 参数无效。",
+    "Chinese": "PERTURB 参数无效。",
+    "English": "Invalid PERTURB parameters.",
+    "Japanese": "PERTURB のパラメータが無効です。"
+  },
+  {
+    "Source": "PERTURB 表面或参数编号无效。",
+    "Chinese": "PERTURB 表面或参数编号无效。",
+    "English": "Invalid PERTURB surface or parameter number.",
+    "Japanese": "PERTURB の面番号またはパラメータ番号が無効です。"
+  },
+  {
+    "Source": "REPORT 行号或评价表无效。",
+    "Chinese": "REPORT 行号或评价表无效。",
+    "English": "Invalid REPORT row or merit table.",
+    "Japanese": "REPORT の行番号または評価表が無効です。"
+  },
+  {
+    "Source": "REPORT 需要带引号的文字。",
+    "Chinese": "REPORT 需要带引号的文字。",
+    "English": "REPORT requires quoted text.",
+    "Japanese": "REPORT には引用符で囲んだ文字列が必要です。"
+  },
+  {
+    "Source": "SZERNIKE 尚未计算。",
+    "Chinese": "SZERNIKE 尚未计算。",
+    "English": "No SZERNIKE coefficients have been computed.",
+    "Japanese": "SZERNIKE 係数が未計算です。"
+  },
+  {
+    "Source": "SZERNIKE 项号或计算顺序无效。",
+    "Chinese": "SZERNIKE 项号或计算顺序无效。",
+    "English": "Invalid SZERNIKE term or evaluation order.",
+    "Japanese": "SZERNIKE の項番号または計算順序が無効です。"
+  },
+  {
+    "Source": "反向灵敏度不能写入脚本文件。",
+    "Chinese": "反向灵敏度不能写入脚本文件。",
+    "English": "Script file output is unavailable during inverse sensitivity.",
+    "Japanese": "逆感度解析ではスクリプト出力を保存できません。"
+  },
+  {
+    "Source": "处方已改变，请重新分配。",
+    "Chinese": "处方已改变，请重新分配。",
+    "English": "The prescription changed. Recompute the allocation.",
+    "Japanese": "処方が変更されました。配分を再計算してください。"
+  },
+  {
+    "Source": "多重结构公差需要使用原始视场。",
+    "Chinese": "多重结构公差需要使用原始视场。",
+    "English": "Multi-configuration tolerancing requires the original fields.",
+    "Japanese": "複数構成の公差解析には元の視野が必要です。"
+  },
+  {
+    "Source": "成本规则只能引用已启用的制造公差行。",
+    "Chinese": "成本规则只能引用已启用的制造公差行。",
+    "English": "Cost rules require enabled manufacturing rows.",
+    "Japanese": "コスト規則には有効な製造公差行を指定してください。"
+  },
+  {
+    "Source": "无效引用",
+    "Chinese": "无效引用",
+    "English": "Invalid reference",
+    "Japanese": "無効な参照"
+  },
+  {
+    "Source": "无效的脚本输出设置。",
+    "Chinese": "无效的脚本输出设置。",
+    "English": "Invalid script output settings.",
+    "Japanese": "スクリプト出力設定が無効です。"
+  },
+  {
+    "Source": "灵敏度含有无效端点，不能分配公差。",
+    "Chinese": "灵敏度含有无效端点，不能分配公差。",
+    "English": "Resolve invalid sensitivity endpoints before allocating tolerances.",
+    "Japanese": "無効な感度端点を修正してから公差を配分してください。"
+  },
+  {
+    "Source": "缺少行程",
+    "Chinese": "缺少行程",
+    "English": "Missing travel",
+    "Japanese": "補正範囲が未設定"
+  },
+  {
+    "Source": "缺少设置",
+    "Chinese": "缺少设置",
+    "English": "Missing settings",
+    "Japanese": "設定不足"
+  },
+  {
+    "Source": "缺少评价表",
+    "Chinese": "缺少评价表",
+    "English": "Missing merit table",
+    "Japanese": "評価表が未設定"
+  },
+  {
+    "Source": "缺少阶段",
+    "Chinese": "缺少阶段",
+    "English": "Missing stage",
+    "Japanese": "ステージが未設定"
+  },
+  {
+    "Source": "脚本输出文件名无效。",
+    "Chinese": "脚本输出文件名无效。",
+    "English": "Invalid script output filename.",
+    "Japanese": "スクリプト出力ファイル名が無効です。"
+  },
+  {
+    "Source": "补偿阶段总循环数不得超过 500。",
+    "Chinese": "补偿阶段总循环数不得超过 500。",
+    "English": "Compensation stages allow up to 500 cycles in total.",
+    "Japanese": "補正ステージの合計サイクル数は 500 以下にしてください。"
+  },
+  {
+    "Source": "视轴误差需要有焦像空间。",
+    "Chinese": "视轴误差需要有焦像空间。",
+    "English": "Boresight error requires focal image space.",
+    "Japanese": "視軸誤差には有限共役の像空間が必要です。"
+  },
+  {
+    "Source": "该 PERTURB 类型或参数尚未映射。",
+    "Chinese": "该 PERTURB 类型或参数尚未映射。",
+    "English": "Unmapped PERTURB type or parameter.",
+    "Japanese": "未対応の PERTURB タイプまたはパラメータです。"
+  },
+  {
+    "Source": "语法无效",
+    "Chinese": "语法无效",
+    "English": "Invalid syntax",
+    "Japanese": "無効な構文"
+  },
+  {
+    "Source": "读取 TOL 时处方已变更，请重新载入。",
+    "Chinese": "读取 TOL 时处方已变更，请重新载入。",
+    "English": "Prescription changed during TOL import. Reload the file.",
+    "Japanese": "TOL 読み込み中に処方が変わりました。再度読み込んでください。"
+  },
+  {
+    "Source": "输出文件名无效。",
+    "Chinese": "输出文件名无效。",
+    "English": "Invalid output filename.",
+    "Japanese": "出力ファイル名が無効です。"
+  },
+  {
+    "Source": "逆参数无法转换为有限值。",
+    "Chinese": "逆参数无法转换为有限值。",
+    "English": "Reciprocal parameter has no finite value.",
+    "Japanese": "逆数パラメータを有限値に変換できません。"
+  },
+  {
+    "Source": "CMCO 须引用已参与公差的配置和有效连续数值行。",
+    "Chinese": "CMCO 须引用已参与公差的配置和有效连续数值行。",
+    "English": "CMCO requires an included configuration and a continuous numeric row.",
+    "Japanese": "CMCO には解析対象の構成と有効な連続数値行が必要です。"
+  },
+  {
+    "Source": "COMP 类型为 0、1 或 2，CPAR 参数编号从 1 开始。",
+    "Chinese": "COMP 类型为 0、1 或 2，CPAR 参数编号从 1 开始。",
+    "English": "COMP accepts types 0, 1 or 2. CPAR parameters start at 1.",
+    "Japanese": "COMP タイプは 0、1、2 のいずれかです。CPAR 番号は 1 から始まります。"
+  },
+  {
+    "Source": "GETMERIT 需要有效的当前评价表或 LOADMERIT。",
+    "Chinese": "GETMERIT 需要有效的当前评价表或 LOADMERIT。",
+    "English": "GETMERIT needs an active merit table or LOADMERIT.",
+    "Japanese": "GETMERIT には現在の評価表または LOADMERIT が必要です。"
+  },
+  {
+    "Source": "HEADER 需要已打开的文本文件和带引号的标题。",
+    "Chinese": "HEADER 需要已打开的文本文件和带引号的标题。",
+    "English": "HEADER requires an open text file and a quoted heading.",
+    "Japanese": "HEADER には開いたテキストファイルと引用符で囲んだ見出しが必要です。"
+  },
+  {
+    "Source": "PERTURB 3 需要参与分析的配置号、连续数值行号和 0。",
+    "Chinese": "PERTURB 3 需要参与分析的配置号、连续数值行号和 0。",
+    "English": "PERTURB 3 requires an included configuration, a continuous numeric row and 0.",
+    "Japanese": "PERTURB 3 には対象構成番号、連続数値行番号、0 を指定してください。"
+  },
+  {
+    "Source": "PERTURB 需要类型、表面、参数、0、分布、标准差倍数和有序上下限。",
+    "Chinese": "PERTURB 需要类型、表面、参数、0、分布、标准差倍数和有序上下限。",
+    "English": "PERTURB requires type, surface, parameter, 0, distribution, sigma span and ordered bounds.",
+    "Japanese": "PERTURB には種類、面、パラメータ、0、分布、標準偏差倍率、下限、上限を指定してください。"
+  },
+  {
+    "Source": "REPORT 需要带引号的文字和已加载评价表中的行号，0 表示总评价值，-1 表示纯文本。",
+    "Chinese": "REPORT 需要带引号的文字和已加载评价表中的行号，0 表示总评价值，-1 表示纯文本。",
+    "English": "REPORT takes quoted text and a merit row. Use 0 for total merit or -1 for text only.",
+    "Japanese": "REPORT には引用符で囲んだ文字列と評価行を指定します。0 は総合評価値、-1 は文字列のみです。"
+  },
+  {
+    "Source": "RSS 预算须为正数，最小保留比例应大于 0 且不超过 100%。",
+    "Chinese": "RSS 预算须为正数，最小保留比例应大于 0 且不超过 100%。",
+    "English": "Enter a positive RSS budget and a retention above 0 and up to 100%.",
+    "Japanese": "RSS 予算は正数、最低維持率は 0% 超 100% 以下にしてください。"
+  },
+  {
+    "Source": "SZERNIKE 0 视场 波长 采样(1–5) 项数(1–231)",
+    "Chinese": "SZERNIKE 0 视场 波长 采样(1–5) 项数(1–231)",
+    "English": "SZERNIKE 0 field wavelength sampling(1–5) terms(1–231)",
+    "Japanese": "SZERNIKE 0 視野 波長 サンプリング(1–5) 項数(1–231)"
+  },
+  {
+    "Source": "SZERNIKE 必须先计算系数，读取项号不能超过最近计算的项数。",
+    "Chinese": "SZERNIKE 必须先计算系数，读取项号不能超过最近计算的项数。",
+    "English": "Compute SZERNIKE first and read a term within the last fit.",
+    "Japanese": "先に SZERNIKE を計算し、直前のフィット範囲内の項を指定してください。"
+  },
+  {
+    "Source": "SZERNIKE 读取系数时只接受一个项号。",
+    "Chinese": "SZERNIKE 读取系数时只接受一个项号。",
+    "English": "SZERNIKE reads one term at a time.",
+    "Japanese": "SZERNIKE の係数読み出しには項番号を 1 つだけ指定します。"
+  },
+  {
+    "Source": "仅 RMS 评价使用此逐视场设置。MTF 请使用 MTF 的逐视场设置。",
+    "Chinese": "仅 RMS 评价使用此逐视场设置。MTF 请使用 MTF 的逐视场设置。",
+    "English": "These field settings apply to RMS. Use the MTF field settings for MTF.",
+    "Japanese": "この視野別設定は RMS 用です。MTF には MTF の視野別設定を使用してください。"
+  },
+  {
+    "Source": "公差视场模式无效或 RMS 采样超出 1–20 环。",
+    "Chinese": "公差视场模式无效或 RMS 采样超出 1–20 环。",
+    "English": "Invalid field mode or RMS sampling outside 1–20 rings.",
+    "Japanese": "視野モードが無効か、RMS サンプリングが 1～20 リングの範囲外です。"
+  },
+  {
+    "Source": "存在渐晕系数或自定义评价函数时请使用原始视场，避免改变视场索引和瞳映射。",
+    "Chinese": "存在渐晕系数或自定义评价函数时请使用原始视场，避免改变视场索引和瞳映射。",
+    "English": "Use original fields with vignetting factors or custom merit to preserve field indices and pupil mapping.",
+    "Japanese": "ケラレ係数またはカスタム評価関数を使用する場合、視野番号と瞳写像を保持するため元の視野を使用してください。"
+  },
+  {
+    "Source": "成本权重须为正数，行号不可重复，请检查保留比例。",
+    "Chinese": "成本权重须为正数，行号不可重复，请检查保留比例。",
+    "English": "Enter positive cost weights and unique rows. Check retention values.",
+    "Japanese": "正のコスト重みと重複しない行番号を入力し、維持率を確認してください。"
+  },
+  {
+    "Source": "脚本动作需要系统评价阶段，最多 2000 行。",
+    "Chinese": "脚本动作需要系统评价阶段，最多 2000 行。",
+    "English": "Script actions require a system merit stage and allow up to 2,000 lines.",
+    "Japanese": "スクリプト操作にはシステム評価ステージが必要です。上限は 2000 行です。"
+  },
+  {
+    "Source": "脚本需要可执行的装调阶段或带有效评价表的脚本动作。",
+    "Chinese": "脚本需要可执行的装调阶段或带有效评价表的脚本动作。",
+    "English": "Provide a compensation stage or script actions with a valid merit table.",
+    "Japanese": "実行可能な補正ステージまたは有効な評価表を伴うスクリプト操作が必要です。"
+  },
+  {
+    "Source": "请使用当前配置和明确的公差表进行成本分配。",
+    "Chinese": "请使用当前配置和明确的公差表进行成本分配。",
+    "English": "Select the current configuration and an explicit tolerance table for cost allocation.",
+    "Japanese": "コスト配分には現在の構成と明示的な公差表を使用してください。"
+  },
+  {
+    "Source": "请明确输入 Workbench 对称补偿行程，按各可调量的单位输入。",
+    "Chinese": "请明确输入 Workbench 对称补偿行程，按各可调量的单位输入。",
+    "English": "Enter symmetric travel in each actuator's units.",
+    "Japanese": "各調整量の単位で対称補正範囲を入力してください。"
+  },
+  {
+    "Source": "采样复核需要 RMS 灵敏度分析，复核环数应大于主采样且不超过 20。",
+    "Chinese": "采样复核需要 RMS 灵敏度分析，复核环数应大于主采样且不超过 20。",
+    "English": "Use RMS sensitivity with a check above the main ring count and up to 20.",
+    "Japanese": "RMS 感度解析を使い、主サンプリングより多く 20 以下のリング数で確認してください。"
+  },
+  {
+    "Source": "附加补偿器与 COMP 或 CPAR 重复。",
+    "Chinese": "附加补偿器与 COMP 或 CPAR 重复。",
+    "English": "Additional compensator duplicates a COMP or CPAR.",
+    "Japanese": "追加補正器が COMP または CPAR と重複しています。"
+  },
+  {
+    "Source": "MTF 为无量纲 0..1；合格值 ≥ 下限。计算失败计入不合格。",
+    "Chinese": "MTF 为无量纲 0..1；合格值 ≥ 下限。计算失败计入不合格。",
+    "English": "MTF ranges from 0 to 1. At or above the lower limit passes. Failed calculations count as rejects.",
+    "Japanese": "MTF は無次元の 0～1 です。下限以上を合格とし、計算失敗は不合格に含めます。"
+  },
+  {
+    "Source": "RSS 变化预算",
+    "Chinese": "RSS 变化预算",
+    "English": "RSS change budget",
+    "Japanese": "RSS 変化量の予算"
+  },
+  {
+    "Source": "STAR 公差数据",
+    "Chinese": "STAR 公差数据",
+    "English": "STAR tolerance data",
+    "Japanese": "STAR 公差データ"
+  },
+  {
+    "Source": "TOL 中没有公差操作数。",
+    "Chinese": "TOL 中没有公差操作数。",
+    "English": "No tolerance operands found in the TOL file.",
+    "Japanese": "TOL ファイルに公差オペランドがありません。"
+  },
+  {
+    "Source": "为 LOADMERIT 选择同名 MF 或 ZMX。补偿行程使用各参数的单位。脚本文件随报告导出到 ZIP，原路径不会写入。",
+    "Chinese": "为 LOADMERIT 选择同名 MF 或 ZMX。补偿行程使用各参数的单位。脚本文件随报告导出到 ZIP，原路径不会写入。",
+    "English": "Select a matching MF or ZMX for LOADMERIT. Enter travel in each parameter's units. Script files are bundled with the report in a ZIP. Original paths are left untouched.",
+    "Japanese": "LOADMERIT と同名の MF または ZMX を選択してください。補正範囲は各パラメータの単位で入力します。スクリプト出力はレポートと一緒に ZIP に保存され、元のパスには書き込みません。"
+  },
+  {
+    "Source": "仅用于当前配置的灵敏度分析。",
+    "Chinese": "仅用于当前配置的灵敏度分析。",
+    "English": "Available for sensitivity analysis of the current configuration.",
+    "Japanese": "現在の構成の感度解析で使用できます。"
+  },
+  {
+    "Source": "仅用于当前配置的灵敏度分析。缓存未命中或超出拟合范围时重新计算。",
+    "Chinese": "仅用于当前配置的灵敏度分析。缓存未命中或超出拟合范围时重新计算。",
+    "English": "Current configuration sensitivity only. Recalculates uncached rows and values outside the fit range.",
+    "Japanese": "現在の構成の感度解析に使用します。キャッシュがない行と近似範囲外の値は再計算します。"
+  },
+  {
+    "Source": "仅重算已改项",
+    "Chinese": "仅重算已改项",
+    "English": "Recompute changed rows",
+    "Japanese": "変更行のみ再計算"
+  },
+  {
+    "Source": "优化全部（DLS）",
+    "Chinese": "优化全部（DLS）",
+    "English": "Optimize all (DLS)",
+    "Japanese": "すべて最適化（DLS）"
+  },
+  {
+    "Source": "优化全部（坐标模式搜索）",
+    "Chinese": "优化全部（坐标模式搜索）",
+    "English": "Optimize all (coordinate pattern search)",
+    "Japanese": "すべて最適化（座標パターン探索）"
+  },
+  {
+    "Source": "使用缓存多项式",
+    "Chinese": "使用缓存多项式",
+    "English": "Use cached polynomials",
+    "Japanese": "キャッシュした多項式を使用"
+  },
+  {
+    "Source": "保留比例",
+    "Chinese": "保留比例",
+    "English": "Retained fraction",
+    "Japanese": "維持率"
+  },
+  {
+    "Source": "全部重新计算",
+    "Chinese": "全部重新计算",
+    "English": "Recompute all",
+    "Japanese": "すべて再計算"
+  },
+  {
+    "Source": "公差成本分配",
+    "Chinese": "公差成本分配",
+    "English": "Tolerance cost allocation",
+    "Japanese": "公差コスト配分"
+  },
+  {
+    "Source": "公差文件版本与评价设置不匹配。",
+    "Chinese": "公差文件版本与评价设置不匹配。",
+    "English": "Tolerance file version and criterion settings are incompatible.",
+    "Japanese": "公差ファイルのバージョンと評価設定が一致しません。"
+  },
+  {
+    "Source": "几何 MTF（含衍射缩放）",
+    "Chinese": "几何 MTF（含衍射缩放）",
+    "English": "Geometric MTF with diffraction scaling",
+    "Japanese": "幾何 MTF（回折スケーリングあり）"
+  },
+  {
+    "Source": "分视场统计  名义 / 均值 / 最大 / P95 / 上限 / 良率（分母包括失败试验）",
+    "Chinese": "分视场统计  名义 / 均值 / 最大 / P95 / 上限 / 良率（分母包括失败试验）",
+    "English": "Per field  Nominal / Mean / Max / P95 / Upper limit / Yield including failed trials",
+    "Japanese": "視野別統計  公称値 / 平均 / 最大 / P95 / 上限 / 歩留まり（失敗試行を含む）"
+  },
+  {
+    "Source": "分视场统计：名义 / 均值 / 最小 / P05 / 下限 / 良率（分母包括失败试验）",
+    "Chinese": "分视场统计：名义 / 均值 / 最小 / P05 / 下限 / 良率（分母包括失败试验）",
+    "English": "Per field  Nominal / Mean / Min / P05 / Lower limit / Yield including failed trials",
+    "Japanese": "視野別統計  公称値 / 平均 / 最小 / P05 / 下限 / 歩留まり（失敗試行を含む）"
+  },
+  {
+    "Source": "分配并复算",
+    "Chinese": "分配并复算",
+    "English": "Allocate and verify",
+    "Japanese": "配分して再計算"
+  },
+  {
+    "Source": "原范围",
+    "Chinese": "原范围",
+    "English": "Original range",
+    "Japanese": "元の範囲"
+  },
+  {
+    "Source": "参数倒数",
+    "Chinese": "参数倒数",
+    "English": "Reciprocal parameter",
+    "Japanese": "パラメータの逆数"
+  },
+  {
+    "Source": "参数补偿器",
+    "Chinese": "参数补偿器",
+    "English": "Parameter compensator",
+    "Japanese": "パラメータ補正器"
+  },
+  {
+    "Source": "双击编辑成本权重和最小保留百分比。填 100 可锁定该行。相对增量成本 = 权重 × (1 / 保留比例 − 1)。",
+    "Chinese": "双击编辑成本权重和最小保留百分比。填 100 可锁定该行。相对增量成本 = 权重 × (1 / 保留比例 − 1)。",
+    "English": "Double-click to edit cost weight and minimum retained percentage. Enter 100 to lock the row. Relative cost increase = weight × (1 / retained fraction − 1).",
+    "Japanese": "ダブルクリックでコストの重みと最低維持率を編集します。100 で行を固定します。相対追加コスト = 重み × (1 / 維持率 − 1)。"
+  },
+  {
+    "Source": "处方或公差已改变，请重新打开分配窗口。",
+    "Chinese": "处方或公差已改变，请重新打开分配窗口。",
+    "English": "The prescription or tolerances changed. Reopen the allocation window.",
+    "Japanese": "処方または公差が変更されました。配分ウィンドウを開き直してください。"
+  },
+  {
+    "Source": "多配置数值行",
+    "Chinese": "多配置数值行",
+    "English": "Numeric configuration row",
+    "Japanese": "複数構成の数値行"
+  },
+  {
+    "Source": "导出公差报告与脚本文件",
+    "Chinese": "导出公差报告与脚本文件",
+    "English": "Export tolerance report and script files",
+    "Japanese": "公差レポートとスクリプト出力をエクスポート"
+  },
+  {
+    "Source": "应用已验证范围",
+    "Chinese": "应用已验证范围",
+    "English": "Apply verified ranges",
+    "Japanese": "検証済み範囲を適用"
+  },
+  {
+    "Source": "建议范围",
+    "Chinese": "建议范围",
+    "English": "Suggested range",
+    "Japanese": "推奨範囲"
+  },
+  {
+    "Source": "当前评价表",
+    "Chinese": "当前评价表",
+    "English": "Current merit table",
+    "Japanese": "現在の評価表"
+  },
+  {
+    "Source": "成本权重",
+    "Chinese": "成本权重",
+    "English": "Cost weight",
+    "Japanese": "コストの重み"
+  },
+  {
+    "Source": "最小保留 %",
+    "Chinese": "最小保留 %",
+    "English": "Minimum retained %",
+    "Japanese": "最低維持率 %"
+  },
+  {
+    "Source": "未计算",
+    "Chinese": "未计算",
+    "English": "Not computed",
+    "Japanese": "未計算"
+  },
+  {
+    "Source": "正在复算所有公差端点…",
+    "Chinese": "正在复算所有公差端点…",
+    "English": "Recomputing all tolerance endpoints…",
+    "Japanese": "すべての公差端点を再計算中…"
+  },
+  {
+    "Source": "灵敏度缓存",
+    "Chinese": "灵敏度缓存",
+    "English": "Sensitivity cache",
+    "Japanese": "感度キャッシュ"
+  },
+  {
+    "Source": "相对增量成本",
+    "Chinese": "相对增量成本",
+    "English": "Relative cost increase",
+    "Japanese": "相対追加コスト"
+  },
+  {
+    "Source": "膜厚倍率",
+    "Chinese": "膜厚倍率",
+    "English": "Layer thickness multiplier",
+    "Japanese": "膜厚倍率"
+  },
+  {
+    "Source": "膜层折射率偏移",
+    "Chinese": "膜层折射率偏移",
+    "English": "Layer index offset",
+    "Japanese": "膜層の屈折率オフセット"
+  },
+  {
+    "Source": "膜层消光系数偏移",
+    "Chinese": "膜层消光系数偏移",
+    "English": "Layer extinction coefficient offset",
+    "Japanese": "膜層の消衰係数オフセット"
+  },
+  {
+    "Source": "补偿行程 ±（按参数单位）",
+    "Chinese": "补偿行程 ±（按参数单位）",
+    "English": "Travel ± (parameter units)",
+    "Japanese": "補正範囲 ±（パラメータ単位）"
+  },
+  {
+    "Source": "请先在多配置编辑器添加连续数值行。",
+    "Chinese": "请先在多配置编辑器添加连续数值行。",
+    "English": "Add a continuous numeric row in the multi-configuration editor first.",
+    "Japanese": "複数構成エディタに連続数値行を追加してください。"
+  },
+  {
+    "Source": "请选择有效的多配置数值行。",
+    "Chinese": "请选择有效的多配置数值行。",
+    "English": "Select a valid numeric configuration row.",
+    "Japanese": "有効な複数構成の数値行を選択してください。"
+  },
+  {
+    "Source": "选择评价表 MF / ZMX",
+    "Chinese": "选择评价表 MF / ZMX",
+    "English": "Select MF / ZMX merit table",
+    "Japanese": "評価表 MF / ZMX を選択"
+  },
+  {
+    "Source": "最终验收使用",
+    "Chinese": "最终验收使用",
+    "English": "Final acceptance uses",
+    "Japanese": "最終判定の評価表"
+  },
+  {
     "Source": "周期单元",
     "Chinese": "周期单元",
     "English": "Periodic cell",
@@ -3028,6 +3580,210 @@
     "Chinese": "RMS 波前-视场",
     "English": "RMS wavefront vs. field",
     "Japanese": "RMS 波面 対 視野"
+  },
+  {
+    "Source": "RMS 点列 X",
+    "Chinese": "RMS 点列 X",
+    "English": "RMS spot X",
+    "Japanese": "RMS スポット X"
+  },
+  {
+    "Source": "RMS 点列 Y",
+    "Chinese": "RMS 点列 Y",
+    "English": "RMS spot Y",
+    "Japanese": "RMS スポット Y"
+  },
+  {
+    "Source": "RMS 角半径",
+    "Chinese": "RMS 角半径",
+    "English": "RMS angular radius",
+    "Japanese": "RMS 角半径"
+  },
+  {
+    "Source": "RMS 角度 X",
+    "Chinese": "RMS 角度 X",
+    "English": "RMS angular X",
+    "Japanese": "RMS 角度 X"
+  },
+  {
+    "Source": "RMS 角度 Y",
+    "Chinese": "RMS 角度 Y",
+    "English": "RMS angular Y",
+    "Japanese": "RMS 角度 Y"
+  },
+  {
+    "Source": "视轴误差",
+    "Chinese": "视轴误差",
+    "English": "Boresight error",
+    "Japanese": "視軸誤差"
+  },
+  {
+    "Source": "RMS 点列半径",
+    "Chinese": "RMS 点列半径",
+    "English": "RMS spot radius",
+    "Japanese": "RMS スポット半径"
+  },
+  {
+    "Source": "原始视场",
+    "Chinese": "原始视场",
+    "English": "User-defined fields",
+    "Japanese": "ユーザー定義視野"
+  },
+  {
+    "Source": "Y 对称",
+    "Chinese": "Y 对称",
+    "English": "Y-symmetric",
+    "Japanese": "Y 対称"
+  },
+  {
+    "Source": "XY 对称",
+    "Chinese": "XY 对称",
+    "English": "XY-symmetric",
+    "Japanese": "XY 対称"
+  },
+  {
+    "Source": "公差视场与采样",
+    "Chinese": "公差视场与采样",
+    "English": "Tolerance fields and sampling",
+    "Japanese": "公差解析の視野とサンプリング"
+  },
+  {
+    "Source": "视场分布",
+    "Chinese": "视场分布",
+    "English": "Field distribution",
+    "Japanese": "視野分布"
+  },
+  {
+    "Source": "RMS 采样环数",
+    "Chinese": "RMS 采样环数",
+    "English": "RMS sampling rings",
+    "Japanese": "RMS サンプリングのリング数"
+  },
+  {
+    "Source": "复核环数（0=关闭）",
+    "Chinese": "复核环数（0=关闭）",
+    "English": "Comparison rings (0 = off)",
+    "Japanese": "比較用リング数（0 で無効）"
+  },
+  {
+    "Source": "每环使用两倍于环数的方位采样。复核使用相同的公差端点，报告两次计算的灵敏度和排名变化。",
+    "Chinese": "每环使用两倍于环数的方位采样。复核使用相同的公差端点，报告两次计算的灵敏度和排名变化。",
+    "English": "Each ring uses twice as many arms as there are rings. Compare the same endpoints to see changes in sensitivity and rank.",
+    "Japanese": "リング数の 2 倍の方位を使用します。同じ公差端点で感度と順位の変化を比較します。"
+  },
+  {
+    "Source": "仅在 RMS 灵敏度分析中复核采样。",
+    "Chinese": "仅在 RMS 灵敏度分析中复核采样。",
+    "English": "Sampling comparison requires RMS sensitivity analysis.",
+    "Japanese": "RMS 感度解析のみサンプリングを比較できます。"
+  },
+  {
+    "Source": "仅适用于 RMS 评价。",
+    "Chinese": "仅适用于 RMS 评价。",
+    "English": "Available for RMS criteria only.",
+    "Japanese": "RMS 評価のみ使用できます。"
+  },
+  {
+    "Source": "多重结构和自定义评价函数使用原始视场。",
+    "Chinese": "多重结构和自定义评价函数使用原始视场。",
+    "English": "Multiple configurations and custom merit functions use the original fields.",
+    "Japanese": "マルチコンフィグレーションとカスタム評価関数には元の視野を使用します。"
+  },
+  {
+    "Source": "复核环数应大于主采样环数。",
+    "Chinese": "复核环数应大于主采样环数。",
+    "English": "Use more rings for the comparison than for the main run.",
+    "Japanese": "比較用のリング数は本計算より多くしてください。"
+  },
+  {
+    "Source": "按视场加权 RMS 残差验收",
+    "Chinese": "按视场加权 RMS 残差验收",
+    "English": "Use the field-weighted RMS residual",
+    "Japanese": "視野の重み付き RMS 残差で判定"
+  },
+  {
+    "Source": "逐视场验收",
+    "Chinese": "逐视场验收",
+    "English": "Test each field",
+    "Japanese": "各視野で判定"
+  },
+  {
+    "Source": "综合验收",
+    "Chinese": "综合验收",
+    "English": "Combined criterion",
+    "Japanese": "総合評価"
+  },
+  {
+    "Source": "采样复核",
+    "Chinese": "采样复核",
+    "English": "Sampling comparison",
+    "Japanese": "サンプリング比較"
+  },
+  {
+    "Source": "端点变化量最大差值",
+    "Chinese": "端点变化量最大差值",
+    "English": "Largest difference in endpoint changes",
+    "Japanese": "端点変化量の最大差"
+  },
+  {
+    "Source": "排名变化",
+    "Chinese": "排名变化",
+    "English": "Rank changes",
+    "Japanese": "順位の変化"
+  },
+  {
+    "Source": "RMS 点列 X (mm)",
+    "Chinese": "RMS 点列 X (mm)",
+    "English": "RMS spot X (mm)",
+    "Japanese": "RMS スポット X (mm)"
+  },
+  {
+    "Source": "RMS 点列 Y (mm)",
+    "Chinese": "RMS 点列 Y (mm)",
+    "English": "RMS spot Y (mm)",
+    "Japanese": "RMS スポット Y (mm)"
+  },
+  {
+    "Source": "RMS 角半径 (cos)",
+    "Chinese": "RMS 角半径 (cos)",
+    "English": "RMS angular radius (cos)",
+    "Japanese": "RMS 角半径 (cos)"
+  },
+  {
+    "Source": "RMS 角度 X (cos)",
+    "Chinese": "RMS 角度 X (cos)",
+    "English": "RMS angular X (cos)",
+    "Japanese": "RMS 角度 X (cos)"
+  },
+  {
+    "Source": "RMS 角度 Y (cos)",
+    "Chinese": "RMS 角度 Y (cos)",
+    "English": "RMS angular Y (cos)",
+    "Japanese": "RMS 角度 Y (cos)"
+  },
+  {
+    "Source": "视轴误差 (rad)",
+    "Chinese": "视轴误差 (rad)",
+    "English": "Boresight error (rad)",
+    "Japanese": "視軸誤差 (rad)"
+  },
+  {
+    "Source": "优化全部（OD）",
+    "Chinese": "优化全部（OD）",
+    "English": "Optimize all (OD)",
+    "Japanese": "すべて最適化（OD）"
+  },
+  {
+    "Source": "近轴对焦",
+    "Chinese": "近轴对焦",
+    "English": "Paraxial focus",
+    "Japanese": "近軸フォーカス"
+  },
+  {
+    "Source": "近轴对焦需要有焦系统和可调像面间隔。",
+    "Chinese": "近轴对焦需要有焦系统和可调像面间隔。",
+    "English": "Paraxial focus requires a focal system with an adjustable image gap.",
+    "Japanese": "近軸フォーカスには像面間隔を調整できる有焦系が必要です。"
   },
   {
     "Source": "RMS 波前误差 (waves)",
@@ -40900,5 +41656,53 @@
     "Chinese": "（面型参数只读，可编辑绘图与行颜色）",
     "English": " (surface parameters are read-only; drawing and row color remain editable)",
     "Japanese": "（面のパラメーターは読み取り専用。描画と行色は編集可能）"
+  },
+  {
+    "Source": "衍射 MTF（单频）",
+    "Chinese": "衍射 MTF（单频）",
+    "English": "Diffraction MTF (single frequency)",
+    "Japanese": "回折 MTF（単一周波数）"
+  },
+  {
+    "Source": "沿用全局算法",
+    "Chinese": "沿用全局算法",
+    "English": "Use global algorithm",
+    "Japanese": "全体のアルゴリズムを使用"
+  },
+  {
+    "Source": "阶段算法",
+    "Chinese": "阶段算法",
+    "English": "Stage algorithm",
+    "Japanese": "段階のアルゴリズム"
+  },
+  {
+    "Source": "循环数（-1 沿用，0 自动）",
+    "Chinese": "循环数（-1 沿用，0 自动）",
+    "English": "Cycles (-1 inherit, 0 auto)",
+    "Japanese": "サイクル数（-1 継承、0 自動）"
+  },
+  {
+    "Source": "坐标搜索",
+    "Chinese": "坐标搜索",
+    "English": "Coordinate search",
+    "Japanese": "座標探索"
+  },
+  {
+    "Source": "正交下降",
+    "Chinese": "正交下降",
+    "English": "Orthogonal descent",
+    "Japanese": "直交降下法"
+  },
+  {
+    "Source": "参数编号",
+    "Chinese": "参数编号",
+    "English": "Parameter number",
+    "Japanese": "パラメータ番号"
+  },
+  {
+    "Source": "Grid=0 单频采样或 Grid=1 网格计算，Samp=1..5",
+    "Chinese": "Grid=0 单频采样或 Grid=1 网格计算，Samp=1..5",
+    "English": "Grid=0 single frequency or Grid=1 grid, Samp=1..5",
+    "Japanese": "Grid=0 単一周波数または Grid=1 格子、Samp=1..5"
   }
 ]

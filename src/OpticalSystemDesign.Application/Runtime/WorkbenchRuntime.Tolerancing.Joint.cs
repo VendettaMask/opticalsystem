@@ -39,6 +39,7 @@ public partial class WorkbenchRuntime
         private readonly WorkbenchRuntime _runtime;
         private readonly CancellationToken _cancellationToken;
         private readonly bool _mtf;
+        private readonly Dictionary<ToleranceMceAdjustmentDto, JointMceBinding> _scriptMce = new();
         private readonly int _focusStage;
         public IReadOnlyList<string> Warnings { get; }
 
@@ -57,8 +58,13 @@ public partial class WorkbenchRuntime
             if (TolerancingService.UsesSystemMerit(request))
                 _meritDefinitions = active.MeritFunctionOperands.Select(row => row.Clone()).ToArray();
             _finalMeritDefinitions = ResolveMeritDefinitions(request.MeritTable, _meritDefinitions);
-            _runtime = new WorkbenchRuntime(nominal[_selected[0] - 1]);
+            if (request.Evaluation is { Fields: not ToleranceFieldMode.UserDefined })
+                throw new ArgumentException("多重结构公差需要使用原始视场。");
+            _runtime = new WorkbenchRuntime(nominal[_selected[0] - 1]) { ToleranceSettings = request.Evaluation ?? new() };
             _mce = BindJointMce(snapshot, nominal, _selected, _settings.MceRows ?? []);
+            foreach (var action in (request.StageObjectives ?? []).SelectMany(stage => stage.Actions ?? []))
+                if (action.Mce is { } cell)
+                    _scriptMce[cell] = BindJointMce(snapshot, nominal, _selected, [cell]).Single();
             var lastStage = (request.AdditionalCompensators ?? []).Select(row => row.Stage)
                 .Concat(_mce.Where(row => row.Row.Compensator).Select(row => row.Row.Stage)).DefaultIfEmpty(1).Max();
             _focusStage = lastStage > 1 ? lastStage + 1 : 1;
@@ -99,6 +105,9 @@ public partial class WorkbenchRuntime
             var local = _settings.Limits?.FirstOrDefault(row => row.Configuration == configuration);
             return local?.FieldLimits is { } fields ? common with { FieldLimits = fields } : common;
         }
+
+        private static int HashCodeForScript(int seed, int? trial, int? endpoint, bool maximum) =>
+            unchecked(seed * 397 ^ (trial ?? -1) * 65537 ^ (endpoint ?? -1) * 2 ^ (maximum ? 1 : 0));
 
         private Outcome Evaluate(ToleranceOperandDto[] operands, JointMceBinding[] mce,
             int? trial = null, int? endpoint = null, bool maximum = false, double scale = 1)
@@ -145,18 +154,23 @@ public partial class WorkbenchRuntime
             {
                 var joint = BuildJointCompensators(configs, mce, optics);
                 var objectives = new Dictionary<int, (int Configuration, Tolerancing Objective)[]>();
+                var buffer = new ScriptBuffer();
                 foreach (var definition in _request.StageObjectives ?? [])
                 {
-                    var members = configs.Select(config => (config.Number, BuildStageObjective(config.Optic, definition, _meritDefinitions))).ToArray();
+                    var members = configs.Select(config => (config.Number, _runtime.BuildStageObjective(config.Optic, definition, _meritDefinitions))).ToArray();
                     var objective = new Tolerancing();
                     CombineObjectives(objective, members, definition.Criterion == ToleranceCriterion.Mtf);
-                    joint.SetStageObjective(definition.Stage, objective);
+                    joint.SetStageObjective(definition.Stage, objective, definition.Cycles,
+                        definition.Algorithm is { } algorithm ? OptimizerName(algorithm) : null);
+                    _runtime.ConfigureScriptActions(joint, configs[0].Optic, definition, buffer, configs.Select(config => config.Optic).ToArray(),
+                        (cell, delta) => _scriptMce[cell].Apply(optics, delta));
                     objectives.Add(definition.Stage, members);
                 }
                 var evaluated = joint.EvaluateCompensated(_request.CompensationIterations, _cancellationToken, stage =>
                     snapshots[stage] = objectives.TryGetValue(stage, out var members)
                         ? members.Select(member => ReadStageObjective(member.Configuration, member.Objective)).ToArray()
-                        : configs.Select(Read).ToArray());
+                        : configs.Select(Read).ToArray(), scriptRandom: trial.HasValue || endpoint.HasValue
+                        ? new Random(HashCodeForScript(_request.Seed, trial, endpoint, maximum)) : null);
                 var stages = ToStageDtos(evaluated.Stages, _request.StageObjectives)?
                     .Select(stage => stage with { Configurations = snapshots[stage.Stage] }).ToArray();
                 var failedStage = stages?.FirstOrDefault(stage => !double.IsFinite(stage.Criterion)
@@ -245,10 +259,10 @@ public partial class WorkbenchRuntime
                     return Failed(config.Number, "评价失效") with { Fields = fields, Compensators = adjustments };
                 if (!HasToleranceAcceptance(_mtf, config.Limit, config.Mtf))
                     return new(config.Number, evaluation.Criterion, fields, adjustments, null, null);
-                if (config.Mtf is { SeparateFields: true } mtf)
+                if (config.Mtf?.SeparateFields == true || _request.Evaluation?.SeparateFields == true)
                 {
                     if (fields is not { Count: > 0 }) return Failed(config.Number, "无有效视场");
-                    var worst = fields.Select(field => (field.FieldNumber, Margin: FieldMargin(field, FieldLimit(mtf, field.FieldNumber, config.Limit))))
+                    var worst = fields.Select(field => (field.FieldNumber, Margin: FieldMargin(field, FieldLimit(config.Mtf, field.FieldNumber, config.Limit))))
                         .MinBy(item => item.Margin);
                     return new(config.Number, evaluation.Criterion, fields, adjustments, worst.Margin >= 0, worst.Margin, worst.FieldNumber);
                 }
@@ -268,7 +282,7 @@ public partial class WorkbenchRuntime
             error is InvalidOperationException or ArgumentException or ArithmeticException or KeyNotFoundException or NotSupportedException;
         private double Worst(IEnumerable<double> values) => _mtf ? values.Min() : values.Max();
         private double Margin(double value, double target) => _mtf ? value - target : target - value;
-        private static double FieldMargin(ToleranceFieldValueDto field, double target) =>
-            double.IsFinite(field.Value) && string.IsNullOrEmpty(field.Error) ? field.Value - target : double.NegativeInfinity;
+        private double FieldMargin(ToleranceFieldValueDto field, double target) =>
+            double.IsFinite(field.Value) && string.IsNullOrEmpty(field.Error) ? Margin(field.Value, target) : double.NegativeInfinity;
     }
 }

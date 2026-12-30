@@ -17,7 +17,14 @@ public readonly record struct ToleranceSampling
 
     private ToleranceSampling(int sigmaSpan, bool parabolic) => (_sigmaSpan, _parabolic) = (sigmaSpan, parabolic);
 
-    internal double Draw(Random random, double minimum, double maximum)
+    public static double DrawNormal(Random random, double minimum, double maximum, double standardDeviations)
+    {
+        if (!double.IsFinite(standardDeviations) || standardDeviations is < .01 or > 100)
+            throw new ArgumentOutOfRangeException(nameof(standardDeviations));
+        return VariableRangePerturbation.SampleDelta(random, minimum, maximum, true, standardDeviations);
+    }
+
+    public double Draw(Random random, double minimum, double maximum)
     {
         if (_table is not null) return double.Lerp(minimum, maximum, _table.Quantile(random.NextDouble()));
         // On [-1,1] the parabolic CDF is (1 + x³)/2.

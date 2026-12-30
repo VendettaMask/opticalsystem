@@ -20,20 +20,22 @@ internal sealed class ToleranceScriptImportWindow : Window
     private readonly TextBox _preview = new() { IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap };
     private readonly Button _apply = new() { ContentTemplate = LocalIconLabel.Template("action-accept"), Content = "应用脚本映射" };
-    private readonly Button _pick = new() { ContentTemplate = LocalIconLabel.Template("file-open"), Content = "选择评价表 ZMX" };
+    private readonly Button _pick = new() { ContentTemplate = LocalIconLabel.Template("file-open"), Content = "选择评价表 MF / ZMX" };
     private readonly string _script;
     private readonly int _surfaceCount;
     private readonly IReadOnlyList<MultiConfigurationOperandRowDto> _configurationRows;
     private readonly ToleranceConfigurationSettingsDto? _configurationSettings;
     private readonly Func<ToleranceScriptPreview, string?> _validate;
+    private readonly ToleranceMeritTableDto? _activeTable;
     private ToleranceScriptPreview? _current;
     private bool _loadingTables;
 
     internal ToleranceScriptImportWindow(string fileName, string script, int surfaceCount,
         IReadOnlyList<MultiConfigurationOperandRowDto> configurationRows, ToleranceConfigurationSettingsDto? configurationSettings,
-        Func<ToleranceScriptPreview, string?> validate)
+        Func<ToleranceScriptPreview, string?> validate, ToleranceMeritTableDto? activeTable = null)
     {
         _script = script;
+        _activeTable = activeTable;
         _surfaceCount = surfaceCount;
         _configurationRows = configurationRows;
         _configurationSettings = configurationSettings;
@@ -53,7 +55,7 @@ internal sealed class ToleranceScriptImportWindow : Window
         };
         _pick.Click += async (_, _) => await PickTablesAsync();
         _travel.ValueChanged += (_, _) => RefreshPreview();
-        Avalonia.Automation.AutomationProperties.SetName(_travel, "补偿行程 ± (mm)");
+        Avalonia.Automation.AutomationProperties.SetName(_travel, "补偿行程 ±（按参数单位）");
         var cancel = new Button { ContentTemplate = LocalIconLabel.Template("x"), Content = "取消" };
         cancel.Click += (_, _) => Close(null);
         var header = new StackPanel
@@ -62,7 +64,7 @@ internal sealed class ToleranceScriptImportWindow : Window
             Children =
             {
                 new TextBlock { Text = fileName, TextWrapping = TextWrapping.Wrap },
-                new TextBlock { Text = "为 LOADMERIT 选择同名 ZMX。输入本地补偿行程，应用后在评价标准中设置验收上限。", TextWrapping = TextWrapping.Wrap },
+                new TextBlock { Text = "为 LOADMERIT 选择同名 MF 或 ZMX。补偿行程使用各参数的单位。脚本文件随报告导出到 ZIP，原路径不会写入。", TextWrapping = TextWrapping.Wrap },
                 new WrapPanel
                 {
                     ItemSpacing = 8, LineSpacing = 6,
@@ -72,7 +74,7 @@ internal sealed class ToleranceScriptImportWindow : Window
                         new StackPanel
                         {
                             Orientation = Orientation.Horizontal, Spacing = 8,
-                            Children = { new TextBlock { Text = "补偿行程 ± (mm)", VerticalAlignment = VerticalAlignment.Center }, _travel }
+                            Children = { new TextBlock { Text = "补偿行程 ±（按参数单位）", VerticalAlignment = VerticalAlignment.Center }, _travel }
                         }
                     }
                 }
@@ -109,7 +111,7 @@ internal sealed class ToleranceScriptImportWindow : Window
             {
                 Title = "选择 LOADMERIT 评价表",
                 AllowMultiple = true,
-                FileTypeFilter = [new FilePickerFileType("Zemax ZMX") { Patterns = ["*.zmx"] }]
+                FileTypeFilter = [new FilePickerFileType("Zemax MF / ZMX") { Patterns = ["*.mf", "*.MF", "*.zmx", "*.ZMX"] }]
             });
             var paths = files.Select(file => file.TryGetLocalPath()).OfType<string>().ToArray();
             foreach (var group in paths.GroupBy(path => Path.GetFileNameWithoutExtension(path), StringComparer.OrdinalIgnoreCase))
@@ -118,7 +120,7 @@ internal sealed class ToleranceScriptImportWindow : Window
                 _tables.Remove(group.Key);
                 if (group.Count() != 1)
                 {
-                    errors.Add($"{group.Key}：请选择唯一的同名 ZMX。");
+                    errors.Add($"{group.Key}：请选择唯一的同名 MF 或 ZMX。");
                     continue;
                 }
                 var path = group.Single();
@@ -148,13 +150,15 @@ internal sealed class ToleranceScriptImportWindow : Window
     private void RefreshPreview(string fileError = "")
     {
         _current = ToleranceScriptImporter.Preview(_script, _tables, _surfaceCount, _configurationRows, _configurationSettings,
-            (double)(_travel.Value ?? 0));
+            (double)(_travel.Value ?? 0), _activeTable);
         var content = new StringBuilder();
         foreach (var row in _current.Lines)
         {
             if (row.Number > 0) content.Append(row.Number.ToString().PadLeft(4)).Append("  ").AppendLine(row.Text);
             if (row.Detail.Length > 0) content.Append("      ").Append(row.Status).Append(" · ").AppendLine(row.Detail);
         }
+        if (_current.FinalMeritTable is { } acceptance)
+            content.Append("      最终验收使用 ").Append(acceptance.Name).AppendLine("。");
         _preview.Text = content.ToString();
         var validation = _current.CanImport ? _validate(_current) : null;
         _apply.IsEnabled = !_loadingTables && _current.CanImport && validation is null && fileError.Length == 0;

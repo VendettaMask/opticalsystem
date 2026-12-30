@@ -398,6 +398,10 @@ public interface ITolerancingService
 {
     IReadOnlyList<int> GetSurfaceKeys();
     IReadOnlyList<ToleranceOperandDto> GetImportedOperands();
+    ToleranceTableImportDto GetImportedTable() => new(GetImportedOperands());
+    async Task<ToleranceTableImportDto> ReadTableWithConfigurationsAsync(string path, CancellationToken cancellationToken = default)
+        => new(await ReadToleranceTableAsync(path, cancellationToken).ConfigureAwait(false));
+    Task<IReadOnlyList<ToleranceOperandDto>> ReadToleranceTableAsync(string path, CancellationToken cancellationToken = default);
     void SaveMeritSettings(int fileNumber, TolerancingRequestDto request);
     ToleranceMeritTableDto CaptureMeritTable(string name);
     ToleranceValidationResultDto ValidateStudy(TolerancingRequestDto request);

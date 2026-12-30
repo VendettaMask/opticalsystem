@@ -201,6 +201,27 @@ public sealed class TolerancingWorkflowTests
             System.Text.Json.JsonSerializer.Serialize(runtime.CurrentOptic.ToSnapshot()));
     }
 
+    [Theory]
+    [InlineData(ToleranceOperandKind.Compensator, 1, .0001)]
+    [InlineData(ToleranceOperandKind.Compensator, 2, .01)]
+    [InlineData(ToleranceOperandKind.ParameterCompensator, 1, .0000001)]
+    public void NonGapCompensatorsAndReciprocalParameterRestoreThePrescription(ToleranceOperandKind kind, int parameter, double travel)
+    {
+        var optic = Optic.CreateDemo();
+        var first = optic.SurfaceGroup.Items[1];
+        first.Geometry = new EvenAsphereGeometry(first.Radius, first.Conic, [1e-6, -2e-8]);
+        var original = System.Text.Json.JsonSerializer.Serialize(optic.ToSnapshot());
+        var runtime = new WorkbenchRuntime(optic);
+        ToleranceOperandDto[] rows =
+        [
+            new(1, true, ToleranceOperandKind.InverseParameter, first.Number, -10000, 10000, ParameterIndex: 1),
+            new(2, true, kind, first.Number, -travel, travel, ParameterIndex: parameter)
+        ];
+        var view = runtime.RunTolerancing(first, 0, 0, trials: 0, seed: 12, compensationIterations: 2, operands: rows);
+        Assert.Single(view.SensitivityRows);
+        Assert.Equal(original, System.Text.Json.JsonSerializer.Serialize(runtime.CurrentOptic.ToSnapshot()));
+    }
+
     private static TolerancingResultDto CreateChartResult(params string[] values) => new(
         "完成",
         Array.Empty<TolerancingSensitivityRowDto>(),

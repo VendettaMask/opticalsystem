@@ -407,7 +407,8 @@ public sealed record SensitivityResult(
     double WorstCriterion = double.NaN,
     ToleranceEvaluation? NegativeEvaluation = null,
     ToleranceEvaluation? PositiveEvaluation = null,
-    SensitivityPolynomial? Polynomial = null);
+    SensitivityPolynomial? Polynomial = null,
+    int EvaluationOrder = 0);
 
 public enum InverseToleranceEndpointStatus
 {
@@ -429,8 +430,15 @@ public sealed record InverseSensitivityResult(
     InverseToleranceEndpointResult Minimum,
     InverseToleranceEndpointResult Maximum);
 
+public interface ISensitivityCache
+{
+    SensitivityResult? Find(int position, IRangePerturbation row, ToleranceEvaluation baseline, bool higherIsBetter);
+    void Save(int position, IRangePerturbation row, SensitivityResult result);
+}
+
 public sealed class SensitivityAnalysis
 {
+    public ISensitivityCache? Cache { get; set; }
     public const int MaximumInverseIterations = 48;
     private readonly Optic _optic;
     private readonly Tolerancing _tolerancing;
@@ -465,6 +473,11 @@ public sealed class SensitivityAnalysis
             cancellationToken.ThrowIfCancellationRequested();
             if (perturbation is IRangePerturbation range)
             {
+                if (Cache?.Find(results.Count, range, baseline, HigherIsBetter) is { } cached)
+                {
+                    results.Add(cached);
+                    continue;
+                }
                 var negative = EvaluateEndpoint(range, useMaximum: false, compensationIterations, cancellationToken);
                 var positive = EvaluateEndpoint(range, useMaximum: true, compensationIterations, cancellationToken);
                 var worstMerit = Math.Max(negative.Merit, positive.Merit);
@@ -488,6 +501,7 @@ public sealed class SensitivityAnalysis
                             return EvaluateScaledEndpoint((IScaledRangePerturbation)range, maximum, scale,
                                 compensationIterations, cancellationToken).Criterion;
                         })));
+                Cache?.Save(results.Count - 1, range, results[^1]);
                 continue;
             }
 
@@ -517,6 +531,7 @@ public sealed class SensitivityAnalysis
         }
 
         return results
+            .Select((result, position) => result with { EvaluationOrder = position + 1 })
             .OrderByDescending(result => double.IsFinite(result.DeltaCriterion)
                 ? Math.Abs(result.DeltaCriterion)
                 : double.PositiveInfinity)
@@ -757,7 +772,8 @@ public sealed class SensitivityAnalysis
 
     private ToleranceEvaluation EvaluatePerturbation(int iterations, CancellationToken cancellationToken)
     {
-        try { return CompensatedEvaluation(iterations, cancellationToken); }
+        try { return _tolerancing.EvaluateCompensated(iterations, cancellationToken,
+            scriptRandom: _tolerancing.HasStageActions ? _scriptStream : null); }
         catch (OptimizationEvaluationException)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -769,6 +785,10 @@ public sealed class SensitivityAnalysis
         IReadOnlyDictionary<int, double>? fieldTargets) =>
         _tolerancing.MeetsTargets(evaluation, target, fieldTargets);
 
+    private Random _scriptStream = new(1234);
+
+    public void SetScriptSeed(int seed) => _scriptStream = new Random(seed);
+
     private ToleranceEvaluation CompensatedEvaluation(int compensationIterations,
         CancellationToken cancellationToken) =>
         _tolerancing.EvaluateCompensated(compensationIterations, cancellationToken);
@@ -778,8 +798,10 @@ public sealed class SensitivityAnalysis
 public readonly record struct ToleranceFieldValue(int FieldNumber, double Value, string Error = "");
 public readonly record struct ToleranceCompensatorValue(string Name, double Nominal, double Value,
     double Minimum, double Maximum, int Stage = 1);
+public sealed record ToleranceScriptOutput(string Text, string File = "", string FileText = "", double? Binary = null,
+    bool NoBreak = false, bool Quiet = false, bool Header = false, string? Lens = null);
 public sealed record ToleranceStageValue(int Stage, double Criterion, IReadOnlyList<ToleranceCompensatorValue> Compensators,
-    IReadOnlyList<ToleranceFieldValue>? Fields = null, string Error = "");
+    IReadOnlyList<ToleranceFieldValue>? Fields = null, string Error = "", IReadOnlyList<ToleranceScriptOutput>? ScriptOutput = null);
 public readonly record struct ToleranceEvaluation(double Merit, double Criterion,
     IReadOnlyList<ToleranceFieldValue>? Fields = null,
     IReadOnlyList<ToleranceCompensatorValue>? Compensators = null,
@@ -954,7 +976,7 @@ public sealed class MonteCarlo
             ApplyTrial(optic, perturbations, tolerancing.TrialStreams(random, trial), cancellationToken);
             cancellationToken.ThrowIfCancellationRequested();
             uncompensated = tolerancing.Evaluate();
-            var compensated = tolerancing.EvaluateCompensated(iterations, cancellationToken);
+            var compensated = tolerancing.EvaluateCompensated(iterations, cancellationToken, scriptRandom: random);
             return new(trial, uncompensated.Merit, compensated.Merit, uncompensated.Criterion,
                 compensated.Criterion, uncompensated.Fields, compensated.Fields, compensated.Compensators, compensated.Stages);
         }

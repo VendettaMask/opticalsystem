@@ -9,21 +9,40 @@ namespace OpticalSystemDesign.Application.Runtime;
 
 public partial class WorkbenchRuntime
 {
-    private void ConfigureAdditionalCompensators(Optic optic, Tolerancing tolerancing,
-        ToleranceCompensationAlgorithm algorithm, IReadOnlyList<ToleranceCompensatorDto>? definitions)
-    {
-        tolerancing.CompensationOptimizer = algorithm switch
+    private static string OptimizerName(ToleranceCompensationAlgorithm algorithm) => algorithm switch
         {
             ToleranceCompensationAlgorithm.DampedLeastSquares => "Damped Least Squares",
             ToleranceCompensationAlgorithm.CoordinatePatternSearch => "Coordinate Pattern Search",
+            ToleranceCompensationAlgorithm.OrthogonalDescent => "Orthogonal Descent",
+            ToleranceCompensationAlgorithm.ParaxialFocus => "Paraxial Focus",
             _ => throw new ArgumentOutOfRangeException(nameof(algorithm))
         };
+
+    private void ConfigureAdditionalCompensators(Optic optic, Tolerancing tolerancing,
+        ToleranceCompensationAlgorithm algorithm, IReadOnlyList<ToleranceCompensatorDto>? definitions)
+    {
+        tolerancing.CompensationOptimizer = OptimizerName(algorithm);
+        if (algorithm == ToleranceCompensationAlgorithm.ParaxialFocus)
+        {
+            tolerancing.BindParaxialFocus(optic);
+            return;
+        }
         if (definitions is null) return;
         var pivots = definitions.Where(item => item.Pivot is not null)
             .GroupBy(item => (item.SurfaceNumber, item.EndSurfaceNumber))
             .ToDictionary(group => group.Key, group => group.First().Pivot!);
         foreach (var definition in definitions)
         {
+            if (definition.Kind is ToleranceCompensatorKind.Curvature or ToleranceCompensatorKind.Conic or ToleranceCompensatorKind.Parameter)
+            {
+                var parameter = definition.Kind == ToleranceCompensatorKind.Parameter;
+                var row = new ToleranceOperandDto(0, true,
+                    parameter ? ToleranceOperandKind.ParameterCompensator : ToleranceOperandKind.Compensator,
+                    definition.SurfaceNumber, definition.Minimum, definition.Maximum,
+                    ParameterIndex: parameter ? definition.ParameterIndex : definition.Kind == ToleranceCompensatorKind.Curvature ? 1 : 2);
+                tolerancing.AddCompensator(CreateToleranceVariableWorker(optic, row), definition.Stage);
+                continue;
+            }
             var surface = FindSurface(optic, definition.SurfaceNumber);
             var group = definition.Kind.IsElement();
             var pivot = pivots.TryGetValue((definition.SurfaceNumber, definition.EndSurfaceNumber), out var offset) && group

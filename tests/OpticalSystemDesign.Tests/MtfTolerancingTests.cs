@@ -31,7 +31,9 @@ public sealed class MtfTolerancingTests
         Assert.Equal(optic.Fields.Count, values.Count);
         foreach (var field in values)
         {
-            var formal = MtfMetrics.EvaluateGrid(optic, kind, 1, 1, field.FieldNumber, 30);
+            var formal = kind == MtfMetricKind.Geometric
+                ? MtfMetrics.EvaluateSparseGeometric(optic, 1, 1, field.FieldNumber, 30)
+                : MtfMetrics.EvaluateSparseDiffraction(optic, 1, 1, field.FieldNumber, 30, direction == CoreDirection.Average);
             var expected = direction switch
             {
                 CoreDirection.Tangential => formal.Tangential,
@@ -42,8 +44,8 @@ public sealed class MtfTolerancingTests
             Assert.Equal(expected, field.Value, 12); Assert.Empty(field.Error);
         }
         var totalWeight = optic.Fields.Sum(field => field.Weight);
-        var expectedAverage = values.Sum(field => field.Value * optic.Fields[field.FieldNumber - 1].Weight) / totalWeight;
-        Assert.Equal(expectedAverage, metric.Evaluate(), 12);
+        var residual = values.Sum(field => Math.Pow(1 - field.Value, 2) * optic.Fields[field.FieldNumber - 1].Weight);
+        Assert.Equal(1 - Math.Sqrt(residual / totalWeight), metric.Evaluate(), 12);
     }
 
     [Fact]
@@ -246,7 +248,7 @@ public sealed class MtfTolerancingTests
         Assert.InRange(Assert.Single(after.Compensators!).Value, nominal - .2, nominal + .2);
         foreach (var field in after.Fields!)
         {
-            var formal = MtfMetrics.EvaluateGrid(optic, MtfMetricKind.Fourier, 1, 0, field.FieldNumber, 20, requireValidData: true);
+            var formal = MtfMetrics.EvaluateSparseDiffraction(optic, 1, 0, field.FieldNumber, 20);
             Assert.Equal(Math.Min(formal.Tangential, formal.Sagittal), field.Value, 12);
         }
     }

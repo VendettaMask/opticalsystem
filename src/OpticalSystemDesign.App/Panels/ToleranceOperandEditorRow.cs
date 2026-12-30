@@ -238,7 +238,7 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
     {
         string? label = control is null || Kind is ToleranceOperandKind.Statistics or ToleranceOperandKind.TestWavelength
             or ToleranceOperandKind.MechanicalPivot or ToleranceOperandKind.RandomSeed
-            or ToleranceOperandKind.Unmapped or ToleranceOperandKind.Compensator || Kind.UsesIsoUnits()
+            or ToleranceOperandKind.Unmapped or ToleranceOperandKind.Compensator or ToleranceOperandKind.ParameterCompensator || Kind.UsesIsoUnits()
             ? null : $"STAT · {DistributionName(control.Distribution, control.ParameterIndex)}";
         if (label == _inheritedStatistics) return;
         _inheritedStatistics = label;
@@ -329,6 +329,11 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
         ToleranceOperandKind.ElementTiltX => "TETX",
         ToleranceOperandKind.ElementTiltY => "TETY",
         ToleranceOperandKind.AsphereCoefficient => "TPAR",
+        ToleranceOperandKind.CoatingMultiplier => "TCMU",
+        ToleranceOperandKind.CoatingIndexOffset => "TCIO",
+        ToleranceOperandKind.CoatingExtinctionOffset => "TCEO",
+        ToleranceOperandKind.InverseParameter => "TPAI",
+        ToleranceOperandKind.ParameterCompensator => "CPAR",
         ToleranceOperandKind.RefractiveIndex => "TIND",
         ToleranceOperandKind.AbbeNumber => "TABB",
         ToleranceOperandKind.Compensator => "COMP",
@@ -382,6 +387,11 @@ public sealed class ToleranceOperandEditorRow : INotifyPropertyChanged
             "MPVT" => ToleranceOperandKind.MechanicalPivot,
             "SEED" => ToleranceOperandKind.RandomSeed,
             "TPAR" => ToleranceOperandKind.AsphereCoefficient,
+        "TCMU" => ToleranceOperandKind.CoatingMultiplier,
+        "TCIO" => ToleranceOperandKind.CoatingIndexOffset,
+        "TCEO" => ToleranceOperandKind.CoatingExtinctionOffset,
+        "TPAI" => ToleranceOperandKind.InverseParameter,
+        "CPAR" => ToleranceOperandKind.ParameterCompensator,
             "TIND" => ToleranceOperandKind.RefractiveIndex,
             "TABB" => ToleranceOperandKind.AbbeNumber,
             "COMP" => ToleranceOperandKind.Compensator,

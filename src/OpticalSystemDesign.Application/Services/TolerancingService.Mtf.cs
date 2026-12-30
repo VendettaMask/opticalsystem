@@ -3,6 +3,7 @@ using OpticalSystemDesign.Application.Runtime;
 using OpticalSystemDesign.Core;
 using OpticalSystemDesign.Core.Optimization;
 using OpticalSystemDesign.Core.Serialization;
+using OpticalSystemDesign.Core.Services;
 using OpticalSystemDesign.Core.Tolerancing;
 
 namespace OpticalSystemDesign.Application.Services;
@@ -36,8 +37,11 @@ internal sealed partial class TolerancingService
     {
         lock (Gate)
         {
-            var optic = Runtime.CurrentOptic;
+            var optic = ValidateEvaluationSettings(Runtime.CurrentOptic, request);
             if (!Enum.IsDefined(request.CompensationAlgorithm)) throw new ArgumentException("补偿算法无效。");
+            if (request.CompensationAlgorithm == ToleranceCompensationAlgorithm.ParaxialFocus
+                && (optic.ImageSpaceAfocal || optic.SurfaceGroup.Items.Count < 3))
+                throw new ArgumentException("近轴对焦需要有焦系统和可调像面间隔。");
             if (request.Criterion == ToleranceCriterion.Mtf)
             {
                 var settings = request.MtfSettings ?? new ToleranceMtfSettingsDto();
@@ -47,12 +51,24 @@ internal sealed partial class TolerancingService
             }
             foreach (var stage in request.StageObjectives ?? [])
             {
+                foreach (var action in stage.Actions ?? [])
+                {
+                    if (action.Kind == ToleranceScriptActionKind.Perturb && action.Operand is { } row
+                        && (row.SurfaceNumber < 1 || row.SurfaceNumber >= optic.SurfaceGroup.Items.Count - 1
+                        || row.Kind == ToleranceOperandKind.AsphereCoefficient
+                            && (row.ParameterIndex <= 0 || row.ParameterIndex > AsphereCoefficientCount(optic.SurfaceGroup.Items[row.SurfaceNumber]))))
+                        throw new ArgumentException("PERTURB 表面或参数编号无效。");
+                    if (action.Kind == ToleranceScriptActionKind.Report && action.OperandNumber == 0)
+                        ValidateMeritSource(optic, action.Table);
+                if (action.Zernike is { Term: 0 } z)
+                    ZernikeMetrics.ValidateRequest(optic, z.Wave, z.Field, z.Sampling, ZernikeBasisKind.Standard, z.Terms);
+                }
                 if (stage.Criterion != ToleranceCriterion.Mtf) continue;
                 try { ValidateMtfSettings(optic, stage.MtfSettings ?? new()); }
                 catch (ArgumentException error) { throw new ArgumentException($"补偿阶段 {stage.Stage}：{error.Message}", error); }
             }
             var compensators = request.AdditionalCompensators ?? Array.Empty<ToleranceCompensatorDto>();
-            if (compensators.Count > 16 || compensators.Select(item => (item.SurfaceNumber, item.Kind)).Distinct().Count() != compensators.Count)
+            if (compensators.Count > 16 || compensators.Select(item => (item.SurfaceNumber, item.Kind, item.ParameterIndex, item.Configuration)).Distinct().Count() != compensators.Count)
                 throw new ArgumentException("附加补偿器最多 16 项，且不能重复。");
             foreach (var item in compensators)
             {
@@ -69,21 +85,22 @@ internal sealed partial class TolerancingService
                     || !IsPivotOffset(pivot.X) || !IsPivotOffset(pivot.Y) || !IsPivotOffset(pivot.Z)))
                     throw new ArgumentException("机械支点只能用于镜组倾斜，坐标必须在 ±1000000 mm 内。");
                 var surface = optic.SurfaceGroup.Items[item.SurfaceNumber];
+                if (item.Kind == ToleranceCompensatorKind.Parameter
+                    ? item.ParameterIndex <= 0 || item.ParameterIndex > AsphereCoefficientCount(surface)
+                    : item.ParameterIndex != 0)
+                    throw new ArgumentException($"面 {item.SurfaceNumber} 补偿器参数编号无效。");
+                if (request.Operands?.Any(row => row.Enabled && row.SurfaceNumber == item.SurfaceNumber &&
+                    (item.Kind == ToleranceCompensatorKind.Curvature && row.Kind == ToleranceOperandKind.Compensator && row.ParameterIndex == 1
+                    || item.Kind == ToleranceCompensatorKind.Conic && row.Kind == ToleranceOperandKind.Compensator && row.ParameterIndex == 2
+                    || item.Kind == ToleranceCompensatorKind.Parameter && row.Kind == ToleranceOperandKind.ParameterCompensator && row.ParameterIndex == item.ParameterIndex)) == true)
+                    throw new ArgumentException("附加补偿器与 COMP 或 CPAR 重复。");
                 if (item.Kind == ToleranceCompensatorKind.Thickness
                     && (surface.Thickness + item.Minimum < 0 || surface.MaterialAfter.RefractiveIndex(587.6) > 1.0001))
                     throw new ArgumentException("可调间隔补偿必须作用于非负的空气间隔。");
                 if (item.Kind == ToleranceCompensatorKind.Thickness
-                    && request.Operands?.Any(row => row.Enabled && row.Kind == ToleranceOperandKind.Compensator && row.SurfaceNumber == item.SurfaceNumber) == true)
+                    && request.Operands?.Any(row => row.Enabled && row.IsGapCompensator() && row.SurfaceNumber == item.SurfaceNumber) == true)
                     throw new ArgumentException("附加间隔补偿与 COMP 重复。");
             }
-
-            var stageCount = compensators.Select(item => item.Stage).Distinct().Count();
-            var hasStagedCompensation = compensators.Any(item => item.Stage > 1);
-            var hasFocus = request.Operands is not { Count: > 0 }
-                || request.Operands.Any(row => row.Enabled && row.Kind == ToleranceOperandKind.Compensator);
-            if (hasStagedCompensation && hasFocus) stageCount++;
-            if (stageCount > 1 && request.CompensationIterations > MonteCarlo.MaximumCompensationIterations / stageCount)
-                throw new ArgumentException("补偿阶段数乘以每阶段循环数不得超过 500。");
 
             var groups = compensators.Where(item => item.Kind.IsElement())
                 .Select(item => (First: item.SurfaceNumber, Last: item.EndSurfaceNumber))
@@ -100,7 +117,7 @@ internal sealed partial class TolerancingService
             {
                 if (compensators.Any(item => !item.Kind.IsElement() && item.SurfaceNumber >= group.First
                     && (item.Kind == ToleranceCompensatorKind.Thickness ? item.SurfaceNumber < group.Last : item.SurfaceNumber <= group.Last))
-                    || request.Operands?.Any(row => row.Enabled && row.Kind == ToleranceOperandKind.Compensator
+                    || request.Operands?.Any(row => row.Enabled && row.IsGapCompensator()
                         && row.SurfaceNumber >= group.First && row.SurfaceNumber < group.Last) == true)
                     throw new ArgumentException("镜组补偿与组内单面姿态或组内可调间隔冲突。");
             }
@@ -151,21 +168,72 @@ internal sealed partial class TolerancingService
 
     internal static void ValidateStageObjectives(TolerancingRequestDto request, IEnumerable<int> activeStages)
     {
-        if (request.StageObjectives is not { Count: > 0 } objectives) return;
-        if (request.CompensationIterations <= 0)
+        var objectives = request.StageObjectives ?? [];
+        if (objectives.Count > 0 && request.CompensationIterations <= 0)
             throw new ArgumentException("设置阶段评价前，请启用装调补偿并设置正的循环数。");
 
         var stages = activeStages.ToHashSet();
-        foreach (var objective in objectives)
+        long total = 0;
+        var bufferedTerms = 0;
+        foreach (var objective in objectives.OrderBy(item => item?.Stage))
         {
-            if (objective is null || !stages.Remove(objective.Stage))
+            var reportOnly = objectives.Count == 1 && stages.Count == 0
+                && objective is { Stage: 1, Actions.Count: > 0, Criterion: ToleranceCriterion.SystemMerit };
+            if (objective is null || !reportOnly && !stages.Remove(objective.Stage))
                 throw new ArgumentException($"补偿阶段 {objective?.Stage} 重复或没有可调量。");
+            if (objective.Cycles is < 0 or > MonteCarlo.MaximumCompensationIterations
+                || objective.Algorithm is { } algorithm && (!Enum.IsDefined(algorithm) || algorithm == ToleranceCompensationAlgorithm.ParaxialFocus))
+                throw new ArgumentException($"补偿阶段 {objective.Stage} 的循环数或算法无效。");
+            if (objective.Actions is { Count: > 0 } actions)
+            {
+                if (objective.Criterion != ToleranceCriterion.SystemMerit || actions.Count > 2000)
+                    throw new ArgumentException("脚本动作需要系统评价阶段，最多 2000 行。");
+                foreach (var action in actions.OrderByDescending(item => item?.Before))
+                {
+                    if (action?.Zernike is { } z)
+                    {
+                        if (action.Kind != ToleranceScriptActionKind.Report || action.OperandNumber != -1
+                            || z.Term < 0 || z.Term > bufferedTerms || z.Term == 0 && z.Terms is < 1 or > 231)
+                            throw new ArgumentException("SZERNIKE 项号或计算顺序无效。");
+                        if (z.Term == 0) bufferedTerms = z.Terms;
+                    }
+                    if (action is null || !Enum.IsDefined(action.Kind) || action.Width is < 1 or > 128
+                        || action.Decimals is < 0 or > 30 || action.Text is not { Length: <= 4096 }
+                        || action.File is null || action.File.Length > 0 && !ToleranceScriptImporter.ValidLeaf(action.File))
+                        throw new ArgumentException("无效的脚本输出设置。");
+                    if (action.Kind == ToleranceScriptActionKind.Report
+                        && (action.OperandNumber < -1 || action.OperandNumber >= 0
+                            && (action.Table?.Rows is not { Count: > 0 and <= 2000 } rows || action.OperandNumber > rows.Count)))
+                        throw new ArgumentException("REPORT 行号或评价表无效。");
+                    if (action.Mce is { } cell)
+                    {
+                        if (action.Kind != ToleranceScriptActionKind.Perturb || action.Operand is not null || cell.Compensator
+                            || request.ConfigurationSettings?.Scope is not (ToleranceConfigurationScope.All or ToleranceConfigurationScope.Selected)
+                            || cell.Distribution == ToleranceDistribution.Normal && (!double.IsFinite(action.StandardDeviations)
+                                || action.StandardDeviations is < .01 or > 100))
+                            throw new ArgumentException("PERTURB 3 配置或分布无效。");
+                    }
+                    else if (action.Kind == ToleranceScriptActionKind.Perturb
+                        && (action.Operand is not { } row || !double.IsFinite(row.Minimum) || !double.IsFinite(row.Maximum)
+                            || row.Minimum > row.Maximum || row.Distribution is not (ToleranceDistribution.Normal or ToleranceDistribution.Uniform or ToleranceDistribution.Parabolic)
+                            || row.Distribution == ToleranceDistribution.Normal && (!double.IsFinite(action.StandardDeviations)
+                                || action.StandardDeviations is < .01 or > 100)
+                            || row.Kind is not (ToleranceOperandKind.Thickness or ToleranceOperandKind.Radius or ToleranceOperandKind.Conic
+                                or ToleranceOperandKind.ClearSemiDiameter or ToleranceOperandKind.AsphereCoefficient)))
+                        throw new ArgumentException("PERTURB 参数无效。");
+                    if (action.File.Length > 0 && request.Mode is ToleranceAnalysisMode.InverseIncrement or ToleranceAnalysisMode.InverseLimit)
+                        throw new ArgumentException("反向灵敏度不能写入脚本文件。");
+                }
+            }
+            total += objective.Cycles == 0 ? Tolerancing.AutomaticCycleLimit : objective.Cycles ?? request.CompensationIterations;
             if (!Enum.IsDefined(objective.Criterion)
                 || (objective.Criterion != ToleranceCriterion.Mtf && objective.MtfSettings is not null)
                 || (objective.Criterion != ToleranceCriterion.SystemMerit && objective.MeritTable is not null)
                 || objective.MtfSettings?.FieldLimits is { Count: > 0 })
                 throw new ArgumentException($"补偿阶段 {objective.Stage} 的评价设置无效。阶段评价不使用验收限值。");
         }
+        if (total + (long)stages.Count * request.CompensationIterations > MonteCarlo.MaximumCompensationIterations)
+            throw new ArgumentException("补偿阶段总循环数不得超过 500。");
     }
 
     private static void ValidateMtfSettings(Optic optic, ToleranceMtfSettingsDto settings)

@@ -45,7 +45,7 @@ internal sealed partial class TolerancingService
     internal static IReadOnlyList<string> SolveWarnings(Optic optic, IReadOnlyList<ToleranceOperandDto> rows, int? iterations)
     {
         var messages = new List<string>();
-        var controlled = rows.Where(r => r.Enabled && r.Kind == Kind.Compensator && iterations != 0)
+        var controlled = rows.Where(r => r.Enabled && r.IsGapCompensator() && iterations != 0)
             .Select(r => r.SurfaceNumber).ToHashSet();
         foreach (var row in rows.Where(r => r.Enabled))
         {

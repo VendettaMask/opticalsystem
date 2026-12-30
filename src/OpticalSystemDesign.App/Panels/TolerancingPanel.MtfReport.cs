@@ -43,16 +43,35 @@ public sealed partial class TolerancingPanel
         }
         if (result.WorstSample is { } worst)
             builder.AppendLine($"最差样件：试验 {worst.Recorded.Trial}");
-        if (result.MtfSettings is not { } settings) return;
-        builder.AppendLine($"MTF 频率：{settings.Frequency:G6} cycles/mm    瞳孔：{32 << (settings.Sampling - 1)} × {32 << (settings.Sampling - 1)}    波长编号：{settings.Wave}（0=多波长）");
-        builder.AppendLine($"方法：{settings.Method}    方向：{settings.Direction}    验收：{(settings.SeparateFields ? "所有定义视场同时达标" : "按视场权重平均值达标")}");
-        builder.AppendLine("MTF 为无量纲 0..1；合格值 ≥ 下限。计算失败计入不合格。");
+        var criterion = (ToleranceCriterion)_criterion.SelectedIndex;
+        var sampling = _evaluation ?? new();
+        if (criterion.IsRms())
+            builder.AppendLine($"{criterion.DisplayName()} ({criterion.Unit()})    {sampling.Fields}    {sampling.Sampling} × {2 * sampling.Sampling}    {(sampling.SeparateFields ? "逐视场验收" : "综合验收")}");
+        if (result.CacheStatistics is { } cache)
+            builder.AppendLine($"灵敏度缓存：计算 {cache.Computed} 项，复用 {cache.Reused} 项，多项式估算 {cache.Estimated} 项。");
+        if (result.SamplingCheck is { } check)
+        {
+            builder.AppendLine($"采样复核 {check.Sampling} → {check.ComparisonSampling}    名义值 {Display(check.Nominal)} → {Display(check.ComparisonNominal)}");
+            builder.AppendLine($"端点变化量最大差值 {Display(check.MaximumDeltaDifference)}    {check.WorstOperand} {check.WorstSide}    排名变化 {check.ChangedRanks}/{check.Rows.Count}");
+            foreach (var row in check.Rows)
+                builder.AppendLine($"  {row.Operand}    #{row.Rank} → #{row.ComparisonRank}    Δ− {Display(row.Minus)} → {Display(row.ComparisonMinus)}    Δ+ {Display(row.Plus)} → {Display(row.ComparisonPlus)}");
+        }
+        if (result.MtfSettings is { } settings)
+        {
+            builder.AppendLine($"  {sampling.Fields}");
+            builder.AppendLine($"MTF 频率：{settings.Frequency:G6} cycles/mm    瞳孔采样： {settings.Sampling}    波长编号：{settings.Wave}（0=多波长）");
+            builder.AppendLine($"方法：{settings.Method}    方向：{settings.Direction}    验收：{(settings.SeparateFields ? "所有定义视场同时达标" : "按视场加权 RMS 残差验收")}");
+            builder.AppendLine("MTF 为无量纲 0..1；合格值 ≥ 下限。计算失败计入不合格。");
+        }
+        else if (result.FieldStatistics is null) return;
         AppendFields(builder, "名义", result.NominalFields);
         if (result.FieldStatistics is { Count: > 0 } fields)
         {
-            builder.AppendLine("分视场统计：名义 / 均值 / 最小 / P05 / 下限 / 良率（分母包括失败试验）");
+            var mtf = result.MtfSettings is not null;
+            builder.AppendLine(mtf ? "分视场统计：名义 / 均值 / 最小 / P05 / 下限 / 良率（分母包括失败试验）"
+                : "分视场统计  名义 / 均值 / 最大 / P95 / 上限 / 良率（分母包括失败试验）");
             foreach (var field in fields)
-                builder.AppendLine($"  视场 {field.FieldNumber}: {Display(field.Nominal)} / {Display(field.Mean)} / {Display(field.Minimum)} / {Display(field.Percentile05)} / {(field.Limit.HasValue ? Display(field.Limit.Value) : "未设置")} / {(field.Yield.HasValue ? $"{field.Yield.Value:0.0}%" : "未计算")}");
+                builder.AppendLine($"  视场 {field.FieldNumber}: {Display(field.Nominal)} / {Display(field.Mean)} / {Display(mtf ? field.Minimum : field.Maximum)} / {Display(mtf ? field.Percentile05 : field.Percentile95)} / {(field.Limit.HasValue ? Display(field.Limit.Value) : "未设置")} / {(field.Yield.HasValue ? $"{field.Yield.Value:0.0}%" : "未计算")}");
         }
         builder.AppendLine("总良率按同一试验同时通过全部限值统计；逐视场良率不能相乘代替总良率。RSS 预计值为局部估算，不替代 Monte Carlo 验收。");
     }
@@ -77,13 +96,20 @@ public sealed partial class TolerancingPanel
                 ToleranceCriterion.RmsWavefront => "RMS 波前误差",
                 ToleranceCriterion.SystemMerit => "系统评价函数",
                 ToleranceCriterion.Mtf => $"MTF {stage.Objective.MtfSettings?.Frequency ?? 50:G6} cycles/mm",
+                { } kind => $"{kind.DisplayName()} ({kind.Unit()})",
                 _ => "最终评价准则"
             };
             builder.AppendLine($"  {label}装调阶段 {stage.Stage} {criterion}，评价值 {Display(stage.Criterion)}");
+            foreach (var line in stage.ScriptOutput ?? [])
+            {
+                if (line.Quiet) continue;
+                builder.Append(line.Text);
+                if (!line.NoBreak) builder.AppendLine();
+            }
             if (stage.Objective is { Criterion: ToleranceCriterion.Mtf } objective)
             {
                 var settings = objective.MtfSettings ?? new();
-                builder.AppendLine($"    {settings.Method} / {settings.Direction} / {32 << (settings.Sampling - 1)} × {32 << (settings.Sampling - 1)} / 波长编号 {settings.Wave}");
+                builder.AppendLine($"    {settings.Method} / {settings.Direction} / 采样 {settings.Sampling} / 波长编号 {settings.Wave}");
             }
             if (stage.MeritTableName is { } tableName) builder.AppendLine($"    评价表 {tableName}");
             if (stage.Error.Length > 0) builder.AppendLine($"    {stage.Error}");

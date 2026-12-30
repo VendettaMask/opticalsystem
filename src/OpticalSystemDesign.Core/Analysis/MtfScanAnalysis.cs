@@ -1371,7 +1371,7 @@ internal static class MtfMethodEvaluator
         return Complex.Zero;
     }
 
-    private static Complex GeometricOtfAtFrequency(IReadOnlyList<SpotRayData> rays, double frequency, bool tangential)
+    internal static Complex GeometricOtfAtFrequency(IReadOnlyList<SpotRayData> rays, double frequency, bool tangential)
     {
         var totalWeight = rays.Sum(ray => Math.Max(0, ray.Intensity));
         if (!(totalWeight > 0) || !double.IsFinite(totalWeight))
@@ -1387,7 +1387,7 @@ internal static class MtfMethodEvaluator
         return otf / totalWeight;
     }
 
-    private static double DiffractionScale(double frequency, double cutoff)
+    internal static double DiffractionScale(double frequency, double cutoff)
     {
         if (cutoff <= 1e-30 || frequency >= cutoff)
         {

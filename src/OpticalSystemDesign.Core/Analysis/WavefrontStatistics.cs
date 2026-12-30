@@ -44,6 +44,16 @@ public sealed record WavefrontStatistics(double Rms, double PeakToValley, int Sa
             bases.Add(samples.Select(s => s.X).ToArray());
             bases.Add(samples.Select(s => s.Y).ToArray());
         }
+        RemoveComponents(residual, weights, bases);
+        var rms = Math.Sqrt(residual.Select((value, i) => weights[i] * value * value).Sum() / total);
+        var peakToValley = residual.Max() - residual.Min();
+        if (!double.IsFinite(rms) || !double.IsFinite(peakToValley))
+            throw new InvalidOperationException("波前统计结果不是有限值。");
+        return new(rms, peakToValley, samples.Count);
+    }
+
+    internal static void RemoveComponents(double[] residual, double[] weights, IReadOnlyList<double[]> bases)
+    {
         // Weighted, re-orthogonalized projection onto piston and (optionally) both
         // pupil tilts. Dependent columns do not change the fitted sample values.
         var orthogonal = new List<double[]>();
@@ -64,11 +74,6 @@ public sealed record WavefrontStatistics(double Rms, double PeakToValley, int Sa
             for (var i = 0; i < residual.Length; i++) residual[i] -= projection * basis[i];
             orthogonal.Add(basis);
         }
-        var rms = Math.Sqrt(Dot(residual, residual) / total);
-        var peakToValley = residual.Max() - residual.Min();
-        if (!double.IsFinite(rms) || !double.IsFinite(peakToValley))
-            throw new InvalidOperationException("波前统计结果不是有限值。");
-        return new(rms, peakToValley, samples.Count);
 
         double Dot(double[] a, double[] b)
         {

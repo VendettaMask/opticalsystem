@@ -322,16 +322,16 @@ public static partial class MeritFunctionCatalog
         new MeritOperandType("MTHT", "惠更斯 MTF（子午）", "共享 Core Huygens PSF/MTF；Samp=1..2，Pol=0、All Conf=0；仅有焦像空间"),
         new MeritOperandType("MTHN", "惠更斯 MTF（最小）", "共享 Core Huygens PSF/MTF；Samp=1..2，Pol=0、All Conf=0；仅有焦像空间"),
         new MeritOperandType("MTHX", "惠更斯 MTF（最大）", "共享 Core Huygens PSF/MTF；Samp=1..2，Pol=0、All Conf=0；仅有焦像空间"),
-        new MeritOperandType("GMTA", "几何 MTF（平均）", "共享 Core 网格计算，当前需 Grid=1；Samp=1..5"),
-        new MeritOperandType("GMTS", "几何 MTF（弧矢）", "共享 Core 网格计算，当前需 Grid=1；Samp=1..5"),
-        new MeritOperandType("GMTT", "几何 MTF（子午）", "共享 Core 网格计算，当前需 Grid=1；Samp=1..5"),
-        new MeritOperandType("GMTN", "几何 MTF（最小）", "共享 Core 网格计算，当前需 Grid=1；Samp=1..5"),
-        new MeritOperandType("GMTX", "几何 MTF（最大）", "共享 Core 网格计算，当前需 Grid=1；Samp=1..5"),
-        new MeritOperandType("MTFA", "衍射 MTF（平均）", "共享 Core 网格计算，当前需 Grid=1；Samp=1..5"),
-        new MeritOperandType("MTFS", "衍射 MTF（弧矢）", "共享 Core 网格计算，当前需 Grid=1；Samp=1..5"),
-        new MeritOperandType("MTFT", "衍射 MTF（子午）", "共享 Core 网格计算，当前需 Grid=1；Samp=1..5"),
-        new MeritOperandType("MTFN", "衍射 MTF（最小）", "共享 Core 网格计算，当前需 Grid=1；Samp=1..5"),
-        new MeritOperandType("MTFX", "衍射 MTF（最大）", "共享 Core 网格计算，当前需 Grid=1；Samp=1..5"),
+        new MeritOperandType("GMTA", "几何 MTF（平均）", "Grid=0 单频采样或 Grid=1 网格计算，Samp=1..5"),
+        new MeritOperandType("GMTS", "几何 MTF（弧矢）", "Grid=0 单频采样或 Grid=1 网格计算，Samp=1..5"),
+        new MeritOperandType("GMTT", "几何 MTF（子午）", "Grid=0 单频采样或 Grid=1 网格计算，Samp=1..5"),
+        new MeritOperandType("GMTN", "几何 MTF（最小）", "Grid=0 单频采样或 Grid=1 网格计算，Samp=1..5"),
+        new MeritOperandType("GMTX", "几何 MTF（最大）", "Grid=0 单频采样或 Grid=1 网格计算，Samp=1..5"),
+        new MeritOperandType("MTFA", "衍射 MTF（平均）", "Grid=0 单频采样或 Grid=1 网格计算，Samp=1..5"),
+        new MeritOperandType("MTFS", "衍射 MTF（弧矢）", "Grid=0 单频采样或 Grid=1 网格计算，Samp=1..5"),
+        new MeritOperandType("MTFT", "衍射 MTF（子午）", "Grid=0 单频采样或 Grid=1 网格计算，Samp=1..5"),
+        new MeritOperandType("MTFN", "衍射 MTF（最小）", "Grid=0 单频采样或 Grid=1 网格计算，Samp=1..5"),
+        new MeritOperandType("MTFX", "衍射 MTF（最大）", "Grid=0 单频采样或 Grid=1 网格计算，Samp=1..5"),
         new MeritOperandType("MSWA", "方波传递函数（平均）", "共享 Core 网格计算，当前需 Grid=1；Samp=1..5"),
         new MeritOperandType("MSWS", "方波传递函数（弧矢）", "共享 Core 网格计算，当前需 Grid=1；Samp=1..5"),
         new MeritOperandType("MSWT", "方波传递函数（子午）", "共享 Core 网格计算，当前需 Grid=1；Samp=1..5"),
@@ -507,6 +507,7 @@ public static partial class MeritFunctionCatalog
 
     private sealed class EvaluationBatch
     {
+        public Dictionary<object, double[]>? ToleranceWavefronts { get; set; }
         public Dictionary<Optic, IReadOnlyList<GlassMapCoordinates>>? GlassMaps { get; set; }
         public Dictionary<(Optic, int, int, double, double, double, double), DirectionalRayPower>? RealRayPowers { get; set; }
         public Dictionary<(Optic, int), CalibratedFThetaResult>? CalibratedDistortions { get; set; }
@@ -923,6 +924,17 @@ public static partial class MeritFunctionCatalog
     public static IReadOnlyList<MeritOperandDefinition> CreateToleranceRms(Optic optic, bool wavefront)
         => CreateDefaultRms(optic, wavefront ? MeritImageQuality.RmsWavefront : MeritImageQuality.RmsSpot, fullPupil: true);
 
+    public static IReadOnlyList<MeritOperandDefinition> CreateToleranceRms(
+        Optic optic, MeritImageQuality quality, int sampling, bool includeX, bool includeY, bool unitFieldWeights = false,
+        MeritSpotReference reference = MeritSpotReference.Centroid)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(sampling, 1);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(sampling, 20);
+        return CreateFromWizard(optic, new MeritFunctionWizardSettings(
+            quality, MeritPupilSampling.GaussianQuadrature, sampling, 2 * sampling,
+            0, 1, true, false, reference, XWeight: includeX ? 1 : 0, YWeight: includeY ? 1 : 0), fullPupil: true, unitFieldWeights);
+    }
+
     private static IReadOnlyList<MeritOperandDefinition> CreateDefaultRms(
         Optic optic, MeritImageQuality quality, bool fullPupil)
     {
@@ -943,10 +955,10 @@ public static partial class MeritFunctionCatalog
         => CreateFromWizard(optic, settings, fullPupil: false);
 
     private static IReadOnlyList<MeritOperandDefinition> CreateFromWizard(
-        Optic optic, MeritFunctionWizardSettings settings, bool fullPupil)
+        Optic optic, MeritFunctionWizardSettings settings, bool fullPupil, bool unitFieldWeights = false)
     {
         var rings = Math.Clamp(settings.PupilRings, 1, 20);
-        var arms = Math.Clamp(settings.PupilArms, 3, 36);
+        var arms = fullPupil ? Math.Clamp(settings.PupilArms, 2, 40) : Math.Clamp(settings.PupilArms, 3, 36);
         var obscuration = Math.Clamp(settings.PupilObscuration, 0, 0.95);
         var weightScale = double.IsFinite(settings.WeightScale)
             ? Math.Max(0, settings.WeightScale)
@@ -972,7 +984,8 @@ public static partial class MeritFunctionCatalog
             }
         };
 
-        var fieldWeights = NormalizeWeights(optic.Fields.Select(field => field.Weight).ToArray());
+        var fieldWeights = unitFieldWeights ? Enumerable.Repeat(1.0, optic.Fields.Count).ToArray()
+            : NormalizeWeights(optic.Fields.Select(field => field.Weight).ToArray());
         var wavelengthIndices = settings.UseAllWavelengths
             ? Enumerable.Range(0, optic.Wavelengths.Count).ToArray()
             : new[] { PrimaryWavelengthIndex(optic) };
@@ -983,7 +996,7 @@ public static partial class MeritFunctionCatalog
             PupilRings = rings,
             PupilArms = arms,
             PupilObscuration = obscuration,
-            PupilSampling = samplingName
+            PupilSampling = fullPupil && arms % 4 == 0 ? "gaussian_chebyshev" : samplingName
         };
         var xWeight = Math.Max(0, double.IsFinite(settings.XWeight) ? settings.XWeight : 1);
         var yWeight = Math.Max(0, double.IsFinite(settings.YWeight) ? settings.YWeight : 1);
@@ -3282,9 +3295,11 @@ public static partial class MeritFunctionCatalog
         int fallbackSampleCount)
     {
         var rings = Math.Clamp(definition.PupilRings, 1, 20);
-        var arms = Math.Clamp(definition.PupilArms, 3, 36);
+        var arms = Math.Clamp(definition.PupilArms, 2, 40);
         var obscuration = Math.Clamp(definition.PupilObscuration, 0, 0.95);
         IReadOnlyList<Raytrace.PupilSample> samples;
+        if (definition.PupilSampling == "gaussian_chebyshev")
+            return Raytrace.ApertureSampler.GenerateGaussianQuadrature(rings, arms, obscuration, useChebyshevAzimuths: true);
         if (string.Equals(definition.PupilSampling, "gaussian_quad", StringComparison.OrdinalIgnoreCase))
         {
             var radialSamples = GaussianRadialSamples(rings, obscuration);
@@ -3396,7 +3411,7 @@ public static partial class MeritFunctionCatalog
             ?? throw new ArgumentOutOfRangeException(nameof(surfaceNumber), "找不到指定表面。");
     }
 
-    private static bool IsRotationallySymmetric(Optic optic)
+    internal static bool IsRotationallySymmetric(Optic optic)
     {
         return optic.SurfaceGroup.Items.All(surface =>
             IsNearlyZero(surface.CoordinateSystem.Origin.X)

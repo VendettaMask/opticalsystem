@@ -201,7 +201,7 @@ internal sealed partial class ToleranceResultsPanel : UserControl, IDisposable
         ToleranceCriterion.Mtf => "指定频率 MTF",
         ToleranceCriterion.RmsWavefront => "RMS 波前误差 (waves)",
         ToleranceCriterion.SystemMerit => "系统评价函数",
-        _ => "RMS 点列半径 (mm)"
+        _ => $"{criterion.DisplayName()} ({criterion.Unit()})"
     });
     private static string Status(bool? passed, bool invalid = false) => UiLocalization.Text(invalid ? "失效"
         : passed is true ? "合格" : passed is false ? "不合格" : "未设置限值");

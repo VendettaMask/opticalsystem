@@ -36,7 +36,7 @@ public partial class WorkbenchRuntime
             var definitions = _request.AdditionalCompensators ?? [];
             if (definitions.Any(item => item is null || item.Configuration != 0 && !_selected.Contains(item.Configuration)))
                 throw new ArgumentException("补偿器引用未选中的配置。");
-            if (_operands.All(item => item.Kind == ToleranceOperandKind.Compensator)
+            if (_operands.All(item => item.Kind.IsCompensator())
                 && !_mce.Any(item => !item.Row.Compensator))
                 throw new ArgumentException("多配置公差至少需要一个共享公差或 TMCO。");
             if (_request.Mode == ToleranceAnalysisMode.SkipSensitivity && _request.Trials == 0)
@@ -50,11 +50,9 @@ public partial class WorkbenchRuntime
 
             var phases = definitions.Select(item => item.Stage)
                 .Concat(_mce.Where(item => item.Row.Compensator).Select(item => item.Row.Stage))
-                .Concat(_operands.Any(row => row.Kind == ToleranceOperandKind.Compensator) ? [_focusStage] : [])
+                .Concat(_operands.Any(row => row.Kind.IsCompensator()) ? [_focusStage] : [])
                 .Distinct().ToArray();
             TolerancingService.ValidateStageObjectives(_request, phases);
-            if (phases.Length > 0 && _request.CompensationIterations > MonteCarlo.MaximumCompensationIterations / phases.Length)
-                throw new ArgumentException("补偿阶段数乘以每阶段循环数不得超过 500。");
 
             var reference = nominal[_selected[0] - 1].SurfaceGroup.Items;
             foreach (var number in _selected)
@@ -86,7 +84,7 @@ public partial class WorkbenchRuntime
                         var pose = grouped || row.Kind.BreakParameter() >= 0 || row.Kind is ToleranceOperandKind.DecenterX or ToleranceOperandKind.DecenterY
                             or ToleranceOperandKind.SurfaceRadialDecenter or ToleranceOperandKind.SurfaceRunoutX or ToleranceOperandKind.SurfaceRunoutY
                             or ToleranceOperandKind.TiltX or ToleranceOperandKind.TiltY;
-                        if (row.Kind != ToleranceOperandKind.Compensator)
+                        if (!row.Kind.IsCompensator())
                         {
                             try
                             {
@@ -97,14 +95,21 @@ public partial class WorkbenchRuntime
                                 throw new ArgumentException($"公差第 {row.Index} 行：{error.Message}", error);
                             }
                         }
+                        if (row.Kind.CoatingParameter() is { } coating)
+                            _ = Core.Services.CoatingLayerMetrics.ToleranceVariable(optic, surfaces[row.SurfaceNumber],
+                                row.ParameterIndex, coating, row.Minimum, row.Maximum);
                         var property = row.Kind switch
                         {
-                            ToleranceOperandKind.Radius or ToleranceOperandKind.FringePower => "radius",
+                            ToleranceOperandKind.Radius or ToleranceOperandKind.FringePower or ToleranceOperandKind.Curvature => "radius",
+                            ToleranceOperandKind.Conic => "conic",
+                            ToleranceOperandKind.ClearSemiDiameter => "semiDiameter",
+                            ToleranceOperandKind.Compensator when row.ParameterIndex == 1 => "radius",
+                            ToleranceOperandKind.Compensator when row.ParameterIndex == 2 => "conic",
                             ToleranceOperandKind.Thickness or ToleranceOperandKind.Compensator => "thickness",
                             _ => ""
                         };
                         if (property.Length > 0)
-                            VerifyIndependentWrite(optic, number, row.SurfaceNumber, property, row.Kind == ToleranceOperandKind.Thickness);
+                            VerifyIndependentWrite(optic, number, row.SurfaceNumber, property, !row.Kind.IsCompensator());
                         if (row.Kind == ToleranceOperandKind.Thickness && row.EndSurfaceNumber >= 0
                             && row.EndSurfaceNumber != row.SurfaceNumber)
                             VerifyIndependentWrite(optic, number, row.EndSurfaceNumber, "thickness", true);
@@ -116,11 +121,18 @@ public partial class WorkbenchRuntime
                             VerifyEntity(reference, surfaces, definition.SurfaceNumber,
                                 definition.Kind.IsElement() ? definition.EndSurfaceNumber : definition.SurfaceNumber,
                                 definition.Kind != ToleranceCompensatorKind.Thickness);
-                        if (definition.Kind == ToleranceCompensatorKind.Thickness)
-                            VerifyIndependentWrite(optic, number, definition.SurfaceNumber, "thickness", false);
+                        var property = definition.Kind switch
+                        {
+                            ToleranceCompensatorKind.Thickness => "thickness",
+                            ToleranceCompensatorKind.Curvature => "radius",
+                            ToleranceCompensatorKind.Conic => "conic",
+                            _ => ""
+                        };
+                        if (property.Length > 0)
+                            VerifyIndependentWrite(optic, number, definition.SurfaceNumber, property, false);
                     }
 
-                    foreach (var focus in _operands.Where(row => row.Kind == ToleranceOperandKind.Compensator))
+                    foreach (var focus in _operands.Where(row => row.IsGapCompensator()))
                         if (focus.SurfaceNumber < 1 || focus.Minimum >= focus.Maximum
                             || surfaces[focus.SurfaceNumber].MaterialAfter.RefractiveIndex(587.6) > 1.0001)
                             throw new ArgumentException($"COMP 第 {focus.Index} 行的空气间隔或补偿范围无效。");
@@ -157,13 +169,15 @@ public partial class WorkbenchRuntime
         {
             var conflict = property == "radius"
                 ? optic.Pickups.RadiusPickups.Any(pickup => pickup.SourceSurface == surface || pickup.TargetSurface == surface)
-                : optic.Pickups.ThicknessPickups.Any(pickup => pickup.SourceSurface == surface || pickup.TargetSurface == surface)
-                    || (optic.Solves.KeepImageAtBackFocus && surface == optic.SurfaceGroup.Items[^1].Number);
+                : property == "semiDiameter" ? optic.Pickups.SemiDiameterPickups.Any(pickup => pickup.SourceSurface == surface || pickup.TargetSurface == surface)
+                : property == "thickness" && (optic.Pickups.ThicknessPickups.Any(pickup => pickup.SourceSurface == surface || pickup.TargetSurface == surface)
+                    || (optic.Solves.KeepImageAtBackFocus && surface == optic.SurfaceGroup.Items[^1].Number));
             conflict |= _snapshot.Pickups.Any(pickup =>
                 pickup.ConfigurationIndex + 1 == configuration && pickup.Operand.SurfaceNumber == surface && pickup.Operand.Property == property
                 || pickup.SourceConfigurationIndex + 1 == configuration && pickup.SourceOperand.SurfaceNumber == surface && pickup.SourceOperand.Property == property);
-            conflict |= property == "thickness" && _mce.Any(binding => binding.Row.Compensator != manufacturing
-                && binding.Effects.Any(effect => effect.Configuration == configuration && effect.Surface == surface));
+            conflict |= _mce.Any(binding => binding.Row.Compensator != manufacturing
+                && binding.Effects.Any(effect => effect.Target.Configuration == configuration
+                    && effect.Target.Operand.SurfaceNumber == surface && effect.Target.Operand.Property == property));
             if (conflict) throw new ArgumentException($"面 {surface} 的 {property} 写入与拾取、求解或配置操作数冲突。");
         }
     }

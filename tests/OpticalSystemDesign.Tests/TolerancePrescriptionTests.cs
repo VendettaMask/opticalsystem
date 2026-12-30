@@ -133,6 +133,24 @@ public sealed class TolerancePrescriptionTests
         Assert.Equal(revision, app.Events.Revision);
     }
 
+    [Theory]
+    [InlineData(11, false)] // TEDX 1..2 leaves MAZH on S5.
+    [InlineData(15, true)]  // TEDX 3..5 moves the air gap after the return break.
+    [InlineData(37, true)]  // TETY 5..5 still gets an element frame.
+    public async Task ElementReturnBreakOnlyReleasesTheRearGapDuringMonteCarlo(int index, bool moved)
+    {
+        using var app = WorkbenchApplication.Create("blank");
+        await app.Documents.OpenAsync(ZmxToleranceImportTests.Manufacturing);
+        var rows = app.Tolerancing.GetImportedOperands();
+        var revision = app.Events.Revision;
+        var normal = await app.Tolerancing.RunAsync(Study([rows[8], rows[index]], 4));
+        var fixedGap = await app.Tolerancing.RunAsync(Study([rows[8] with { FreezeSolve = true }, rows[index]], 4));
+        Assert.Equal(4, normal.TrialRows.Count);
+        foreach (var (actual, frozen) in normal.TrialRows.Zip(fixedGap.TrialRows))
+            Assert.Equal(moved, actual.CriterionValue == frozen.CriterionValue);
+        Assert.Equal(revision, app.Events.Revision);
+    }
+
     private static TolerancingRequestDto Study(ToleranceOperandDto[] rows, int trials) =>
         new(1, 0, 0, trials, 20261227, 0, rows, YieldLimit: .05, MaxDegreeOfParallelism: 4,
             Mode: ToleranceAnalysisMode.SkipSensitivity);

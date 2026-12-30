@@ -12,7 +12,7 @@ public sealed partial class TolerancingRunWindow
     private readonly StackPanel _mceRows = new() { Spacing = 8 };
     private readonly List<ConfigurationControls> _configurationControls = [];
     private readonly List<MceControls> _mceControls = [];
-    private IReadOnlyList<MultiConfigurationOperandRowDto> _thicknessRows = [];
+    private IReadOnlyList<MultiConfigurationOperandRowDto> _numericRows = [];
     private Control? _jointDetails;
 
     private bool IsJointScope => _configurationScope.SelectedIndex > 0;
@@ -20,7 +20,7 @@ public sealed partial class TolerancingRunWindow
     private void InitializeJointControls(IReadOnlyList<MultiConfigurationRowDto>? configurations,
         IReadOnlyList<MultiConfigurationOperandRowDto>? operands)
     {
-        _thicknessRows = (operands ?? []).Where(row => row.Kind == MultiConfigurationParameterKind.Thickness).ToArray();
+        _numericRows = (operands ?? []).Where(row => row.Kind.IsContinuous()).ToArray();
         foreach (var config in configurations ?? [])
         {
             var select = Check($"配置 {config.Number}", config.Active);
@@ -33,7 +33,7 @@ public sealed partial class TolerancingRunWindow
             use.IsCheckedChanged += (_, _) => UpdateJointControls();
         }
 
-        _configurationScope.SelectionChanged += (_, _) => UpdateJointControls();
+        _configurationScope.SelectionChanged += (_, _) => { UpdateJointControls(); UpdateMtfControls(); };
         _criterion.SelectionChanged += (_, _) => UpdateJointControls();
         _separateFields.IsCheckedChanged += (_, _) => UpdateJointControls();
     }
@@ -44,8 +44,8 @@ public sealed partial class TolerancingRunWindow
         var addCompensator = Button("添加 CMCO", "action-add");
         addTolerance.Click += (_, _) => AddDefaultMce(false);
         addCompensator.Click += (_, _) => AddDefaultMce(true);
-        ControlAvailability.Set(addTolerance, _thicknessRows.Count > 0, "请先在多配置编辑器添加厚度行。");
-        ControlAvailability.Set(addCompensator, _thicknessRows.Count > 0, "请先在多配置编辑器添加厚度行。");
+        ControlAvailability.Set(addTolerance, _numericRows.Count > 0, "请先在多配置编辑器添加连续数值行。");
+        ControlAvailability.Set(addCompensator, _numericRows.Count > 0, "请先在多配置编辑器添加连续数值行。");
         _jointDetails = new StackPanel
         {
             Spacing = 8,
@@ -63,16 +63,17 @@ public sealed partial class TolerancingRunWindow
 
     private void AddDefaultMce(bool compensator)
     {
-        if (_thicknessRows.Count == 0) return;
-        var row = _thicknessRows[0];
+        if (_numericRows.Count == 0) return;
+        var row = _numericRows[0];
         var config = _configurationControls.FirstOrDefault(item => item.Select.IsChecked == true)?.Number ?? 1;
-        AddMce(new(config, row.Number, row.SurfaceNumber, -.05, .05, compensator));
+        AddMce(new(config, row.Number, row.SurfaceNumber, -.05, .05, compensator, Kind: row.Kind, Parameter: row.Parameter));
     }
 
     private void AddMce(ToleranceMceAdjustmentDto row)
     {
-        var targetIndex = _thicknessRows.ToList().FindIndex(item => item.Number == row.Row && item.SurfaceNumber == row.SurfaceNumber);
-        var target = Picker(targetIndex, _thicknessRows.Select(item => $"{item.Number} · 面 {item.SurfaceNumber}").ToArray());
+        var targetIndex = _numericRows.ToList().FindIndex(item => item.Number == row.Row && item.SurfaceNumber == row.SurfaceNumber
+            && item.Kind == row.Kind && item.Parameter == row.Parameter);
+        var target = Picker(targetIndex, _numericRows.Select(item => $"{item.Number} · {MultiConfigurationPanel.OperandCode(item)} {item.SurfaceNumber} {item.Parameter} {item.Units?.FirstOrDefault()}".TrimEnd()).ToArray());
         var configuration = Number(row.Configuration, 1, Math.Max(1, _configurationControls.Count), 1);
         var minimum = Number(ToDecimal(row.Minimum), -1_000_000, 1_000_000, .01m);
         var maximum = Number(ToDecimal(row.Maximum), -1_000_000, 1_000_000, .01m);
@@ -81,7 +82,7 @@ public sealed partial class TolerancingRunWindow
         var remove = Button("删除", "action-delete");
         var extra = row.Compensator ? Row("补偿阶段", stage) : Row("统计模型", distribution);
         var card = Section(row.Compensator ? "CMCO" : "TMCO", Row("配置编号", configuration),
-            Row("多配置厚度行", target), Row("最小偏差", minimum), Row("最大偏差", maximum), extra, remove);
+            Row("多配置数值行", target), Row("最小偏差", minimum), Row("最大偏差", maximum), extra, remove);
         var controls = new MceControls(row.Compensator, configuration, target, minimum, maximum, stage, distribution);
         _mceControls.Add(controls);
         _mceRows.Children.Add(card);
@@ -121,12 +122,12 @@ public sealed partial class TolerancingRunWindow
             CanSetJointFieldLimits ? ParseFieldLimits(config.Fields.Text) : null)).ToArray();
         var mce = _mceControls.Select(row =>
         {
-            if (row.Target.SelectedIndex < 0 || row.Target.SelectedIndex >= _thicknessRows.Count)
-                throw new ArgumentException("请选择有效的多配置厚度行。");
-            var target = _thicknessRows[row.Target.SelectedIndex];
+            if (row.Target.SelectedIndex < 0 || row.Target.SelectedIndex >= _numericRows.Count)
+                throw new ArgumentException("请选择有效的多配置数值行。");
+            var target = _numericRows[row.Target.SelectedIndex];
             return new ToleranceMceAdjustmentDto(IntValue(row.Configuration, 1), target.Number, target.SurfaceNumber,
                 DoubleValue(row.Minimum, 0), DoubleValue(row.Maximum, 0), row.Compensator,
-                IntValue(row.Stage, 1), (ToleranceDistribution)row.Distribution.SelectedIndex);
+                IntValue(row.Stage, 1), (ToleranceDistribution)row.Distribution.SelectedIndex, target.Kind, target.Parameter);
         }).ToArray();
         return new(scope, scope == ToleranceConfigurationScope.Selected ? selected.Select(row => row.Number).ToArray() : null, limits, mce);
     }

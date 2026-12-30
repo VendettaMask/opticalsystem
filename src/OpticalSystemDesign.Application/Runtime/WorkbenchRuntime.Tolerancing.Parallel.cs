@@ -22,6 +22,20 @@ public partial class WorkbenchRuntime
         _ => throw new ArgumentOutOfRangeException(nameof(distribution))
     };
 
+    private static bool? IsoBPrecedesC(IReadOnlyList<ToleranceOperandDto> operands, int surface)
+    {
+        bool? first = null;
+        foreach (var row in operands)
+        {
+            if (!row.Enabled || row.SurfaceNumber != surface ||
+                row.Kind is not (ToleranceOperandKind.IsoIrregularityPv or ToleranceOperandKind.IsoRotationalIrregularityPv))
+                continue;
+            if (first.HasValue) return first;
+            first = row.Kind == ToleranceOperandKind.IsoIrregularityPv;
+        }
+        return null;
+    }
+
     private Tolerancing BuildConfiguredTolerancingWorker(
         Optic optic,
         IReadOnlyList<ToleranceOperandDto> operands,
@@ -35,20 +49,26 @@ public partial class WorkbenchRuntime
             throw new ArgumentException(error);
         var tolerancing = optic.CreateTolerancing();
         var frozen = operands.Where(row => row.Enabled && row.FreezeSolve).ToArray();
-        tolerancing.BindPrescriptionSolves(optic, operands
-            .Where(row => row.Enabled && row.Kind == ToleranceOperandKind.Compensator)
-            .Select(row => row.SurfaceNumber),
+        var paraxial = algorithm == ToleranceCompensationAlgorithm.ParaxialFocus;
+        tolerancing.BindPrescriptionSolves(optic, paraxial ? [optic.SurfaceGroup.Items[^2].Number] : operands
+            .Where(row => row.Enabled && row.IsGapCompensator())
+            .Select(row => row.SurfaceNumber)
+                .Concat((additionalCompensators ?? []).Where(item => item.Kind == ToleranceCompensatorKind.Thickness).Select(item => item.SurfaceNumber)),
             frozenRadii: frozen.Where(r => r.Kind is ToleranceOperandKind.Radius or ToleranceOperandKind.Curvature or ToleranceOperandKind.FringePower
                 or ToleranceOperandKind.IsoPower).Select(r => r.SurfaceNumber).ToHashSet(),
+            compensatedRadii: operands.Where(r => r.Enabled && r.Kind == ToleranceOperandKind.Compensator && r.ParameterIndex == 1)
+                .Select(r => r.SurfaceNumber)
+                .Concat((additionalCompensators ?? []).Where(item => item.Kind == ToleranceCompensatorKind.Curvature)
+                    .Select(item => item.SurfaceNumber)).ToHashSet(),
             frozenGaps: frozen.Where(r => r.Kind == ToleranceOperandKind.Thickness)
                 .SelectMany(r => new[] { r.SurfaceNumber, r.EndSurfaceNumber }).Where(i => i >= 0).ToHashSet());
         ConfigureToleranceCriterionWorker(optic, tolerancing, criterion, mtfSettings, meritDefinitions);
         ConfigureAdditionalCompensators(optic, tolerancing, algorithm, additionalCompensators);
         foreach (var operand in operands.Where(item => item.Enabled))
         {
-            if (operand.Kind == ToleranceOperandKind.Compensator)
+            if (operand.Kind.IsCompensator())
             {
-                tolerancing.AddCompensator(CreateToleranceVariableWorker(optic, operand), ImageCompensationStage(additionalCompensators));
+                if (!paraxial) tolerancing.AddCompensator(CreateToleranceVariableWorker(optic, operand), ImageCompensationStage(additionalCompensators));
             }
             else if (operand.Kind.IsElementRange() || operand.Kind == ToleranceOperandKind.SurfaceRadialDecenter)
             {
@@ -73,7 +93,11 @@ public partial class WorkbenchRuntime
                     operand.Maximum, Sampling(operand.Distribution, operand.NormalSigmaSpan, operand.DistributionTable),
                     operand.MinimumZernikeTerm, operand.MaximumZernikeTerm, operand.IsoUnit,
                     operand.TestWavelengthMicrometers ?? SurfaceFringePerturbation.DefaultTestWavelengthMicrometers,
-                    operand.IsoStatistics));
+                    operand.IsoStatistics, SurfaceFormConvention.OpticStudio)
+                {
+                    IsoBPrecedesC = formMode is SurfaceFormMode.IsoIrregularityPv or SurfaceFormMode.IsoRotationalIrregularityPv
+                        ? IsoBPrecedesC(operands, operand.SurfaceNumber) : null
+                });
             }
             else
             {
@@ -84,14 +108,14 @@ public partial class WorkbenchRuntime
                     operand.Maximum,
                     Sampling(operand.Distribution, operand.NormalSigmaSpan, operand.DistributionTable)));
             }
-            if (operand.Kind != ToleranceOperandKind.Compensator && operand.SamplingSeed is int seed)
+            if (!operand.Kind.IsCompensator() && operand.SamplingSeed is int seed)
                 tolerancing.BindSamplingSeed(tolerancing.Perturbations[^1], operand.SeedBlock, seed);
         }
 
         var surfaces = optic.SurfaceGroup.Items;
-        tolerancing.RadialImageCompensation = criterion == ToleranceCriterion.RmsSpotRadius
+        tolerancing.RadialImageCompensation = criterion is ToleranceCriterion.RmsSpotRadius or ToleranceCriterion.Mtf
             && surfaces.Count > 1 && surfaces[^1].Geometry is OpticalSystemDesign.Core.Geometries.PlaneGeometry
-            && operands.Any(row => row.Enabled && row.Kind == ToleranceOperandKind.Compensator
+            && operands.Any(row => row.Enabled && row.IsGapCompensator()
                 && row.SurfaceNumber == surfaces[^2].Number);
         return tolerancing;
     }
@@ -143,7 +167,7 @@ public partial class WorkbenchRuntime
                 new NormalSampler(0, Math.Abs(thicknessSigma))));
         }
 
-        if (compensationIterations > 0 && optic.SurfaceGroup.Items.Count > 1)
+        if (algorithm != ToleranceCompensationAlgorithm.ParaxialFocus && compensationIterations > 0 && optic.SurfaceGroup.Items.Count > 1)
         {
             var spacingSurface = optic.SurfaceGroup.Items[^2];
             var surfaceId = spacingSurface.Number;
@@ -159,14 +183,21 @@ public partial class WorkbenchRuntime
         return tolerancing;
     }
 
-    private static void ConfigureStageObjectives(Tolerancing study, Optic optic,
+    internal ToleranceEvaluationSettingsDto ToleranceSettings { get; init; } = new();
+
+    private void ConfigureStageObjectives(Tolerancing study, Optic optic,
         IReadOnlyList<ToleranceStageObjectiveDto>? objectives)
     {
+        var buffer = new ScriptBuffer();
         foreach (var definition in objectives ?? [])
-            study.SetStageObjective(definition.Stage, BuildStageObjective(optic, definition));
+        {
+            study.SetStageObjective(definition.Stage, BuildStageObjective(optic, definition), definition.Cycles,
+                definition.Algorithm is { } algorithm ? OptimizerName(algorithm) : null);
+            ConfigureScriptActions(study, optic, definition, buffer);
+        }
     }
 
-    private static Tolerancing BuildStageObjective(Optic optic, ToleranceStageObjectiveDto definition,
+    private Tolerancing BuildStageObjective(Optic optic, ToleranceStageObjectiveDto definition,
         IReadOnlyList<MeritOperandDefinition>? meritDefinitions = null)
     {
         var objective = optic.CreateTolerancing();
@@ -179,7 +210,7 @@ public partial class WorkbenchRuntime
         IReadOnlyList<MeritOperandDefinition>? fallback = null) =>
         table?.Rows.Select(row => row.ToDefinition()).ToArray() ?? fallback;
 
-    private static void ConfigureToleranceCriterionWorker(
+    private void ConfigureToleranceCriterionWorker(
         Optic optic,
         Tolerancing tolerancing,
         ToleranceCriterion criterion, ToleranceMtfSettingsDto? mtfSettings = null,
@@ -204,7 +235,34 @@ public partial class WorkbenchRuntime
                 settings.Frequency, settings.Sampling, settings.Wave).Configure(tolerancing, settings.SeparateFields);
             return;
         }
-        var definitions = MeritFunctionCatalog.CreateToleranceRms(optic, criterion == ToleranceCriterion.RmsWavefront)
+        if (criterion == ToleranceCriterion.Boresight)
+        {
+            double Boresight() => MeritFunctionCatalog.ToleranceBoresight(optic);
+            tolerancing.AddOperand(new Operand("BSER", 0, 1, Boresight));
+            tolerancing.SetCriterionEvaluator(Boresight);
+            return;
+        }
+
+        if (criterion == ToleranceCriterion.RmsWavefront)
+        {
+            MeritFunctionCatalog.ConfigureToleranceWavefront(optic, tolerancing, ToleranceSettings.Sampling,
+                ToleranceSettings.SeparateFields);
+            return;
+        }
+        var quality = criterion.IsAngular() ? MeritImageQuality.Angular : MeritImageQuality.RmsSpot;
+        IReadOnlyList<MeritOperandDefinition> Rms(bool unitFieldWeights) =>
+            MeritFunctionCatalog.CreateToleranceRms(optic, quality, ToleranceSettings.Sampling,
+                criterion is not (ToleranceCriterion.RmsSpotY or ToleranceCriterion.RmsAngularY),
+                criterion is not (ToleranceCriterion.RmsSpotX or ToleranceCriterion.RmsAngularX), unitFieldWeights);
+        if (ToleranceSettings.SeparateFields)
+        {
+            // Measure each field at the same compensated prescription, even at zero design weight.
+            var groups = Rms(true).Where(row => row.Enabled && row.Weight != 0)
+                .GroupBy(row => row.Field).Select(group => (group.Key, Rows: group.ToArray())).ToArray();
+            tolerancing.SetFieldEvaluator(() => groups.Select(group => new ToleranceFieldValue(
+                group.Key, EvaluateToleranceCriterionCore(optic, group.Rows))).ToArray());
+        }
+        var definitions = Rms(false)
             .Where(definition => definition.Enabled && Math.Abs(definition.Weight) > 0)
             .ToArray();
         foreach (var definition in definitions)
@@ -223,6 +281,30 @@ public partial class WorkbenchRuntime
     private IOptimizationVariable CreateToleranceVariableWorker(Optic optic, ToleranceOperandDto operand)
     {
         var surface = FindSurface(optic, operand.SurfaceNumber);
+        if (operand.Kind == ToleranceOperandKind.ParameterCompensator ||
+            operand.Kind == ToleranceOperandKind.Compensator && operand.ParameterIndex != 0)
+        {
+            var kind = operand.Kind == ToleranceOperandKind.ParameterCompensator
+                ? ToleranceOperandKind.AsphereCoefficient
+                : operand.ParameterIndex == 1 ? ToleranceOperandKind.Curvature : ToleranceOperandKind.Conic;
+            var inner = CreateToleranceVariableWorker(optic, operand with { Kind = kind });
+            var initial = inner.Value;
+            return new DelegateVariable(ToleranceOperandName(operand), () => inner.Value, value => inner.Value = value,
+                initial + operand.Minimum, initial + operand.Maximum, inner.StepHint);
+        }
+        if (operand.Kind.CoatingParameter() is { } film)
+            return Core.Services.CoatingLayerMetrics.ToleranceVariable(optic, surface, operand.ParameterIndex, film,
+                operand.Minimum, operand.Maximum);
+        if (operand.Kind == ToleranceOperandKind.InverseParameter)
+        {
+            var inner = AsphereCoefficientVariable(optic, operand);
+            return new DelegateVariable(ToleranceOperandName(operand), () => 1 / inner.Value, value =>
+            {
+                if (value == 0 || !double.IsFinite(1 / value))
+                    throw new OptimizationEvaluationException("TPAI", "逆参数无法转换为有限值。");
+                inner.Value = 1 / value;
+            }, -double.MaxValue, double.MaxValue, inner.StepHint);
+        }
         if (operand.Kind.BreakParameter() is >= 0 and var parameter)
             return new DelegateVariable(ToleranceOperandName(operand),
                 () => FindSurface(optic, operand.SurfaceNumber).Placement!.Break!.Value(parameter),

@@ -33,6 +33,17 @@ public static class ZernikeMetrics
         ZernikeBasisKind kind, int maximumTerm, double obscuration = 0, int vertex = 0)
     {
         ComputationCancellation.ThrowIfCancellationRequested();
+        var grid = ValidateRequest(optic, wave, field, sampling, kind, maximumTerm, obscuration, vertex);
+        var point = optic.Fields[field - 1];
+        var coordinates = FieldCoordinates.Normalize(optic.Fields, point.X, point.Y);
+        var wavefront = WavefrontEngine.GenerateChiefRayUniform(optic, coordinates, optic.Wavelengths[wave - 1],
+            grid, aimAtStop: optic.RayAimingEnabled, zemaxCentered: true);
+        return Fit(wavefront.Samples, kind, maximumTerm, obscuration);
+    }
+
+    public static int ValidateRequest(Optic optic, int wave, int field, int sampling,
+        ZernikeBasisKind kind, int maximumTerm, double obscuration = 0, int vertex = 0)
+    {
         Validate(kind, maximumTerm, obscuration);
         if (wave < 1 || wave > optic.Wavelengths.Count) throw new ArgumentOutOfRangeException(nameof(wave), "ZERN 需要正波长编号。");
         if (field < 1 || field > optic.Fields.Count) throw new ArgumentOutOfRangeException(nameof(field), "ZERN 需要正视场编号。");
@@ -43,11 +54,7 @@ public static class ZernikeMetrics
         if ((long)grid * grid * maximumTerm > ZernikeFitEngine.MaximumFitMatrixValues
             || (long)grid * grid * maximumTerm * maximumTerm > ZernikeFitEngine.MaximumFitWork)
             throw new ArgumentOutOfRangeException(nameof(sampling), "Zernike 拟合矩阵超过共享资源上限。");
-        var point = optic.Fields[field - 1];
-        var coordinates = FieldCoordinates.Normalize(optic.Fields, point.X, point.Y);
-        var wavefront = WavefrontEngine.GenerateChiefRayUniform(optic, coordinates, optic.Wavelengths[wave - 1],
-            grid, aimAtStop: optic.RayAimingEnabled, zemaxCentered: true);
-        return Fit(wavefront.Samples, kind, maximumTerm, obscuration);
+        return grid;
     }
 
     public static ZernikeFitResult Fit(IReadOnlyList<WavefrontSample> samples, ZernikeBasisKind kind,

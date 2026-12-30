@@ -8,10 +8,10 @@ namespace OpticalSystemDesign.App.Panels;
 
 public sealed partial class TolerancingRunWindow
 {
-    private readonly ComboBox _mtfMethod = Picker(0, "FFT 衍射 MTF", "几何 MTF（含衍射缩放）");
+    private readonly ComboBox _mtfMethod = Picker(0, "衍射 MTF（单频）", "几何 MTF（含衍射缩放）");
     private readonly ComboBox _mtfDirection = Picker(3, "T/S 平均", "切向 T", "弧矢 S", "T/S 较小值（两方向均达标）");
     private readonly NumericUpDown _mtfFrequency = Number(50, 0.000001m, 1_000_000, 5);
-    private readonly ComboBox _mtfSampling = Picker(0, "32 × 32", "64 × 64", "128 × 128", "256 × 256", "512 × 512");
+    private readonly ComboBox _mtfSampling = Picker(0, "1", "2", "3", "4", "5");
     private readonly NumericUpDown _mtfWave = Number(0, 0, 1, 1);
     private readonly CheckBox _separateFields = Check("逐视场验收（所有视场同时合格）", true);
     private readonly TextBlock _acceptanceLabel = new() { Text = "合格上限（0=不计算）", TextWrapping = Avalonia.Media.TextWrapping.Wrap };
@@ -30,19 +30,45 @@ public sealed partial class TolerancingRunWindow
     {
         _contextSurfaces = surfaces ?? Array.Empty<SurfaceRowDto>();
         _mtfWave.Maximum = wavelengths?.Count ?? 1;
-        foreach (var field in fields ?? Array.Empty<FieldRowDto>())
-        {
-            var use = Check($"视场 {field.Index + 1}  X={field.X:0.###}  Y={field.Y:0.###}", false);
-            var limit = Number(0.2m, 0, 1, 0.01m);
-            Avalonia.Automation.AutomationProperties.SetName(limit, $"视场 {field.Index + 1} MTF 下限");
-            _fieldControls.Add(new(field.Index + 1, use, limit));
-            use.IsCheckedChanged += (_, _) => UpdateMtfControls();
-            _fieldLimitRows.Children.Add(Row(use, limit));
-        }
+        _evaluationFields[ToleranceFieldMode.UserDefined] = fields ?? [];
+        var radius = (fields ?? []).Select(f => double.Hypot(f.X, f.Y)).DefaultIfEmpty().Max();
+        foreach (var mode in new[] { ToleranceFieldMode.YSymmetric, ToleranceFieldMode.XYSymmetric })
+            _evaluationFields[mode] = ToleranceCriteria.EvaluationFields(mode, radius);
+        _fieldMode.SelectionChanged += (_, _) => UpdateMtfControls();
+        UpdateFieldRows();
         _separateFields.IsCheckedChanged += (_, _) => UpdateMtfControls();
         _settingsError.Classes.Add("error");
         Avalonia.Automation.AutomationProperties.SetName(_mtfFrequency, "MTF 空间频率");
         Avalonia.Automation.AutomationProperties.SetName(_mtfDirection, "MTF 方向");
+    }
+
+    private ToleranceFieldMode? _displayedFieldMode;
+    private readonly Dictionary<ToleranceFieldMode, FieldLimitControls[]> _fieldRowsByMode = new();
+
+    private void UpdateFieldRows()
+    {
+        var mode = EffectiveFieldMode;
+        if (_displayedFieldMode == mode || !_evaluationFields.TryGetValue(mode, out var fields)) return;
+        if (_displayedFieldMode is { } previous) _fieldRowsByMode[previous] = _fieldControls.ToArray();
+        _displayedFieldMode = mode;
+        _fieldControls.Clear();
+        _fieldLimitRows.Children.Clear();
+        if (_fieldRowsByMode.TryGetValue(mode, out var saved))
+        {
+            _fieldControls.AddRange(saved);
+            foreach (var row in saved) _fieldLimitRows.Children.Add(row.Container);
+            return;
+        }
+        foreach (var field in fields)
+        {
+            var use = Check($"视场 {field.Index + 1}  X={field.X:0.###}  Y={field.Y:0.###}", false);
+            var limit = Number(0.2m, 0, 1, 0.01m);
+            Avalonia.Automation.AutomationProperties.SetName(limit, $"视场 {field.Index + 1} MTF 下限");
+            var container = Row(use, limit);
+            _fieldControls.Add(new(field.Index + 1, use, limit, container));
+            use.IsCheckedChanged += (_, _) => UpdateMtfControls();
+            _fieldLimitRows.Children.Add(container);
+        }
     }
 
     private Control MtfSection() => _mtfCard = Section("指定频率 MTF",
@@ -74,7 +100,10 @@ public sealed partial class TolerancingRunWindow
         var end = Number(definition.EndSurfaceNumber > 0 ? definition.EndSurfaceNumber
             : Math.Min(definition.SurfaceNumber + 1, lastPhysicalSurface), 1, lastPhysicalSurface, 1);
         var kind = Picker((int)definition.Kind, "空气间隔 (mm)", "X 偏心 (mm)", "Y 偏心 (mm)", "X 倾斜 (°)", "Y 倾斜 (°)",
-            "镜组 X 偏心 (mm)", "镜组 Y 偏心 (mm)", "镜组 X 倾斜 (°)", "镜组 Y 倾斜 (°)");
+            "镜组 X 偏心 (mm)", "镜组 Y 偏心 (mm)", "镜组 X 倾斜 (°)", "镜组 Y 倾斜 (°)",
+            "曲率 (1/mm)", "圆锥系数", "非球面参数");
+        var parameter = Number(Math.Max(1, definition.ParameterIndex), 1, 1000, 1);
+        var parameterRow = Row("参数编号", parameter);
         var minimum = Number(ToDecimal(definition.Minimum), -1_000_000, 0, 0.01m);
         var maximum = Number(ToDecimal(definition.Maximum), 0, 1_000_000, 0.01m);
         var stage = Number(definition.Stage, 1, 8, 1);
@@ -100,6 +129,7 @@ public sealed partial class TolerancingRunWindow
         {
             var selectedKind = (ToleranceCompensatorKind)kind.SelectedIndex;
             endRow.IsVisible = selectedKind.IsElement();
+            parameterRow.IsVisible = selectedKind == ToleranceCompensatorKind.Parameter;
             pivotRows.IsVisible = selectedKind.IsElementTilt();
         }
         kind.SelectionChanged += (_, _) => UpdateGroupFields();
@@ -108,9 +138,9 @@ public sealed partial class TolerancingRunWindow
         Avalonia.Automation.AutomationProperties.SetName(pivotX, "支点 X (mm)");
         Avalonia.Automation.AutomationProperties.SetName(pivotY, "支点 Y (mm)");
         Avalonia.Automation.AutomationProperties.SetName(pivotZ, "支点 Z (mm)");
-        var card = Section("附加补偿器", Row("可调量", kind), Row("表面编号", surface), endRow,
+        var card = Section("附加补偿器", Row("可调量", kind), Row("表面编号", surface), endRow, parameterRow,
             Row("最小偏差", minimum), Row("最大偏差", maximum), Row("补偿阶段", stage), configurationRow, pivotRows, remove);
-        var controls = new CompensatorControls(surface, end, kind, minimum, maximum, pivotX, pivotY, pivotZ, stage, configuration, configurationRow);
+        var controls = new CompensatorControls(surface, end, kind, minimum, maximum, pivotX, pivotY, pivotZ, stage, configuration, configurationRow, parameter);
         _compControls.Add(controls); _compensatorRows.Children.Add(card);
         remove.Click += (_, _) => { _compControls.Remove(controls); _compensatorRows.Children.Remove(card); };
     }
@@ -147,17 +177,21 @@ public sealed partial class TolerancingRunWindow
         return new ToleranceCompensatorDto(IntValue(row.Surface, 1), kind,
             DoubleValue(row.Minimum, 0), DoubleValue(row.Maximum, 0), kind.IsElement() ? IntValue(row.EndSurface, -1) : -1,
             kind.IsElementTilt() && (pivot.X != 0 || pivot.Y != 0 || pivot.Z != 0) ? pivot : null,
-            IntValue(row.Stage, 1), IntValue(row.Configuration, 0));
+            IntValue(row.Stage, 1), IntValue(row.Configuration, 0),
+                kind == ToleranceCompensatorKind.Parameter ? IntValue(row.Parameter, 1) : 0);
     }).ToArray();
 
     private void UpdateMtfControls()
     {
+        UpdateEvaluationControls();
+        UpdateFieldRows();
         var mtf = _criterion.SelectedIndex == (int)ToleranceCriterion.Mtf;
         if (_mtfCard is not null) _mtfCard.IsVisible = mtf;
         if (_fieldCard is not null) _fieldCard.IsVisible = mtf;
         if (_systemMeritNote is not null)
             _systemMeritNote.IsVisible = _criterion.SelectedIndex == (int)ToleranceCriterion.SystemMerit;
-        _acceptanceLabel.Text = mtf ? "MTF 合格下限（0=不计算）" : "合格上限（0=不计算）";
+        var unit = ((ToleranceCriterion)_criterion.SelectedIndex).Unit();
+        _acceptanceLabel.Text = mtf ? "MTF 合格下限（0=不计算）" : "合格上限（0=不计算）" + (unit.Length > 0 ? $" ({unit})" : "");
         _yieldLimit.Maximum = mtf ? 1 : 1_000_000;
         foreach (var field in _fieldControls)
         {
@@ -181,11 +215,13 @@ public sealed partial class TolerancingRunWindow
         { ShowSettingsError("补偿器范围必须包含 0，且最小偏差小于最大偏差。"); return; }
         if (options.AdditionalCompensators?.Any(row => row.Kind.IsElement() && row.EndSurfaceNumber <= row.SurfaceNumber) == true)
         { ShowSettingsError("镜组终止面必须在起始面之后。"); return; }
+        if (options.Evaluation is { CheckSampling: > 0 } check && check.CheckSampling <= check.Sampling)
+        { ShowSettingsError("复核环数应大于主采样环数。"); return; }
         ApplyOnly = applyOnly;
         Close(options);
     }
 
-    private sealed record FieldLimitControls(int Number, CheckBox Use, NumericUpDown Limit);
+    private sealed record FieldLimitControls(int Number, CheckBox Use, NumericUpDown Limit, Control Container);
     private sealed record CompensatorControls(NumericUpDown Surface, NumericUpDown EndSurface, ComboBox Kind,
-        NumericUpDown Minimum, NumericUpDown Maximum, NumericUpDown PivotX, NumericUpDown PivotY, NumericUpDown PivotZ, NumericUpDown Stage, NumericUpDown Configuration, Control ConfigurationRow);
+        NumericUpDown Minimum, NumericUpDown Maximum, NumericUpDown PivotX, NumericUpDown PivotY, NumericUpDown PivotZ, NumericUpDown Stage, NumericUpDown Configuration, Control ConfigurationRow, NumericUpDown Parameter);
 }

@@ -42,6 +42,15 @@ public static partial class MeritFunctionCatalog
                 || Math.Abs(surface.CoordinateSystem.RotationYDegrees) > 1e-12)
                 throw new NotSupportedException("BSER 当前支持平行光轴的透射标准面及理想薄透镜；允许偏心，不支持倾斜、非标准面、反射或 GRIN。");
         var wavelength = ZemaxIntegerParameter(definition, 1, definition.Wavelength);
+        return MeasureBoresight(optic, wavelength);
+    }
+
+    // The design axis stays fixed as individual elements acquire tilt and decenter.
+    public static double ToleranceBoresight(Optic optic) =>
+        Math.Abs(MeasureBoresight(optic, PrimaryWavelengthIndex(optic) + 1));
+
+    private static double MeasureBoresight(Optic optic, int wavelength)
+    {
         RequireWavelength(optic, wavelength);
         var image = optic.SurfaceGroup.Items[^1];
         var ray = new MeritOperandDefinition { Surface = image.Number, Wavelength = wavelength, Field = 0 };

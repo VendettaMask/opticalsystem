@@ -38,7 +38,8 @@ internal sealed class MeritRuntimeEvaluationServices(IReadOnlyDictionary<int, Us
         request = request with { Trials = 0, Mode = ToleranceAnalysisMode.Sensitivity, ConfigurationSettings = null };
         using var detached = new WorkspaceCoordinator(new OpticContext(optic.Clone()));
         new TolerancingService(detached).ValidateRequest(request);
-        var worker = detached.Runtime;
+        TolerancingService.PrepareEvaluationFields(detached.Runtime.CurrentOptic, request);
+        var worker = new WorkbenchRuntime(detached.Runtime.CurrentOptic) { ToleranceSettings = request.Evaluation ?? new() };
         foreach (var binding in programs.Values) worker.BindUserOperandProgram(binding);
         EvaluatingTolerance.Value = true;
         try

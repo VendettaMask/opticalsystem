@@ -38,7 +38,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
     private readonly DataGrid _operandGrid = CreateGrid();
     private ToleranceOperandDto[] _copiedOperands = [];
     private readonly OperandRowAppearance _rowAppearance;
-    private readonly ComboBox _criterion = Picker(0, "RMS 点列半径", "RMS 波前", "指定频率 MTF", "系统评价函数");
+    private readonly ComboBox _criterion = Picker(0, Enum.GetValues<ToleranceCriterion>().Select(item => item.DisplayName()).ToArray());
     private readonly NumericUpDown _trials = Number(20, 0, 10_000, 20, 96);
     private readonly NumericUpDown _seed = Number(1234, 0, 2_000_000_000, 1, 104);
     private readonly NumericUpDown _compensationIterations = Number(3, 0, 500, 1, 96);
@@ -56,12 +56,14 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
     internal string ResultMessage => _summary.Text ?? "";
     private ToleranceAnalysisMode _analysisMode = ToleranceAnalysisMode.Sensitivity;
     private int _polynomialTerms;
+    private ToleranceCacheMode _cacheMode;
     private ToleranceDistribution? _distributionOverride;
     private int _maxDegreeOfParallelism = Math.Max(1, Environment.ProcessorCount);
     private int _worstSensitivityCount;
     private bool _showMonteCarloTrials = true;
     private double _inverseValue = 0.05;
     private ToleranceMtfSettingsDto _mtfSettings = new();
+    private ToleranceEvaluationSettingsDto? _evaluation;
     private ToleranceCompensationAlgorithm _compensationAlgorithm;
     private readonly IMultiConfigurationService? _multiConfiguration;
     private ToleranceConfigurationSettingsDto? _configurationSettings;
@@ -109,6 +111,8 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         loadButton.Click += async (_, _) => await LoadToleranceFileAsync();
         var scriptButton = CommandButton("file-open", "导入 TSC");
         scriptButton.Click += async (_, _) => await ImportToleranceScriptAsync();
+        var allocationButton = CommandButton("tolerance-wizard", "公差成本分配");
+        allocationButton.Click += async (_, _) => await ShowAllocationAsync();
         var exportButton = CommandButton("file-export-report", "导出报告");
         exportButton.Click += async (_, _) => await ExportReportAsync();
         _saveWorstSample.IsEnabled = false;
@@ -120,7 +124,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
             Children =
             {
                 wizardButton, addButton, removeButton, validateButton,
-                saveButton, loadButton, scriptButton, exportButton, _saveWorstSample, CreateOpenSampleButton(), _operationStatus
+                saveButton, loadButton, scriptButton, allocationButton, exportButton, _saveWorstSample, CreateOpenSampleButton(), _operationStatus
             }
         };
 
@@ -428,8 +432,8 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         if (showSuccess && _operationStatus.Kind != OperationStatusKind.Running)
         {
             _operationStatus.MarkSynced("验证通过");
-            _summary.Text = $"验证通过，{_operands.Count(row => row.Enabled && row.Kind is not (ToleranceOperandKind.Compensator or ToleranceOperandKind.TestWavelength or ToleranceOperandKind.Statistics or ToleranceOperandKind.MechanicalPivot or ToleranceOperandKind.RandomSeed))} 个公差，"
-                + $"{_operands.Count(row => row.Enabled && row.Kind == ToleranceOperandKind.Compensator)} 个补偿器。"
+            _summary.Text = $"验证通过，{_operands.Count(row => row.Enabled && row.Kind is not (ToleranceOperandKind.Compensator or ToleranceOperandKind.ParameterCompensator or ToleranceOperandKind.TestWavelength or ToleranceOperandKind.Statistics or ToleranceOperandKind.MechanicalPivot or ToleranceOperandKind.RandomSeed))} 个公差，"
+                + $"{_operands.Count(row => row.Enabled && row.Kind.IsCompensator())} 个补偿器。"
                 + string.Join("", result.Warnings.Select(w => Environment.NewLine + w));
         }
 
@@ -460,6 +464,8 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         _worstSensitivityCount = options.WorstSensitivityCount;
         _showMonteCarloTrials = options.ShowMonteCarloTrials;
         _inverseValue = options.InverseValue;
+        _evaluation = options.Evaluation;
+        _cacheMode = options.Cache;
         _mtfSettings = options.MtfSettings ?? new();
         _compensationAlgorithm = options.CompensationAlgorithm;
         _additionalCompensators = options.AdditionalCompensators ?? Array.Empty<ToleranceCompensatorDto>();
@@ -489,7 +495,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         _worstSensitivityCount,
         _showMonteCarloTrials,
         _inverseValue, _mtfSettings, _compensationAlgorithm, _additionalCompensators, _configurationSettings, _stageObjectives, _meritTable,
-        _polynomialTerms);
+        _polynomialTerms, _evaluation, _cacheMode);
 
     private static TolerancingRequestDto CreateRequest(TolerancingRunOptions options, IReadOnlyList<ToleranceOperandDto> rows) => new(
         rows.FirstOrDefault(row => row.Enabled)?.SurfaceNumber ?? 1, 0, 0,
@@ -497,7 +503,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         options.Criterion, options.YieldLimit, options.MaxDegreeOfParallelism, options.Mode,
         options.InverseValue, options.MtfSettings, options.CompensationAlgorithm, options.AdditionalCompensators,
         options.ConfigurationSettings, options.StageObjectives, options.MeritTable,
-        options.PolynomialTerms);
+        options.PolynomialTerms, options.Evaluation, options.Cache);
 
     internal async Task<bool> RunAsync(TolerancingRunOptions options)
     {
@@ -533,7 +539,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
             var rows = _operands.Select(row => row.ToDto()).ToArray();
             if (options.DistributionOverride is { } distribution)
             {
-                rows = rows.Select(row => row.Kind == ToleranceOperandKind.Compensator || row.Kind.UsesIsoUnits()
+                rows = rows.Select(row => row.Kind.IsCompensator() || row.Kind.UsesIsoUnits()
                     ? row
                     : row with { Distribution = distribution, DistributionTable = null, NormalSigmaSpan = 2,
                         ParameterIndex = row.Kind == ToleranceOperandKind.Statistics ? 2 : row.ParameterIndex }).ToArray();
@@ -672,17 +678,24 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
 
     private void LoadInitialOperands()
     {
-        var imported = _tolerancing.GetImportedOperands();
-        if (imported.Count == 0)
+        var table = _tolerancing.GetImportedTable();
+        var imported = table.Operands;
+        _configurationSettings = table.ConfigurationSettings;
+        if (imported.Count == 0 && _configurationSettings is null)
         {
             AddOperand();
             _summary.Text = "已为当前光学系统创建新的公差数据。";
             return;
         }
         foreach (var row in imported) _operands.Add(new ToleranceOperandEditorRow(row));
-        _operandGrid.SelectedItem = _operands[0];
+        _operandGrid.SelectedItem = _operands.FirstOrDefault();
         _summary.Text = UiLocalization.Format("已导入 {0} 行公差数据，未映射并停用 {1} 行。",
             imported.Count, imported.Count(r => r.Kind == ToleranceOperandKind.Unmapped));
+        if (_configurationSettings?.MceRows is { Count: > 0 } cells)
+        {
+            _summary.Text += Environment.NewLine + UiLocalization.Format("已导入 {0} 行多配置公差，请在分析设置中检查。", cells.Count);
+            return;
+        }
         var validation = _tolerancing.ValidateOperands(imported);
         foreach (var message in validation.Messages.Concat(validation.Warnings))
             _summary.Text += Environment.NewLine + message;
@@ -702,10 +715,11 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
             _seed.Value = 1234;
             _compensationIterations.Value = 3;
             _yieldLimit.Value = 0;
+            _evaluation = null;
+            _cacheMode = ToleranceCacheMode.RecomputeAll;
             _mtfSettings = new();
             _compensationAlgorithm = ToleranceCompensationAlgorithm.DampedLeastSquares;
             _additionalCompensators = Array.Empty<ToleranceCompensatorDto>();
-            _configurationSettings = null;
             _stageObjectives = null;
             _meritTable = null;
             _analysisMode = ToleranceAnalysisMode.Sensitivity;
@@ -819,11 +833,40 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
                 AllowMultiple = false,
                 FileTypeFilter = new[]
                 {
-                    new FilePickerFileType("STAR 公差数据") { Patterns = new[] { "*.startol.json", "*.json" } }
+                    new FilePickerFileType("STAR 公差数据") { Patterns = new[] { "*.startol.json", "*.json" } },
+                    new FilePickerFileType("Zemax TOL") { Patterns = ["*.tol", "*.TOL"] }
                 }
             });
             if (files.Count == 0)
             {
+                return;
+            }
+
+            var path = files[0].Path.LocalPath;
+            if (Path.GetExtension(path).Equals(".tol", StringComparison.OrdinalIgnoreCase))
+            {
+                var table = await _tolerancing.ReadTableWithConfigurationsAsync(path);
+                var rows = table.Operands;
+                if (rows.Count == 0 && table.ConfigurationSettings is null) throw new InvalidDataException("TOL 中没有公差操作数。");
+                var replacements = rows.Select(row => new ToleranceOperandEditorRow(row)).ToArray();
+                _suppressDirtyTracking = true;
+                try
+                {
+                    _operands.Clear();
+                    foreach (var row in replacements) _operands.Add(row);
+                    Renumber();
+                    _operandGrid.SelectedItem = _operands.FirstOrDefault();
+                    if (table.ConfigurationSettings is not null) _configurationSettings = table.ConfigurationSettings;
+                    else if (_configurationSettings?.MceRows is { Count: > 0 })
+                        _configurationSettings = _configurationSettings with { MceRows = null };
+                    // Imported records are a new editable study. Never write JSON back to a TOL source.
+                    _currentTolerancePath = null;
+                }
+                finally { _suppressDirtyTracking = false; }
+                MarkDirty();
+                _summary.Text = $"已导入 {rows.Count} 项，未映射 {rows.Count(row => !row.Enabled)} 项。";
+                if (table.ConfigurationSettings?.MceRows is { Count: > 0 } cells)
+                    _summary.Text += Environment.NewLine + UiLocalization.Format("已导入 {0} 行多配置公差，请在分析设置中检查。", cells.Count);
                 return;
             }
 
@@ -858,6 +901,8 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
                     Math.Max(1, Environment.ProcessorCount));
                 _worstSensitivityCount = document.WorstSensitivityCount;
                 _showMonteCarloTrials = document.ShowMonteCarloTrials;
+                _evaluation = document.Evaluation;
+                _cacheMode = document.Cache;
                 _mtfSettings = document.MtfSettings ?? new();
                 _compensationAlgorithm = document.CompensationAlgorithm;
                 _additionalCompensators = document.AdditionalCompensators ?? Array.Empty<ToleranceCompensatorDto>();
@@ -894,6 +939,23 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
                 return;
             }
 
+            if (_lastResult is { } result && ToleranceScriptFiles.HasFiles(result))
+            {
+                var archive = await topLevel.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+                {
+                    Title = "导出公差报告与脚本文件",
+                    SuggestedFileName = "tolerance-report.zip",
+                    DefaultExtension = "zip",
+                    FileTypeChoices = [new FilePickerFileType("ZIP") { Patterns = ["*.zip"] }]
+                });
+                if (archive is null || !ReferenceEquals(result, _lastResult)) return;
+                var report = BuildToleranceReportText();
+                var path = archive.Path.LocalPath;
+                await Task.Run(() => BoundedApplicationFile.WriteAtomic(path, BoundedApplicationFile.MaximumExportBytes,
+                    "Tolerance report", stream => ToleranceScriptFiles.WriteArchive(stream, report, result)));
+                _summary.Text = "公差分析报告已导出。";
+                return;
+            }
             var file = await topLevel.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
             {
                 Title = "导出公差分析报告",
@@ -1011,7 +1073,7 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
                 ToleranceLocation(operand),
                 FormatNumber(operand.Minimum),
                 FormatNumber(operand.Maximum),
-                operand.Kind is ToleranceOperandKind.TestWavelength or ToleranceOperandKind.Unmapped or ToleranceOperandKind.Compensator or ToleranceOperandKind.MechanicalPivot or ToleranceOperandKind.RandomSeed ? "-"
+                operand.Kind is ToleranceOperandKind.TestWavelength or ToleranceOperandKind.Unmapped or ToleranceOperandKind.Compensator or ToleranceOperandKind.ParameterCompensator or ToleranceOperandKind.MechanicalPivot or ToleranceOperandKind.RandomSeed ? "-"
                     : operand.Kind.UsesIsoStatistics() ? ToleranceOperandEditorRow.IsoStatisticsText(operand.IsoStatistics)
                     : operand.Kind == ToleranceOperandKind.IsoPower ? "截断正态"
                     : ToleranceOperandEditorRow.DistributionName(_distributionOverride ?? law.Distribution,
@@ -1196,7 +1258,8 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
             $"{operand.SurfaceNumber} → {operand.EndSurfaceNumber}",
         _ when operand.Kind.IsElementRange() =>
             $"{operand.SurfaceNumber}-{operand.EndSurfaceNumber}",
-        ToleranceOperandKind.AsphereCoefficient =>
+        _ when operand.Kind.CoatingParameter().HasValue => $"{operand.SurfaceNumber}:L{operand.ParameterIndex}",
+        ToleranceOperandKind.AsphereCoefficient or ToleranceOperandKind.InverseParameter or ToleranceOperandKind.ParameterCompensator =>
             $"{operand.SurfaceNumber}:P{operand.ParameterIndex}",
         _ => operand.SurfaceNumber.ToString(CultureInfo.InvariantCulture)
     };
@@ -1320,6 +1383,11 @@ public sealed partial class TolerancingPanel : UserControl, IDisposable
         ToleranceOperandKind.MechanicalPivot => "机械支点 (参数 0–4)",
         ToleranceOperandKind.RandomSeed => "随机种子 (参数)",
         ToleranceOperandKind.AsphereCoefficient => "非球面参数",
+        ToleranceOperandKind.ParameterCompensator => "参数补偿器",
+        ToleranceOperandKind.CoatingMultiplier => "膜厚倍率",
+        ToleranceOperandKind.CoatingIndexOffset => "膜层折射率偏移",
+        ToleranceOperandKind.CoatingExtinctionOffset => "膜层消光系数偏移",
+        ToleranceOperandKind.InverseParameter => "参数倒数",
         ToleranceOperandKind.RefractiveIndex => "折射率",
         ToleranceOperandKind.AbbeNumber => "阿贝数",
         ToleranceOperandKind.Compensator => "补偿器",

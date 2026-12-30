@@ -18,6 +18,7 @@ internal sealed partial class TolerancingService
     private const int PrescriptionSampleSchemaVersion = 6;
     private const int UserDistributionSampleSchemaVersion = 7;
     private const int MechanicalSampleSchemaVersion = 8;
+    private const int EvaluationSampleSchemaVersion = 9;
     private const long MaximumSampleBytes = BoundedApplicationFile.MaximumExportBytes;
     private static readonly JsonSerializerOptions SampleJson = new()
     {
@@ -26,11 +27,27 @@ internal sealed partial class TolerancingService
         Converters = { new JsonStringEnumConverter() }
     };
 
-    private static TolerancingRequestDto FreezeRequest(TolerancingRequestDto request, string? directory = null) => request with
+    private static TolerancingRequestDto FreezeRequest(TolerancingRequestDto request, string? directory = null)
+    {
+        if (request.CompensationAlgorithm == ToleranceCompensationAlgorithm.ParaxialFocus)
+            request = request with
+            {
+                AdditionalCompensators = null, StageObjectives = null,
+                ConfigurationSettings = request.ConfigurationSettings is { } settings
+                    ? settings with { MceRows = settings.MceRows?.Where(row => !row.Compensator).ToArray() } : null
+            };
+        return SnapshotRequest(request, directory);
+    }
+
+    private static TolerancingRequestDto SnapshotRequest(TolerancingRequestDto request, string? directory) => request with
     {
         Operands = request.Operands is null ? null : ResolveControls(request.Operands, directory).ToArray(),
         StageObjectives = request.StageObjectives?.Select(stage =>
-            stage is null ? stage! : stage with { MeritTable = FreezeMeritTable(stage.MeritTable) }).ToArray(),
+            stage is null ? stage! : stage with
+            {
+                MeritTable = FreezeMeritTable(stage.MeritTable),
+                Actions = stage.Actions?.Select(action => action with { Table = FreezeMeritTable(action.Table) }).ToArray()
+            }).ToArray(),
         MeritTable = FreezeMeritTable(request.MeritTable),
         AdditionalCompensators = request.AdditionalCompensators?.ToArray(),
         ConfigurationSettings = request.ConfigurationSettings is { } joint ? joint with
@@ -63,6 +80,8 @@ internal sealed partial class TolerancingService
             Operands = view.AdjustedOperands ?? request.Operands,
             MtfSettings = view.MtfSettings,
             Mode = ToleranceAnalysisMode.SkipSensitivity,
+            Cache = ToleranceCacheMode.RecomputeAll,
+            Evaluation = request.Evaluation is { } evaluation ? evaluation with { CheckSampling = 0 } : null,
             InverseValue = 0,
             MaxDegreeOfParallelism = 1
         });
@@ -74,12 +93,22 @@ internal sealed partial class TolerancingService
         new(SampleVersion(request, joint: true), "", FreezeRequest(request with
         {
             Mode = ToleranceAnalysisMode.SkipSensitivity,
+            Cache = ToleranceCacheMode.RecomputeAll,
+            Evaluation = request.Evaluation is { } evaluation ? evaluation with { CheckSampling = 0 } : null,
             InverseValue = 0,
             MaxDegreeOfParallelism = 1
         }), SelectWorstTrial(request, trials), JsonSerializer.Serialize(snapshot, SampleJson));
 
     private static int SampleVersion(TolerancingRequestDto request, bool joint) =>
-        request.Operands?.Any(r => r.Kind.MechanicalCode() is not null || r.MechanicalPivot != default || r.SamplingSeed.HasValue) == true
+        request.ConfigurationSettings?.MceRows?.Any(row => row.Kind != MultiConfigurationParameterKind.Thickness) == true
+        || request.AdditionalCompensators?.Any(row => row.Kind >= ToleranceCompensatorKind.Curvature) == true
+        || request.StageObjectives?.Any(row => row.Cycles is not null || row.Algorithm is not null || row.Actions is { Count: > 0 }) == true
+        || request.Operands?.Any(row => row.HasExtendedParameter()) == true
+            || request.CompensationAlgorithm >= ToleranceCompensationAlgorithm.OrthogonalDescent
+            || request.Evaluation is not null || request.Criterion > ToleranceCriterion.SystemMerit
+            || request.StageObjectives?.Any(stage => stage.Criterion > ToleranceCriterion.SystemMerit) == true
+            ? EvaluationSampleSchemaVersion
+        : request.Operands?.Any(r => r.Kind.MechanicalCode() is not null || r.MechanicalPivot != default || r.SamplingSeed.HasValue) == true
             ? MechanicalSampleSchemaVersion
         : request.Operands?.Any(r => r.Distribution == ToleranceDistribution.UserDefined) == true
             ? UserDistributionSampleSchemaVersion
@@ -133,7 +162,10 @@ internal sealed partial class TolerancingService
             ?? throw new InvalidDataException("样件缺少名义镜头快照。");
         using var detached = new WorkspaceCoordinator(new OpticContext(Optic.FromSnapshot(snapshot)));
         new TolerancingService(detached).ValidateRequest(sample.Request);
-        return detached.Runtime.ReplayToleranceSample(sample.Request, sample.Recorded.Trial, cancellationToken);
+        var optic = detached.Runtime.CurrentOptic;
+        PrepareEvaluationFields(optic, sample.Request);
+        return new WorkbenchRuntime(optic) { ToleranceSettings = sample.Request.Evaluation ?? new() }
+            .ReplayToleranceSample(sample.Request, sample.Recorded.Trial, cancellationToken);
     }
 
     private static void ValidateSample(ToleranceSampleDto? sample)

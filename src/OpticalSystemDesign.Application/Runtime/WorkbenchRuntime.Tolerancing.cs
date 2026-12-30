@@ -24,6 +24,8 @@ namespace OpticalSystemDesign.Application.Runtime;
 
 public partial class WorkbenchRuntime
 {
+    internal ISensitivityCache? SensitivityCache { get; set; }
+
     public TolerancingView RunTolerancing(
             OpticalSurface? surface,
             double radiusSigma,
@@ -53,6 +55,7 @@ public partial class WorkbenchRuntime
         }
 
         var higherIsBetter = criterion == ToleranceCriterion.Mtf;
+        var separateRms = criterion.IsRms() && ToleranceSettings.SeparateFields;
         mtfSettings = higherIsBetter ? mtfSettings ?? new ToleranceMtfSettingsDto() : null;
         var requestedOperands = operands?.ToArray();
         var configuredOperands = requestedOperands?.Where(item => item.Enabled).ToArray();
@@ -74,7 +77,8 @@ public partial class WorkbenchRuntime
             return TolerancingView.Empty("请至少设置一个启用且非零的公差操作数。");
         }
 
-        var sensitivityAnalysis = new SensitivityAnalysis(CurrentOptic, tolerancing);
+        var sensitivityAnalysis = new SensitivityAnalysis(CurrentOptic, tolerancing) { Cache = SensitivityCache };
+        sensitivityAnalysis.SetScriptSeed(seed);
         var nominalEvaluation = sensitivityAnalysis.EvaluateNominal(compensationIterations, cancellationToken);
         var nominal = nominalEvaluation.Criterion;
         if (!double.IsFinite(nominal))
@@ -99,11 +103,11 @@ public partial class WorkbenchRuntime
                 inverseTarget,
                 compensationIterations,
                 cancellationToken,
-                higherIsBetter && mtfSettings!.SeparateFields
+                separateRms || higherIsBetter && mtfSettings!.SeparateFields
                     ? nominalEvaluation.Fields!.ToDictionary(field => field.FieldNumber,
                         field => mode == ToleranceAnalysisMode.InverseIncrement
-                            ? field.Value - inverseValue
-                            : mtfSettings.FieldLimits?.FirstOrDefault(limit => limit.FieldNumber == field.FieldNumber)?.Minimum is > 0 and var minimum
+                            ? field.Value + (higherIsBetter ? -inverseValue : inverseValue)
+                            : mtfSettings?.FieldLimits?.FirstOrDefault(limit => limit.FieldNumber == field.FieldNumber)?.Minimum is > 0 and var minimum
                                 ? minimum : inverseValue)
                     : null);
             adjustedOperands = ApplyInverseResults(
@@ -112,6 +116,7 @@ public partial class WorkbenchRuntime
             configuredOperands = adjustedOperands.Where(item => item.Enabled).ToArray();
             tolerancing = BuildStudy(CurrentOptic);
             sensitivityAnalysis = new SensitivityAnalysis(CurrentOptic, tolerancing);
+            sensitivityAnalysis.SetScriptSeed(seed);
             inverseRows = inverseResults.Select(ToInverseRow).ToArray();
         }
 
@@ -129,7 +134,7 @@ public partial class WorkbenchRuntime
                     ToCompensatorDtos(result.NegativeEvaluation?.Compensators), ToCompensatorDtos(result.PositiveEvaluation?.Compensators),
                     stageObjectives is { Count: > 0 } ? ToStageDtos(result.NegativeEvaluation?.Stages, stageObjectives) : null,
                     stageObjectives is { Count: > 0 } ? ToStageDtos(result.PositiveEvaluation?.Stages, stageObjectives) : null,
-                    result.Polynomial))
+                    result.Polynomial, result.EvaluationOrder))
                 .ToArray();
         var rssEstimatedChange = CalculateSensitivityRss(sensitivityResults, nominal);
         var sensitivityStatistics = sensitivityResults.Length == 0
@@ -190,8 +195,8 @@ public partial class WorkbenchRuntime
                 values.Length > 0 ? FormatCriterion(Percentile(values, 0.95)) : "失效",
                 yield, values.Length > 0 ? FormatCriterion(Percentile(values, 0.05)) : "失效");
 
-        var fieldStatistics = higherIsBetter
-            ? BuildFieldStatistics(nominalEvaluation.Fields!, trialResults, mtfSettings!, yieldLimit)
+        var fieldStatistics = higherIsBetter || separateRms
+            ? BuildFieldStatistics(nominalEvaluation.Fields!, trialResults, mtfSettings, yieldLimit)
             : null;
         var inverseDetail = inverseRows.Length == 0
             ? string.Empty
@@ -200,7 +205,7 @@ public partial class WorkbenchRuntime
         return new TolerancingView(
             higherIsBetter ? $"{(mtfSettings!.Method == ToleranceMtfMethod.Fourier ? "FFT 衍射" : "几何")} MTF 公差分析（{mtfSettings.Frequency:0.###} cycles/mm，{mtfSettings.Direction}）"
                 : criterion == ToleranceCriterion.SystemMerit ? "系统评价函数公差分析"
-                    : $"{(criterion == ToleranceCriterion.RmsWavefront ? "RMS 波前" : "RMS 点列半径")}公差分析",
+                    : $"{criterion.DisplayName()}公差分析",
             sensitivity,
             monteCarlo,
             $"公差数：{tolerancing.Perturbations.Count}    补偿器：{tolerancing.Compensators.Count}    Monte Carlo：{monteCarlo.Length}    失效试验：{invalidTrials}    补偿迭代：{Math.Max(0, compensationIterations)}{inverseDetail}",
@@ -220,24 +225,24 @@ public partial class WorkbenchRuntime
     private static bool HasToleranceAcceptance(bool higher, double limit, ToleranceMtfSettingsDto? settings) =>
         limit > 0 || (higher && settings?.SeparateFields == true && settings.FieldLimits?.Any(field => field.Minimum > 0) == true);
 
-    private static double AcceptanceMargin(TolerancingTrialResult trial, bool higher, double limit, ToleranceMtfSettingsDto? settings)
+    private double AcceptanceMargin(TolerancingTrialResult trial, bool higher, double limit, ToleranceMtfSettingsDto? settings)
     {
         if (!double.IsFinite(trial.CompensatedCriterion)) return double.NegativeInfinity;
-        if (higher && settings?.SeparateFields == true)
+        if (higher ? settings?.SeparateFields == true : ToleranceSettings.SeparateFields)
         {
             if (trial.CompensatedFields is not { Count: > 0 } fields) return double.NegativeInfinity;
             return fields.Min(field => double.IsFinite(field.Value) && string.IsNullOrEmpty(field.Error)
-                ? field.Value - FieldLimit(settings, field.FieldNumber, limit) : double.NegativeInfinity);
+                ? (higher ? field.Value - FieldLimit(settings, field.FieldNumber, limit) : limit - field.Value) : double.NegativeInfinity);
         }
         return higher ? trial.CompensatedCriterion - limit : limit - trial.CompensatedCriterion;
     }
 
-    private static double FieldLimit(ToleranceMtfSettingsDto settings, int field, double fallback) =>
-        settings.FieldLimits?.FirstOrDefault(item => item.FieldNumber == field)?.Minimum ?? fallback;
+    private static double FieldLimit(ToleranceMtfSettingsDto? settings, int field, double fallback) =>
+        settings?.FieldLimits?.FirstOrDefault(item => item.FieldNumber == field)?.Minimum ?? fallback;
 
     private static IReadOnlyList<ToleranceFieldStatisticsDto> BuildFieldStatistics(
         IReadOnlyList<ToleranceFieldValue> nominal, IReadOnlyList<TolerancingTrialResult> trials,
-        ToleranceMtfSettingsDto settings, double commonLimit) => nominal.Select(field =>
+        ToleranceMtfSettingsDto? settings, double commonLimit) => nominal.Select(field =>
         {
             var limit = FieldLimit(settings, field.FieldNumber, commonLimit);
             var values = trials.Select(trial => trial.CompensatedFields?.Where(value => value.FieldNumber == field.FieldNumber).Select(value => (double?)value.Value).FirstOrDefault() ?? double.NaN)
@@ -245,8 +250,9 @@ public partial class WorkbenchRuntime
             return new ToleranceFieldStatisticsDto(field.FieldNumber, field.Value,
                 values.Length == 0 ? double.NaN : values.Average(), values.Length == 0 ? double.NaN : values[0],
                 values.Length == 0 ? double.NaN : Percentile(values, 0.05),
-                settings.SeparateFields && limit > 0 ? limit : null,
-                settings.SeparateFields && limit > 0 && trials.Count > 0 ? 100.0 * values.Count(value => value >= limit) / trials.Count : null);
+                settings?.SeparateFields != false && limit > 0 ? limit : null,
+                settings?.SeparateFields != false && limit > 0 && trials.Count > 0 ? 100.0 * values.Count(value => settings is null ? value <= limit : value >= limit) / trials.Count : null,
+                values.Length == 0 ? double.NaN : values[^1], values.Length == 0 ? double.NaN : Percentile(values, 0.95));
         }).ToArray();
 
     private static IReadOnlyList<ToleranceFieldValueDto>? ToFieldDtos(IReadOnlyList<ToleranceFieldValue>? values) =>
@@ -261,7 +267,7 @@ public partial class WorkbenchRuntime
             var objective = objectives?.FirstOrDefault(item => item.Stage == stage.Stage);
             return new ToleranceStageValueDto(stage.Stage, stage.Criterion, ToCompensatorDtos(stage.Compensators)!,
                 Objective: objective is null ? null : objective with { MeritTable = null }, Fields: ToFieldDtos(stage.Fields),
-                Error: stage.Error, MeritTableName: objective?.MeritTable?.Name);
+                Error: stage.Error, MeritTableName: objective?.MeritTable?.Name, ScriptOutput: stage.ScriptOutput);
         }).ToArray();
 
     internal TolerancingTrialRowDto ReplayToleranceSample(TolerancingRequestDto request, int trial, CancellationToken cancellationToken)
@@ -300,7 +306,7 @@ public partial class WorkbenchRuntime
         for (var index = 0; index < operands.Count; index++)
         {
             var operand = operands[index];
-            if (!operand.Enabled || operand.Kind == ToleranceOperandKind.Compensator)
+            if (!operand.Enabled || operand.Kind.IsCompensator())
             {
                 adjusted[index] = operand;
                 continue;

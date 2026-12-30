@@ -749,7 +749,9 @@ public static partial class WavefrontEngine
             }
             return samples;
         }
-        if (!usePolarization) return optic.SequentialRayTracer.TraceFinalSamples(bundle);
+        if (!usePolarization) return PlanarFocusTrace.Active(optic)
+            ? PlanarFocusTrace.Trace(optic, bundle, false, () => optic.SequentialRayTracer.TraceFinalSamples(bundle))
+            : optic.SequentialRayTracer.TraceFinalSamples(bundle);
         if (bundle.Rays.Count > SequentialTraceLimits.MaximumRayCount)
             throw new ArgumentOutOfRangeException(nameof(bundle), "Polarized wavefront exceeds the sequential ray-count safety budget.");
         // Use the same formal Jones-chain power transport as polarized spot metrics.

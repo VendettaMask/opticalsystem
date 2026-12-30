@@ -15,14 +15,20 @@ public static partial class MeritFunctionCatalog
         var field = IntegerDataParameter(definition, 0, definition.Field);
         var frequency = FiniteParameter(definition, 1, definition.SpatialFrequency);
         var grid = IntegerDataParameter(definition, geometric ? 3 : 2, 1);
-        if (grid != 1)
-            throw new NotSupportedException("MTF 操作数当前仅支持 Grid=1 网格计算；Grid=0 专用稀疏采样尚未接入。");
+        if (grid is not (0 or 1) || grid == 0 && squareWave)
+            throw new NotSupportedException("MTF 需要 Grid=1 或 Grid=0，方波传递函数仅支持 Grid=1。");
         var scale = !geometric || IntegerDataParameter(definition, 2, 0) == 0;
         var supportsDataType = type is "MTFA" or "MTFS" or "MTFT";
         var data = supportsDataType ? IntegerDataParameter(definition, 3, 0) : 0;
         if (data is < 0 or > 3)
             throw new ArgumentOutOfRangeException(nameof(definition), "MTF Data Type 必须为 0..3。");
-        var response = MtfMetrics.EvaluateGrid(optic,
+        if (grid == 0 && (field < 1 || data != 0))
+            throw new NotSupportedException("Grid=0 单频采样需要有效视场编号和 Data Type=0。");
+        var response = grid == 0
+            ? geometric
+                ? MtfMetrics.EvaluateSparseGeometric(optic, sampling, wave, field, frequency, scale)
+                : MtfMetrics.EvaluateSparseDiffraction(optic, sampling, wave, field, frequency, type == "MTFA")
+            : MtfMetrics.EvaluateGrid(optic,
             geometric ? MtfMetricKind.Geometric : squareWave ? MtfMetricKind.SquareWave : MtfMetricKind.Fourier,
             sampling, wave, field, frequency, scale, (FftMtfDataType)data);
         // Core phase is in radians; MFE's phase output is in degrees.

@@ -1134,7 +1134,7 @@ public static partial class DiffractionEngine
         static bool Illuminated(WavefrontSample sample) => sample.Intensity > 0 && double.IsFinite(sample.Intensity);
     }
 
-    private static WavefrontResult InterpolateFftPupilPhase(
+    internal static WavefrontResult InterpolateFftPupilPhase(
         WavefrontResult wavefront, PupilGridSpecification grid)
     {
         // Native 2026 R1 scalar FFT captures interpolate the interior even

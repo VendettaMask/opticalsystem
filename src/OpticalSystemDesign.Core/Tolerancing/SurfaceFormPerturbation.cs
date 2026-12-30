@@ -13,6 +13,7 @@ public enum SurfaceFormMode
     FringeZernike, StandardZernike, IsoPower, IsoIrregularityPv, IsoRotationalIrregularityPv, IsoIrregularityRms
 }
 public enum IsoSurfaceFormUnit { Nanometers, Fringes, Micrometers }
+public enum SurfaceFormConvention { Analytic, OpticStudio }
 public enum IsoSurfaceFormStatistics { AtMaximum, TruncatedGaussian }
 
 /// <summary>Adds a manufactured surface sag error in the existing surface coordinates.</summary>
@@ -20,6 +21,7 @@ public sealed class SurfaceFormPerturbation : IScaledRangePerturbation, ISharedS
 {
     private static readonly IReadOnlyList<(int Number, int N, int M)> StandardOrders =
         ZernikeFitEngine.StandardIndices(ZernikeFitEngine.MaximumStandardTerm);
+    private readonly SurfaceFormConvention _convention;
     private readonly int _surfaceNumber;
     private readonly SurfaceFormMode _mode;
     private readonly (int N, int M)[] _orders;
@@ -38,7 +40,8 @@ public sealed class SurfaceFormPerturbation : IScaledRangePerturbation, ISharedS
     public SurfaceFormPerturbation(string name, int surfaceNumber, SurfaceFormMode mode,
         double maximum, ToleranceSampling sampling, int minimumTerm, int maximumTerm,
         IsoSurfaceFormUnit isoUnit, double testWavelengthMicrometers,
-        IsoSurfaceFormStatistics isoStatistics = IsoSurfaceFormStatistics.AtMaximum)
+        IsoSurfaceFormStatistics isoStatistics = IsoSurfaceFormStatistics.AtMaximum,
+        SurfaceFormConvention convention = SurfaceFormConvention.Analytic)
     {
         if (surfaceNumber <= 0 || !Enum.IsDefined(mode) || !double.IsFinite(maximum) || maximum < 0
             || !HasValidTerms(mode, minimumTerm, maximumTerm) || !Enum.IsDefined(isoUnit) || !Enum.IsDefined(isoStatistics)
@@ -48,6 +51,8 @@ public sealed class SurfaceFormPerturbation : IScaledRangePerturbation, ISharedS
         Name = OptimizationGuards.RequireName(name, nameof(name));
         Maximum = maximum;
         _surfaceNumber = surfaceNumber;
+        if (!Enum.IsDefined(convention)) throw new ArgumentOutOfRangeException(nameof(convention));
+        _convention = convention;
         _mode = mode;
         _sampling = sampling;
         _isoStatistics = isoStatistics;
@@ -77,6 +82,8 @@ public sealed class SurfaceFormPerturbation : IScaledRangePerturbation, ISharedS
     internal int SurfaceNumber => _surfaceNumber;
     int ISharedSurfaceForm.SurfaceNumber => _surfaceNumber;
     internal SurfaceFormMode Mode => _mode;
+    /// <summary>Native endpoint coupling depends on the order of B and C on the same surface.</summary>
+    public bool? IsoBPrecedesC { get; init; }
 
     public static double IsoUnitScale(IsoSurfaceFormUnit unit, double wavelengthMicrometers) => unit switch
     {
@@ -122,7 +129,9 @@ public sealed class SurfaceFormPerturbation : IScaledRangePerturbation, ISharedS
             var total = _totalMaximum * (totalRandom ? fraction : 1);
             var rotational = _rotationalMaximum * (rotationalRandom ? fraction : 1);
             if (total == 0) return;
-            var figure = IsoSurfaceFigure.CreateJoint(total, rotational, random);
+            var figure = _total._convention == SurfaceFormConvention.OpticStudio
+                ? IsoToleranceGrid.CreateJoint(total, rotational, random)
+                : IsoSurfaceFigure.CreateJoint(total, rotational, random);
             _total.ApplySag(optic, 0, figure.Coefficients, figure.Orders, figure.Piston);
         }
 
@@ -160,8 +169,10 @@ public sealed class SurfaceFormPerturbation : IScaledRangePerturbation, ISharedS
     public static bool Supports(OpticalSurface surface) =>
         surface.InteractionModel is RefractiveReflectiveInteractionModel
         && surface.Geometry is (StandardGeometry or PlaneGeometry { ReferenceIncidenceNormal: null }
-            or EvenAsphereGeometry or ToroidalGeometry or FringeSagGeometry or IrregularGeometry or SurfaceFormGeometry)
-        && (surface.PhysicalAperture is null or CircularAperture)
+            or EvenAsphereGeometry or OddAsphereGeometry or ToroidalGeometry or FringeSagGeometry or IrregularGeometry
+            or BiconicGeometry or SeparableBiconicGeometry or ForbesQGeometry or ForbesNormalSlopeGeometry
+            or ChebyshevGeometry or ChebyshevSagGeometry or PolynomialGeometry or NormalizedPolynomialGeometry
+            or GridSagGeometry or ZernikeGeometry or SurfaceFormGeometry)
         && double.IsFinite(ApertureRadius(surface)) && ApertureRadius(surface) > 0;
 
     public void Apply(Optic optic) => Apply(optic, new Random(1234));
@@ -230,18 +241,48 @@ public sealed class SurfaceFormPerturbation : IScaledRangePerturbation, ISharedS
 
     private void ApplyIsoIrregularity(Optic optic, double magnitude, Random? random)
     {
-        var figure = IsoSurfaceFigure.Create(_mode, magnitude, random);
+        var figure = _convention == SurfaceFormConvention.Analytic
+            ? IsoSurfaceFigure.Create(_mode, magnitude, random)
+            : random is null ? IsoToleranceGrid.Endpoint(_mode, magnitude, IsoBPrecedesC)
+            : IsoToleranceGrid.Create(_mode, magnitude, random);
         ApplySag(optic, 0, figure.Coefficients, figure.Orders, figure.Piston);
     }
 
-    private void ApplySag(Optic optic, double power, double[] coefficients, (int N, int M)[]? orders = null, double piston = 0)
+    /// <summary>Replay measured Z1 through Zn in mm, including piston. The disk radius is in lens coordinates (mm).</summary>
+    public void ApplyMeasuredSag(Optic optic, IReadOnlyList<double> terms, double radius)
+    {
+        var fringe = _mode == SurfaceFormMode.FringeZernike;
+        if (terms.Count < 1 || terms.Count > (fringe ? FringeZernikeBasis.Orders.Count : StandardOrders.Count)
+            || !double.IsFinite(radius) || radius <= 0 || terms.Any(t => !double.IsFinite(t)))
+            throw new ArgumentException("Invalid measured Zernike coefficients or normalization radius.");
+        var orders = new (int N, int M)[terms.Count];
+        var coefficients = terms.ToArray();
+        for (var i = 0; i < orders.Length; i++)
+        {
+            var (_, n, m) = StandardOrders[i];
+            orders[i] = fringe ? FringeZernikeBasis.Orders[i] : (n, m);
+            if (!fringe) coefficients[i] *= ZernikeFitEngine.StandardNormalization(n, m);
+        }
+        ApplySag(optic, 0, coefficients, orders, measuredRadius: radius);
+    }
+
+    private void ApplySag(Optic optic, double power, double[] coefficients, (int N, int M)[]? orders = null,
+        double piston = 0, double? measuredRadius = null)
     {
         var surface = Target(optic);
         if (!Supports(surface))
-            throw new InvalidOperationException("Surface form tolerances require a supported physical surface with a centered circular aperture.");
+            throw new InvalidOperationException("Surface form tolerances require a supported physical surface with a finite normalization radius.");
 
         var nominal = surface.Geometry;
         var radius = ApertureRadius(surface);
+        if (_convention == SurfaceFormConvention.OpticStudio)
+        {
+            // The normalization circle belongs to the surface. A decentered circular ISO
+            // aperture defines its own outer radius, without shifting the sag vertex.
+            if (surface.SemiDiameter > 0 && double.IsFinite(surface.SemiDiameter)) radius = surface.SemiDiameter;
+            if ((_mode == SurfaceFormMode.IsoPower || IsIsoIrregularity(_mode))
+                && surface.PhysicalAperture is OffsetRadialAperture offset) radius = offset.OuterRadius;
+        }
         var decenterX = 0.0;
         var decenterY = 0.0;
         var extrapolate = true;
@@ -257,7 +298,8 @@ public sealed class SurfaceFormPerturbation : IScaledRangePerturbation, ISharedS
             }
         }
 
-        if (_mode == SurfaceFormMode.StandardZernike)
+        if (measuredRadius is { } measured) radius = measured;
+        else if (_mode == SurfaceFormMode.StandardZernike)
             for (var i = 0; i < coefficients.Length; i++)
                 coefficients[i] *= ZernikeFitEngine.StandardNormalization(_orders[i].N, _orders[i].M);
 
@@ -265,8 +307,8 @@ public sealed class SurfaceFormPerturbation : IScaledRangePerturbation, ISharedS
         // The paraxial solve sees the explicit Z4 power, not the Hessian of
         // the entire polynomial. Z4 = sqrt(3) (2 rho^2 - 1); normalization
         // has already been folded into the coefficient above.
-        var defocus = _mode == SurfaceFormMode.StandardZernike ? Array.IndexOf(_orders, (2, 0)) : -1;
-        var quadraticSag = defocus < 0 ? 0 : 2 * coefficients[defocus] / (radius * radius);
+        var defocus = _mode is SurfaceFormMode.StandardZernike or SurfaceFormMode.IsoPower ? Array.IndexOf(orders ?? _orders, (2, 0)) : -1;
+        var quadraticSag = (defocus < 0 ? power : 2 * coefficients[defocus]) / (radius * radius);
         surface.Geometry = new SurfaceFormGeometry(nominal, radius, decenterX, decenterY, extrapolate, power, piston,
             orders ?? _orders, coefficients, quadraticSag);
     }

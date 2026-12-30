@@ -18,6 +18,7 @@ public sealed class ElementAlignmentPerturbation : IScaledRangePerturbation
 {
     private readonly ToleranceSampling _sampling;
     private CoordinateSystem[]? _original;
+    private SurfaceParaxialSolves? _originalSolves;
 
     public ElementAlignmentPerturbation(string name, int first, int last, ElementAlignmentAxis axis,
         double minimum, double maximum, bool normalDistribution)
@@ -83,6 +84,7 @@ public sealed class ElementAlignmentPerturbation : IScaledRangePerturbation
         var poses = new ElementAlignmentDraws();
         poses.Add(this, sample);
         _original = optic.SurfaceGroup.Items.Skip(First).Take(Last - First + 1).Select(s => s.CoordinateSystem).ToArray();
+        _originalSolves = optic.SurfaceGroup.Items[Last].ParaxialSolves;
         poses.Apply(optic, endpoint);
     }
 
@@ -91,6 +93,8 @@ public sealed class ElementAlignmentPerturbation : IScaledRangePerturbation
         if (_original is null) return;
         for (var i = 0; i < _original.Length; i++)
             optic.SurfaceGroup.Items[First + i].CoordinateSystem = _original[i];
+        optic.SurfaceGroup.Items[Last].ParaxialSolves = _originalSolves;
+        _originalSolves = null;
         _original = null;
     }
 }
@@ -153,6 +157,11 @@ internal sealed class ElementAlignmentDraws
         }).ToArray();
         foreach (var (key, pivot, pose, basis) in frames.OrderBy(f => f.key.Last - f.key.First).ThenByDescending(f => f.key.Single))
         {
+            // A Monte Carlo element gets a return coordinate break. The following
+            // gap moves to a dummy surface without the rear MAZH solve. Keep the
+            // sampled TTHI adjustments and the radius solve on the physical glass.
+            if (!endpoint && !key.Single && surfaces[key.Last].ParaxialSolves is { MarginalHeight: not null } solves)
+                surfaces[key.Last].ParaxialSolves = solves with { MarginalHeight = null };
             var from = basis with { Origin = pivot };
             var to = basis == CoordinateSystem.Global ? pose with { Origin = pivot + pose.Origin }
                 : pose.MoveWithFrame(CoordinateSystem.Global, from);
