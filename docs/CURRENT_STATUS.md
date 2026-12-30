@@ -1,5 +1,27 @@
 # 当前实现与验证状态
 
+## 2026-12-30 非序列 P0 与 P1
+
+现有探测器查看器支持位置、角度、极坐标和体探测器的区域功率与光路溯源，原三维模型可标记代表光路和表面交点。路径行按完整事件精确匹配，旧 `SEQ` 仍可查询包含指定事件的多条光路。追迹控制支持逐面能量收支、普通追加和多目标收敛追迹。收敛只按目标功率的相对标准误差判断。详见[非序列工作区](NONSEQUENTIAL_WORKSPACE.md#区域功率与光路溯源)。
+
+Release 专项回归通过 158 项。另一次扩展回归 72 项中 71 项通过，原厂 LED 极坐标对照仍有 1 项功率偏差超出 1 × 10⁻¹² W 门槛。最大偏差与先前记录一致。详见[复现命令、数值及范围](../validation/rechecks/2026-12-30/nsc-p0-p1/README.md)。
+
+## 2026-12-30 非序列对象拖动与棱镜预览
+
+“移动”与“旋转”支持直接拖动选中对象，拖动空白处分别平移和旋转相机。保留沿轴编辑、取消预览和单次撤销。[对象拖动检查](../tests/OpticalSystemDesign.Tests/NonSequentialHandleTests.cs)覆盖三维模型与实体模型。棱镜按完整组件固定旋转中心和比例，[预览检查](../tests/OpticalSystemDesign.Tests/NonSequentialPrismDesignTests.cs)比较转过 90° 前后的实际轮廓高度，并核对缩放、平移和复位。
+
+本轮 61 项定向检查全部通过。桌面程序仍占用默认 Release 输出，已在离屏测试目录加载并核对本次编译的程序集。未替换运行中的程序，未验证桌面启动。
+
+## 2026-12-30 非序列工作区与探测器设置
+
+非序列对象编辑器统一提供“三维模型”“实体模型”和“对象表”。功能区移除单独的“视图”页和“分析 → 布局”命令，旧布局中的独立模型页合并回对象编辑器。[视角与布局会话检查](../tests/OpticalSystemDesign.Tests/NonSequentialViewportNavigationTests.cs)覆盖切面、着色、相机、拾取与模型切换。[停靠和恢复检查](../tests/OpticalSystemDesign.Tests/WorkspaceDockModelTests.cs)核对旧实体页与独立探测器页。
+
+底部“任务”菜单已移除，单行状态栏只显示信息。布局光线、追迹设置和光线路径仍可从左侧“仿真”页打开。原始评价函数和原件导出位于顶部“更多”菜单。[状态栏与菜单交互回归](../tests/OpticalSystemDesign.Tests/NonSequentialMeritWindowTests.cs)
+
+探测器设置层最大宽度由 760 DIP 缩至 552 DIP，成对参数等宽，窄窗自动改为单列，滚动条独占空间。[探测器设置与绘图布局检查](../tests/OpticalSystemDesign.Tests/NonSequentialDetectorViewerLayoutTests.cs)
+
+本次 48 项定向离屏检查全部通过，包含五套主题下的[工作区切换](../tests/OpticalSystemDesign.Tests/NonSequentialSceneWorkspaceTests.cs)与[布局光线显示](../tests/OpticalSystemDesign.Tests/NonSequentialCompletePictureEditorTests.cs)。运行中的桌面程序占用了默认输出，测试目录使用本次编译并核对哈希的 Release 程序集。未替换运行中的版本，默认启动器验证尚未完成。
+
 ## 2026-12-29 二维纳米柱高阶复核
 
 [高阶对照和复算记录](../validation/rechecks/2026-12-27/micro-refinement/README.md)覆盖软件 17、19、21 阶与原版 S4 的 36 项功率，同参数最大差 1.606 × 10⁻⁷ 个百分点。原版 S4 单独加到 25 阶。原版 Meep 使用每微米 60、120 格，细网格的 s 偏振使用四进程 MPI，五个共同样品时窗的 30 项功率与串行记录相同。软件 21 阶与细网格的最大差在 568、573、574 nm 分别为 32.4483、23.6879、0.3057 个百分点。前两点仍有明显的 s 偏振差异，三点均未通过网格收敛检查。

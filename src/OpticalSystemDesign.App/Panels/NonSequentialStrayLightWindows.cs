@@ -70,7 +70,7 @@ internal sealed class NonSequentialStlImportWindow : Window
     }
 }
 
-internal sealed class NonSequentialTraceControlWindow : Window
+internal sealed partial class NonSequentialTraceControlWindow : Window
 {
     private readonly INonSequentialAnalysisService _service;
     private readonly INonSequentialDocumentService _documentService;
@@ -172,6 +172,7 @@ internal sealed class NonSequentialTraceControlWindow : Window
             string.IsNullOrWhiteSpace(_filter.Text) ? "高级设置" : "高级设置（已启用路径筛选）");
         UiLocalization.BindLanguage(advanced, UpdateHeader);
         _filter.TextChanged += (_, _) => UpdateHeader();
+        AddConvergenceControls(advanced);
         _fields.Children.Add(advanced);
 
         _pause.Click += (_, _) =>
@@ -186,7 +187,7 @@ internal sealed class NonSequentialTraceControlWindow : Window
             _progressTimer.Stop();
             _progress.Dispose();
         };
-        _start.Click += async (_, _) => await RunAsync(NonSequentialTraceCommand.ClearAndTrace);
+        _start.Click += async (_, _) => await RunAsync(_converge.IsChecked == true ? NonSequentialTraceCommand.Converge : NonSequentialTraceCommand.ClearAndTrace);
         _append.Click += async (_, _) => await RunAsync(NonSequentialTraceCommand.TraceOnly);
         _clear.Click += async (_, _) => await RunAsync(NonSequentialTraceCommand.ClearOnly);
         _cancel.Click += (_, _) => _cancellation?.Cancel();
@@ -230,7 +231,9 @@ internal sealed class NonSequentialTraceControlWindow : Window
         _pathGrid.IsVisible = database;
         _clear.IsVisible = _append.IsVisible = _start.IsVisible = _close.IsVisible = idle;
         _clear.IsEnabled = _start.IsEnabled = idle;
-        _append.IsEnabled = idle && database
+        _append.IsVisible = idle && _converge.IsChecked != true;
+        _balance.IsEnabled = idle && _service.GetCurrentSession() is not null;
+        _append.IsEnabled = idle && database && _service.GetCurrentSession()?.Convergence is null
             && _service.GetCurrentSession() is { HasRayDatabase: true, IsStale: false, TraceConfigurationFingerprint: not null };
         _pause.IsEnabled = _pause.IsVisible = _cancel.IsVisible = _progress.IsVisible = !idle;
         if (idle) _progress.MarkIdle("");
@@ -270,16 +273,18 @@ internal sealed class NonSequentialTraceControlWindow : Window
                     _documentService.UpdatePhysicsSettings(polarized, coherent);
                 }
             }
+            var convergence = command == NonSequentialTraceCommand.Converge
+                ? new Core.NonSequential.ConvergenceOptions(Targets.ToArray(), (long)(_budget.Value ?? 0)) : null;
             var outputPath = !saveDatabase || command == NonSequentialTraceCommand.ClearOnly ? null
                 : _files.ResolveOutput(_path.Text, _documentService.GetDocument().Name);
             var result = await _service.TraceAsync(new NonSequentialTraceRunRequestDto(
                 saveDatabase ? NonSequentialTraceOutputMode.RayDatabase : NonSequentialTraceOutputMode.DetectorOnly,
                 SourceObjectId: (_source.SelectedItem as SourceChoice)?.Id,
                 AnalysisRays: true,
-                PathFilterExpression: string.IsNullOrWhiteSpace(_filter.Text) ? null : _filter.Text,
+                PathFilterExpression: convergence is not null || string.IsNullOrWhiteSpace(_filter.Text) ? null : _filter.Text,
                 RayDatabasePath: outputPath,
                 Command: command,
-                SplittingMode: (NonSequentialSplittingMode)_splitting.SelectedItem!), cancellation.Token);
+                SplittingMode: (NonSequentialSplittingMode)_splitting.SelectedItem!, Convergence: convergence), cancellation.Token);
             if (command == NonSequentialTraceCommand.ClearOnly)
             {
                 _status.Text = UiLocalization.Text("探测器和当前追迹结果已清空。");
@@ -312,7 +317,7 @@ internal sealed class NonSequentialTraceControlWindow : Window
         var elapsed = result.Elapsed.GetValueOrDefault();
         var duration = elapsed.TotalSeconds >= 1 ? $"{elapsed.TotalSeconds:0.###} s" : $"{elapsed.TotalMilliseconds:0.###} ms";
         var summary = UiLocalization.Format("{0} · 本次 {1:N0} 个分支 · {2}", state, result.TotalBranchCount, duration);
-        if (!string.IsNullOrWhiteSpace(_filter.Text))
+        if (result.Convergence is null && !string.IsNullOrWhiteSpace(_filter.Text))
             summary += UiLocalization.Format(" · 筛选命中 {0:N0}", result.MatchedBranchCount);
         var lines = new List<string>
         {
@@ -334,6 +339,11 @@ internal sealed class NonSequentialTraceControlWindow : Window
         {
             lines.Add(UiLocalization.Text("仅探测器结果可用，未保存光路。"));
         }
+        if (result.Convergence is { } report)
+        {
+            if (report.Converged) lines.Insert(0, report.StopReason);
+            _checks.Text = Describe(report.History[^1], report.Targets);
+        }
         if (result.Warnings is { Count: > 0 }) lines.AddRange(result.Warnings);
         _status.Text = string.Join("\n", lines);
     }
@@ -343,6 +353,7 @@ internal sealed class NonSequentialTraceControlWindow : Window
         if (_service.GetTraceProgress() is not { } progress) return;
         _pause.ContentTemplate = progress.IsPaused ? ResumeIcon : PauseIcon;
         _pause.Content = UiLocalization.Text(progress.IsPaused ? "继续" : "暂停");
+        if (progress.Check is { } check && check.Estimates.Count == Targets.Count) _checks.Text = Describe(check, Targets);
         _progress.ReportProgress(progress.LaunchedRays, progress.TotalSourceRays, "");
         _status.Text = UiLocalization.Text(progress.IsPaused ? "已暂停" : "正在追迹")
             + " · " + string.Format(CultureInfo.CurrentCulture,
@@ -361,6 +372,8 @@ internal sealed class NonSequentialTraceControlWindow : Window
                 : UiLocalization.Format("当前会话：{0} 个分支，{1} 次追迹{2}",
                     session.BranchCount.ToString("N0", CultureInfo.CurrentCulture), session.TracePassCount,
                     session.IsStale ? UiLocalization.Text(" · 结果已过期") : string.Empty);
+        if (session?.Convergence is { } report)
+            _status.Text += " · " + UiLocalization.Text(report.StopReason);
     }
 
     private static Control Row(string label, Control editor)
@@ -893,6 +906,7 @@ internal sealed partial class NonSequentialDetectorViewerPanel : UserControl, ID
         }
 
         _disposed = true;
+        ClearPaths();
         _applyTimer.Stop();
         _refreshCancellation?.Cancel();
         _refreshCancellation?.Dispose();
@@ -905,6 +919,17 @@ internal sealed partial class NonSequentialDetectorViewerPanel : UserControl, ID
         {
             if (!_disposed)
             {
+                if (session is { IsStale: true } && _session?.Id == session.Id && _lastView is { } previous &&
+                    SelectedDatabase is null && _documentService.GetDocument().Objects.Any(o => o.Id == previous.DetectorId))
+                {
+                    _refreshCancellation?.Cancel();
+                    ResetRegion();
+                    _session = session;
+                    _lastView = previous with { IsStale = true };
+                    ShowNotice(UiLocalization.Text("结果已过期"));
+                    RenderView(_lastView);
+                    return;
+                }
                 if (EditingManually && ReadSettings() != _applied)
                 {
                     _refreshCancellation?.Cancel();
@@ -1099,9 +1124,12 @@ internal sealed partial class NonSequentialDetectorViewerPanel : UserControl, ID
                 ClearResult(UiLocalization.Text("选择已改变，请刷新结果。"));
                 return;
             }
+            _regionRequest = view.RegionRequest ?? request;
             _lastView = view;
             UpdateInspectionBounds();
             RenderView(view);
+            if (_regions.IsChecked == true && Shape == Core.NonSequential.DetectorRegionShape.Entire)
+                ShowRegionPower();
         }
         catch (OperationCanceledException)
         {

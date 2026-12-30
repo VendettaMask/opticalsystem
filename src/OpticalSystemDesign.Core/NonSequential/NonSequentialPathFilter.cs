@@ -63,6 +63,7 @@ public sealed class NonSequentialPathFilter
         if (_root is ConstantNode constant) return _ => constant.Value;
         var objects = document.Objects.Select((item, index) => (item.Id, Number: index + 1, item.Kind))
             .ToDictionary(item => item.Id, item => (item.Number, item.Kind));
+        if (_root is ExactNode exact) return branch => exact.Match(branch, objects);
         var wavelengths = new NonSequentialWavelengthIndex(document.Wavelengths);
         return branch => _root.Evaluate(new EvaluationContext(objects, wavelengths, branch));
     }
@@ -73,10 +74,12 @@ public sealed class NonSequentialPathFilter
             NonSequentialWavelengthIndex wavelengths, NonSequentialRayBranch branch)
         {
             Branch = branch;
+            Objects = objects;
             Events = BuildEvents(wavelengths, branch, objects);
         }
 
         public NonSequentialRayBranch Branch { get; }
+        public IReadOnlyDictionary<Guid, (int Number, NonSequentialObjectKind Kind)> Objects { get; }
         public IReadOnlyList<PathEvent> Events { get; }
 
         public bool Has(Atom atom)
@@ -153,6 +156,28 @@ public sealed class NonSequentialPathFilter
     private sealed record ConstantNode(bool Value) : FilterNode
     {
         public override bool Evaluate(EvaluationContext context) => Value;
+    }
+
+    private sealed record ExactNode(int Source, NonSequentialTerminationReason Termination,
+        (char Code, int Object, int Face, int Interaction)[] Steps) : FilterNode
+    {
+        public override bool Evaluate(EvaluationContext context) => Match(context.Branch, context.Objects);
+
+        public bool Match(NonSequentialRayBranch branch, IReadOnlyDictionary<Guid, (int Number, NonSequentialObjectKind Kind)> objects)
+        {
+            if (branch.TerminationReason != Termination ||
+                (branch.SourceObjectId is Guid source ? objects.GetValueOrDefault(source).Number : 0) != Source) return false;
+            var index = 0;
+            foreach (var segment in branch.Segments)
+            {
+                if (segment.ObjectId is not Guid id) continue;
+                if (index == Steps.Length || !objects.TryGetValue(id, out var obj) ||
+                    Steps[index++] != (NonSequentialPathAnalyzer.Code(obj.Kind, segment.InteractionKind),
+                        obj.Number, segment.FaceNumber, (int?)segment.InteractionKind ?? -1))
+                    return false;
+            }
+            return index == Steps.Length;
+        }
     }
 
     private sealed record AtomNode(Atom Atom) : FilterNode
@@ -271,6 +296,32 @@ public sealed class NonSequentialPathFilter
                 return value;
             }
 
+            if (PeekWord("EXACT"))
+            {
+                _position += 5;
+                Require('(', "EXACT 缺少左括号");
+                var end = _text.IndexOf(')', _position);
+                if (end < 0) throw Error("EXACT 缺少右括号");
+                var tokens = _text[_position..end].Split(',', StringSplitOptions.TrimEntries);
+                if (tokens.Length < 2 || !tokens[0].StartsWith('Q') ||
+                    !int.TryParse(tokens[0].AsSpan(1), out var source) || source < 0 ||
+                    !Enum.TryParse<NonSequentialTerminationReason>(tokens[^1], out var reason) || !Enum.IsDefined(reason))
+                    throw Error("EXACT 需要光源及终止状态");
+                var steps = new (char, int, int, int)[tokens.Length - 2];
+                for (var i = 0; i < steps.Length; i++)
+                {
+                    var fields = tokens[i + 1].Split(':');
+                    if (fields.Length != 3 || fields[0].Length < 2 || !"DRSBVTH".Contains(fields[0][0]) ||
+                        !int.TryParse(fields[0].AsSpan(1), out var number) || number <= 0 ||
+                        !fields[1].StartsWith('F') || !int.TryParse(fields[1].AsSpan(1), out var face) ||
+                        !int.TryParse(fields[2], out var interaction) ||
+                        interaction != -1 && !Enum.IsDefined((RayInteractionKind)interaction))
+                        throw Error("EXACT 路径事件无效");
+                    steps[i] = (fields[0][0], number, face, interaction);
+                }
+                _position = end + 1;
+                return Node(new ExactNode(source, reason, steps));
+            }
             if (PeekWord("SEQ"))
             {
                 _position += 3;
@@ -444,7 +495,7 @@ public static class NonSequentialPathAnalyzer
             .ToArray();
     }
 
-    private static (string Path, string Filter) Key(
+    internal static (string Path, string Filter) Key(
         NonSequentialRayBranch branch,
         IReadOnlyDictionary<Guid, (Guid Id, int Number, NonSequentialObjectKind Kind)> objectInfo)
     {
@@ -455,34 +506,30 @@ public static class NonSequentialPathAnalyzer
             labels.Add($"Q{sourceInfo.Number}");
             filters.Add($"Q{sourceInfo.Number}");
         }
+        else filters.Add("Q0");
         foreach (var segment in branch.Segments)
         {
             if (segment.ObjectId is not Guid id || !objectInfo.TryGetValue(id, out var info)) continue;
-            var code = info.Kind == NonSequentialObjectKind.DetectorRectangle
-                ? "D"
-                : segment.InteractionKind switch
-                {
-                    RayInteractionKind.Reflected or RayInteractionKind.TotalInternalReflection => "R",
-                    RayInteractionKind.DiffuseReflection => "S",
-                    RayInteractionKind.DiffuseTransmission => "B",
-                    RayInteractionKind.VolumeScattered => "V",
-                    RayInteractionKind.Transmitted => "T",
-                    _ => "H"
-                };
+            var code = Code(info.Kind, segment.InteractionKind);
             labels.Add($"{code}{info.Number}:F{segment.FaceNumber}");
-            filters.Add($"{code}{info.Number}");
+            filters.Add($"{code}{info.Number}:F{segment.FaceNumber}:{(int?)segment.InteractionKind ?? -1}");
         }
         labels.Add(branch.TerminationReason.ToString());
-        var filter = filters.Count == 0 ? TerminationFilter(branch.TerminationReason) : $"SEQ({string.Join(',', filters)})";
+        filters.Add(branch.TerminationReason.ToString());
+        var filter = $"EXACT({string.Join(',', filters)})";
         return (string.Join(" → ", labels), filter);
     }
 
-    private static string TerminationFilter(NonSequentialTerminationReason reason) => reason switch
-    {
-        NonSequentialTerminationReason.Absorbed => "A",
-        NonSequentialTerminationReason.Escaped => "E",
-        _ => "X"
-    };
+    internal static char Code(NonSequentialObjectKind kind, RayInteractionKind? interaction) =>
+        kind is NonSequentialObjectKind.DetectorRectangle or NonSequentialObjectKind.DetectorVolume ? 'D' : interaction switch
+        {
+            RayInteractionKind.Reflected or RayInteractionKind.TotalInternalReflection => 'R',
+            RayInteractionKind.DiffuseReflection => 'S',
+            RayInteractionKind.DiffuseTransmission => 'B',
+            RayInteractionKind.VolumeScattered => 'V',
+            RayInteractionKind.Transmitted => 'T',
+            _ => 'H'
+        };
 
     private static bool IsTerminal(NonSequentialRayBranch branch) =>
         branch.TerminationReason != NonSequentialTerminationReason.Split;

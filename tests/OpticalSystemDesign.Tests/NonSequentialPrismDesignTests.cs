@@ -231,6 +231,57 @@ public sealed class NonSequentialPrismDesignTests
         }, CancellationToken.None);
     }
 
+    [Fact]
+    public async Task OrbitKeepsProjectedScaleAndPannedCenterWhenTheLongSideTurnsAway()
+    {
+        using var session = SafeHeadlessUnitTestSession.StartNew(typeof(global::OpticalSystemDesign.App.App));
+        await session.Dispatch(() =>
+        {
+            ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light");
+            var preview = new NonSequentialPrismPreview();
+            var prism = new NonSequentialPrism(Depth: 8)
+            {
+                Corners = new(new(-30, 0, 0), new(30, 0, 0), new(30, 0, 20), new(-30, 0, 20))
+            };
+            preview.Present([new(prism, 7, -5, 13)], new(0, 2), PrismView.Model, 0);
+            var window = new Window { Width = 600, Height = 460, Content = preview };
+            void Tick() { Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
+            void Drag(Vector delta, MouseButton button = MouseButton.Left)
+            {
+                var start = preview.TranslatePoint(new Point(240, 200), window)!.Value;
+                window.MouseMove(start); window.MouseDown(start, button);
+                window.MouseMove(start + delta); window.MouseUp(start + delta, button); Tick();
+            }
+            // Measure the actual painted face outlines, independently of the zoom readout.
+            int HeightAt(Point pivot)
+            {
+                var rows = Enumerable.Range(0, (int)preview.Bounds.Height)
+                    .Where(y => preview.Hit(new Point(pivot.X, y)) != null).ToArray();
+                Assert.NotEmpty(rows);
+                Assert.InRange(Math.Abs((rows[0] + rows[^1]) * .5 - pivot.Y), 0, 1);
+                return rows.Length;
+            }
+            try
+            {
+                window.Show(); Tick();
+                Drag(new(34 / .52, -23 / .52)); // Look squarely at the 60 x 20 face.
+                var center = new Point(preview.Bounds.Width / 2, preview.Bounds.Height / 2);
+                var height = HeightAt(center);
+                Drag(new(-90 / .52, 0)); // Now the 8 x 20 face. Z is still vertical.
+                Assert.InRange(Math.Abs(HeightAt(center) - height), 0, 2);
+                preview.ZoomBy(1.25); Tick();
+                var pan = new Vector(28, -19);
+                Drag(pan, MouseButton.Middle);
+                Drag(new(90 / .52, 0));
+                Assert.InRange(Math.Abs(HeightAt(center + pan) - height * 1.25), 0, 2);
+                preview.Fit(); Tick();
+                Drag(new(34 / .52, -23 / .52));
+                Assert.Equal(height, HeightAt(center));
+            }
+            finally { window.Close(); }
+        }, CancellationToken.None);
+    }
+
     [Theory]
     [InlineData("Light", "zh-CN")]
     [InlineData("Dark", "en-US")]

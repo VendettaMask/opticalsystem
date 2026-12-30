@@ -639,10 +639,6 @@ public sealed partial class UserGuidePanel : UserControl
             return T("读取已有光线数据库，按已记录的对象交互与路径筛选并统计。它不重新发射光线；先检查数据库与场景、材料及探测器几何的身份是否一致。",
                 "Read stored ray interactions, filter paths and aggregate recorded data without launching new rays. First check database identity against scene, materials and detector geometry.",
                 "保存済み相互作用を読み、経路を絞り込んで集計します。再発射はしません。シーン、材料、検出器形状との一致を確認します。");
-        if (command.Kind == AnalysisRibbonCommandKind.NonSequentialLayout)
-            return T("显示当前非序列几何及已有追迹光线；转动、缩放和配色不重新定义光学功率。需要新结果时使用追迹控制。",
-                "Display scene geometry and existing traced rays. Rotation, zoom and colors do not redefine optical power; use Trace Control for new results.",
-                "シーン形状と既存追跡光線を表示します。回転、拡大、配色は光学パワーを変更しません。新結果には追跡操作を使います。");
         if (command.Kind is AnalysisRibbonCommandKind.ImaBimViewer or AnalysisRibbonCommandKind.BitmapViewer)
             return T("此入口读取并显示图片文件，不执行光学计算。像素值和文件单位不自动成为当前工程的预测或实测结果。",
                 "This viewer reads image files without calculating optics. File pixels and units are not automatically predictions or measurements of the current project.",
@@ -668,7 +664,6 @@ public sealed partial class UserGuidePanel : UserControl
         "光线追迹" => T("光线追迹", "Ray Trace", "光線追跡"),
         "探测器" => T("探测器", "Detectors", "検出器"),
         "光线数据库" => T("光线数据库", "Ray Database", "光線データベース"),
-        "布局" => T("布局", "Layout", "レイアウト"),
         _ => new GuideText(group)
     };
 

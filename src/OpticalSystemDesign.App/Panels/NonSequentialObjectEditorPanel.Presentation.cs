@@ -87,28 +87,12 @@ public sealed partial class NonSequentialObjectEditorPanel
 
     private Control BuildWorkspaceStatus()
     {
-        var tasks = WorkspaceCommand("ray-path-analysis", "任务", () => { });
-        tasks.Content = MenuLabel("ray-path-analysis", "任务");
-        QuietCommand(tasks);
-        tasks.Flyout = new Flyout
-        {
-            Content = new StackPanel
-            {
-                Spacing = 6,
-                Children =
-                {
-                    WorkspaceCommand("layout-3d", "准备布局光线", async () => await PrepareLayoutAsync()),
-                    WorkspaceCommand("system-settings", "追迹设置", OpenTrace),
-                    WorkspaceCommand("ray-path-analysis", "光线路径", OpenPaths)
-                }
-            }
-        };
         var line = new Grid
         {
             Name = "nsc-status",
-            ColumnDefinitions = new ColumnDefinitions("Auto,Auto,*,Auto,*,Auto"),
+            ColumnDefinitions = new ColumnDefinitions("Auto,Auto,*,Auto,*"),
             ColumnSpacing = 10,
-            Margin = new Thickness(12, 0, 6, 0),
+            Margin = new Thickness(12, 0),
             MinHeight = 34
         };
         Add(StatusItem("layout-3d", _scope), 0);
@@ -116,13 +100,11 @@ public sealed partial class NonSequentialObjectEditorPanel
         Add(StatusItem("ray-database", _taskStatus), 2);
         Add(ToolbarDivider(), 3);
         Add(StatusItem("information-note", _summary), 4);
-        Add(tasks, 5);
         void Add(Control item, int column) { Grid.SetColumn(item, column); line.Children.Add(item); }
-        var actions = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Right, Children = { _evaluateOriginal, _exportOriginal } };
         var status = new Border
         {
             BorderThickness = new Thickness(0, 1, 0, 0),
-            Child = new StackPanel { Children = { actions, line } }
+            Child = line
         };
         status.BindThemeResource(Border.BackgroundProperty, ThemeResourceBindings.Workspace);
         status.BindThemeResource(Border.BorderBrushProperty, ThemeResourceBindings.Border);

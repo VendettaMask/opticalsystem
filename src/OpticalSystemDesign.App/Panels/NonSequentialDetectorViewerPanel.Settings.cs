@@ -105,6 +105,9 @@ internal sealed partial class NonSequentialDetectorViewerPanel
 
     private Border BuildSettings()
     {
+        _detector.ItemTemplate = Choice<DetectorChoice>(c => c.Label);
+        _wavelength.ItemTemplate = Choice<WavelengthChoice>(c => c.Label);
+        _coherenceGroup.ItemTemplate = Choice<CoherenceChoice>(c => c.Label);
         _dataType.ItemTemplate = Choice<NonSequentialDetectorDataType>(DataName);
         _space.ItemTemplate = Choice<NonSequentialDetectorSpace>(v =>
             UiLocalization.Text(v == NonSequentialDetectorSpace.Angle ? "角度" : "位置"));
@@ -124,11 +127,10 @@ internal sealed partial class NonSequentialDetectorViewerPanel
         var pairs = new List<Grid>();
         void Pair(Control first, Control second)
         {
-            var pair = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*"), RowDefinitions = new RowDefinitions("Auto,Auto") };
+            var pair = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*"), RowDefinitions = new RowDefinitions("Auto,Auto"), ColumnSpacing = 12 };
             pair.Children.Add(first);
             pair.Children.Add(second);
             Grid.SetColumn(second, 1);
-            second.Margin = new Thickness(14, 0, 0, 0);
             pairs.Add(pair);
             body.Children.Add(pair);
         }
@@ -152,7 +154,7 @@ internal sealed partial class NonSequentialDetectorViewerPanel
         Pair(Field("像素 X", _cursorX), Field("像素 Y", _cursorY));
         body.SizeChanged += (_, e) =>
         {
-            var narrow = e.NewSize.Width < 620;
+            var narrow = e.NewSize.Width < 470;
             foreach (var grid in pairs)
             {
                 var second = grid.Children[1];
@@ -160,12 +162,13 @@ internal sealed partial class NonSequentialDetectorViewerPanel
                 Grid.SetColumnSpan(second, narrow ? 2 : 1);
                 Grid.SetColumn(second, narrow ? 0 : 1);
                 Grid.SetRow(second, narrow ? 1 : 0);
-                second.Margin = narrow ? new Thickness(0, 6, 0, 0) : new Thickness(14, 0, 0, 0);
+                second.Margin = narrow ? new Thickness(0, 6, 0, 0) : default;
             }
         };
         var scroll = new ScrollViewer
         {
             Content = body,
+            AllowAutoHide = false,
             HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto
         };
@@ -203,14 +206,19 @@ internal sealed partial class NonSequentialDetectorViewerPanel
         card.Name = "DetectorSettings";
         card.IsVisible = false;
         card.Padding = new Thickness(14, 12, 10, 6);
-        SizeChanged += (_, e) => card.Width = Math.Clamp(e.NewSize.Width - 24, 0, 760);
+        SizeChanged += (_, e) => card.Width = Math.Clamp(e.NewSize.Width - 24, 0, 552);
         return card;
     }
 
     private static FuncDataTemplate<T> Choice<T>(Func<T, string> label) => new((value, _) =>
     {
         var text = UiLocalization.Preserve(new TextBlock { TextTrimming = TextTrimming.CharacterEllipsis });
-        if (value is not null) UiLocalization.BindLanguage(text, () => text.Text = label(value));
+        if (value is not null) UiLocalization.BindLanguage(text, () =>
+        {
+            text.Text = label(value);
+            // The database picker already exposes the complete file path.
+            if (value is not DatabaseChoice) ToolTip.SetTip(text, text.Text);
+        });
         return text;
     });
 
@@ -231,7 +239,9 @@ internal sealed partial class NonSequentialDetectorViewerPanel
         input.MinWidth = 0;
         input.HorizontalAlignment = HorizontalAlignment.Stretch;
         if (input is ComboBox combo) combo.HorizontalContentAlignment = HorizontalAlignment.Stretch;
-        var row = new Grid { ColumnDefinitions = new ColumnDefinitions("104,*"), Children = { label, input } };
+        var row = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), Children = { label, input } };
+        UiLocalization.BindLanguage(row, () => row.ColumnDefinitions[0].Width =
+            new GridLength(UiLocalization.CurrentLanguage == UiLocalization.Chinese ? 78 : 104));
         Grid.SetColumn(input, 1);
         return row;
     }

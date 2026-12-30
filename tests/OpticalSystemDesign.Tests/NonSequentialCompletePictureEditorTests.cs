@@ -117,7 +117,7 @@ public sealed class NonSequentialCompletePictureEditorTests
                 Assert.Single(model.Scene!.ThreeDimensional!.Rays);
                 Assert.True(limit.Focus());
                 limit.Text = "1000000";
-                Assert.True(content.GetVisualDescendants().OfType<CheckBox>().Single().Focus());
+                Assert.True(content.GetVisualDescendants().OfType<CheckBox>().Single(c => c.Name == "nsc-show-layout-rays").Focus());
                 await panel.SceneRefresh; Tick();
                 Assert.Equal(1350, model.Scene!.ThreeDimensional!.Rays.Count);
                 limit.Text = "2000"; flyout.Hide(); Tick(); await panel.SceneRefresh; Tick();

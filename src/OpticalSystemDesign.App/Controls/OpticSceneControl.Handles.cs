@@ -40,13 +40,15 @@ public sealed partial class OpticSceneControl
         }
     }
 
-    private sealed class HandleDrag(ObjectHandleTarget target, AxisHandle handle, Point start, IPointer pointer)
+    private sealed class HandleDrag(ObjectHandleTarget target, AxisHandle? handle, HandleCamera camera, Point start, IPointer pointer)
     {
         internal ObjectHandleTarget Target { get; } = target;
-        internal AxisHandle Handle { get; } = handle;
+        internal AxisHandle? Handle { get; } = handle;
+        internal HandleCamera Camera { get; } = camera;
+        internal Vector3D RotationAxis { get; set; } = handle?.Axis ?? default;
         internal Point Start { get; } = start;
         internal IPointer Pointer { get; } = pointer;
-        internal double StartAngle { get; } = handle.Rotate && handle.Tangent == default ? handle.Angle(start) : 0;
+        internal double StartAngle { get; } = handle is { Rotate: true } && handle.Tangent == default ? handle.Angle(start) : 0;
         internal double Amount { get; set; }
         internal HandlePreview? Preview { get; set; }
     }
@@ -111,11 +113,14 @@ public sealed partial class OpticSceneControl
 
     private bool BeginHandleDrag(PointerPressedEventArgs e, Point position)
     {
-        if (_handles is not { } target || e.KeyModifiers != KeyModifiers.None || PanWithLeftButton ||
-            HandleAt(position) is not { } axis) return false;
-        _handleDrag = new(target, axis, position, e.Pointer);
+        if (_handles is not { } target || e.KeyModifiers != KeyModifiers.None || Handles.Count == 0) return false;
+        var axis = HandleAt(position);
+        // Only a hit on an explicitly selected body may start an unconstrained edit.
+        if (axis is null && (ObjectNumberAt(position) is not { } number || !HighlightedObjectNumbers.Contains(number)))
+            return false;
+        _handleDrag = new(target, axis, Handles[0].Camera, position, e.Pointer);
         e.Pointer.Capture(this);
-        SetHover(axis.Index);
+        SetHover(axis?.Index ?? -1);
         InvalidateVisual();
         e.Handled = true;
         return true;
@@ -126,17 +131,6 @@ public sealed partial class OpticSceneControl
         if (Scene?.ThreeDimensional is not { } scene) return;
         Vector difference = position - drag.Start;
         if (drag.Preview is null && difference.Length < 3) return;
-        var axis = drag.Handle;
-        if (!axis.Rotate)
-            drag.Amount = ProjectOn(difference, axis.PixelsPerMm);
-        else if (axis.Tangent != default)
-            drag.Amount = ProjectOn(difference, axis.Tangent) * 180 / Math.PI;
-        else if (((Vector)(position - axis.Center)).Length > 4)
-        {
-            var angle = axis.Angle(position);
-            var fromStart = (angle - drag.StartAngle) * 180 / Math.PI;
-            drag.Amount += Math.IEEERemainder(fromStart - drag.Amount, 360);
-        }
         if (drag.Preview is null)
         {
             // Split the retained geometry just once. Each pointer event changes the projection
@@ -148,8 +142,41 @@ public sealed partial class OpticSceneControl
                 BuildMesh(scene with { Surfaces = movingObjects, Rays = [] }, drawAxis: false),
                 fixedObjects, movingObjects, drag.Target.Origin);
         }
-        if (axis.Rotate) drag.Preview.Rotation = NonSequentialTransform.RotationMatrix(axis.Axis, drag.Amount);
-        else drag.Preview.Offset = axis.Axis * drag.Amount;
+        if (drag.Handle is not { } axis)
+        {
+            // Invert the orthographic projection at the selected body's depth.
+            var (sy, cy) = Math.SinCos(_yaw);
+            var (sp, cp) = Math.SinCos(_pitch);
+            var right = new Vector3D(sy, 0, cy);
+            var down = new Vector3D(cy * sp, -cp, -sy * sp);
+            if (drag.Target.Rotate)
+            {
+                drag.RotationAxis = down * difference.X - right * difference.Y;
+                drag.Amount = difference.Length * .01 * 180 / Math.PI;
+            }
+            else
+            {
+                var offset = (right * difference.X + down * difference.Y) / (drag.Camera.Scale * _viewport.Zoom);
+                drag.Preview.Offset = offset with { Y = offset.Y / VerticalStretch };
+                drag.Amount = drag.Preview.Offset.Length;
+            }
+        }
+        else if (!axis.Rotate)
+        {
+            drag.Amount = ProjectOn(difference, axis.PixelsPerMm);
+            drag.Preview.Offset = axis.Axis * drag.Amount;
+        }
+        else if (axis.Tangent != default)
+            drag.Amount = ProjectOn(difference, axis.Tangent) * 180 / Math.PI;
+        else if (((Vector)(position - axis.Center)).Length > 4)
+        {
+            var angle = axis.Angle(position);
+            var fromStart = (angle - drag.StartAngle) * 180 / Math.PI;
+            drag.Amount += Math.IEEERemainder(fromStart - drag.Amount, 360);
+        }
+        if (drag.Target.Rotate)
+            drag.Preview.Rotation = drag.Amount == 0 ? Matrix3x3.Identity
+                : NonSequentialTransform.RotationMatrix(drag.RotationAxis, drag.Amount);
         InvalidateVisual();
     }
 
@@ -157,13 +184,17 @@ public sealed partial class OpticSceneControl
     {
         UpdateHandleDrag(drag, position);
         CancelHandleDrag();
-        var axis = drag.Handle;
-        if (drag.Preview is null || Math.Abs(axis.Rotate ? Math.IEEERemainder(drag.Amount, 360) : drag.Amount) < 1e-10) return;
-        NonSequentialTransform command = axis.Rotate ? new NonSequentialTransform.Rotate(axis.Axis, drag.Amount)
+        if (drag.Preview is null)
+        {
+            if (drag.Handle is null) PickObjectAt(position);
+            return;
+        }
+        if (Math.Abs(drag.Target.Rotate ? Math.IEEERemainder(drag.Amount, 360) : drag.Amount) < 1e-10) return;
+        NonSequentialTransform command = drag.Target.Rotate ? new NonSequentialTransform.Rotate(drag.RotationAxis, drag.Amount)
             : new NonSequentialTransform.Move(drag.Preview.Offset);
         if (drag.Target.Commit(command) is not { } revision) return;
         // Keep the final pose visible while the new layout trace is being prepared.
-        _handleCamera = axis.Camera;
+        _handleCamera = drag.Camera;
         _pendingPreview = drag.Preview;
         PendingHandleRevision = revision;
         Handles = [];
@@ -283,7 +314,7 @@ public sealed partial class OpticSceneControl
             }
         }
         Handles = axes;
-        var active = _handleDrag?.Handle.Index ?? _hoverAxis;
+        var active = _handleDrag?.Handle?.Index ?? _hoverAxis;
         var outline = ThemeBrush(ThemeResourceBindings.SceneOrientationFill, Brushes.White);
         var colors = OrientationAxesForRendering();
         foreach (var axis in axes.OrderBy(a => a.Index == active))
@@ -327,8 +358,8 @@ public sealed partial class OpticSceneControl
         }
         if (_handleDrag is { } drag)
         {
-            var label = colors[drag.Handle.Index].Label;
-            var value = drag.Handle.Rotate ? $"{label}  {drag.Amount:+0.###;-0.###;0}°" : $"{label}  {drag.Amount:+0.####;-0.####;0} mm";
+            var label = drag.Handle is { } handle ? colors[handle.Index].Label + "  " : "";
+            var value = drag.Target.Rotate ? $"{label}{drag.Amount:+0.###;-0.###;0}°" : $"{label}{drag.Amount:+0.####;-0.####;0} mm";
             var text = new FormattedText(value, CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
                 DisplayTypography.Typeface(), DisplayTypography.Body, Brushes.White);
             var x = Math.Clamp(center.X - text.Width / 2, 12, Math.Max(12, Bounds.Width - text.Width - 12));

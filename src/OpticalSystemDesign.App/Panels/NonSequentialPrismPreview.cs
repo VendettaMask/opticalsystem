@@ -7,6 +7,7 @@ using OpticalSystemDesign.App.Services;
 using OpticalSystemDesign.App.Theming;
 using OpticalSystemDesign.Application.Contracts;
 using OpticalSystemDesign.Core.NonSequential;
+using Vector3D = OpticalSystemDesign.Core.Backend.Vector3D;
 
 namespace OpticalSystemDesign.App.Panels;
 
@@ -24,6 +25,9 @@ internal sealed class NonSequentialPrismPreview : Control
     private readonly List<(PrismFaceId Face, Point[] Rim)> _hits = [];
     private readonly List<(PrismFaceId Face, Rect Bounds)> _badges = [];
     private PrismPlacement[] _parts = [];
+    private Vector3D[][][] _corners = [];
+    private Vector3D _pivot;
+    private Size _fitSpan;
     private PrismFaceId _face;
     private double _gap;
     private double _azimuth = 34, _elevation = 23;
@@ -58,9 +62,27 @@ internal sealed class NonSequentialPrismPreview : Control
         _face = face;
         View = view;
         _gap = gap;
+        if (parts.Length > 0) PrepareGeometry(parts);
         _hits.Clear();
         _badges.Clear();
         InvalidateVisual();
+    }
+
+    private void PrepareGeometry(PrismPlacement[] parts)
+    {
+        _corners = parts.Select(part =>
+        {
+            var profile = part.Design.Profile();
+            return new[] { -.5, .5 }.Select(sign => profile.Select(v =>
+                new Vector3D(v.X + part.X, part.Y + sign * part.Design.Depth, part.Z + v.Z)).ToArray()).ToArray();
+        }).ToArray();
+        var vertices = _corners.SelectMany(pair => pair).SelectMany(end => end).ToArray();
+        var min = new Vector3D(vertices.Min(v => v.X), vertices.Min(v => v.Y), vertices.Min(v => v.Z));
+        var max = new Vector3D(vertices.Max(v => v.X), vertices.Max(v => v.Y), vertices.Max(v => v.Z));
+        _pivot = (min + max) * .5;
+        // Fit the complete assembly in world space. Projected bounds change on every orbit.
+        var diameter = 2 * vertices.Max(v => (v - _pivot).Length);
+        _fitSpan = View == PrismView.Model ? new(diameter, diameter) : new(max.X - min.X, max.Z - min.Z);
     }
 
     public void Fit()
@@ -237,21 +259,20 @@ internal sealed class NonSequentialPrismPreview : Control
         var (sb, cb) = Math.SinCos(_elevation * Math.PI / 180);
         Point Project(double x, double y, double z) => model
             ? new(ca * x + sa * y, sb * (sa * x - ca * y) - cb * z) : new(x, -z);
-        var corners = _parts.Select(part => new[] { -.5, .5 }.Select(sign => part.Design.Profile()
-            .Select(v => Project(v.X + part.X, part.Y + sign * part.Design.Depth, part.Z + v.Z)).ToArray()).ToArray()).ToArray();
-        var all = corners.SelectMany(v => v).SelectMany(v => v).ToArray();
-        double minX = all.Min(p => p.X), maxX = all.Max(p => p.X), minY = all.Min(p => p.Y), maxY = all.Max(p => p.Y);
-        var scale = (model ? Zoom : 1) * Math.Min((width - 70) / (maxX - minX), (height - 64) / (maxY - minY));
-        var middle = new Point((minX + maxX) / 2, (minY + maxY) / 2);
-        Point Screen(Point p) => center + (p - middle) * scale + (model ? _pan : default);
+        var scale = (model ? Zoom : 1) * Math.Min((width - 70) / _fitSpan.Width, (height - 64) / _fitSpan.Height);
+        Point Screen(Vector3D vertex)
+        {
+            var p = vertex - _pivot;
+            return center + (Vector)Project(p.X, p.Y, p.Z) * scale + (model ? _pan : default);
+        }
         var badges = new List<(Point At, PrismFaceId Id)>();
         // The two RTIR bodies are separated by a plane normal to (-1, 0, 1).
         var order = _parts.Length == 2 && model && sb < sa * cb ? new[] { 1, 0 } : Enumerable.Range(0, _parts.Length).ToArray();
         foreach (var k in order)
         {
             var prism = _parts[k].Design;
-            var near = corners[k][0].Select(Screen).ToArray();
-            var far = corners[k][1].Select(Screen).ToArray();
+            var near = _corners[k][0].Select(Screen).ToArray();
+            var far = _corners[k][1].Select(Screen).ToArray();
             var side = k == 0 ? blue : green;
             int n = near.Length;
             if (!model)

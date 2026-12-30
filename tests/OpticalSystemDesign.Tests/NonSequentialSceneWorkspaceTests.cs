@@ -149,6 +149,8 @@ public sealed class NonSequentialSceneWorkspaceTests
                 window.Show(); window.SetRenderScaling(scale);
                 for (var i = 0; i < 300 && !ready; i++) { await Task.Delay(10); Tick(window); }
                 Assert.True(ready);
+                var ribbon = window.GetVisualDescendants().OfType<TabControl>().Single(t => t.Classes.Contains("ribbon-tabs"));
+                Assert.DoesNotContain(ribbon.Items.OfType<TabItem>(), t => AutomationProperties.GetName(t) == UiLocalization.Text("视图"));
                 var panel = window.GetVisualDescendants().OfType<NonSequentialObjectEditorPanel>().Single();
                 await panel.SceneRefresh; Tick(window);
                 if (language == "en-US")
@@ -185,10 +187,18 @@ public sealed class NonSequentialSceneWorkspaceTests
                 Capture(properties, theme + "-properties", scale);
                 properties.Close(); Tick(window);
                 Capture(window, theme + "-workspace", scale);
+                var solidTab = panel.GetVisualDescendants().OfType<ToggleButton>().Single(b => b.Name == "nsc-solid-tab");
+                solidTab.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick(window);
+                Assert.Equal(OpticSceneVisualStyle.SolidModel, model.VisualStyle);
+                Assert.Contains(lens.Id, panel.SelectedObjectIds);
+                Capture(window, theme + "-solid", scale);
+                var modelTab = panel.GetVisualDescendants().OfType<ToggleButton>().Single(b => b.Name == "nsc-model-tab");
+                modelTab.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Tick(window);
+                Assert.Equal(OpticSceneVisualStyle.OpticalLayout, model.VisualStyle);
                 var settings = panel.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "nsc-view-settings");
                 var settingsFlyout = Assert.IsType<Flyout>(settings.Flyout); settingsFlyout.ShowAt(settings); Tick(window);
                 var settingsContent = Assert.IsAssignableFrom<Control>(settingsFlyout.Content);
-                var rayToggle = settingsContent.GetVisualDescendants().OfType<CheckBox>().Single();
+                var rayToggle = settingsContent.GetVisualDescendants().OfType<CheckBox>().Single(c => c.Name == "nsc-show-layout-rays");
                 rayToggle.IsChecked = true; Assert.True(model.ShowRays); rayToggle.IsChecked = false; Assert.False(model.ShowRays);
                 settingsFlyout.Hide(); Tick(window);
                 var search = panel.GetVisualDescendants().OfType<TextBox>().Single(c => c.Name == "nsc-search");

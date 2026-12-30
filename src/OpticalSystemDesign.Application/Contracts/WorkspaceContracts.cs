@@ -526,7 +526,8 @@ public enum NonSequentialTraceCommand
 {
     ClearAndTrace,
     TraceOnly,
-    ClearOnly
+    ClearOnly,
+    Converge
 }
 
 public enum NonSequentialSplittingMode
@@ -561,7 +562,8 @@ public sealed record NonSequentialTraceRunRequestDto(
     int? MaximumActiveBranches = null,
     double? MinimumRelativeIntensity = null,
     int? RayCountOverride = null,
-    IReadOnlyList<Guid>? SourceObjectIds = null);
+    IReadOnlyList<Guid>? SourceObjectIds = null,
+    Core.NonSequential.ConvergenceOptions? Convergence = null);
 
 public sealed record NonSequentialTraceProgressDto(
     long LaunchedRays,
@@ -570,7 +572,8 @@ public sealed record NonSequentialTraceProgressDto(
     long Segments,
     TimeSpan Elapsed,
     bool IsPaused,
-    bool IsCompleted);
+    bool IsCompleted,
+    Core.NonSequential.ConvergenceCheck? Check = null);
 
 /// <summary>Whole-trace statistics before path selection. Repeated interactions are counted separately.</summary>
 public sealed record NonSequentialBsdfStatistics(long SampleCount, double IncomingPowerWatts, double ReflectedPowerWatts,
@@ -607,6 +610,7 @@ public sealed record NonSequentialTraceRunResultDto(
     NonSequentialBsdfStatistics? BsdfStatistics = null)
 {
     public double DeclaredPowerGainWatts { get; init; }
+    public Core.NonSequential.ConvergenceReport? Convergence { get; init; }
 }
 
 public sealed record NonSequentialTraceSessionDto(
@@ -640,6 +644,8 @@ public sealed record NonSequentialTraceSessionDto(
 {
     public double DeclaredPowerGainWatts { get; init; }
     /// <summary>False for legacy databases without whole-trace counters and power totals.</summary>
+    public Core.NonSequential.ConvergenceReport? Convergence => DatabaseSummary?.Convergence;
+    public IReadOnlyList<Core.NonSequential.NscPowerRow>? PowerRows => DatabaseSummary?.PowerRows;
     public bool HasTraceSummary => DatabaseSummary is not null;
     public bool HasRayDatabase => !string.IsNullOrEmpty(RayDatabasePath);
     internal Core.NonSequential.NonSequentialRayDatabaseSummary? DatabaseSummary { get; init; }
@@ -672,6 +678,8 @@ public enum NonSequentialDetectorDataType
     VolumeAbsorption
 }
 
+internal sealed record DetectorDatabaseStamp(long CreatedUtc, long ModifiedUtc, long Length, long BranchCount, string? SummaryIdentity);
+
 public sealed record NonSequentialDetectorViewRequestDto(
     Guid DetectorId,
     NonSequentialDetectorSpace Space = NonSequentialDetectorSpace.Position,
@@ -684,6 +692,7 @@ public sealed record NonSequentialDetectorViewRequestDto(
     Core.NonSequential.NonSequentialFieldComponent FieldComponent = Core.NonSequential.NonSequentialFieldComponent.X)
 {
     public int VolumeSlice { get; init; }
+    internal DetectorDatabaseStamp? DatabaseStamp { get; init; }
 }
 
 public sealed record NonSequentialDetectorStatisticsDto(
@@ -715,6 +724,8 @@ public sealed record NonSequentialDetectorViewDto(
     bool IsStale,
     string ResultSource)
 {
+    public NonSequentialDetectorViewRequestDto? RegionRequest { get; init; }
+    public IReadOnlyList<double> RegionPower { get; init; } = [];
     public bool PolarGrid { get; init; }
     public double XCoordinate(int x) => PolarGrid ? XMinimum + x * (XMaximum - XMinimum) / (PixelsX - 1)
         : XMinimum + (x + .5) * (XMaximum - XMinimum) / PixelsX;

@@ -178,10 +178,6 @@ public sealed partial class MainWindow
                 RibbonTab("零件设计", BuildRibbonPage(
                     RibbonGroup("光学元件",
                         RibbonButton("nsc-design-prism", "optical-system", "棱镜设计")))),
-                RibbonTab("视图", BuildRibbonPage(
-                    RibbonGroup("非序列布局",
-                        RibbonButton("show-viewer-3d", "layout-3d", "3D视图"),
-                        RibbonButton("show-solid-model", "solid-model", "实体模型")))),
                 RibbonTab("分析", BuildRibbonPage(analysisGroups)),
                 RibbonTab("数据库", BuildRibbonPage(
                     RibbonGroup("文件光源",

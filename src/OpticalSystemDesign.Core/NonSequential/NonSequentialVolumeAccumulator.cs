@@ -68,6 +68,7 @@ public sealed record DetectorVolumeParameters(double HalfWidthX = 5, double Half
 internal sealed class NonSequentialVolumeAccumulator
 {
     private readonly NonSequentialObjectDefinition _item;
+    internal Action<DetectorDeposit>? Observe { get; set; }
     private readonly DetectorVolumeParameters _p;
     private readonly Vector3D _origin, _x, _y, _z;
     private readonly Dictionary<int, double[]> _watts = [];
@@ -149,22 +150,27 @@ internal sealed class NonSequentialVolumeAccumulator
             record = x.CrossesAtStart(Project(incoming, _x)) || y.CrossesAtStart(Project(incoming, _y))
                 || z.CrossesAtStart(Project(incoming, _z));
         }
+        var entry = 0d;
         while ((uint)x.Cell < (uint)_p.PixelsX && (uint)y.Cell < (uint)_p.PixelsY && (uint)z.Cell < (uint)_p.PixelsZ)
         {
             var offset = x.Cell + _p.PixelsX * (y.Cell + _p.PixelsY * z.Cell);
+            var next = Math.Min(x.Next, Math.Min(y.Next, z.Next));
+            var sample = (entry + Math.Min(1d, next)) * .5;
             if (record)
             {
                 watts[offset] += power;
                 hits[offset]++;
+                Observe?.Invoke(new(_item.Id, DetectorChannel.Volume, wavelength, offset, power, true, sample));
             }
-            var next = Math.Min(x.Next, Math.Min(y.Next, z.Next));
             if (incident > intensity)
             {
                 var exit = next >= 1 || intensity == 0 ? intensity : incident * Math.Exp(-depth * next);
                 absorbed[offset] += power - exit;
+                Observe?.Invoke(new(_item.Id, DetectorChannel.Absorption, wavelength, offset, power - exit, record, sample));
                 power = exit;
             }
             if (!(next < 1)) break;
+            entry = next;
             if (x.Next == next) x.Advance();
             if (y.Next == next) y.Advance();
             if (z.Next == next) z.Advance();

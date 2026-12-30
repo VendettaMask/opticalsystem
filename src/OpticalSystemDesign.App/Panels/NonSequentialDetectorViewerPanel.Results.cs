@@ -75,7 +75,7 @@ internal sealed partial class NonSequentialDetectorViewerPanel
         var commands = new WrapPanel
         {
             Classes = { "analysis-actions" },
-            Children = { settings, refresh, _copy, _csv, _png, _notice }
+            Children = { settings, refresh, _copy, _csv, _png, BuildRegionToggle(), _notice }
         };
         foreach (var command in new[] { refresh, _copy, _csv, _png })
             command.Margin = new Thickness(2, 0);
@@ -130,7 +130,9 @@ internal sealed partial class NonSequentialDetectorViewerPanel
         };
         _applyTimer.Tick += async (_, _) => await RefreshViewAsync();
         var overlay = new Grid { ClipToBounds = true, Children = { _tabs, _settingsHost } };
-        return new AnalysisBookWorkspace(commands, overlay);
+        var region = BuildRegionTools();
+        DockPanel.SetDock(region, Avalonia.Controls.Dock.Top);
+        return new AnalysisBookWorkspace(commands, new DockPanel { Children = { region, overlay } });
     }
 
     private void UpdateCommands()
@@ -147,6 +149,8 @@ internal sealed partial class NonSequentialDetectorViewerPanel
 
     private void ClearResult(string message, bool loading = false)
     {
+        ResetRegion();
+        _regionRequest = null;
         _lastView = null;
         _displayFrame = null;
         _trueColor.IsVisible = false;

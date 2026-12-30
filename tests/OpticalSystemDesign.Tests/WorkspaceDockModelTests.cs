@@ -578,7 +578,7 @@ public sealed class WorkspaceDockModelTests
     });
 
     [Fact]
-    public async Task NonSequentialAnalysisViewersOpenIndependentWorkspaceDocuments()
+    public async Task NonSequentialDetectorsOpenIndependentlyWhileViewsReuseTheObjectEditor()
     {
         using var session = SafeHeadlessUnitTestSession.StartNew(typeof(OpticalSystemDesign.App.App));
         await session.Dispatch(() =>
@@ -599,14 +599,51 @@ public sealed class WorkspaceDockModelTests
             var second = Assert.Single(manager.Factory.OpenDocuments(), item => item.Title == "探测器查看器 2");
             Assert.IsType<NonSequentialDetectorViewerPanel>(second.Context);
             Assert.NotSame(document.Context, second.Context);
-            manager.OpenNonSequentialLayoutAnalysis();
-            manager.OpenNonSequentialLayoutAnalysis();
-            var layouts = manager.Factory.OpenDocuments().Where(item =>
-                manager.Factory.Descriptor(item.Id)?.TypeId == WorkspaceDocumentTypes.Viewer3D).ToArray();
-            Assert.Equal(2, layouts.Length);
-            Assert.NotSame(layouts[0].Context, layouts[1].Context);
+            var editor = manager.Factory.OpenDocuments().Single(item => item.Id == WorkspaceDockFactory.NonSequentialObjectDocumentId);
+            var panel = Assert.IsType<NonSequentialObjectEditorPanel>(editor.Context);
+            var model = Assert.IsType<Avalonia.Controls.DockPanel>(panel.Content).GetVisualDescendants().OfType<OpticSceneControl>().Single();
+            manager.ShowSolidModel();
+            Assert.Same(editor, manager.Factory.PrimaryDocumentDock!.ActiveDockable);
+            Assert.Equal(OpticSceneVisualStyle.SolidModel, model.VisualStyle);
+            manager.ShowViewer(OpticSceneViewMode.ThreeDimensional);
+            manager.ShowViewer(OpticSceneViewMode.ThreeDimensional);
+            Assert.Equal(OpticSceneVisualStyle.OpticalLayout, model.VisualStyle);
+            Assert.Same(editor, manager.Factory.PrimaryDocumentDock.ActiveDockable);
+            Assert.Equal(3, manager.Factory.OpenDocuments().Count);
+            Assert.DoesNotContain(manager.Factory.Descriptors, d => d.TypeId is WorkspaceDocumentTypes.Viewer3D or WorkspaceDocumentTypes.SolidModel);
         }, CancellationToken.None);
     }
+
+    [Fact]
+    public Task NonSequentialSavedViewerTabsCollapseIntoTheEditorAndRestoreSolidMode() => WithUi(async () =>
+    {
+        using var files = new CameraSensorFileTests.TemporaryFiles();
+        using var app = WorkbenchApplication.Create("blank");
+        app.Modes.SwitchTo(OpticalWorkbenchMode.NonSequential);
+        var store = new WorkspaceSessionStore(files.Path("workspace"));
+        using var manager = new PanelManager(app, new AppSettings(), store);
+        manager.ShowNonSequentialDetectorViewer();
+        var dock = manager.Factory.PrimaryDocumentDock!;
+        var layout = new WorkspaceDocumentDescriptor("document:viewer-3d", WorkspaceDocumentTypes.Viewer3D, "三维视图");
+        var solid = new WorkspaceDocumentDescriptor("document:solid-model", WorkspaceDocumentTypes.SolidModel, "实体模型");
+        foreach (var page in new[] { layout, solid })
+        {
+            var item = new Document { Id = page.Id, Title = page.Title, Owner = dock };
+            dock.VisibleDockables!.Add(item);
+            dock.ActiveDockable = item;
+        }
+        await store.SaveSlotAsync(1, new WorkspaceSession(WorkspaceSessionStore.CurrentVersion,
+            new WorkspaceDockLayoutSerializer().Serialize(manager.Layout),
+            [.. manager.Factory.SnapshotDescriptors(), layout, solid], solid.Id));
+        await manager.LoadLayoutSlotAsync(1);
+        Assert.Equal(2, manager.Factory.OpenDocuments().Count);
+        Assert.Contains(manager.Factory.OpenDocuments(), d => d.Context is NonSequentialDetectorViewerPanel);
+        var active = manager.Factory.PrimaryDocumentDock!.ActiveDockable!;
+        Assert.Equal(WorkspaceDockFactory.NonSequentialObjectDocumentId, active.Id);
+        var panel = Assert.IsType<NonSequentialObjectEditorPanel>(active.Context);
+        var content = Assert.IsType<Avalonia.Controls.DockPanel>(panel.Content);
+        Assert.Equal(OpticSceneVisualStyle.SolidModel, content.GetVisualDescendants().OfType<OpticSceneControl>().Single().VisualStyle);
+    });
 
     [Fact]
     public async Task NonSequentialThreeDimensionalViewerPreparesLayoutRaysAutomatically()
@@ -637,9 +674,7 @@ public sealed class WorkspaceDockModelTests
             using var manager = new PanelManager(application, new AppSettings());
 
             manager.ShowViewer(OpticSceneViewMode.ThreeDimensional);
-            Assert.Single(
-                manager.Factory.OpenDocuments(),
-                item => item.Id == "document:viewer-3d");
+            Assert.Equal(WorkspaceDockFactory.NonSequentialObjectDocumentId, Assert.Single(manager.Factory.OpenDocuments()).Id);
 
             Assert.Null(application.NonSequentialAnalysis.GetCurrentSession());
             var session = await WaitForFreshLayoutSessionAsync(application);

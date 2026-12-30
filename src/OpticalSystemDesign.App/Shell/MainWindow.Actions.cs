@@ -261,7 +261,6 @@ public sealed partial class MainWindow
                     AnalysisRibbonCommandKind.NonSequentialClearDetectors => ClearNonSequentialDetectorsAsync,
                     AnalysisRibbonCommandKind.NonSequentialRayDatabaseViewer => () => OpenNonSequentialDatabaseAsync(false),
                     AnalysisRibbonCommandKind.NonSequentialPathAnalysis => () => OpenNonSequentialDatabaseAsync(true),
-                    AnalysisRibbonCommandKind.NonSequentialLayout => OpenNonSequentialLayoutAsync,
                     _ => () =>
                     {
                         _panels.ShowAnalysis(analysis.Name);
@@ -287,12 +286,6 @@ public sealed partial class MainWindow
         await new Panels.NonSequentialTraceControlWindow(
             _application.NonSequential,
             _application.NonSequentialAnalysis).ShowDialog(this);
-    }
-
-    private Task OpenNonSequentialLayoutAsync()
-    {
-        _panels.OpenNonSequentialLayoutAnalysis();
-        return Task.CompletedTask;
     }
 
     private Task OpenNonSequentialDetectorViewerAsync()

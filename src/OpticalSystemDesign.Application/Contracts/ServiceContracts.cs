@@ -138,6 +138,10 @@ public interface INonSequentialAnalysisService
 
     Task ClearDetectorsAsync(CancellationToken cancellationToken = default);
 
+    Core.NonSequential.RegionTrace TraceRegion(NonSequentialDetectorViewRequestDto request,
+        Core.NonSequential.DetectorRegion region, CancellationToken cancellationToken = default)
+        => throw new NotSupportedException();
+
     NonSequentialTraceProgressDto? GetTraceProgress();
 
     void PauseTrace();

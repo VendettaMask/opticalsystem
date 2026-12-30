@@ -51,6 +51,8 @@ public sealed record NonSequentialDocumentTraceRequest(
     int? RayCountOverride = null,
     IReadOnlyList<Guid>? SourceObjectIds = null)
 {
+    [System.Text.Json.Serialization.JsonIgnore]
+    public NonSequentialPowerLedger? Ledger { get; init; }
     internal NonSequentialTraceWork? Work { get; init; }
     [System.Text.Json.Serialization.JsonIgnore]
     public NonSequentialTraceControl? Control { get; init; }
@@ -320,6 +322,13 @@ public sealed partial class NonSequentialDocumentTracer
         var matchedBranchCount = 0;
         long totalSegmentCount = 0;
         var queue = new Queue<BranchState>();
+        var ledger = request.Ledger;
+        double WaveBin(double nm) => wavelengths.FindNumber(nm) > 0 ? nm : 0;
+        void QueueChild(BranchState child)
+        {
+            ledger?.Outgoing(child.Segments[^1].InteractionKind, child.Ray.Intensity);
+            queue.Enqueue(child);
+        }
         long nextBranchId = 1;
         var random = new Random(settings.RandomSeed);
         Dictionary<int, NonSequentialSobolSource>? gratingStreams = null;
@@ -362,6 +371,8 @@ public sealed partial class NonSequentialDocumentTracer
                 var assemblyMedium = !hasOpticalAssemblies ? null : opticalAssemblies.Select(o =>
                     ((OpticalAssemblyParameters)o.Parameters).MediumAt(document.ToLocalPoint(o.Id, source.Ray.Origin))).FirstOrDefault(m => m is not null);
                 if (initialInside.Length == 0 && assemblyMedium is null && opticalAssemblies.Length > 0) assemblyMedium = ((OpticalAssemblyParameters)opticalAssemblies[0].Parameters).Ambient;
+                ledger?.Launch(source.SourceObjectId, WaveBin(source.Ray.WavelengthNanometers), source.Ray.Intensity,
+                    absorbedPower.Value, detectorPower.Value, escapedPower.Value, truncatedPower.Value, declaredPowerGain.Value);
                 sourcePower += source.Ray.Intensity;
                 launchedRays++;
                 if (request.Work is { } launchedWork) launchedWork.LaunchedRays++;
@@ -408,8 +419,12 @@ public sealed partial class NonSequentialDocumentTracer
                     !state.Segments.Any(s => s.InteractionKind == RayInteractionKind.VolumeScattered));
             var termination = NonSequentialTerminationReason.MaximumSegments;
             var completed = false;
+            // A non-splitting continuation owns its outgoing power. Split children were counted on enqueue.
+            void CloseSurface() => ledger?.Leave(!completed, state.Segments, state.Ray.Intensity,
+                absorbedPower.Value, detectorPower.Value, truncatedPower.Value, declaredPowerGain.Value);
             for (var segmentIndex = 0; segmentIndex < settings.MaximumSegmentsPerRay; segmentIndex++)
             {
+                CloseSurface();
                 Checkpoint();
                 ComputationCancellation.ThrowIfCancellationRequested();
                 if (hasOpticalAssemblies && state.Segments.Count >= settings.MaximumSegmentsPerRay) { termination = NonSequentialTerminationReason.MaximumSegments; truncatedPower += state.Ray.Intensity; completed = true; break; }
@@ -527,6 +542,9 @@ public sealed partial class NonSequentialDocumentTracer
                     state = state with { Ray = state.Ray with { Intensity = attenuated } };
                 }
                 var incomingIntensity = state.Ray.Intensity;
+                ledger?.Enter(hit.ReportObjectId ?? hit.Item.Id, hit.ReportFaceNumber ?? hit.FaceNumber,
+                    WaveBin(state.Ray.WavelengthNanometers), incomingIntensity, state.Segments,
+                    absorbedPower.Value, detectorPower.Value, truncatedPower.Value, declaredPowerGain.Value);
                 if (volumes.Length > 0)
                 {
                     if (enteringPower != incomingIntensity) hit = hit with { VolumeEntryPowerWatts = enteringPower };
@@ -673,6 +691,7 @@ public sealed partial class NonSequentialDocumentTracer
                             absorbedPower += incomingIntensity; state.Segments.Add(Segment(state, hit, path, opticalPath, state.Ray.Direction, null));
                             termination = NonSequentialTerminationReason.Absorbed; completed = true; break;
                         }
+                        if (!detector.Absorb) ledger?.Observe(incomingIntensity);
                         detectors[hit.Item.Id].Add(
                             hit.LocalPoint,
                             Normalize(hit.LocalDirection),
@@ -769,7 +788,7 @@ public sealed partial class NonSequentialDocumentTracer
                         {
                             if (DiscardChild(power, state.InitialIntensity)) return;
                             var id = nextBranchId++; var list = prefix.ToList(); list.Add(Segment(state, hit, path, opticalPath, direction, kind) with { BranchId = id, Intensity = power });
-                            queue.Enqueue(Advance(state with { Id = id, ParentId = state.Id, Level = state.Level + 1, Segments = list }, direction, power, medium, field));
+                            QueueChild(Advance(state with { Id = id, ParentId = state.Id, Level = state.Level + 1, Segments = list }, direction, power, medium, field));
                         }
                     }
                     bool reflect = response.T == 0 || (splittingMode == NonSequentialSplittingMode.SimpleStochastic && random.NextDouble() < response.R / surviving);
@@ -966,7 +985,7 @@ public sealed partial class NonSequentialDocumentTracer
                             child.Reflected ? RayInteractionKind.Reflected : RayInteractionKind.Transmitted)
                             with
                         { BranchId = id, Intensity = power });
-                        queue.Enqueue(new BranchState(id, state.Id, state.Level + 1, state.SourceObjectId,
+                        QueueChild(new BranchState(id, state.Id, state.Level + 1, state.SourceObjectId,
                             child.Ray, child.Material, child.Inside, segments, path, opticalPath, state.InitialIntensity,
                             PendingDistance: OriginOffset, Field: child.Field, WaveplateEntryNormal: hit.WorldNormal,
                             ScalarSource: state.ScalarSource, SobolIndex: state.SobolIndex, Crystal: child.Crystal));
@@ -1096,7 +1115,7 @@ public sealed partial class NonSequentialDocumentTracer
                         { BranchId = childId, Intensity = power });
                         var field = scattered.Reflected ? reflectedField : transmittedField;
                         if (scattered.Diffuse && field is not null) field = field.ProjectTransverse(scattered.Direction);
-                        queue.Enqueue(new BranchState(childId, state.Id, state.Level + 1, state.SourceObjectId,
+                        QueueChild(new BranchState(childId, state.Id, state.Level + 1, state.SourceObjectId,
                             state.Ray with
                             {
                                 Origin = hit.WorldPoint + OriginOffset * scattered.Direction,
@@ -1146,7 +1165,7 @@ public sealed partial class NonSequentialDocumentTracer
                                 diffracted.Reflected ? RayInteractionKind.Reflected : RayInteractionKind.Transmitted)
                             with
                         { BranchId = childId, Intensity = power });
-                        queue.Enqueue(new BranchState(childId, state.Id, state.Level + 1, state.SourceObjectId,
+                        QueueChild(new BranchState(childId, state.Id, state.Level + 1, state.SourceObjectId,
                             state.Ray with { Origin = hit.WorldPoint + OriginOffset * diffracted.Direction, Direction = diffracted.Direction, Intensity = power },
                             diffracted.Reflected ? state.MaterialName : nextMaterialName, inside, segments, path, opd,
                             state.InitialIntensity, PendingDistance: OriginOffset,
@@ -1278,7 +1297,7 @@ public sealed partial class NonSequentialDocumentTracer
                             BranchId = childId,
                             Intensity = intensity
                         });
-                        queue.Enqueue(new BranchState(
+                        QueueChild(new BranchState(
                             childId,
                             state.Id,
                             state.Level + 1,
@@ -1325,6 +1344,7 @@ public sealed partial class NonSequentialDocumentTracer
                 };
             }
 
+            CloseSurface();
             if (!completed)
             {
                 truncatedPower += state.Ray.Intensity;
@@ -1335,6 +1355,7 @@ public sealed partial class NonSequentialDocumentTracer
             }
         }
 
+        ledger?.Finish(absorbedPower.Value, detectorPower.Value, escapedPower.Value, truncatedPower.Value, declaredPowerGain.Value);
         var frames = detectors.Values.Select(item => item.ToFrame()).Concat(volumes.Select(v => v.ToFrame())).ToArray();
         ReportProgress(completed: true);
         return new NonSequentialDocumentTraceResult(

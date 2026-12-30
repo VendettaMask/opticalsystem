@@ -108,7 +108,8 @@ public sealed record FreeformZParameters : NonSequentialObjectParameters
 /// <summary>The centre is ring one. The number and power of rays are per emitter.</summary>
 public sealed record HexagonalSourceArray(int Rings, double PitchMillimeters)
 {
-    internal int Count => checked(1 + 3 * Rings * (Rings - 1));
+    [System.Text.Json.Serialization.JsonIgnore]
+    public int Count => checked(1 + 3 * Rings * (Rings - 1));
     internal void Validate()
     {
         if (Rings is < 1 or > 577 || !double.IsFinite(PitchMillimeters) || PitchMillimeters <= 0)

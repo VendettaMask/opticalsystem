@@ -1386,7 +1386,6 @@ internal static partial class UiLocalization
         Add("清空探测器", "Clear Detectors", "検出器をクリア");
         Add("光线数据库查看器", "Ray Database Viewer", "光線データベースビューアー");
         Add("路径分析", "Path Analysis", "経路解析");
-        Add("非序列 3D 布局", "Non-Sequential 3D Layout", "ノンシーケンシャル 3D レイアウト");
         Add("STAROPT 光学设计项目", "STAROPT Optical Design Project", "STAROPT 光学設計プロジェクト");
         Add("光学数据快照", "Optical Data Snapshot", "光学データスナップショット");
         Add("序列光学格式", "Sequential Optical Formats", "シーケンシャル光学形式");

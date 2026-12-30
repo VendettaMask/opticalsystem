@@ -13,6 +13,9 @@ public sealed record NonSequentialRayDatabaseSummary(
     NonSequentialEnergyBalance Energy,
     NonSequentialBsdfStatistics? BsdfStatistics = null)
 {
+    public IReadOnlyList<NscPowerRow>? PowerRows { get; init; }
+    public ConvergenceReport? Convergence { get; init; }
+
     // The existing index points directly at chunks, so earlier readers skip this
     // optional record between the last chunk and INDX, including for empty traces.
     private static ReadOnlySpan<byte> Magic => "SUM1"u8;
@@ -60,7 +63,7 @@ public sealed record NonSequentialRayDatabaseSummary(
             || stored.Trace is not { } summary)
             throw new InvalidDataException("光线数据库摘要缺少追迹数据或校验标识。");
         summary.Validate();
-        if ((long)summary.BaseRandomSeed + summary.TracePassCount - 1 != header.RandomSeed
+        if ((long)summary.BaseRandomSeed + (summary.Convergence is null ? summary.TracePassCount - 1 : 0) != header.RandomSeed
             || summary.SegmentCount > branches * NonSequentialDocument.MaximumSegmentsPerRay
             || summary.SourceObjectIds.Except(header.Objects.Select(o => o.Id)).Any())
             throw new InvalidDataException("光线数据库摘要与文件头或索引不一致。");
@@ -71,6 +74,10 @@ public sealed record NonSequentialRayDatabaseSummary(
     private void Validate()
     {
         static bool IsPower(double value) => double.IsFinite(value) && value >= 0;
+        if (Convergence is { } run && (run.History is null || run.Targets is null || run.Targets.Count == 0 ||
+            run.History.Count != TracePassCount || run.RaysPerBatch <= 0 || run.MaxRays / run.RaysPerBatch < TracePassCount ||
+            run.History.Where((h, i) => h is null || h.Batch != i + 1 || h.Estimates?.Count != run.Targets.Count).Any()))
+            throw new InvalidDataException("光线数据库的收敛批次无效。");
         if (TracePassCount < 1 || SegmentCount < 0 || Elapsed < TimeSpan.Zero
             || SourceObjectIds is null || SourceObjectIds.Count > NonSequentialDocument.MaximumObjectCount
             || SourceObjectIds.Distinct().Count() != SourceObjectIds.Count

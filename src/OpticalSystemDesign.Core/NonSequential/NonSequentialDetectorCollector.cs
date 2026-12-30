@@ -11,8 +11,12 @@ public sealed class NonSequentialDetectorCollector : INonSequentialTraceSink
     private readonly Dictionary<Guid, NonSequentialDetectorAccumulator> _detectors;
     private readonly NonSequentialWavelengthIndex _wavelengths;
     private readonly NonSequentialVolumeAccumulator[] _volumes;
+    private NonSequentialRayBranch? _current;
+    private int _index;
+
     public NonSequentialDetectorCollector(NonSequentialDocument document, Guid? sourceObjectId = null, Guid? detectorId = null,
-        string? pathFilter = null, bool collectMoments = true)
+        string? pathFilter = null, bool collectMoments = true,
+        Action<NonSequentialRayBranch, int, DetectorDeposit>? observer = null)
     {
         _document = document ?? throw new ArgumentNullException(nameof(document)); _source = sourceObjectId;
         _matches = NonSequentialPathFilter.Parse(pathFilter).Bind(document);
@@ -22,15 +26,23 @@ public sealed class NonSequentialDetectorCollector : INonSequentialTraceSink
             && (detectorId is null || detectorId == o.Id)).ToDictionary(o => o.Id, o => new NonSequentialDetectorAccumulator(o, collectMoments, psfWork, stokesStorage));
         _wavelengths = new(document.Wavelengths);
         _volumes = NonSequentialVolumeAccumulator.Create(document, detectorId);
+        if (observer is not null)
+        {
+            void Deposit(DetectorDeposit d) => observer(_current!, _index, d);
+            foreach (var detector in _detectors.Values) detector.Observe = Deposit;
+            foreach (var volume in _volumes) volume.Observe = Deposit;
+        }
     }
     public void OnBranch(NonSequentialRayBranch branch)
     {
         ComputationCancellation.ThrowIfCancellationRequested();
         if (_source is { } source && branch.SourceObjectId != source || !_matches(branch)) return;
+        _current = branch;
         HashSet<(Guid Object, int Face, long Path)>? recorded = null;
         for (var i = 0; i < branch.Segments.Count; i++)
         {
             ComputationCancellation.ThrowIfCancellationRequested();
+            _index = i;
             var segment = branch.Segments[i];
             // The first owned segment of a child is a copy of its parent's last
             // incident flight with a new outgoing direction and power.

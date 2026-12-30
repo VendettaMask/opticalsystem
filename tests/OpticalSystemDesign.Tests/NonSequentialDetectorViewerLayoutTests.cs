@@ -57,7 +57,7 @@ public sealed class NonSequentialDetectorViewerLayoutTests
             void Capture(string name)
             {
                 if (Environment.GetEnvironmentVariable("OPTICAL_DETECTOR_CAPTURE") is not { } path) return;
-                using var bitmap = new RenderTargetBitmap(new PixelSize(width, height), new Vector(96, 96));
+                using var bitmap = new RenderTargetBitmap(new PixelSize((int)window.Bounds.Width, (int)window.Bounds.Height), new Vector(96, 96));
                 bitmap.Render(window);
                 bitmap.Save(Path.Combine(path, $"{theme}-{name}.png"), PngBitmapEncoderOptions.Default);
             }
@@ -84,12 +84,26 @@ public sealed class NonSequentialDetectorViewerLayoutTests
                 Click("DetectorSettingsButton");
                 Assert.True(settings.IsEffectivelyVisible);
                 Assert.Equal(size, sheet.Bounds);
-                Assert.True(settings.Bounds.Width <= panel.Bounds.Width);
+                Assert.InRange(settings.Bounds.Width, 1, Math.Min(552, panel.Bounds.Width - 24));
                 var ok = Find<Button>("DetectorOk");
                 Assert.InRange(ok.TranslatePoint(default, window)!.Value.Y + ok.Bounds.Height, 1, height + 1);
                 Capture("settings");
                 var data = settings.GetVisualDescendants().OfType<ComboBox>().Single(c =>
                     AutomationProperties.GetName(c) == "探测器数据类型" || AutomationProperties.GetName(c) == UiLocalization.Text("探测器数据类型"));
+                Assert.InRange(data.Bounds.Width, 125, 190);
+                if (theme == "Light")
+                {
+                    window.Width = 450;
+                    Tick();
+                    Assert.True(settings.Bounds.Width <= panel.Bounds.Width - 24);
+                    Assert.False(settings.GetVisualDescendants().OfType<ScrollViewer>().First().AllowAutoHide);
+                    Assert.True(data.Bounds.Width > 210);
+                    Assert.InRange(ok.TranslatePoint(default, window)!.Value.Y + ok.Bounds.Height, 1, height + 1);
+                    Capture("narrow-settings");
+                    window.Width = width;
+                    Tick();
+                    Assert.Equal(size, sheet.Bounds);
+                }
                 Find<CheckBox>("DetectorAutoApply").IsChecked = false;
                 var original = data.SelectedItem;
                 data.SelectedItem = NonSequentialDetectorDataType.PixelPower;

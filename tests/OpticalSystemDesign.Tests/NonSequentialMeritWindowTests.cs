@@ -93,15 +93,34 @@ public sealed class NonSequentialMeritWindowTests
             {
                 owner.Show();
                 Tick(owner);
-                var command = panel.GetVisualDescendants().OfType<Button>().Single(button => button.Name == "nsc-evaluate-original-merit");
+                var statusLine = panel.GetVisualDescendants().OfType<Grid>().Single(grid => grid.Name == "nsc-status");
+                var footer = Assert.IsType<Border>(statusLine.Parent);
+                var height = footer.Bounds.Height;
+                var more = panel.GetVisualDescendants().OfType<Button>().Single(button => button.Name == "nsc-more-menu");
+                var flyout = Assert.IsType<Flyout>(more.Flyout);
+                var menu = Assert.IsType<StackPanel>(flyout.Content);
+                var command = menu.Children.OfType<Button>().Single(button => button.Name == "nsc-evaluate-original-merit");
+                var export = menu.Children.OfType<Button>().Single(button => button.Name == "nsc-export-original-design");
                 Assert.False(command.IsVisible);
+                Assert.False(export.IsVisible);
                 await app.Documents.OpenAsync(Path.Combine(AppContext.BaseDirectory, "Examples", "NonSequential",
                     "LightningTrace", "Lightning Trace Optimization Demonstration.ZMX"));
                 Tick(owner);
-                Assert.True(command.IsVisible);
+                await panel.SceneRefresh;
+                Tick(owner);
+                Assert.True(height > 0);
+                Assert.Equal(height, footer.Bounds.Height);
+                Assert.Empty(footer.GetVisualDescendants().OfType<Button>());
+                Assert.DoesNotContain(panel.GetVisualDescendants().OfType<Button>(), button => button == command || button == export);
+                Capture(owner, "nsc-import-footer");
+                flyout.ShowAt(more);
+                Tick(owner);
+                Assert.True(command.IsEffectivelyVisible);
+                Assert.True(export.IsEffectivelyVisible);
                 var revision = app.Events.Revision;
                 command.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Tick(owner);
+                Assert.False(flyout.IsOpen);
                 var dialog = Assert.Single(owner.OwnedWindows.OfType<NonSequentialMeritWindow>());
                 var grid = dialog.GetVisualDescendants().OfType<DataGrid>().Single(control => control.Name == "nsc-merit-rows");
                 var status = dialog.GetVisualDescendants().OfType<OperationStatusBar>().Single();

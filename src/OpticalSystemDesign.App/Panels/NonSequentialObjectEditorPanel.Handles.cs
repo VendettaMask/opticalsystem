@@ -29,8 +29,8 @@ public sealed partial class NonSequentialObjectEditorPanel
                 ToolTip.SetTip(button, UiLocalization.Text(help));
             });
         }
-        Tool(_moveTool, "移动", "拖动箭头沿轴移动对象。正对视线的轴可上下拖动。按 Esc 取消。");
-        Tool(_rotateTool, "旋转", "拖动圆环绕轴旋转对象。按 Esc 取消。");
+        Tool(_moveTool, "移动", "拖动选中对象在视图平面内移动，拖动箭头沿轴移动。拖动空白处平移视图。按 Esc 取消。");
+        Tool(_rotateTool, "旋转", "拖动选中对象自由旋转，拖动圆环绕轴旋转。拖动空白处旋转视图。按 Esc 取消。");
         Tool(_localAxes, "局部轴", "使用基准对象的局部坐标轴，关闭时使用全局坐标轴。");
         foreach (var tool in new[] { pan, _moveTool, _rotateTool })
         {
@@ -39,7 +39,7 @@ public sealed partial class NonSequentialObjectEditorPanel
                 if (tool.IsChecked == true)
                     foreach (var other in new[] { pan, _moveTool, _rotateTool })
                         if (other != tool && other.IsChecked == true) other.IsChecked = false;
-                _model.PanWithLeftButton = pan.IsChecked == true;
+                _model.PanWithLeftButton = pan.IsChecked == true || _moveTool.IsChecked == true;
                 UpdateObjectHandles();
             };
         }

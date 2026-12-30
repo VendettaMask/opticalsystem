@@ -138,7 +138,7 @@ internal abstract class NonSequentialResultSession : IDisposable
                 : OpticalSystemDesign.Application.Contracts.NonSequentialSplittingMode.None;
         var summary = reader.Summary;
         var energy = summary?.Energy;
-        var warnings = energy is null ? Array.Empty<string>() : NonSequentialAnalysisService.TraceWarnings(energy);
+        var warnings = energy is null ? Array.Empty<string>() : NonSequentialAnalysisService.TraceWarnings(energy, summary?.Convergence);
         var modifiedUtc = File.GetLastWriteTimeUtc(stream.SafeFileHandle);
         var loadedSession = new NonSequentialTraceSessionDto(
             Guid.NewGuid(), warnings.Count == 0 ? NonSequentialTraceSessionState.Completed : NonSequentialTraceSessionState.Warning,

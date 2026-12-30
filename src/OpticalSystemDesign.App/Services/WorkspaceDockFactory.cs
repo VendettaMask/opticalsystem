@@ -290,6 +290,14 @@ public sealed partial class WorkspaceDockFactory : Factory
 
     public override void InitLayout(IDockable layout)
     {
+        if (_application.Modes.CurrentMode == OpticalWorkbenchMode.NonSequential)
+        {
+            // Retire standalone NSC viewers before Dock creates their controls and starts a second layout trace.
+            var viewers = _descriptors.Values
+                .Where(d => d.TypeId is WorkspaceDocumentTypes.Viewer3D or WorkspaceDocumentTypes.SolidModel)
+                .Select(d => d.Id).ToHashSet(StringComparer.Ordinal);
+            if (viewers.Count > 0) RemoveSavedDocuments(layout, EnumerateDockables(layout).ToArray(), viewers);
+        }
         ConsolidateSinglePageDocuments(layout, WorkspaceDocumentTypes.MaterialLibrary, "材料库", "document:material-library");
         ConsolidateSinglePageDocuments(layout, WorkspaceDocumentTypes.CoatingLibrary, "膜层库", "document:coating-library");
         ConsolidateSinglePageDocuments(layout, WorkspaceDocumentTypes.OpticalDrawing, "光学制图", "document:optical-drawing");
@@ -372,6 +380,16 @@ public sealed partial class WorkspaceDockFactory : Factory
 
     public Document OpenDocument(WorkspaceDocumentDescriptor descriptor)
     {
+        if (_application.Modes.CurrentMode == OpticalWorkbenchMode.NonSequential
+            && descriptor.TypeId is WorkspaceDocumentTypes.Viewer3D or WorkspaceDocumentTypes.SolidModel)
+        {
+            var editor = OpenDocument(new(NonSequentialObjectDocumentId,
+                WorkspaceDocumentTypes.NonSequentialObjectEditor, "非序列对象数据"));
+            if (editor.Context is NonSequentialObjectEditorPanel panel)
+                panel.ShowModel(descriptor.TypeId == WorkspaceDocumentTypes.SolidModel
+                    ? OpticSceneVisualStyle.SolidModel : OpticSceneVisualStyle.OpticalLayout);
+            return editor;
+        }
         descriptor = NormalizeDocumentDescriptor(descriptor);
         var existing = RootLayout is null
             ? null
@@ -474,11 +492,11 @@ public sealed partial class WorkspaceDockFactory : Factory
         // Preserve the retained page's saved position and ID, including legacy-only layouts.
         libraries[0].Title = UiLocalization.Text(title);
         var duplicateIds = libraries.Skip(1).Select(document => document.Id).ToHashSet(StringComparer.Ordinal);
-        if (duplicateIds.Count == 0)
-        {
-            return;
-        }
+        if (duplicateIds.Count > 0) RemoveSavedDocuments(layout, dockables, duplicateIds);
+    }
 
+    private void RemoveSavedDocuments(IDockable layout, IEnumerable<IDockable> dockables, HashSet<string> duplicateIds)
+    {
         foreach (var dockable in dockables)
         {
             if (dockable is IDock dock)
@@ -808,7 +826,20 @@ public sealed partial class WorkspaceDockFactory : Factory
                 layoutSettings: ViewerSettings(descriptor)),
             WorkspaceDocumentTypes.NonSequentialDetectorViewer => new NonSequentialDetectorViewerPanel(
                 _application.NonSequential,
-                _application.NonSequentialAnalysis, _application.Documents),
+                _application.NonSequentialAnalysis, _application.Documents)
+            {
+                HighlightPath = path =>
+                {
+                    var editor = OpenDocument(new(NonSequentialObjectDocumentId,
+                        WorkspaceDocumentTypes.NonSequentialObjectEditor, "非序列对象数据"));
+                    if (editor.Context is NonSequentialObjectEditorPanel panel) panel.HighlightAnalysisPath(path);
+                },
+                ClearHighlight = path =>
+                {
+                    if (_content.GetValueOrDefault(NonSequentialObjectDocumentId) is NonSequentialObjectEditorPanel panel)
+                        panel.ClearAnalysisPath(path);
+                }
+            },
             WorkspaceDocumentTypes.SolidModel => new ViewerPanel(
                 _application.Visualization,
                 _application.Events,

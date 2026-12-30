@@ -9,8 +9,7 @@ public enum AnalysisRibbonCommandKind
     NonSequentialDetectorViewer,
     NonSequentialClearDetectors,
     NonSequentialRayDatabaseViewer,
-    NonSequentialPathAnalysis,
-    NonSequentialLayout
+    NonSequentialPathAnalysis
 }
 
 public sealed record AnalysisRibbonCommand(
@@ -176,13 +175,6 @@ public static partial class WorkbenchAnalysisCatalog
             "光线数据库",
             AnalysisRibbonCommandKind.NonSequentialPathAnalysis),
         new(
-            "non-sequential-3d-layout",
-            "Non-Sequential 3D Layout",
-            "非序列 3D 布局",
-            "layout-3d",
-            "布局",
-            AnalysisRibbonCommandKind.NonSequentialLayout),
-        new(
             "analysis-non-sequential-pst-scan",
             "Non-Sequential PST Scan",
             "PST 扫描与溯源",
@@ -215,8 +207,7 @@ public static partial class WorkbenchAnalysisCatalog
         "光线追迹",
         "探测器",
         "光线数据库",
-        "杂散光",
-        "布局"
+        "杂散光"
     };
 
     public static IReadOnlyList<AnalysisRibbonMenu> RibbonMenus = new AnalysisRibbonMenu[]
@@ -378,10 +369,6 @@ public static partial class WorkbenchAnalysisCatalog
         {
             "non-sequential-ray-database-viewer",
             "non-sequential-path-analysis"
-        }),
-        new("布局", "布局", "layout-3d", new[]
-        {
-            "non-sequential-3d-layout"
         }),
         new("杂散光", "杂散光", "ray-path-analysis", new[] { "analysis-non-sequential-pst-scan" })
     };

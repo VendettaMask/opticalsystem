@@ -19,6 +19,93 @@ namespace OpticalSystemDesign.Tests;
 public sealed class NonSequentialHandleTests
 {
     [Theory]
+    [InlineData(OpticSceneVisualStyle.OpticalLayout)]
+    [InlineData(OpticSceneVisualStyle.SolidModel)]
+    public async Task DraggingSelectedBodyUsesActiveToolAndBackgroundOnlyNavigates(OpticSceneVisualStyle style)
+    {
+        using var ui = SafeHeadlessUnitTestSession.StartNew(typeof(global::OpticalSystemDesign.App.App));
+        await ui.Dispatch(async () =>
+        {
+            ThemeApplicationService.Apply(Avalonia.Application.Current!, "Light");
+            using var app = WorkbenchApplication.Create("blank");
+            app.Modes.SwitchTo(OpticalWorkbenchMode.NonSequential);
+            var service = app.NonSequential;
+            var box = service.AddObject(NonSequentialObjectKind.Box);
+            using var panel = new NonSequentialObjectEditorPanel(service, app.Events, app.Visualization, app.NonSequentialAnalysis, app.Documents);
+            var window = new Window { Width = 1320, Height = 820, Content = panel };
+            void Tick() { Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
+            async Task Refresh() { Tick(); await panel.SceneRefresh; Tick(); }
+            try
+            {
+                window.Show(); await Refresh();
+                panel.ShowModel(style); panel.SelectObjects([box]); await Refresh();
+                var model = panel.GetVisualDescendants().OfType<OpticSceneControl>().Single();
+                model.SetViewPreset(OpticSceneViewPreset.Front); Tick();
+                Point InWindow(Point p) => model.TranslatePoint(p, window)!.Value;
+                void Tool(string name)
+                {
+                    var button = panel.GetVisualDescendants().OfType<ToggleButton>().Single(c => c.Name == "nsc-handle-" + name);
+                    var p = button.TranslatePoint(new Point(12, 12), window)!.Value;
+                    window.MouseMove(p); window.MouseDown(p, MouseButton.Left); window.MouseUp(p, MouseButton.Left); Tick();
+                    Assert.True(button.IsChecked);
+                }
+                var delta = new Vector(32, -18);
+                void Drag(Point from, bool edit, bool cancel = false)
+                {
+                    var start = InWindow(from);
+                    var revision = app.Events.Revision;
+                    if (edit) Assert.Null(model.HandleAt(from));
+                    window.MouseMove(start); window.MouseDown(start, MouseButton.Left);
+                    window.MouseMove(start + delta); Tick();
+                    Assert.Equal(edit, model.DraggingHandle);
+                    Assert.Equal(revision, app.Events.Revision);
+                    if (cancel)
+                    {
+                        window.KeyPress(Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null);
+                        window.KeyRelease(Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null); Tick();
+                    }
+                    window.MouseUp(start + delta, MouseButton.Left); Tick();
+                    Assert.Equal(revision + (edit && !cancel ? 1 : 0), app.Events.Revision);
+                }
+
+                var original = service.GetDesignSceneIdentity();
+                var origin = service.GetWorldOrigin(box);
+                var basis = service.GetWorldBasis(box);
+                Tool("move");
+                var center = model.Handles[0].Center;
+                var background = new Point(15, model.Bounds.Height - 35);
+                Drag(background, false);
+                Assert.Equal(OpticSceneViewPreset.Front, model.ActiveViewPreset);
+                Assert.InRange(((Vector)(model.Handles[0].Center - center) - delta).Length, 0, .01);
+                window.MouseWheel(InWindow(model.Handles[0].Center), new Vector(0, 2)); Tick();
+                center = model.Handles[0].Center;
+                var body = center + new Vector(33, 33);
+                Drag(body, true, cancel: true);
+                Assert.Equal(original, service.GetDesignSceneIdentity());
+                Drag(body, true); await Refresh();
+                Assert.Equal(OpticSceneViewPreset.Front, model.ActiveViewPreset);
+                Assert.Equal(basis, service.GetWorldBasis(box));
+                Assert.NotEqual(origin, service.GetWorldOrigin(box));
+                Assert.Equal(origin.X, service.GetWorldOrigin(box).X, 8);
+                Assert.InRange(((Vector)(model.Handles[0].Center - center) - delta).Length, 0, .01);
+                Assert.True(app.Documents.Undo()); await Refresh();
+                Assert.Equal(original, service.GetDesignSceneIdentity());
+
+                Tool("rotate");
+                Drag(model.Handles[0].Center + new Vector(33, 33), true); await Refresh();
+                Assert.Equal(OpticSceneViewPreset.Front, model.ActiveViewPreset);
+                Assert.Equal(origin, service.GetWorldOrigin(box));
+                Assert.NotEqual(basis, service.GetWorldBasis(box));
+                Assert.True(app.Documents.Undo()); await Refresh();
+                Drag(background, false);
+                Assert.Null(model.ActiveViewPreset);
+                Assert.Equal(original, service.GetDesignSceneIdentity());
+            }
+            finally { window.Close(); }
+        }, CancellationToken.None);
+    }
+
+    [Theory]
     [InlineData("Light", "zh-CN", 1300, 1)]
     [InlineData("Dark", "en-US", 1050, 1.5)]
     [InlineData("Pixel", "ja-JP", 850, 2)]

@@ -198,6 +198,11 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
     private AnalysisPlotOptions _plotOptions = new();
     private PlotViewport? _viewport;
     private Rect _lastPlot;
+    internal Action<DrawingContext, Func<double, double>, Func<double, double>>? HeatmapOverlay { get; set; }
+    internal Point? HeatmapDataPoint(Point point) =>
+        _lastPlot.Width > 0 && _lastPlot.Contains(point)
+            ? new Point(UnmapX(point.X, _lastPlot, _lastRenderedViewport, PlotOptions.ReverseX),
+                UnmapY(point.Y, _lastPlot, _lastRenderedViewport)) : null;
     private readonly List<Rect> _xTickLabelBounds = [];
     private readonly List<Rect> _yTickLabelBounds = [];
     private PlotViewport _lastRenderedViewport;
@@ -680,6 +685,7 @@ public sealed partial class AnalysisPlotControl : Control, IInteractiveCanvasAut
             {
                 DrawSeries(context, item.Series, item.Series.Points, plot, MapX, MapY, yMin, yMax);
             }
+            HeatmapOverlay?.Invoke(context, MapX, MapY);
         }
 
         if (!PlotOptions.HideAxes)

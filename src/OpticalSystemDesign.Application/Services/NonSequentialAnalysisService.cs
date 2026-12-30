@@ -196,10 +196,22 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                 : OpticalSystemDesign.Application.Contracts.NonSequentialSplittingMode.None);
         var sourceIds = ResolveSourceIds(document, request);
         var baseRandomSeed = request.RandomSeed ?? document.TraceSettings.RandomSeed;
+        NonSequentialConvergence? convergence = null;
+        if (request.Command == NonSequentialTraceCommand.Converge)
+        {
+            if (!request.AnalysisRays || !string.IsNullOrWhiteSpace(request.PathFilterExpression))
+                throw new InvalidOperationException("收敛追迹需要完整分析批次，请清空保存筛选。");
+            convergence = new(document, request.Convergence ?? throw new ArgumentException("缺少收敛设置。"), sourceIds, request.RayCountOverride);
+            // Reserve Sobol's unshifted seed 1. Random(+k) and Random(-k) are identical.
+            if (convergence.BatchLimit >= int.MaxValue - 2) throw new ArgumentOutOfRangeException(nameof(request.Convergence));
+            if (baseRandomSeed < 2 || baseRandomSeed > int.MaxValue - convergence.BatchLimit)
+                baseRandomSeed = (int)(Math.Abs((long)baseRandomSeed) % (int.MaxValue - (long)convergence.BatchLimit - 2) + 2);
+        }
         var traceConfigurationFingerprint = CreateTraceConfigurationFingerprint(
             request, document, sourceIds, splitting, baseRandomSeed);
         if (request.Command == NonSequentialTraceCommand.TraceOnly)
         {
+            if (previous?.Convergence is not null) throw new InvalidOperationException("收敛结果是批次均值，请先运行普通追迹再追加。");
             if (previous is null || !previous.HasRayDatabase || previous.IsStale || !previous.SceneHash.Equals(sceneHash, StringComparison.OrdinalIgnoreCase))
             {
                 throw new InvalidOperationException("追加追迹需要当前场景的有效光线数据库；请先执行“清空并追迹”。");
@@ -243,6 +255,8 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                 temporaryPath = Path.Combine(directory, $".{Path.GetFileName(targetPath)}.{Guid.NewGuid():N}.tmp");
             }
             var control = new NonSequentialTraceControl();
+            var batch = 0;
+            long completedBranches = 0, completedSegments = 0;
             var reportExecution = ReferenceEquals(targetSession, _analysisSession);
             IProgress<NonSequentialTraceProgress>? progress = null;
             if (reportExecution)
@@ -255,8 +269,12 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                 progress = new TraceProgressObserver(value =>
                 {
                     lock (_executionGate)
-                        _traceProgress = new(value.LaunchedRays, value.TotalSourceRays, value.CompletedBranches,
-                            value.Segments, value.Elapsed, value.IsPaused, value.IsCompleted);
+                        _traceProgress = convergence is null
+                            ? new(value.LaunchedRays, value.TotalSourceRays, value.CompletedBranches, value.Segments,
+                                value.Elapsed, value.IsPaused, value.IsCompleted)
+                            : new(batch * (long)convergence.RaysPerBatch + value.LaunchedRays,
+                                convergence.BatchLimit * (long)convergence.RaysPerBatch, completedBranches + value.CompletedBranches,
+                                completedSegments + value.Segments, timer.Elapsed, value.IsPaused, false, convergence.Latest);
                 });
             }
             try
@@ -286,7 +304,10 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                     leaveOpen: true))
                 {
                     using var cancellationScope = OpticalSystemDesign.Core.Services.ComputationCancellation.Push(linkedCancellation.Token);
-                    var collector = reportExecution ? new NonSequentialDetectorCollector(document, collectMoments: false) : null;
+                    var ledger = reportExecution ? new NonSequentialPowerLedger() : null;
+                    if (previous?.DatabaseSummary?.PowerRows is { } previousRows) ledger?.Include(previousRows);
+                    var collector = reportExecution ? new NonSequentialDetectorCollector(document, collectMoments: false,
+                        observer: convergence is null ? null : convergence.Observe) : null;
                     var output = new SessionSink(writer, collector);
                     if (request.Command == NonSequentialTraceCommand.TraceOnly && previous is not null)
                     {
@@ -296,54 +317,88 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                             linkedCancellation.Token);
                     }
 
-                    INonSequentialTraceSink sink = branchIdOffset > 0
-                        ? new OffsetTraceSink(output, branchIdOffset)
-                        : output;
-                    result = new NonSequentialDocumentTracer().Trace(
-                        document,
-                        materials,
-                        new NonSequentialDocumentTraceRequest(
-                            request.AnalysisRays ? NonSequentialTracePurpose.Analysis : NonSequentialTracePurpose.Layout,
-                            request.SourceObjectId,
-                            SplitFresnelRays: request.SplitFresnelRays,
-                            OutputMode: detectorOnly ? Core.NonSequential.NonSequentialTraceOutputMode.SummaryOnly
-                                : Core.NonSequential.NonSequentialTraceOutputMode.RayDatabase,
-                            MaximumRetainedBranches: request.MaximumRetainedBranches,
-                            PathFilterExpression: request.PathFilterExpression,
-                            SplittingMode: (CoreSplittingMode)(int)splitting,
-                            RandomSeed: randomSeed,
-                            MaximumSegmentsPerRay: request.MaximumSegmentsPerRay,
-                            MaximumActiveBranches: request.MaximumActiveBranches,
-                            MinimumRelativeIntensity: request.MinimumRelativeIntensity,
-                            RayCountOverride: request.RayCountOverride,
-                            SourceObjectIds: sourceIds)
+                    NonSequentialEnergyBalance running = new(0, 0, 0, 0, 0);
+                    Core.NonSequential.NonSequentialBsdfStatistics? scattering = null;
+                    long matched = 0;
+                    do
+                    {
+                        INonSequentialTraceSink sink = branchIdOffset > 0 ? new OffsetTraceSink(output, branchIdOffset) : output;
+                        result = new NonSequentialDocumentTracer().Trace(
+                            document,
+                            materials,
+                            new NonSequentialDocumentTraceRequest(
+                                request.AnalysisRays ? NonSequentialTracePurpose.Analysis : NonSequentialTracePurpose.Layout,
+                                request.SourceObjectId,
+                                SplitFresnelRays: request.SplitFresnelRays,
+                                OutputMode: detectorOnly ? Core.NonSequential.NonSequentialTraceOutputMode.SummaryOnly
+                                    : Core.NonSequential.NonSequentialTraceOutputMode.RayDatabase,
+                                MaximumRetainedBranches: request.MaximumRetainedBranches,
+                                PathFilterExpression: request.PathFilterExpression,
+                                SplittingMode: (CoreSplittingMode)(int)splitting,
+                                RandomSeed: convergence is null ? randomSeed : checked(baseRandomSeed + batch),
+                                MaximumSegmentsPerRay: request.MaximumSegmentsPerRay,
+                                MaximumActiveBranches: request.MaximumActiveBranches,
+                                MinimumRelativeIntensity: request.MinimumRelativeIntensity,
+                                RayCountOverride: request.RayCountOverride,
+                                SourceObjectIds: sourceIds)
+                            {
+                                Control = control,
+                                Ledger = ledger,
+                                Progress = progress
+                            },
+                            sink);
+                        linkedCancellation.Token.ThrowIfCancellationRequested();
+                        if (convergence is null) break;
+                        checked
                         {
-                            Control = control,
-                            Progress = progress
-                        },
-                        sink);
-                    linkedCancellation.Token.ThrowIfCancellationRequested();
+                            batch++;
+                            completedBranches += result.TotalBranchCount;
+                            matched += result.MatchedBranchCount;
+                            completedSegments += result.TotalSegmentCount;
+                        }
+                        branchIdOffset = output.MaxBranchId;
+                        running = AddEnergy(running, result.EnergyBalance);
+                        scattering = MergeBsdfStatistics(scattering, result.BsdfStatistics);
+                        var check = convergence.CompleteBatch();
+                        lock (_executionGate)
+                            _traceProgress = new((long)batch * convergence.RaysPerBatch,
+                                (long)convergence.BatchLimit * convergence.RaysPerBatch, completedBranches,
+                                completedSegments, timer.Elapsed, false, convergence.Finished, check);
+                    } while (!convergence.Finished);
                     frames = collector?.Snapshot();
+                    if (convergence is not null)
+                    {
+                        passCount = batch;
+                        result = result with
+                        {
+                            EnergyBalance = AddEnergy(new(0, 0, 0, 0, 0), running, batch),
+                            TotalBranchCount = checked((int)completedBranches), TotalSegmentCount = completedSegments,
+                            MatchedBranchCount = checked((int)matched),
+                            BsdfStatistics = scattering is null ? null : scattering with
+                            {
+                                IncomingPowerWatts = scattering.IncomingPowerWatts / batch,
+                                ReflectedPowerWatts = scattering.ReflectedPowerWatts / batch,
+                                TransmittedPowerWatts = scattering.TransmittedPowerWatts / batch,
+                                AbsorbedPowerWatts = scattering.AbsorbedPowerWatts / batch
+                            }
+                        };
+                        frames = frames?.Select(f => NonSequentialConvergence.Average(f, batch)).ToArray();
+                    }
                     writer?.FinishChunks();
                     timer.Stop();
                     var prior = previous?.DatabaseSummary;
                     var energy = result.EnergyBalance;
-                    var total = prior is null ? energy : new NonSequentialEnergyBalance(
-                        prior.Energy.SourcePowerWatts + energy.SourcePowerWatts,
-                        prior.Energy.DetectorPowerWatts + energy.DetectorPowerWatts,
-                        prior.Energy.AbsorbedPowerWatts + energy.AbsorbedPowerWatts,
-                        prior.Energy.EscapedPowerWatts + energy.EscapedPowerWatts,
-                        prior.Energy.TruncatedPowerWatts + energy.TruncatedPowerWatts)
-                    {
-                        DeclaredPowerGainWatts = prior.Energy.DeclaredPowerGainWatts + energy.DeclaredPowerGainWatts,
-                        BelowMinimumIntensityWatts = prior.Energy.BelowMinimumIntensityWatts + energy.BelowMinimumIntensityWatts
-                    };
+                    var total = prior is null ? energy : AddEnergy(prior.Energy, energy);
                     var summary = new NonSequentialRayDatabaseSummary(passCount, output.SegmentCount, baseRandomSeed,
                         (prior?.Elapsed ?? TimeSpan.Zero) + timer.Elapsed, Array.AsReadOnly(sourceIds.ToArray()), total,
                         prior is not null && prior.BsdfStatistics is null ? null
-                            : MergeBsdfStatistics(prior?.BsdfStatistics, result.BsdfStatistics));
+                            : MergeBsdfStatistics(prior?.BsdfStatistics, result.BsdfStatistics))
+                    {
+                        PowerRows = previous is { PowerRows: null } ? null : ledger?.Snapshot(convergence is null ? 1 : batch),
+                        Convergence = convergence?.Report()
+                    };
                     writer?.Complete(summary);
-                    var warnings = TraceWarnings(total);
+                    var warnings = TraceWarnings(total, summary.Convergence);
                     var state = warnings.Count == 0
                         ? NonSequentialTraceSessionState.Completed
                         : NonSequentialTraceSessionState.Warning;
@@ -400,14 +455,15 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
                         false,
                         warnings,
                         ToBsdfStatistics(result.BsdfStatistics))
-                    { DeclaredPowerGainWatts = energy.DeclaredPowerGainWatts };
+                    { DeclaredPowerGainWatts = energy.DeclaredPowerGainWatts, Convergence = summary.Convergence };
                     stream?.Flush(true);
                 }
                 var published = false;
                 lock (Gate)
                 {
                     linkedCancellation.Token.ThrowIfCancellationRequested();
-                    if (Workspace.DocumentGeneration != documentGeneration)
+                    if (Workspace.DocumentGeneration != documentGeneration || convergence is not null &&
+                        sceneHash != NonSequentialSceneHasher.ComputeTrace(Runtime.CurrentNonSequentialDocument, Runtime.CurrentOptic.Materials))
                     {
                         throw new OperationCanceledException("文档已切换，旧非序列追迹结果不会发布。", linkedCancellation.Token);
                     }
@@ -723,20 +779,27 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         if (request.Space == NonSequentialDetectorSpace.Angle && request.DataType == NonSequentialDetectorDataType.IncoherentIrradiance)
             throw new ArgumentException("角度空间不能显示辐照度；请选择像素功率、辐射强度或命中数。", nameof(request));
         var filterText = request.PathFilterExpression ?? selectedSession?.FilterExpression;
-        var frames = ReadDetectorFrames(document, path, materials, filterText, cancellationToken);
+        var frames = ReadDetectorFrames(document, path, materials, filterText, cancellationToken, out var stamp);
         var frame = frames
             .Single(item => item.DetectorId == request.DetectorId);
         if (volume is not null)
             frame = volume.Project(frame, request.VolumeSlice, displayType == NonSequentialDetectorDataType.VolumeAbsorption);
-        // PSF wavelength numbers select a physical wavelength. Duplicate editor
-        // rows retain their identities but use the accumulator's canonical bin.
+        // Duplicate editor wavelengths share the collector's physical bin. PSF fields
+        // use the first matching wavelength, while incident power uses the nearest bin.
+        var powerRequest = request;
         var dataRequest = request;
-        if (detector.PsfWavelengthNumber > 0 && request.WavelengthNumber > 0 && request.WavelengthNumber <= document.Wavelengths.Count)
-            dataRequest = request with
-            {
-                WavelengthNumber = new NonSequentialWavelengthIndex(document.Wavelengths)
-                .FindNumber(document.Wavelengths[request.WavelengthNumber - 1].Nanometers)
-            };
+        if (request.WavelengthNumber > 0 && request.WavelengthNumber <= document.Wavelengths.Count)
+        {
+            var waves = new NonSequentialWavelengthIndex(document.Wavelengths);
+            var nm = document.Wavelengths[request.WavelengthNumber - 1].Nanometers;
+            powerRequest = request with { WavelengthNumber = waves.FindNearestNumber(nm) };
+            dataRequest = detector.PsfWavelengthNumber > 0 &&
+                request.DataType is NonSequentialDetectorDataType.CoherentPower or NonSequentialDetectorDataType.RawCoherentPower
+                    or NonSequentialDetectorDataType.FieldReal or NonSequentialDetectorDataType.FieldImaginary
+                    or NonSequentialDetectorDataType.FieldMagnitude or NonSequentialDetectorDataType.FieldPhase
+                ? request with { WavelengthNumber = waves.FindNumber(nm) }
+                : powerRequest;
+        }
         NonSequentialFieldView? fieldView = null;
         double[] values;
         if (request.DataType is NonSequentialDetectorDataType.FieldReal or NonSequentialDetectorDataType.FieldImaginary
@@ -775,7 +838,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         {
             xMin = 0; xMax = polar.MaximumAngleDegrees; yMin = 0; yMax = 360;
         }
-        var statistics = Statistics(values, frame, request, xMin, xMax, yMin, yMax, cancellationToken, detector.Polar is not null);
+        var statistics = Statistics(values, frame, powerRequest, xMin, xMax, yMin, yMax, cancellationToken, detector.Polar is not null);
         var xProfile = new double[frame.PixelsX];
         var yProfile = new double[frame.PixelsY];
         for (var y = 0; y < frame.PixelsY; y++)
@@ -808,6 +871,14 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
             selectedSessionIsStale, path)
         {
             DataType = displayType,
+            RegionRequest = request with
+            {
+                DataType = displayType, RayDatabasePath = path, PathFilterExpression = filterText ?? string.Empty,
+                DatabaseStamp = stamp
+            },
+            RegionPower = request.DataType == NonSequentialDetectorDataType.PixelPower ? values :
+                BuildDetectorValues(frame, detector, powerRequest with { DataType = NonSequentialDetectorDataType.PixelPower },
+                    cancellationToken, false, false),
             PolarGrid = detector.Polar is not null,
             Space = request.Space,
             Mirroring = detector.Mirroring,
@@ -815,7 +886,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
             ValidPixels = fieldView?.Valid,
             Rgb = detector.RecordColor && (request.Space == NonSequentialDetectorSpace.Position || detector.Polar is not null)
                     && request.DataType is NonSequentialDetectorDataType.PixelPower or NonSequentialDetectorDataType.IncoherentIrradiance
-                    ? NonSequentialColorimetry.DetectorRgb(frame, document, request.WavelengthNumber) : null
+                    ? NonSequentialColorimetry.DetectorRgb(frame, document, powerRequest.WavelengthNumber) : null
         };
     }
 
@@ -862,9 +933,17 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         return available;
     }
 
-    internal static IReadOnlyList<string> TraceWarnings(NonSequentialEnergyBalance energy)
+    internal static IReadOnlyList<string> TraceWarnings(NonSequentialEnergyBalance energy, ConvergenceReport? report = null)
     {
         var warnings = new List<string>();
+        if (report is { Converged: false })
+        {
+            var check = report.History[^1];
+            var failing = report.Targets.Where((_, i) => !check.Estimates[i].Passed).Select(t => t.Name).ToArray();
+            var reason = check.Batch < 8 ? "尚不足 8 个批次" : failing.Length == 0
+                ? $"还需连续达标 {3 - check.Streak} 次" : "未达标目标 " + string.Join("、", failing);
+            warnings.Add($"{report.StopReason}。{reason}。{report.SamplingWarning}");
+        }
         if (energy.DeclaredPowerGainWatts > 0)
             warnings.Add($"衍射效率表额外指定 {energy.DeclaredPowerGainWatts:G6} W 功率；这不是被动系统。");
         if (energy.TruncatedPowerWatts > Math.Max(1e-15, energy.SourcePowerWatts * 1e-9))
@@ -873,8 +952,10 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
     }
 
     private IReadOnlyList<NonSequentialDetectorFrame> ReadDetectorFrames(NonSequentialDocument document,
-        string path, Core.Materials.MaterialRegistry materials, string? filterText, CancellationToken cancellationToken)
+        string path, Core.Materials.MaterialRegistry materials, string? filterText, CancellationToken cancellationToken,
+        out DetectorDatabaseStamp? stamp)
     {
+        stamp = null;
         cancellationToken.ThrowIfCancellationRequested();
         if (path.Length == 0)
             return _analysisSession.PublishedFrames(path, filterText, NonSequentialSceneHasher.ComputeTrace(document, materials), null, null)
@@ -887,6 +968,7 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
         var key = DatabaseCacheKey.Create(path, filterText, sceneHash, stream.Length, reader.Header, reader.BranchCount)
             with
         { ModifiedUtcTicks = File.GetLastWriteTimeUtc(stream.SafeFileHandle).Ticks, SummaryIdentity = reader.SummaryIdentity };
+        stamp = new(key.DatabaseCreatedUtcTicks, key.ModifiedUtcTicks, key.Length, key.BranchCount, key.SummaryIdentity);
         long generation;
         lock (_cacheGate)
         {
@@ -1170,10 +1252,12 @@ internal sealed partial class NonSequentialAnalysisService : WorkbenchServiceBas
     private sealed class SessionSink(NonSequentialRayDatabaseWriter? writer, NonSequentialDetectorCollector? collector)
         : INonSequentialTraceSink
     {
+        public long MaxBranchId { get; private set; }
         public long BranchCount { get; private set; }
         public long SegmentCount { get; private set; }
         public void OnBranch(NonSequentialRayBranch branch)
         {
+            MaxBranchId = Math.Max(MaxBranchId, branch.Id);
             writer?.OnBranch(branch);
             collector?.OnBranch(branch);
             BranchCount++;

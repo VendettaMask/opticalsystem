@@ -168,9 +168,6 @@ public sealed partial class PanelManager : IDisposable
         }
     }
 
-    public void OpenNonSequentialLayoutAnalysis() =>
-        OpenAnalysisInstance(new("document:viewer-3d", WorkspaceDocumentTypes.Viewer3D, "三维视图"));
-
     public void ShowSolidModel()
     {
         OpenStable("document:solid-model", WorkspaceDocumentTypes.SolidModel, "实体模型");
@@ -712,6 +709,12 @@ public sealed partial class PanelManager : IDisposable
             var active = session.ActiveDocumentId is null
                 ? null
                 : Factory.OpenDocuments().FirstOrDefault(document => document.Id == session.ActiveDocumentId);
+            if (active is null && requiredPrimaryType == WorkspaceDocumentTypes.NonSequentialObjectEditor
+                && descriptors.FirstOrDefault(d => d.Id == session.ActiveDocumentId) is
+                    { TypeId: WorkspaceDocumentTypes.Viewer3D or WorkspaceDocumentTypes.SolidModel } legacyView)
+            {
+                active = Factory.OpenDocument(legacyView);
+            }
             if (active is null && descriptors.Any(descriptor => descriptor.Id == session.ActiveDocumentId
                     && descriptor.TypeId is WorkspaceDocumentTypes.MaterialLibrary or WorkspaceDocumentTypes.GlassCatalog))
             {

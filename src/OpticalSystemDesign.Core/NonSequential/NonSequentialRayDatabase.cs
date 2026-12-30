@@ -661,7 +661,8 @@ public sealed partial class NonSequentialRayDatabaseReader : IDisposable
                     throw new InvalidDataException("Phase-only wavelengths require STARRDB version 3.");
             }
         }
-        return branches;
+        return Summary is { Convergence: not null } summary
+            ? branches.Select(b => NonSequentialConvergence.Average(b, summary.TracePassCount)).ToArray() : branches;
     }
 
     private static void ValidateHeader(NonSequentialRayDatabaseHeader header)

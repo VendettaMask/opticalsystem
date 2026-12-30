@@ -318,6 +318,9 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
         }
     }
 
+    internal Core.NonSequential.RegionPath? AnalysisPath { get; set; }
+    internal IReadOnlyDictionary<Guid, int>? AnalysisObjectNumbers { get; set; }
+
     public bool ShowRays
     {
         get => _showRays;
@@ -1110,7 +1113,7 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
             }
         }
 
-        if (solidModelStyle && ShowRays)
+        if (solidModelStyle && ShowRays && AnalysisPath is null)
         {
             Draw3DRays(context, scene.Rays, Project, CutawayEnabled);
         }
@@ -1182,7 +1185,26 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
             CutawayEnabled,
             solidModelStyle,
             HighlightedSurfaceNumber);
-        if (!solidModelStyle && ShowRays)
+        if (AnalysisPath is { } selection)
+        {
+            // Use the existing camera, even if the layout ray display is disabled.
+            var underlay = new Pen(Brushes.Black, 3);
+            var highlight = new Pen(Brushes.Gold, 1.6);
+            var outline = new Pen(Brushes.Black, 1);
+            foreach (var example in selection.Examples)
+                foreach (var segment in example.Segments)
+                {
+                    var start = Project(new(segment.Start.X, segment.Start.Y, segment.Start.Z));
+                    var end = Project(new(segment.End.X, segment.End.Y, segment.End.Z));
+                    context.DrawLine(underlay, start, end);
+                    context.DrawLine(highlight, start, end);
+                    if (segment.ObjectId.HasValue)
+                        context.DrawEllipse(Brushes.Gold, outline, end, 3, 3);
+                }
+            if (selection.Examples.FirstOrDefault() is { } representative && AnalysisObjectNumbers is { } numbers)
+                DrawAnalysisFaces(context, representative, numbers, Project, outline);
+        }
+        else if (!solidModelStyle && ShowRays)
         {
             Draw3DRays(context, scene.Rays, Project, CutawayEnabled);
         }
@@ -1198,6 +1220,41 @@ public sealed partial class OpticSceneControl : Control, IInteractiveCanvasAutom
             DrawScaleBar(context, scale * _viewport.Zoom, solidModelStyle);
         }
         HandlesOverlay();
+    }
+
+    private void DrawAnalysisFaces(DrawingContext context, Core.NonSequential.NonSequentialRayBranch representative,
+        IReadOnlyDictionary<Guid, int> numbers, Func<Layout3DPoint, Point> project, Pen outline)
+    {
+        // Use the recorded optical face, not the triangle index of the rendered mesh.
+        var drawn = new HashSet<(Guid, int)>();
+        var occupied = new List<Rect>();
+        var viewport = new Rect(Bounds.Size);
+        foreach (var segment in representative.Segments)
+        {
+            if (segment.ObjectId is not Guid id || !numbers.TryGetValue(id, out var number) ||
+                drawn.Contains((id, segment.FaceNumber))) continue;
+            var point = project(new(segment.End.X, segment.End.Y, segment.End.Z));
+            if (!viewport.Contains(point)) continue;
+            var text = new FormattedText($"#{number} · F{segment.FaceNumber}",
+                System.Globalization.CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
+                DisplayTypography.Typeface(), DisplayTypography.CompactBody, Brushes.Black);
+            var size = new Size(text.Width + 8, text.Height + 4);
+            for (var corner = 0; corner < 4; corner++)
+            {
+                var origin = point + new Vector(corner < 2 ? 9 : -size.Width - 9,
+                    corner % 2 == 0 ? -size.Height - 9 : 9);
+                var box = new Rect(origin, size);
+                if (!viewport.Contains(box.TopLeft) || !viewport.Contains(box.BottomRight) ||
+                    occupied.Any(r => r.Intersects(box))) continue;
+                context.DrawLine(outline, point, box.Center);
+                context.DrawRectangle(Brushes.Gold, outline, box, 3, 3);
+                context.DrawText(text, origin + new Vector(4, 2));
+                occupied.Add(box);
+                drawn.Add((id, segment.FaceNumber));
+                break;
+            }
+            if (occupied.Count >= 12) break;
+        }
     }
 
     private void Draw3DNonSequentialObjects(

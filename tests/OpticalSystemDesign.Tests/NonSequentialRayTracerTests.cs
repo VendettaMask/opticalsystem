@@ -292,9 +292,17 @@ public sealed class NonSequentialRayTracerTests
         Assert.Equal(RayInteractionKind.Reflected, reflected.Segments[0].InteractionKind);
         Assert.True(NonSequentialPathFilter.Parse("SEQ(Q1,T2,D3)").IsMatch(document, transmitted));
         Assert.True(NonSequentialPathFilter.Parse("SEQ(Q1,R2,E)").IsMatch(document, reflected));
-        Assert.Contains(
-            NonSequentialPathAnalyzer.Analyze(document, result.Branches),
-            path => path.FilterExpression == "SEQ(Q1,T2,D3)");
+        var row = Assert.Single(NonSequentialPathAnalyzer.Analyze(document, result.Branches),
+            path => path.DetectorId == detector.Id);
+        var matches = NonSequentialPathFilter.Parse(row.FilterExpression).Bind(document);
+        Assert.True(matches(transmitted));
+        Assert.False(matches(reflected));
+        var first = transmitted.Segments[0];
+        var extra = transmitted with { Segments = [first, first, transmitted.Segments[1]] };
+        Assert.True(NonSequentialPathFilter.Parse("SEQ(Q1,T2,D3)").IsMatch(document, extra));
+        Assert.False(matches(extra));
+        Assert.False(matches(transmitted with { Segments = [first with { FaceNumber = 17 }, transmitted.Segments[1]] }));
+        Assert.False(matches(transmitted with { TerminationReason = NonSequentialTerminationReason.Absorbed }));
     }
 
     [Fact]
@@ -328,6 +336,11 @@ public sealed class NonSequentialRayTracerTests
         Assert.Equal(1, trace.Detectors.Single(frame => frame.DetectorId == monitor.Id).TotalPowerWatts, 12);
         Assert.Equal(1, monitorFrame.TotalPowerWatts, 12);
         Assert.Equal(1, monitorFrame.HitCountByWavelength![1].Sum());
+        var selected = NonSequentialRegionAnalyzer.Analyze(document,
+            new(monitor.Id, 8, 8, DetectorChannel.Position), trace.Branches);
+        Assert.Equal(1, selected.Watts, 12);
+        Assert.Equal(1, selected.Hits);
+        Assert.Single(Assert.Single(Assert.Single(selected.Paths).Examples).Segments);
         Assert.Contains(
             NonSequentialPathAnalyzer.Analyze(document, trace.Branches),
             path => path.FilterExpression.Contains("D2", StringComparison.Ordinal));

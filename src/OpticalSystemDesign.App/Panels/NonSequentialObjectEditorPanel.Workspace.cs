@@ -53,10 +53,44 @@ public sealed partial class NonSequentialObjectEditorPanel
     private readonly HashSet<string> _batchDirty = [];
     private StackPanel _singleCommon = null!;
     private readonly Dictionary<string, bool> _propertySectionExpansion = [];
-    private ToggleButton _modelTab = null!, _tableTab = null!;
+    private ToggleButton _modelTab = null!, _solidTab = null!, _tableTab = null!;
+    private readonly ComboBox _renderMode = new() { Name = "nsc-render-mode", MinWidth = 95 };
+    private readonly CheckBox _cutaway = new() { Name = "nsc-cutaway", Content = "切面", IsVisible = false };
+    private static readonly WorkspaceChoice<OpticSceneRenderMode>[] LayoutShadingOptions =
+    [
+        new(OpticSceneRenderMode.Transparent, "透明"), new(OpticSceneRenderMode.Wireframe, "线框")
+    ];
+    private static readonly WorkspaceChoice<OpticSceneRenderMode>[] SolidShadingOptions =
+    [
+        new(OpticSceneRenderMode.Solid, "实体"), .. LayoutShadingOptions
+    ];
+    private OpticSceneRenderMode _layoutShading = OpticSceneRenderMode.Transparent;
+    private OpticSceneRenderMode _solidShading = OpticSceneRenderMode.Solid;
     private NonSequentialDocumentDto? _document;
     private NavigationNode? _navigationRoot;
     private SceneDto? _fullScene;
+    private readonly Button _restoreLayout = new() { IsVisible = false, Name = "nsc-restore-layout", Content = "恢复布局" };
+
+    internal void ClearAnalysisPath(RegionPath previous)
+    {
+        if (!_disposed && ReferenceEquals(previous, _model.AnalysisPath)) HighlightAnalysisPath(null);
+    }
+
+    internal void HighlightAnalysisPath(RegionPath? path)
+    {
+        if (path is not null) ShowModel(_model.VisualStyle);
+        _model.AnalysisPath = path;
+        _model.AnalysisObjectNumbers = path is null ? null :
+            _service.GetDocument().Objects.ToDictionary(o => o.Id, o => o.ObjectNumber);
+        _restoreLayout.IsVisible = path is not null;
+        if (path is not null)
+        {
+            _scope.Text = $"分析光路 · 显示 {path.Examples.Count}/{path.Contributions} 条 · {path.Watts:G7} W";
+            ToolTip.SetTip(_restoreLayout, path.Path);
+        }
+        else UpdateScopeText();
+        _model.InvalidateVisual();
+    }
     private HashSet<Guid>? _isolatedIds;
     private CancellationTokenSource? _sceneCancellation;
     private int _preparingLayoutSessions;
@@ -143,12 +177,20 @@ public sealed partial class NonSequentialObjectEditorPanel
     private Grid BuildModelArea()
     {
         var root = new Grid { RowDefinitions = new RowDefinitions("Auto,*") };
-        _modelTab = new ToggleButton { Name = "nsc-model-tab", Content = "三维模型", IsChecked = _visualization is not null };
-        _tableTab = new ToggleButton { Name = "nsc-table-tab", Content = "对象表", IsChecked = _visualization is null };
-        _modelTab.IsEnabled = _visualization is not null;
-        _modelTab.ContentTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<string>((text, _) => new LocalIconLabel("layout-3d", text ?? "", 18));
-        _tableTab.ContentTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<string>((text, _) => new LocalIconLabel("nonsequential-objects", text ?? "", 18));
-        _modelTab.Click += (_, _) => ShowObjectTable(false); _tableTab.Click += (_, _) => ShowObjectTable(true);
+        static ToggleButton Tab(string name, string label, string icon) => new()
+        {
+            Name = name, Content = label,
+            ContentTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<string>((text, _) => new LocalIconLabel(icon, text ?? "", 18))
+        };
+        _modelTab = Tab("nsc-model-tab", "三维模型", "layout-3d");
+        _solidTab = Tab("nsc-solid-tab", "实体模型", "solid-model");
+        _tableTab = Tab("nsc-table-tab", "对象表", "nonsequential-objects");
+        _modelTab.IsEnabled = _solidTab.IsEnabled = _visualization is not null;
+        _modelTab.IsChecked = _visualization is not null;
+        _tableTab.IsChecked = _visualization is null;
+        _modelTab.Click += (_, _) => ShowModel(OpticSceneVisualStyle.OpticalLayout);
+        _solidTab.Click += (_, _) => ShowModel(OpticSceneVisualStyle.SolidModel);
+        _tableTab.Click += (_, _) => ShowObjectTable(true);
         var rays = new CheckBox { Name = "nsc-show-layout-rays", Content = "显示光线", IsChecked = _model.ShowRays };
         rays.IsCheckedChanged += (_, _) =>
         {
@@ -157,10 +199,17 @@ public sealed partial class NonSequentialObjectEditorPanel
                 { IsStale: false, State: NonSequentialTraceSessionState.Completed or NonSequentialTraceSessionState.Warning })
                 SceneRefresh = RefreshModelAsync();
         };
-        var modes = new[] { new WorkspaceChoice<OpticSceneRenderMode>(OpticSceneRenderMode.Solid, "实体"),
-            new(OpticSceneRenderMode.Transparent, "透明"), new(OpticSceneRenderMode.Wireframe, "线框") };
-        var mode = new ComboBox { ItemsSource = modes, SelectedItem = modes[1], MinWidth = 95 };
-        mode.SelectionChanged += (_, _) => { if (mode.SelectedItem is WorkspaceChoice<OpticSceneRenderMode> selected) _model.RenderMode = selected.Value; };
+        _renderMode.ItemsSource = LayoutShadingOptions;
+        _renderMode.SelectedIndex = 0;
+        _renderMode.SelectionChanged += (_, _) =>
+        {
+            if (_renderMode.SelectedItem is not WorkspaceChoice<OpticSceneRenderMode> selected) return;
+            if (_model.VisualStyle == OpticSceneVisualStyle.SolidModel) _solidShading = selected.Value;
+            else _layoutShading = selected.Value;
+            _model.RenderMode = selected.Value;
+        };
+        _cutaway.IsCheckedChanged += (_, _) => _model.CutawayEnabled =
+            _model.VisualStyle == OpticSceneVisualStyle.SolidModel && _cutaway.IsChecked == true;
         var presets = new[] { new WorkspaceChoice<OpticSceneViewPreset>(OpticSceneViewPreset.Isometric, "等轴测视图"),
             new(OpticSceneViewPreset.Front, "前视图"), new(OpticSceneViewPreset.Back, "后视图"), new(OpticSceneViewPreset.Left, "左视图"),
             new(OpticSceneViewPreset.Right, "右视图"), new(OpticSceneViewPreset.Top, "俯视图"), new(OpticSceneViewPreset.Bottom, "仰视图") };
@@ -185,9 +234,10 @@ public sealed partial class NonSequentialObjectEditorPanel
             RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto,Auto"),
             RowSpacing = 10
         };
-        AddViewSetting(content, 0, "显示方式", mode);
+        AddViewSetting(content, 0, "显示方式", _renderMode);
         AddViewSetting(content, 1, "视角", view);
-        Grid.SetRow(rays, 2); Grid.SetColumnSpan(rays, 2); content.Children.Add(rays);
+        var display = new WrapPanel { ItemSpacing = 12, Children = { rays, _cutaway } };
+        Grid.SetRow(display, 2); Grid.SetColumnSpan(display, 2); content.Children.Add(display);
         AddViewSetting(content, 3, "光路显示上限", DisplayLimitEditor(viewSettings));
         var prepare = WorkspaceCommand("layout-3d", "准备布局光线", async () => await PrepareLayoutAsync());
         Grid.SetRow(prepare, 4); Grid.SetColumnSpan(prepare, 2); content.Children.Add(prepare);
@@ -215,10 +265,11 @@ public sealed partial class NonSequentialObjectEditorPanel
             ToolTip.SetTip(pan, help);
         });
         UiLocalization.BindLanguage(reset, () => ToolTip.SetTip(reset, UiLocalization.Text("恢复等轴测视图并居中适应窗口（Home）")));
+        _restoreLayout.Click += (_, _) => HighlightAnalysisPath(null);
         var tools = new DockPanel { Margin = new Thickness(6, 0) };
-        var tabs = new WrapPanel { Orientation = Orientation.Horizontal, Children = { WorkspaceTab(_modelTab), WorkspaceTab(_tableTab) } };
+        var tabs = new WrapPanel { Orientation = Orientation.Horizontal, Children = { WorkspaceTab(_modelTab), WorkspaceTab(_solidTab), WorkspaceTab(_tableTab) } };
         tools.Children.Add(tabs);
-        tools.SizeChanged += (_, e) => DockPanel.SetDock(tabs, e.NewSize.Width < 805 ? Avalonia.Controls.Dock.Top : Avalonia.Controls.Dock.Left);
+        tools.SizeChanged += (_, e) => DockPanel.SetDock(tabs, e.NewSize.Width < 935 ? Avalonia.Controls.Dock.Top : Avalonia.Controls.Dock.Left);
         var viewCommands = new WrapPanel
         {
             Orientation = Orientation.Horizontal,
@@ -226,7 +277,7 @@ public sealed partial class NonSequentialObjectEditorPanel
             VerticalAlignment = VerticalAlignment.Center,
             Children =
             {
-                _moveTool, _rotateTool, _localAxes, ToolbarDivider(),
+                _restoreLayout, _moveTool, _rotateTool, _localAxes, ToolbarDivider(),
                 WorkspaceIcon("action-search", "定位", FocusSelection), WorkspaceIcon("layers", "隔离所选", IsolateSelection),
                 WorkspaceIcon("action-fit-view", "显示整机", ShowAllObjects), ToolbarDivider(), pan, reset, settings
             }
@@ -434,13 +485,35 @@ public sealed partial class NonSequentialObjectEditorPanel
         // Refresh() reloads the inspector separately when the document changes.
         if (selectionChanged || requested.Length == 0) LoadSelection();
     }
+    internal void ShowModel(OpticSceneVisualStyle style)
+    {
+        if (_visualization is null) return;
+        if (_model.VisualStyle != style)
+        {
+            var solid = style == OpticSceneVisualStyle.SolidModel;
+            var shading = solid ? _solidShading : _layoutShading;
+            _model.VisualStyle = style;
+            var options = solid ? SolidShadingOptions : LayoutShadingOptions;
+            _renderMode.ItemsSource = options;
+            _renderMode.SelectedItem = options.Single(option => option.Value == shading);
+            _model.RenderMode = shading;
+            _cutaway.IsVisible = solid;
+            _model.CutawayEnabled = solid && _cutaway.IsChecked == true;
+        }
+        ShowObjectTable(false);
+    }
+
     internal void ShowObjectTable(bool visible)
     {
-        RestoreTableSelectionAfterLayout();
-        _grid.IsVisible = visible; _model.IsVisible = !visible; _modelTab.IsChecked = !visible; _tableTab.IsChecked = visible;
+        var switching = _grid.IsVisible != visible;
+        if (switching) RestoreTableSelectionAfterLayout();
+        _grid.IsVisible = visible; _model.IsVisible = !visible;
+        _modelTab.IsChecked = !visible && _model.VisualStyle == OpticSceneVisualStyle.OpticalLayout;
+        _solidTab.IsChecked = !visible && _model.VisualStyle == OpticSceneVisualStyle.SolidModel;
+        _tableTab.IsChecked = visible;
         _emptyScene.IsVisible = !visible && _document?.Objects.Count == 0;
         UpdateObjectHandles();
-        if (!visible && _model.ShowRays && _analysis is not null && _analysis.GetCurrentLayoutSession() is not
+        if (switching && !visible && _model.ShowRays && _analysis is not null && _analysis.GetCurrentLayoutSession() is not
             { IsStale: false, State: NonSequentialTraceSessionState.Completed or NonSequentialTraceSessionState.Warning })
             SceneRefresh = RefreshModelAsync();
     }
@@ -717,6 +790,7 @@ public sealed partial class NonSequentialObjectEditorPanel
     {
         _sceneCancellation?.Cancel(); _sceneCancellation?.Dispose();
         var cancel = _sceneCancellation = new CancellationTokenSource();
+        if (_model.AnalysisPath is not null) HighlightAnalysisPath(null);
         _fullScene = null;
         if (_model.PendingHandleRevision != _events.Revision) _model.Scene = null;
         _model.SetHandles(null);
@@ -847,7 +921,7 @@ public sealed partial class NonSequentialObjectEditorPanel
     {
         if (_openDetectorViewer is not null) { _openDetectorViewer(); return; }
         if (_analysis is null || TopLevel.GetTopLevel(this) is not Window owner) return;
-        var panel = new NonSequentialDetectorViewerPanel(_service, _analysis, _documents);
+        var panel = new NonSequentialDetectorViewerPanel(_service, _analysis, _documents) { HighlightPath = HighlightAnalysisPath, ClearHighlight = ClearAnalysisPath };
         var window = new Window { Title = UiLocalization.Text("探测器查看器"), Width = 1100, Height = 760, Content = panel };
         window.Closed += (_, _) => panel.Dispose(); ThemeChrome.ApplyDialogDecoration(window); window.Show(owner);
     }

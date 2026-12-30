@@ -34,6 +34,7 @@ internal sealed partial class NonSequentialDetectorAccumulator
             _sparse = new(_parameters.PixelsX * _parameters.PixelsY, stokesStorage);
     }
 
+    internal Action<DetectorDeposit>? Observe { get; set; }
     public bool Accepts(Vector3D direction) =>
         !_parameters.FrontOnly || direction.Z > 0;
 
@@ -122,6 +123,7 @@ internal sealed partial class NonSequentialDetectorAccumulator
             var contribution = contributions[i];
             var share = power * contribution.Weight;
             var index = contribution.Y * _parameters.PixelsX + contribution.X;
+            Observe?.Invoke(new(_item.Id, DetectorChannel.Position, wavelength, index, share));
             // Slot zero contains the continuous spectrum. Retain XYZ at the real
             // photon wavelength before accumulating the spatial power map.
             if (_parameters.RecordColor && wavelength == 0 && wavelengthNanometers > 0)
@@ -147,6 +149,7 @@ internal sealed partial class NonSequentialDetectorAccumulator
             AddPsf(point, normalizedDirection, wavelength, power, geometricPhase, document, wavelengthNanometers);
         // Count the physical intersection once. Interpolated contributions are
         // power samples, not additional rays or additional angular hits.
+        Observe?.Invoke(new(_item.Id, DetectorChannel.Position, wavelength, y * _parameters.PixelsX + x, 0, true));
         if (_sparse is not null) _sparse.Add(wavelength, y * _parameters.PixelsX + x, 0, 1);
         else band!.CountHit(y * _parameters.PixelsX + x);
 
@@ -156,6 +159,7 @@ internal sealed partial class NonSequentialDetectorAccumulator
                 _parameters.AngularXMaxDegrees - _parameters.AngularXMinDegrees, _parameters.PixelsX, out var angularX) ||
             !NonSequentialDetectorPixels.TryIndex(angleY - (_parameters.AngularYMinDegrees + _parameters.AngularYMaxDegrees) / 2,
                 _parameters.AngularYMaxDegrees - _parameters.AngularYMinDegrees, _parameters.PixelsY, out var angularY)) return;
+        Observe?.Invoke(new(_item.Id, DetectorChannel.Angle, wavelength, angularY * _parameters.PixelsX + angularX, power, true));
         if (_sparse is not null)
         {
             _sparse.Add(wavelength, angularY * _parameters.PixelsX + angularX, power, 1, angular: true);
@@ -177,17 +181,24 @@ internal sealed partial class NonSequentialDetectorAccumulator
         var radial = at.Radial;
         var azimuth = Math.Clamp((int)Math.Ceiling(at.Azimuth - .5), 0, _parameters.PixelsY) % _parameters.PixelsY;
         band.CountHit(azimuth * _parameters.PixelsX + radial);
+        Observe?.Invoke(new(_item.Id, DetectorChannel.Angle, wavelength, azimuth * _parameters.PixelsX + radial, 0, true));
+        void Deposit(int row, double watts)
+        {
+            var index = row * _parameters.PixelsX + radial;
+            values[index] += watts;
+            Observe?.Invoke(new(_item.Id, DetectorChannel.Angle, wavelength, index, watts));
+        }
         if (radial == 0 || radial == _parameters.PixelsX - 1 && polar.MaximumAngleDegrees == 180)
         {
-            for (var y = 0; y < _parameters.PixelsY; y++) values[y * _parameters.PixelsX + radial] += power / _parameters.PixelsY;
+            for (var y = 0; y < _parameters.PixelsY; y++) Deposit(y, power / _parameters.PixelsY);
         }
         else if (_parameters.UsePixelInterpolation)
         {
             var left = (int)Math.Floor(at.Azimuth); var f = at.Azimuth - left;
-            values[(left % _parameters.PixelsY) * _parameters.PixelsX + radial] += power * (1 - f);
-            values[((left + 1) % _parameters.PixelsY) * _parameters.PixelsX + radial] += power * f;
+            Deposit(left % _parameters.PixelsY, power * (1 - f));
+            Deposit((left + 1) % _parameters.PixelsY, power * f);
         }
-        else values[azimuth * _parameters.PixelsX + radial] += power;
+        else Deposit(azimuth, power);
     }
 
     public NonSequentialDetectorFrame ToFrame()

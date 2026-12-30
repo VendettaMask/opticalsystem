@@ -66,7 +66,7 @@ public sealed class NonSequentialViewportNavigationTests
                 Assert.Equal(UiLocalization.Text("平移"), AutomationProperties.GetName(pan));
                 Assert.Equal(UiLocalization.Text("重置视图"), AutomationProperties.GetName(reset));
                 var origin = model.TranslatePoint(default, window)!.Value;
-                foreach (var name in new[] { "nsc-model-tab", "nsc-table-tab", "nsc-pan-view", "nsc-reset-view", "nsc-view-settings" })
+                foreach (var name in new[] { "nsc-model-tab", "nsc-solid-tab", "nsc-table-tab", "nsc-pan-view", "nsc-reset-view", "nsc-view-settings" })
                 {
                     var button = Find<Button>(name);
                     var p = button.TranslatePoint(default, window)!.Value;
@@ -83,6 +83,41 @@ public sealed class NonSequentialViewportNavigationTests
                 Assert.Null(model.ActiveViewPreset);
                 window.MouseWheel(center, new Vector(0, 3)); Tick();
                 var zoomed = model.ObjectPickingBounds!.Value;
+                var solid = Find<ToggleButton>("nsc-solid-tab");
+                var layout = Find<ToggleButton>("nsc-model-tab");
+                Click(solid);
+                Assert.True(solid.IsChecked);
+                Assert.False(layout.IsChecked);
+                Assert.Equal(OpticSceneVisualStyle.SolidModel, model.VisualStyle);
+                Assert.Equal(OpticSceneRenderMode.Solid, model.RenderMode);
+                Assert.Equal(zoomed, model.ObjectPickingBounds);
+                Assert.Same(scene, model.Scene);
+                Assert.Equal(lens, Assert.Single(panel.SelectedObjectIds));
+                var settings = Find<Button>("nsc-view-settings");
+                var menu = Assert.IsType<Flyout>(settings.Flyout);
+                menu.ShowAt(settings); Tick();
+                var controls = Assert.IsType<Grid>(menu.Content).GetVisualDescendants().ToArray();
+                var cut = controls.OfType<CheckBox>().Single(c => c.Name == "nsc-cutaway");
+                var shading = controls.OfType<ComboBox>().Single(c => c.Name == "nsc-render-mode");
+                Assert.True(cut.IsEffectivelyVisible);
+                cut.IsChecked = true;
+                shading.SelectedIndex = 2;
+                Assert.True(model.CutawayEnabled);
+                Assert.Equal(OpticSceneRenderMode.Wireframe, model.RenderMode);
+                menu.Hide(); Tick();
+                Click(layout);
+                Assert.Equal(OpticSceneVisualStyle.OpticalLayout, model.VisualStyle);
+                Assert.Equal(OpticSceneRenderMode.Transparent, model.RenderMode);
+                Assert.False(model.CutawayEnabled);
+                Assert.False(cut.IsVisible);
+                Click(Find<ToggleButton>("nsc-table-tab"));
+                Click(solid);
+                Assert.True(model.CutawayEnabled);
+                Assert.Equal(OpticSceneRenderMode.Wireframe, model.RenderMode);
+                Click(layout);
+                Assert.Same(scene, model.Scene);
+                Assert.Equal(zoomed, model.ObjectPickingBounds);
+                Assert.Equal(session, app.NonSequentialAnalysis.GetCurrentLayoutSession()!.Id);
                 Click(pan); Assert.True(pan.IsChecked);
                 Drag(center, new Vector(model.Bounds.Width * 2, 15), MouseButton.Left);
                 Assert.True(model.ObjectPickingBounds!.Value.Left > model.Bounds.Width);

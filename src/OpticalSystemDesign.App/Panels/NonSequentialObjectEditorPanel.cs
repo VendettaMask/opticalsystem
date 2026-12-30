@@ -85,16 +85,17 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
 
         var body = BuildWorkspace();
 
-        var root = new DockPanel();
-        root.BindThemeResource(Panel.BackgroundProperty, ThemeResourceBindings.Workspace);
-        var commands = BuildCommands();
-        DockPanel.SetDock(commands, Avalonia.Controls.Dock.Top);
-        root.Children.Add(commands);
         _exportOriginal = WorkspaceCommand("file-export", "仅普通追迹 · 导出原件", ExportOriginalDesignAsync);
         _exportOriginal.Name = "nsc-export-original-design";
         UiLocalization.BindLanguage(_exportOriginal, () => ToolTip.SetTip(_exportOriginal,
             UiLocalization.Text("原生优化和 LightningTrace 不执行。导出原始 ZMX，保留原有约束，不包含后续编辑。")));
         _evaluateOriginal = CreateMeritCommand();
+
+        var root = new DockPanel();
+        root.BindThemeResource(Panel.BackgroundProperty, ThemeResourceBindings.Workspace);
+        var commands = BuildCommands();
+        DockPanel.SetDock(commands, Avalonia.Controls.Dock.Top);
+        root.Children.Add(commands);
         var status = BuildWorkspaceStatus();
         DockPanel.SetDock(status, Avalonia.Controls.Dock.Bottom);
         root.Children.Add(status);
@@ -239,10 +240,17 @@ public sealed partial class NonSequentialObjectEditorPanel : UserControl, IDispo
         addMenu.Flyout = _addObjectFlyout;
         add.Click += (_, _) => _addObjectFlyout.Hide();
         var more = new Button { Content = MenuLabel("action-more", "更多"), Name = "nsc-more-menu" };
-        more.Flyout = new Flyout
+        var moreFlyout = new Flyout
         {
-            Content = new StackPanel { Spacing = 6, Children = { import, design, up, down, convert } }
+            Content = new StackPanel
+            {
+                Spacing = 6,
+                Children = { import, design, up, down, convert, _evaluateOriginal, _exportOriginal }
+            }
         };
+        more.Flyout = moreFlyout;
+        _evaluateOriginal.Click += (_, _) => moreFlyout.Hide();
+        _exportOriginal.Click += (_, _) => moreFlyout.Hide();
         var sceneSettings = WorkspaceCommand("settings-general", "场景设置", OpenSceneSettings);
         sceneSettings.Name = "nsc-open-scene-settings"; QuietCommand(sceneSettings);
         sceneSettings.IsEnabled = _openSceneSettings is not null;
